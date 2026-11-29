@@ -9,6 +9,10 @@ untuk mengubah tujuan pengguna.
 
 ## 1. Baca ini lebih dahulu
 
+**Kode lanjutan terbaru:** E37 sudah dibuat setelah pengguna menyetujui lanjut
+improvement. E35 dengan hanya LR modul rubrik3e-5; pembanding E35/E36 pada T4.
+Belum ada hasil E37. Lihat pembaruan E37 di akhir dokumen.
+
 **Hasil terbaru:** E36 sudah selesai lima fold di T4 dan diarsipkan. E36
 adalah kontrol T4 untuk E35; E31 tetap referensi resep/hasil historis L4. E35
 lebih baik pada mean RMSE, lebih rendah macro QWK dibanding E36. Lihat hasil
@@ -705,10 +709,32 @@ organisasi QWK0,6360→0,5348. Pengaruh jalur rubrik belum stabil antar-fold.
 Akurasi kategori E36 B dihitung ulang dari workbook privat: Isi62,90%,
 Organisasi87,10%, Kebahasaan83,64%, Mekanik85,70%. Mean79,84%, joint49,81%.
 E35 mean79,67%, joint49,44%. Isi1 kedua kondisi tetap1/17; target70–80% isi
-belum tercapai. Tidak ada perubahan dataset, target, rubrik atau seed setelah
-hasil ini, dan belum ada instruksi membuat E37 atau menjalankan HPO.
+belum tercapai. Pada saat analisis E36, belum ada perubahan dataset/target/rubrik/seed.
+Pengguna kemudian menyetujui E37; lihat pembaruan E37 di akhir dokumen.
+HPO tambahan belum dijalankan.
 
 Arah berikutnya ialah tuning/ablasi terarah jalur rubrik untuk menstabilkan fold5
 sambil menjaga manfaat fold2/4, dengan E36 sebagai kontrol T4. Detail konfigurasi
 baru belum ditetapkan. Jangan menyimpulkan rubrik sepenuhnya tidak berguna,
 menyalahkan GPU saja, atau otomatis membuka test.
+
+## Pembaruan E37 — pilot learning rate jalur rubrik
+
+Pengguna menyetujui lanjut sesuai tujuan awal. Notebook
+`AES_Reset_E37_S3_Rubric_LR3e5_T4.ipynb` pada branch `codex/e37-rubric-lr`.
+Satu perubahan resep dari E35: LR508160parameter query/key/residual rubrik
+1e-4→3e-5. LR encoder5e-6 dan modul lama1e-4, struktur model, dropout, loss,
+EMA, split dan seed tetap. T4 diperiksa, dtypeAMP/GradScaler dicatat seperti
+E36. Upload ulang Rubrik_AES_Guru_E35.xlsx tetap aktif. Angka3e-5 adalah pilot
+lokal, bukan optimum paper; ketimpangan label/overfitting belum terbukti sebagai
+penyebab tunggal. Hipotesis pembaruan modul lebih pelan menstabilkan efek rubrik
+antar-fold belum diuji pada GPU. Evaluasi seluruh empat trait, empat metrik,
+ketepatan kategori, joint accuracy dan skor rendah. Fokus fold2/4/5 tidak
+mengubah konfigurasi menurut fold. E37 belum hasil dan belum refit/test.
+
+Uji teknis CPU memastikan parameter rubrik tepat508160 mendapat3e-5, setiap
+parameter trainable tercakup tepat sekali, model/data recipe samaE35. Engine
+notebook dan Transformer kecil acak empat layer melewati lima fold, EMA,
+cache, ekspor ZIP04/05, tabel E35/E36 dan Runtime AMP. Uji bukan hasil pretrained.
+Output `Hasil_AES_Reset_E37_Validasi_04_05.zip`. Hasil berikutnya yang ditunggu
+adalah ZIP E37; tidak perlu meminta ulang E36 atau membuat E37.json dari fixture.

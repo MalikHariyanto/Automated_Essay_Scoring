@@ -125,6 +125,8 @@ def run_five_fold_fixture(tmp_path, notebook=E33, real_engine=False):
                ema_maximum_decay=.99, ema_offset=10, trait_corr_threshold=.7,
                trait_relation_weight=0., isi_loss_ratio=1., organization_loss_ratio=1.2,
                checkpoint_rmse_margin=.01, weight_decay=.01, warmup_ratio=.1, gradient_clip=1.)
+    if run == 'E37':
+        cfg['rubric_lr'] = 3e-5
     labels = np.array([[1 + i % 4, 1 + i % 2, 1 + (i // 2) % 2, 1 + (i // 3) % 2]
                        for i in range(20)], dtype=np.float32)
     bundle = SimpleNamespace(y=labels, texts=['fixture'] * 20, summary={'rows': 20},
@@ -133,7 +135,7 @@ def run_five_fold_fixture(tmp_path, notebook=E33, real_engine=False):
     folds = [dict(fold=i+1, validation=list(range(i*4, i*4+4)),
                   train=[j for j in range(20) if not i*4 <= j < i*4+4]) for i in range(5)]
     model_kwargs = {}
-    if run == 'E35':
+    if run in ('E35', 'E37'):
         model_kwargs['rubric_vectors'] = torch.nn.functional.normalize(torch.randn(4, 1024), dim=1)
     ns.update(cfg=cfg, bundle=bundle, bge=torch.randn(20, 1024), output=tmp_path,
               manifest=dict(folds=folds, development=list(range(20)), split_sha256='fixture'),
@@ -164,7 +166,7 @@ def run_five_fold_fixture(tmp_path, notebook=E33, real_engine=False):
         ns['make_model'] = transformer_model
     # Extract only embedded aggregate references, without reading private data/Drive.
     for line in source['prepare'].splitlines():
-        if line.startswith(('E31_REFERENCE =', 'E31_FOLD_REFERENCE =', 'E28_REFERENCE =', 'E25_REFERENCE =', 'E35_REFERENCE =')):
+        if line.startswith(('E31_REFERENCE =', 'E31_FOLD_REFERENCE =', 'E28_REFERENCE =', 'E25_REFERENCE =', 'E35_REFERENCE =', 'E36_REFERENCE =', 'E35_FOLD_REFERENCE =', 'E36_FOLD_REFERENCE =')):
             exec(line, ns)
     for fold in range(1, 6):
         result = ns['run_validation_fold'](fold)
@@ -193,11 +195,11 @@ def run_five_fold_fixture(tmp_path, notebook=E33, real_engine=False):
         else:
             assert 'Gate Validasi B' not in wb.sheetnames
         assert 'Diagnostik EMA' in wb.sheetnames
-        if run == 'E36':
+        if run in ('E36', 'E37'):
             audit = list(wb['Runtime AMP'].values)
             assert len(audit) == 11
             assert all(dict(zip(audit[0], row))['amp_dtype'] == 'torch.float32' for row in audit[1:])
-        if run == 'E35':
+        if run in ('E35', 'E37'):
             assert len(list(wb['Diagnostik Rubrik B'].values)) == 21
             assert all(row['residual_norm'] > 0 for result in ns['fold_results'].values() for row in result['training']['rubric_B'])
             assert len(tables['Ketepatan Kategori']) == 48
