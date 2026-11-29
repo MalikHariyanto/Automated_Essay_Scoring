@@ -923,3 +923,21 @@ Q1–Q3/SINTA1–2 untuk mekanisme baru BELUM diverifikasi: jangan klaim telah
 memenuhi filter pengguna. Akses Crossref gagal tunnel403 pada sesi ini; E40 masih
 hipotesis lokal, belum resep berbasis paper yang disahkan. Jangan otomatis
 menjalankan pencarian besar. Tidak mengubah dashboard.
+
+
+## E40 — kode Colab siap diuji pengguna
+
+Notebook AES_Reset_E40_S3_Distribusi_Kategori_T4.ipynb menerapkan rancangan
+E40 di atas; branch codex/e40-distribusi-kategori. Probabilitas dihitung float32,
+CE memakai label rubrik asli dan mean CE/log(K), tanpa class weight tambahan.
+Empat outputclassifier diinisialisasi normalstd0,02/bias0 dalam fork RNG;
+bobot representasi bersama dan RNG sama E37, prediksi awal berbeda karena head.
+Engine.forward mempunyai pilihan return_distribution untuk training satu forward;
+inferensi/OOF tetap expected score→skala rubrik→pembulatan kategori lama.
+Tidak menyimpan graph logits pada atribut atau memakai argmax sebagai kategori.
+Format ZIP dua Excel04/05+manifest sama E39, tambahan sheet Loss Distribusi
+berisi CE, kontribusi0,02×CE dan MSE; perbandingan E37/E38/E39 tersimpan.
+Lima fold tampil berurutan, reuse hanya fold selesai dengan hash/config yang cocok.
+Notebook kosong tanpa output; technicalfixture memakai Transformer acak kecil,
+bukan hasil penelitian atau jaminan kompatibilitas setiap runtime Colab.
+Tidak menambah dashboard, tidak mengganti label, data, split, seed atau test.

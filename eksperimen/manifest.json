@@ -712,7 +712,7 @@
   {
     "group": "03_tiga_input_multi_trait",
     "path": "eksperimen/03_tiga_input_multi_trait/PROGRES.md",
-    "sha256": "5aadd34761899d5db73112697f0d7d71dbb52ea88ff0844e622a647b76b15f6b"
+    "sha256": "b49d72d38e8a3bb50f089ab7e562a3e4513f5b4663abb2c2f20386bd2f800ed0"
   },
   {
     "group": "03_tiga_input_multi_trait",
@@ -783,6 +783,26 @@
     "group": "03_tiga_input_multi_trait",
     "path": "eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E15_S1_S2_S3_TraitGatedConcat.ipynb",
     "sha256": "dd9aaaec252f3486ccea8733f725e0ae23ab1ef6cee8cc320ee45a423be9696e"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E16_E6_E10_E14_MultiTrait.ipynb",
+    "sha256": "8829955d4d67b170451f1aa87bf69a5af90b89955b8c0c4e596a46a89916ef53"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E17A_PartialFineTuning.ipynb",
+    "sha256": "0602ebd84cd0e835d73ec936ad4ea0ae923a11824005d807bcec819fae6171ed"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E17B_Isi_TemperedLDS.ipynb",
+    "sha256": "f249c46e5f21f428454c5ab3f3e087507d969a291c1abefe95ba24a45fd76b5f"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E17C_S3_Concat_Dropout01_Native_Learnable_GPU.ipynb",
+    "sha256": "680bbbe436169a0a672f5eb19102071f4f700cb24b116a707f7c18dfafb460da"
   },
   {
     "group": "03_tiga_input_multi_trait",
@@ -926,6 +946,11 @@
   },
   {
     "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E40_S3_Distribusi_Kategori_T4.ipynb",
+    "sha256": "17e73b8d3e32dead7008b130868257ba93065c6d3b32f211846e00c700770f88"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
     "path": "eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E4_S3_MultiTrait_InterTraitAttention.ipynb",
     "sha256": "a00edc809e293bbacce7427da3400b46fa65db622aab3110fa3311033cec777e"
   },
@@ -953,6 +978,121 @@
     "group": "03_tiga_input_multi_trait",
     "path": "eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E9_S3_MultiTrait_ProTACTAdaptation.ipynb",
     "sha256": "5c754e10b11b6a27fdd06f81b0051e2301e0c38a10190a094b26109dc9b35b1d"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/output/E17D_2026-11-25/04_Prediksi_dan_Evaluasi.xlsx",
+    "sha256": "29063cb6d334884484d4c9015d4e73c2c5fb9f9abf76a2e6a7a3ee8fa7b2d271"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/output/E17D_2026-11-25/05_Riwayat_Pelatihan.xlsx",
+    "sha256": "5bf0609fd7a37e1b674252007f54c19b0b9d4823462a64e90529b6b1aaafd287"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/output/E17D_2026-11-25/Arsitektur.csv",
+    "sha256": "982027c5636f97c446eb756634e2a0a57f36e1b19e303d0edc12bc9c6253a0ef"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/output/E17D_2026-11-25/BACKUP.md",
+    "sha256": "30abc52ee6ddba8efb1cd449c8a870cc60261562e45f4786ccf41abdaf757955"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/output/E17D_2026-11-25/CM_OOF_isi.csv",
+    "sha256": "10025c5bdbf96738ceb785c9f595649062358c30943c813f29faf40328cbb41d"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/output/E17D_2026-11-25/CM_OOF_kebahasaan.csv",
+    "sha256": "59e6d03d80fa67c8c55d385771565e318d3349d56a14b884d301fc623631a770"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/output/E17D_2026-11-25/CM_OOF_mekanik.csv",
+    "sha256": "0aec2629e5e6e790616ae86b389b41a96fdf645cf3d79bea6efc76210b3d204e"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/output/E17D_2026-11-25/CM_OOF_organisasi.csv",
+    "sha256": "142eaeb3df29eb529515ba25a6654182573781df810895b680c9a2213eb11a97"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/output/E17D_2026-11-25/CM_Test_isi.csv",
+    "sha256": "429f28b9258f77bf74fdfad714fb81fcb9a42e7b73220edc309b82650f43653c"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/output/E17D_2026-11-25/CM_Test_kebahasaan.csv",
+    "sha256": "821f69936d3b94f07cf4044304766a580f8d73dd277434199fce4ba2937271ce"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/output/E17D_2026-11-25/CM_Test_mekanik.csv",
+    "sha256": "a9abe7cc0269010fe3e5c756e51b7d110d1983a20342692dcda004e7a0a99691"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/output/E17D_2026-11-25/CM_Test_organisasi.csv",
+    "sha256": "96eac8822963e2cc0d81f3374889cedf03b14e6631b62970f5e1e0d5d1c84ac1"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/output/E17D_2026-11-25/CV_OOF_per_Trait.csv",
+    "sha256": "8593d0ab53935afced2669c14e87a6e493eb7b54a7cf88147afd815a9fae7e7b"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/output/E17D_2026-11-25/CV_per_Fold_dan_Trait.csv",
+    "sha256": "5c81fdf52c7180a8a0a573b8b6c36f7341c8ea52c0aa268b14985b167918cb2f"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/output/E17D_2026-11-25/Diagnostik_Scheduler_Dev.csv",
+    "sha256": "772f30411027b785c60485822e5976c5b5b1983a8d670cba09724f2a54d893f3"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/output/E17D_2026-11-25/Matriks_Metrik_CV_dan_Test.csv",
+    "sha256": "2e35742c3792dfa48a7488872b658e5cf4c23ea3bc6f8545e9dbad78310f9570"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/output/E17D_2026-11-25/README.md",
+    "sha256": "c2ab947bbdbcd8767ac08e7931d1129e73c924c472b94cd68e1d541131962fe7"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/output/E17D_2026-11-25/Ringkasan_CV.csv",
+    "sha256": "4b4fe336777272a83a3077b264752543faacd9f5e9b683b3af91aff5a6906f6e"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/output/E17D_2026-11-25/Riwayat_Training.csv",
+    "sha256": "a5c8eb3a60a30b9e0451d14e394379ab5794b4b92037744ebdb746f7a3f6b01d"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/output/E17D_2026-11-25/Skor_Terendah.csv",
+    "sha256": "f6b06cfc3220408752918c76b420d523e776a3f16f634ec0e5b4c5900653eb28"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/output/E17D_2026-11-25/Test_per_Trait.csv",
+    "sha256": "02449611441f09999206de9cffa5f57467270a6f610b135736042078d3d736e5"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/output/E17D_2026-11-25/audit_summary.json",
+    "sha256": "19ddffe13384539163a1f54130d12761124f77f841d1cbf2e22d4fe192f0ad38"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/output/E17D_2026-11-25/manifest_original.json",
+    "sha256": "4ef8133d0dadbbbf4ef0c291f1fe9590fdf54881c1615f7bf3f70988f06d7a91"
   },
   {
     "group": "03_tiga_input_multi_trait",
@@ -1161,6 +1301,11 @@
   },
   {
     "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/output/checkpoints/E39.json",
+    "sha256": "1a83d36ffc97b82ec03dbd495516942e7a93170bb644548039135402c09dca91"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
     "path": "eksperimen/03_tiga_input_multi_trait/output/checkpoints/E5.json",
     "sha256": "cc5a69b5167818844f96e92faf55a03e56eb2b8e2a5133d9950b48b87433fe1a"
   },
@@ -1358,6 +1503,11 @@
     "group": "03_tiga_input_multi_trait",
     "path": "eksperimen/03_tiga_input_multi_trait/src/build_multitrait_reset_e3_notebook.py",
     "sha256": "64bddd899b8074504f87c31194ca0e8ea369c1344341cf6b3fcad93ea29d54e8"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/src/build_multitrait_reset_e40_notebook.py",
+    "sha256": "aa2b48729c1ceee5305430c6400da17c0fb3f94a9ade4ee23d6872803097a253"
   },
   {
     "group": "03_tiga_input_multi_trait",

@@ -31,6 +31,7 @@ CONFIG_GROUPS = {
     'EMA31': 'ema_maximum_decay ema_offset inference_weights',
     'TG33': 'trait_gate',
     'ABL34': 'inter_trait_attention',
+    'DIST40': 'output_parameterization distribution_ce_weight',
     'CTXQUERY39': 'rubric_query_condition',
     'LANGLR38': 'rubric_language_lr',
     'RUBLR37': 'rubric_lr',
@@ -53,6 +54,7 @@ CONFIG_GROUPS = {
 }
 CONFIG = {key: decision for decision, keys in CONFIG_GROUPS.items() for key in keys.split()}
 SETTINGS = {
+    'DISTRIBUTION_CE_WEIGHT': 'distribution_ce_weight',
     'EPOCHS': 'epochs', 'EARLY_STOPPING_PATIENCE': 'early_stopping_patience',
     'TRAIN_SEED': 'seed', 'TRAIN_SEEDS': 'seed', 'SPLIT_SEED': 'split_seed', 'FOLDS': 'folds',
     'TEST_FRACTION': 'test_fraction', 'MICRO_BATCH': 'micro_batch', 'EFFECTIVE_BATCH': 'effective_batch',
@@ -99,6 +101,9 @@ TABS = {
     'E32 vs E25 per Trait': ['trait', 'metrik', 'E32 (B)', 'Pembanding (B)', 'delta E32 minus pembanding'],
     'E32 vs E31 per Fold': ['fold', 'E32 epoch', 'E31 epoch', 'E32 RMSE', 'E31 RMSE',
                             'E32 macro QWK', 'E31 macro QWK', 'delta RMSE', 'delta macro QWK'],
+    'Loss Distribusi': ['fold','epoch','train_weighted_mse_scaled','train_ce_normalized','train_ce_contribution','train_total_loss'],
+    **{f'E40 vs {ref} per Trait': ['trait','metrik','E40 (B)','Pembanding (B)','delta E40 minus pembanding'] for ref in ('E31','E35','E36','E37','E38','E39','E28','E25')},
+    **{f'E40 vs {ref} per Fold': ['fold','E40 epoch',f'{ref} epoch','E40 RMSE',f'{ref} RMSE','E40 macro QWK',f'{ref} macro QWK','delta RMSE','delta macro QWK'] for ref in ('E31','E35','E36','E37','E38','E39')},
     'Loss Ordinal': ['fold', 'epoch', 'MSE weighted', 'ordinal BCE', 'ordinal contribution', 'total loss'],
     'E33 vs E31 per Trait': ['trait', 'metrik', 'E33 (B)', 'Pembanding (B)', 'delta E33 minus pembanding'],
     'E33 vs E28 per Trait': ['trait', 'metrik', 'E33 (B)', 'Pembanding (B)', 'delta E33 minus pembanding'],
@@ -346,7 +351,7 @@ def build_workbook():
         if run in folders:
             path, notebook, fingerprint = folders[run]
             intro = ''.join(notebook['cells'][0]['source']).splitlines()[0].lstrip('# ')
-            link = project_url(path)
+            link = project_url(path, 'codex/e40-distribusi-kategori') if run == 'E40' else project_url(path)
             code_hash = notebook.get('metadata', {}).get('aes_standalone', {}).get('code_sha256')
             for field, (value, key, role) in inventory(notebook).items():
                 pilot_decision = {'E24B': 'NLI4', 'E24C': 'SPANQA'}.get(run, 'NLI')
