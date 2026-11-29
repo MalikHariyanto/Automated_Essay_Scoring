@@ -24,8 +24,9 @@ Workbook asli yang juga memuat jawaban didukung, tetapi hanya sheet Rubrik
 yang dibaca. Sheet jawaban, rekap nilai dan data siswa tidak masuk embedding.
 Untuk Excel berformat ini tidak ada form pemetaan atau input nama dokumen.
 
-File asli dan pemetaan disimpan privat di MyDrive/AES/rubrics. Run berikutnya
-membaca file tersimpan. Untuk mengganti, set FORCE_RUBRIC_UPLOAD=True.
+File asli dan pemetaan disimpan privat di MyDrive/AES/rubrics. Bawaan versi ini
+FORCE_RUBRIC_UPLOAD=True: setiap Run all meminta upload baru walaupun cache lama
+tersedia. Ubah ke False hanya jika ingin memakai rubrik tersimpan.
 Cache dari pembaca lama diproses ulang dengan pembaca khusus sheet Rubrik.
 Cell BGE jawaban sama dengan E31; embedding rubrik berada pada cell berikutnya.
 Skala target, split, LR dan training E31 tetap dipertahankan untuk perbandingan.

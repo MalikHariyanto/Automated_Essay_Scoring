@@ -13,7 +13,8 @@ teks rubrik yang identik. SHA-256 file khusus:
 Buka notebook E35 terbaru, pilih T4 dan Run all. Saat diminta rubrik, unggah
 file ini. Pembaca XLSX hanya membaca sheet Rubrik dan memisahkan empat aspek
 langsung dari kolom; tidak memerlukan form JavaScript. File/pemetaan disimpan
-privat di Drive untuk pemakaian ulang. Cache pembaca lama diproses ulang dari
+privat di Drive. Default FORCE_RUBRIC_UPLOAD=True meminta upload baru setiap Run all;
+ubah ke False untuk memakai file tersimpan. Cache pembaca lama diproses ulang dari
 file asli yang tersimpan, sehingga teks sheet jawaban tidak dipakai sebagai rubrik.
 
 ## Pemeriksaan sebelum publikasi

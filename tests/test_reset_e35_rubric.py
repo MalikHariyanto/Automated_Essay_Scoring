@@ -90,16 +90,22 @@ def test_blank_colab_settings_upload_once_and_reuse_private_drive(tmp_path, monk
     module.files = SimpleNamespace(upload=upload)
     monkeypatch.setitem(sys.modules, 'google.colab', module)
     ns.update(IN_COLAB=True, DRIVE_MOUNT=tmp_path)
+    assert ns['FORCE_RUBRIC_UPLOAD'] is True
+    saved = tmp_path / 'MyDrive/AES/rubrics/Rubrik_AES_SemiFinal_E35.json'
+    saved.parent.mkdir(parents=True)
+    saved.write_text(json.dumps({'source': 'OLD TECHNICAL FIXTURE', 'traits': texts,
+        'uploaded_file': 'old_fixture.json', 'uploaded_file_sha256': 'old-fixture',
+        'parser_policy': 'rubrik_sheet_only_v2'}))
     # Exact blank-settings cell uses files.upload, never asks for a document name.
     exec(source['rubric_validation'], ns)
     first = ns['RUBRIC_DESCRIPTOR_SHA256']
-    saved = tmp_path / 'MyDrive/AES/rubrics/Rubrik_AES_SemiFinal_E35.json'
     assert saved.exists()
     record = json.loads(saved.read_text())
     assert record['traits'] == texts
     assert record['uploaded_file'] == 'rubrik_guru_fixture.json'
     assert 'rubrik_guru_fixture.json' in record['source']
     assert len(calls) == 1
+    ns['FORCE_RUBRIC_UPLOAD'] = False
     exec(source['rubric_validation'], ns)
     assert len(calls) == 1
     assert ns['RUBRIC_DESCRIPTOR_SHA256'] == first

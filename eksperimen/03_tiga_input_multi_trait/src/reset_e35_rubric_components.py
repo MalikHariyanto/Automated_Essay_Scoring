@@ -1,8 +1,8 @@
 """Source blocks embedded in the standalone E35 Colab notebook."""
 
-SETTINGS = """# Run all membuka tombol upload file rubrik di Colab pada pemakaian pertama.
-# File dan pemetaan empat trait disimpan privat di Drive, lalu dipakai ulang.
-FORCE_RUBRIC_UPLOAD = False  # True untuk mengganti file rubrik tersimpan.
+SETTINGS = """# Run all langsung membuka upload rubrik, walaupun file lama ada di Drive.
+# Pilih Rubrik_AES_Guru_E35.xlsx yang sudah dipisahkan.
+FORCE_RUBRIC_UPLOAD = True  # False hanya jika ingin memakai rubrik tersimpan.
 RUBRIC_PATH = ''  # Opsional: path file rubrik yang sudah ada di Drive.
 """
 
