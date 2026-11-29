@@ -9,9 +9,10 @@ untuk mengubah tujuan pengguna.
 
 ## 1. Baca ini lebih dahulu
 
-**Kode lanjutan terbaru:** E37 sudah dibuat setelah pengguna menyetujui lanjut
-improvement. E35 dengan hanya LR modul rubrik3e-5; pembanding E35/E36 pada T4.
-Belum ada hasil E37. Lihat pembaruan E37 di akhir dokumen.
+**Hasil terbaru:** E37 sudah selesai lima fold T4. Mean B RMSE0,416826 dan
+macro QWK0,512882 membaik dari E35; Organisasi/Mekanik naik pada empat metrik,
+Kebahasaan turun pada empat metrik. E37 kandidat pengembangan RMSE pada T4,
+E36 kontrol tanpa rubrik; belum test atau optimum final. Lihat hasil E37 di akhir.
 
 **Hasil terbaru:** E36 sudah selesai lima fold di T4 dan diarsipkan. E36
 adalah kontrol T4 untuk E35; E31 tetap referensi resep/hasil historis L4. E35
@@ -728,13 +729,67 @@ EMA, split dan seed tetap. T4 diperiksa, dtypeAMP/GradScaler dicatat seperti
 E36. Upload ulang Rubrik_AES_Guru_E35.xlsx tetap aktif. Angka3e-5 adalah pilot
 lokal, bukan optimum paper; ketimpangan label/overfitting belum terbukti sebagai
 penyebab tunggal. Hipotesis pembaruan modul lebih pelan menstabilkan efek rubrik
-antar-fold belum diuji pada GPU. Evaluasi seluruh empat trait, empat metrik,
+antar-fold kini sudah diuji pada satu run T4; hasilnya dijelaskan di bagian terakhir. Evaluasi seluruh empat trait, empat metrik,
 ketepatan kategori, joint accuracy dan skor rendah. Fokus fold2/4/5 tidak
-mengubah konfigurasi menurut fold. E37 belum hasil dan belum refit/test.
+mengubah konfigurasi menurut fold. E37 sudah validasi; belum refit/test.
 
 Uji teknis CPU memastikan parameter rubrik tepat508160 mendapat3e-5, setiap
 parameter trainable tercakup tepat sekali, model/data recipe samaE35. Engine
 notebook dan Transformer kecil acak empat layer melewati lima fold, EMA,
 cache, ekspor ZIP04/05, tabel E35/E36 dan Runtime AMP. Uji bukan hasil pretrained.
-Output `Hasil_AES_Reset_E37_Validasi_04_05.zip`. Hasil berikutnya yang ditunggu
-adalah ZIP E37; tidak perlu meminta ulang E36 atau membuat E37.json dari fixture.
+Output `Hasil_AES_Reset_E37_Validasi_04_05.zip` sudah diterima dan diarsipkan.
+Jangan meminta ulang ZIP E37 atau mencampur arsip penelitian dengan fixture.
+
+## Hasil E37 — LR rubrik lebih kecil
+
+[Arsip E37](../../eksperimen/03_tiga_input_multi_trait/output/checkpoints/E37.json).
+Fingerprint notebook sesuai. Perubahan konfigurasi terhadap E35 hanya rubric_lr3e-5;
+dataset/split/hash rubrik/seed dan1070 OOF, label, nomor soal, kelompok dan fold
+sepadan. E35/E37 sama-sama T4 dan versi Torch/Transformers/sklearn sama. E37
+mencatat60epoch pada torch.bfloat16. Test belum dievaluasi.
+
+| Mean lima fold | E36 kontrol T4 | E35 rubrik1e-4 | E37 rubrik3e-5 |
+| --- | ---: | ---: | ---: |
+| RMSE A | 0,417694 | 0,416662 | 0,416375 |
+| Macro QWK A | 0,501714 | 0,499291 | 0,505033 |
+| RMSE B | 0,420693 | 0,418734 | 0,416826 |
+| Macro QWK B | 0,514650 | 0,506673 | 0,512882 |
+
+E37 memperbaiki mean RMSE B sekitar0,46% dan macro QWK+0,00621 dibandingE35.
+Macro QWK masih sedikit di bawah kontrolE36. E31 L4 merupakan referensi historis,
+bukan alasan mengabaikan pembanding T4. Satu run per kondisi belum membuktikan
+signifikansi, kestabilan lintas seed ataupun optimum global.
+
+| Trait | RMSE E35→E37 | Pearson E35→E37 | QWK E35→E37 | AC2 E35→E37 |
+| --- | ---: | ---: | ---: | ---: |
+| isi | 0.6010→0.5977 | 0.6395→0.6441 | 0.6087→0.6119 | 0.8838→0.8836 |
+| organisasi | 0.3129→0.3101 | 0.4962→0.5026 | 0.4302→0.4469 | 0.8350→0.8398 |
+| kebahasaan | 0.3576→0.3613 | 0.5016→0.4893 | 0.4592→0.4511 | 0.7660→0.7637 |
+| mekanik | 0.3415→0.3367 | 0.5837→0.5980 | 0.5513→0.5630 | 0.7925→0.7938 |
+
+Organisasi dan mekanik membaik pada empat metrik; isi membaik pada RMSE/Pearson/QWK,
+AC2 turun sangat kecil. Kebahasaan memburuk pada empat metrik. Ini mendukung
+uji kebutuhan LR modul yang berbeda menurut trait, bukan klaim semua trait
+harus memakai LR kecil atau hipotesis overfitting sudah terbukti.
+
+| Fold | RMSE E35→E37 | Macro QWK E35→E37 |
+| --- | ---: | ---: |
+| 2 | 0.4266→0.4279 | 0.5036→0.5121 |
+| 4 | 0.4583→0.4568 | 0.4574→0.4542 |
+| 5 | 0.4303→0.4275 | 0.5615→0.5821 |
+
+Fold5 membaik vsE35 pada keduanya, tetapi belum melampaui E36. Fold2 RMSE sedikit
+lebih buruk daripadaE35 dan QWK membaik; fold4 RMSE membaik/QWK sedikit turun.
+Dibanding kontrolE36, fold2/4 E37 lebih baik pada kedua ukuran.
+
+Accuracy B E37: Isi62,06%, Organisasi87,57%, Kebahasaan83,46%, Mekanik85,98%.
+Mean79,77% vsE35 79,67%. Empat trait tepat sekaligus524/1070=48,97%, turun
+dari529/1070=49,44%. Isi skor1 tetap1/17. Kenaikan metrik regresi/agreement
+belum memenuhi target70–80% isi ataupun meningkatkan joint exact-match.
+
+Keputusan: E37 menjadi kandidat pengembangan RMSE pada T4, E36 tetap kontrol.
+Arah usulan berikutnya ialah uji LR rubrik khusus kebahasaan sambil mempertahankan
+setting E37 pada trait lain; ini harus melatih S3 baru, bukan mencampur prediksi
+E35/E37. Karena key rubrik dipakai bersama, parameter bersama harus mendapat
+satu LR saja dan efek lintas trait tetap perlu diperiksa. Nilai/rancangan E38
+belum ditetapkan atau dikodekan. Belum ada instruksi membuka test atau HPO besar.
