@@ -102,6 +102,8 @@ TABS = {
     'E32 vs E31 per Fold': ['fold', 'E32 epoch', 'E31 epoch', 'E32 RMSE', 'E31 RMSE',
                             'E32 macro QWK', 'E31 macro QWK', 'delta RMSE', 'delta macro QWK'],
     'Loss Distribusi': ['fold','epoch','train_weighted_mse_scaled','train_ce_normalized','train_ce_contribution','train_total_loss'],
+    **{f'E41 vs {ref} per Trait': ['trait','metrik','E41 (B)','Pembanding (B)','delta E41 minus pembanding'] for ref in ('E31','E35','E36','E37','E38','E39','E40','E28','E25')},
+    **{f'E41 vs {ref} per Fold': ['fold','E41 epoch',f'{ref} epoch','E41 RMSE',f'{ref} RMSE','E41 macro QWK',f'{ref} macro QWK','delta RMSE','delta macro QWK'] for ref in ('E31','E35','E36','E37','E38','E39','E40')},
     **{f'E40 vs {ref} per Trait': ['trait','metrik','E40 (B)','Pembanding (B)','delta E40 minus pembanding'] for ref in ('E31','E35','E36','E37','E38','E39','E28','E25')},
     **{f'E40 vs {ref} per Fold': ['fold','E40 epoch',f'{ref} epoch','E40 RMSE',f'{ref} RMSE','E40 macro QWK',f'{ref} macro QWK','delta RMSE','delta macro QWK'] for ref in ('E31','E35','E36','E37','E38','E39')},
     'Loss Ordinal': ['fold', 'epoch', 'MSE weighted', 'ordinal BCE', 'ordinal contribution', 'total loss'],
@@ -352,6 +354,7 @@ def build_workbook():
             path, notebook, fingerprint = folders[run]
             intro = ''.join(notebook['cells'][0]['source']).splitlines()[0].lstrip('# ')
             link = project_url(path, 'codex/e40-distribusi-kategori') if run == 'E40' else project_url(path)
+            if run == 'E41': link = project_url(path, 'codex/e41-distribusi-mse')
             code_hash = notebook.get('metadata', {}).get('aes_standalone', {}).get('code_sha256')
             for field, (value, key, role) in inventory(notebook).items():
                 pilot_decision = {'E24B': 'NLI4', 'E24C': 'SPANQA'}.get(run, 'NLI')
@@ -366,6 +369,8 @@ def build_workbook():
                     decision = 'TRIAL60TRANSFER'
                 if run == 'E25' and key == 'isi_loss_ratio':
                     decision = 'PAIR44'
+                if run == 'E41' and key in ('output_parameterization','distribution_ce_weight'):
+                    decision = 'CEABL41'
                 configured.append((run, field, value, decision, role, link))
         else:
             default = (None, None)

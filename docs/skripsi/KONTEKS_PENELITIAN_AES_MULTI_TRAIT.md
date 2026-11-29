@@ -955,3 +955,20 @@ vs0,512882056. MeanA RMSE0,414916821/QWK0,513914797.
 Model kandidat QWK, bukan penurunan RMSE yang bermakna. Kandidat berikutnya E41:head distribusi
 E40 tetap,CEweight0 sebagai ablasi kontribusi objective;bukan teknologi baru
 atau optimum. Belum kode/runE41. Jangan menyebut hasil A sebagai hasil B.
+
+
+## E41 — kode ablasi CE, 30 November 2026
+
+Pengguna menyetujui E41. Notebook AES_Reset_E41_S3_Distribusi_MSE_T4.ipynb,
+branch codex/e41-distribusi-mse. Builder membaca E40; kode model/Engine/fit/
+optimizer/split/metrik/rubrik sama kecuali identitas E41. Hanya bobot CE0,02→0.
+CE tetap dihitung sebagai diagnostik, gradien dan objective kontribusi nol;
+total loss sama weighted MSE (relationweight0). Tidak ada perubahan head atau
+pemilihan kategori. Bobot awal dan RNG sama E40. Fold selesai direuse sesuai
+hash/split/seed E41; tidak menerima checkpoint E40 sebagai resume.
+Output Hasil_AES_Reset_E41_Validasi_04_05.zip berisi Excel04/05+manifest,
+Loss Distribusi dengan kontribusiCE0, tabel E41vsE40 dan E37/E39.
+T4,Runall,Drive,dataset sama dan unggah ulang rubrik Excel sheetRubrik.
+Tidak refit/test, dashboard, HPO, relabel, perubahan seed atau parameter per fold.
+Belum hasil GPU atau bukti mencapai target relatif0,1. Ini ablasi lokal,
+bukan klaim baru bahwa filter paper seluruh komponen sudah terpenuhi.
