@@ -941,3 +941,17 @@ Lima fold tampil berurutan, reuse hanya fold selesai dengan hash/config yang coc
 Notebook kosong tanpa output; technicalfixture memakai Transformer acak kecil,
 bukan hasil penelitian atau jaminan kompatibilitas setiap runtime Colab.
 Tidak menambah dashboard, tidak mengganti label, data, split, seed atau test.
+
+
+## Hasil E40, 30 November 2026
+
+Lima fold pengguna selesai,1070OOF. Distribusi output tanpa prediksi keluar skala.
+B pooled Isi RMSE0,599573/QWK0,602903;Organisasi0,313683/0,485689;
+Kebahasaan0,357376/0,473972;Mekanik0,336455/0,572172.
+JointB51,31% vsE39 49,25%;Isi1 recall0/17. Fold3/5 membaik pada RMSE dan
+QWK vsE37,fold2 memburuk keduanya,fold4 RMSE memburuk/QWK membaik.
+MeanB RMSE0,416816867 vsE37 0,416825583 (praktis setara);macroQWK0,526120713
+vs0,512882056. MeanA RMSE0,414916821/QWK0,513914797.
+Model kandidat QWK, bukan penurunan RMSE yang bermakna. Kandidat berikutnya E41:head distribusi
+E40 tetap,CEweight0 sebagai ablasi kontribusi objective;bukan teknologi baru
+atau optimum. Belum kode/runE41. Jangan menyebut hasil A sebagai hasil B.
