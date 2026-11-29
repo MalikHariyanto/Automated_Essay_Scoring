@@ -132,10 +132,13 @@ def run_five_fold_fixture(tmp_path, notebook=E33):
                                                         for i in range(20)])
     folds = [dict(fold=i+1, validation=list(range(i*4, i*4+4)),
                   train=[j for j in range(20) if not i*4 <= j < i*4+4]) for i in range(5)]
+    model_kwargs = {}
+    if run == 'E35':
+        model_kwargs['rubric_vectors'] = torch.nn.functional.normalize(torch.randn(4, 1024), dim=1)
     ns.update(cfg=cfg, bundle=bundle, bge=torch.randn(20, 1024), output=tmp_path,
               manifest=dict(folds=folds, development=list(range(20)), split_sha256='fixture'),
               Engine=FixtureEngine, contexts_from_bundle=lambda b: None, release=lambda: None,
-              make_model=lambda *a: ns['MultiTraitModel']('S3', Encoder(24, 768), s3_mlp_dropout=0.))
+              make_model=lambda *a: ns['MultiTraitModel']('S3', Encoder(24, 768), s3_mlp_dropout=0., **model_kwargs))
     # Extract only embedded aggregate references, without reading private data/Drive.
     for line in source['prepare'].splitlines():
         if line.startswith(('E31_REFERENCE =', 'E31_FOLD_REFERENCE =', 'E28_REFERENCE =', 'E25_REFERENCE =')):
@@ -167,6 +170,11 @@ def run_five_fold_fixture(tmp_path, notebook=E33):
         else:
             assert 'Gate Validasi B' not in wb.sheetnames
         assert 'Diagnostik EMA' in wb.sheetnames
+        if run == 'E35':
+            assert len(list(wb['Diagnostik Rubrik B'].values)) == 21
+            assert all(row['residual_norm'] > 0 for result in ns['fold_results'].values() for row in result['training']['rubric_B'])
+            assert len(tables['Ketepatan Kategori']) == 48
+            assert len(tables['Akurasi Empat Trait']) == 12
 
 
 def test_five_fold_fit_ema_resume_and_excel_export(tmp_path):
