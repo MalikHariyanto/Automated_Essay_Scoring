@@ -9,9 +9,10 @@ untuk mengubah tujuan pengguna.
 
 ## 1. Baca ini lebih dahulu
 
-**Pekerjaan terbaru:** kode kontrol E31 di T4 sudah dibuat sebagai E36; hasilnya
-belum diterima. Untuk E36 tidak diperlukan upload rubrik. Lihat pembaruan E36
-di akhir dokumen.
+**Hasil terbaru:** E36 sudah selesai lima fold di T4 dan diarsipkan. E36
+adalah kontrol T4 untuk E35; E31 tetap referensi resep/hasil historis L4. E35
+lebih baik pada mean RMSE, lebih rendah macro QWK dibanding E36. Lihat hasil
+terbaru di akhir dokumen sebelum menyimpulkan E35 gagal berdasarkan E31 L4.
 
 - Peneliti: Malik Hariyanto. Repo: `MalikHariyanto/Automated_Essay_Scoring`.
 - Topik aktif: **AES Bahasa Indonesia tiga input, empat trait**, membandingkan
@@ -652,4 +653,62 @@ E31 tetap, tanpa modul/upload rubrik. GPU T4 diperiksa; dtype AMP, BF16 support,
 GradScaler dan skip dicatat di Excel05 sheet Runtime AMP. Kebijakan pemilihan
 dtype mengikuti E31/E35, tidak memaksa presisi baru. Runtime pustaka dibanding
 acuan E35 secara informasi. ZIP Hasil_AES_Reset_E36_Validasi_04_05.zip.
-Belum ada hasil GPU E36; hasil berikutnya yang perlu diminta adalah ZIP E36.
+Hasil GPU E36 sudah diterima, identitas run dan1070 OOF sepadan dengan E35.
+Lihat analisis berikut; tidak perlu meminta ulang ZIP E36.
+
+## Hasil E36 — kontrol T4 selesai
+
+[Arsip E36](../../eksperimen/03_tiga_input_multi_trait/output/checkpoints/E36.json).
+Fingerprint kode cocok; dataset/split/seed dan1070 ID OOF, kelompok, nomor soal,
+label serta fold sepadan E35. Runtime E35/E36 sama-sama Tesla T4 dengan
+Torch2.14.1+cu130, Transformers4.48.3, sklearn1.6.1. Log Runtime AMP E36 memuat
+52epoch: `torch.bfloat16`, bf16_supported=True, GradScaler=False, skipped_steps=0.
+Ini laporan API/runtime, bukan bukti akselerasi BF16 native pada hardware T4.
+Dtype E35 belum diekspor eksplisit; kebijakan kodenya sama. Tidak ada evaluasi test.
+
+| Mean lima fold | E31 L4 | E36 kontrol T4 | E35 rubrik T4 |
+| --- | ---: | ---: | ---: |
+| RMSE A | 0,414712 | 0,417694 | 0,416662 |
+| Macro QWK A | 0,507068 | 0,501714 | 0,499291 |
+| RMSE B | 0,418254 | 0,420693 | 0,418734 |
+| Macro QWK B | 0,517276 | 0,514650 | 0,506673 |
+
+E36 mengulang resep E31 pada T4; perbedaan hasil terhadap L4 tidak membuktikan
+GPU sebagai penyebab tunggal. Satu run tiap kondisi belum mengukur seluruh
+variasi latihan. Untuk menilai modul rubrik pada T4, pembanding lebih sepadan
+sekarang adalah **E36**, bukan hanya E31 L4.
+
+### Pooled OOF B: kontrol T4 dibanding rubrik T4
+
+| Trait | RMSE E36→E35 | Pearson E36→E35 | QWK E36→E35 | AC2 E36→E35 |
+| --- | ---: | ---: | ---: | ---: |
+| isi | 0.5996→0.6010 | 0.6419→0.6395 | 0.6031→0.6087 | 0.8839→0.8838 |
+| organisasi | 0.3167→0.3129 | 0.4894→0.4962 | 0.4593→0.4302 | 0.8307→0.8350 |
+| kebahasaan | 0.3648→0.3576 | 0.4820→0.5016 | 0.4668→0.4592 | 0.7644→0.7660 |
+| mekanik | 0.3437→0.3415 | 0.5827→0.5837 | 0.5520→0.5513 | 0.7902→0.7925 |
+
+Organisasi, kebahasaan, mekanik membaik pada RMSE/Pearson/AC2 dengan rubrik,
+tetapi QWK ketiganya sedikit/lebih rendah. Isi QWK naik, RMSE/Pearson turun
+kualitas, AC2 hampir sama. Jadi E35 mempunyai sinyal manfaat yang sebelumnya
+tertutup oleh pembandingan langsung terhadap kontrol L4; belum unggul menyeluruh.
+
+| Fold | RMSE E36→E35 | Macro QWK E36→E35 |
+| --- | ---: | ---: |
+| 2 | 0.4298→0.4266 | 0.4903→0.5036 |
+| 4 | 0.4709→0.4583 | 0.4373→0.4574 |
+| 5 | 0.4257→0.4303 | 0.5908→0.5615 |
+
+E35 membantu fold2/4 pada keduanya, tetapi fold5 memburuk. Mekanik fold4
+RMSE0,4266→0,3950 dan QWK0,4071→0,4846. Fold5 mekanik RMSE0,3178→0,3408,
+organisasi QWK0,6360→0,5348. Pengaruh jalur rubrik belum stabil antar-fold.
+
+Akurasi kategori E36 B dihitung ulang dari workbook privat: Isi62,90%,
+Organisasi87,10%, Kebahasaan83,64%, Mekanik85,70%. Mean79,84%, joint49,81%.
+E35 mean79,67%, joint49,44%. Isi1 kedua kondisi tetap1/17; target70–80% isi
+belum tercapai. Tidak ada perubahan dataset, target, rubrik atau seed setelah
+hasil ini, dan belum ada instruksi membuat E37 atau menjalankan HPO.
+
+Arah berikutnya ialah tuning/ablasi terarah jalur rubrik untuk menstabilkan fold5
+sambil menjaga manfaat fold2/4, dengan E36 sebagai kontrol T4. Detail konfigurasi
+baru belum ditetapkan. Jangan menyimpulkan rubrik sepenuhnya tidak berguna,
+menyalahkan GPU saja, atau otomatis membuka test.

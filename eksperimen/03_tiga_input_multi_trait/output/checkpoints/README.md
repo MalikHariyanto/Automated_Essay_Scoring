@@ -20,7 +20,7 @@ Folder ini menyimpan konfigurasi efektif dan bukti agregat yang bisa dipakai kem
 | E33 | [Hasil gerbang antartrait](E33.json), lima fold seed 44. Mean RMSE dan macro QWK belum mengungguli E31; fold 4 memburuk. Gate berubah tetapi tetap dekat 1. Organisasi QWK/AC2 naik, Kebahasaan RMSE/Pearson membaik, Isi/Mekanik turun pada empat metrik. |
 | E34 | [Hasil ablasi attention antartrait](E34.json), lima fold seed dasar 44. Mean RMSE memburuk pada A/B dibanding E31; macro QWK B hampir sama. Fold 4 memburuk. E31 tetap kontrol, belum mendukung penghapusan jalur antartrait. |
 | E35 | [Hasil attention rubrik](E35.json), lima fold selesai. Hash kode/data/split/rubrik bersih cocok. RMSE fold2/4 turun, fold5 memburuk; macro QWK semua fold turun. Mean B RMSE0,418734/QWK0,506673; E31 tetap kontrol. |
-| E36 | [Kontrol E31 pada T4](../../notebooks/AES_Reset_E36_S3_PerTrait_EMA_T4_Control.ipynb), pencatatan AMP per epoch. Belum ada hasil GPU/arsip penelitian. |
+| E36 | [Hasil kontrol E31 pada T4](E36.json): BF16 pada52epoch, skip0. Mean B RMSE0,420693/QWK0,514650. Pembanding T4 untuk E35; E35 lebih baik RMSE, lebih rendah QWK, membantu fold2/4 tetapi menurun fold5. |
 | E17E | Trial pencarian, lima-fold konfirmasi, cek stabilitas, dan konfigurasi akhir. ID 52 dan 60 adalah kandidat dari tahap berbeda. |
 | E14 / E14-S1S2 | Workbook dari unggahan terpisah, dipadankan dengan checksum pada manifest asli dan dikemas sementara untuk proses ekspor. Kolom skenario pada E14-S1S2 membedakan S1 dan S2. |
 | E5 | Pasangan workbook unggahan dengan metadata dataset, split, kode, dan konfigurasi identik. Checksum dibuat dari pasangan tersebut karena manifest run asli belum tersedia. |
