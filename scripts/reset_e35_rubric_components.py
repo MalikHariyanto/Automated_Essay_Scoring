@@ -1,14 +1,12 @@
 """Source blocks embedded in the standalone E35 Colab notebook."""
 
-SETTINGS = '''# Boleh dibiarkan kosong: Colab meminta rubrik pada pemakaian pertama.
-# Rubrik tersimpan privat di Drive dan otomatis dibaca pada run berikutnya.
-# Untuk mengganti: isi teks di bawah atau path JSON privat dengan source/traits.
-RUBRIC_PATH = ''
-RUBRIC_SOURCE = ''
-RUBRIC_TEXTS = {'isi': '', 'organisasi': '', 'kebahasaan': '', 'mekanik': ''}
-'''
+SETTINGS = """# Run all membuka tombol upload file rubrik di Colab pada pemakaian pertama.
+# File dan pemetaan empat trait disimpan privat di Drive, lalu dipakai ulang.
+FORCE_RUBRIC_UPLOAD = False  # True untuk mengganti file rubrik tersimpan.
+RUBRIC_PATH = ''  # Opsional: path file rubrik yang sudah ada di Drive.
+"""
 
-VALIDATE = '''
+VALIDATE = r'''
 def read_rubric_descriptors(path, source, texts):
     if path:
         record = json.loads(Path(path).read_text(encoding='utf-8'))
@@ -31,65 +29,163 @@ def read_rubric_descriptors(path, source, texts):
     return texts, identity
 
 
-def resolve_rubric_input(path, source, texts, saved_path, ask=None):
-    """Baca konfigurasi eksplisit, reuse Drive, atau minta teks asli sekali."""
+def rubric_file_text(filename, content):
+    """Extract text locally; no model/LLM and no invented rubric criteria."""
+    import io
+    suffix = Path(filename).suffix.lower()
+    if suffix == '.txt':
+        return content.decode('utf-8-sig')
+    if suffix == '.docx':
+        import xml.etree.ElementTree as ET
+        with zipfile.ZipFile(io.BytesIO(content)) as archive:
+            root = ET.fromstring(archive.read('word/document.xml'))
+        ns = {'w': 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'}
+        return '\n'.join(
+            ''.join(t.text or '' for t in p.findall('.//w:t', ns))
+            for p in root.findall('.//w:p', ns))
+    if suffix == '.pdf':
+        from pypdf import PdfReader
+        reader = PdfReader(io.BytesIO(content))
+        text = '\n'.join(page.extract_text() or '' for page in reader.pages)
+        if not text.strip():
+            raise ValueError('PDF ini tidak memuat teks terbaca (mungkin scan). Unggah DOCX/TXT atau PDF dengan teks yang dapat disalin.')
+        return text
+    if suffix == '.xlsx':
+        book = load_workbook(io.BytesIO(content), read_only=True, data_only=True)
+        try:
+            return '\n'.join('\t'.join(str(v) for v in row if v is not None)
+                             for sheet in book for row in sheet.values)
+        finally:
+            book.close()
+    raise ValueError('Unggah rubrik PDF teks, DOCX, XLSX, TXT, atau JSON; bukan workbook jawaban siswa.')
+
+
+def split_rubric_sections(text):
     names = [name for name, *_ in TRAITS]
-    if path:
-        # Explicit files must validate; never overwrite/replace them after an error.
-        return read_rubric_descriptors(path, source, texts)
-    if not isinstance(texts, dict) or set(texts) != set(names):
-        raise ValueError('RUBRIC_TEXTS harus memuat tepat empat nama trait.')
-    if not isinstance(source, str) or any(not isinstance(v, str) for v in texts.values()):
-        raise ValueError('Asal dan deskriptor rubrik harus berupa teks.')
+    sections = {name: [] for name in names}
+    aliases = {'isi': 'isi', 'organisasi': 'organisasi', 'kebahasaan': 'kebahasaan',
+               'tata bahasa': 'kebahasaan', 'tata_bahasa': 'kebahasaan', 'mekanik': 'mekanik'}
+    heading = re.compile(r'^\s*(?:\d+[.)]?\s*)?(?:(?:aspek|dimensi)\s+)?'
+                         r'(tata bahasa|tata_bahasa|kebahasaan|organisasi|mekanik|isi)\b', re.I)
+    current = None
+    for line in text.splitlines():
+        match = heading.match(line)
+        if match:
+            current = aliases[match.group(1).lower()]
+        if current is not None and line.strip():
+            sections[current].append(line)
+    return {name: '\n'.join(lines) for name, lines in sections.items()}
+
+
+def review_uploaded_rubric(sections, original, filename):
+    """Colab form to check section mapping; filename is automatic."""
+    from google.colab import output
+    payload = json.dumps({'sections': sections, 'original': original, 'filename': filename}, ensure_ascii=True)
+    script = """new Promise(resolve => {
+      const data = PAYLOAD;
+      const box = document.createElement('div');
+      box.style.cssText = 'padding:18px;border:1px solid #888;border-radius:10px;max-width:900px';
+      const title = document.createElement('h3');
+      title.textContent = 'Rubrik dari file: ' + data.filename; box.appendChild(title);
+      const note = document.createElement('p');
+      note.textContent = 'Periksa pemisahan empat trait. Jika format dokumen belum terbaca otomatis, salin bagian terkait dari teks file di bawah ke kotak trait. Nama sumber diambil otomatis.';
+      box.appendChild(note);
+      const details = document.createElement('details');
+      const summary = document.createElement('summary'); summary.textContent = 'Lihat teks asli hasil ekstraksi'; details.appendChild(summary);
+      const original = document.createElement('pre'); original.textContent = data.original;
+      original.style.cssText = 'white-space:pre-wrap;max-height:250px;overflow:auto'; details.appendChild(original); box.appendChild(details);
+      const fields = {};
+      for (const [name, text] of Object.entries(data.sections)) {
+        const label = document.createElement('label'); label.textContent = name; label.style.display = 'block';
+        const area = document.createElement('textarea'); area.value = text;
+        area.style.cssText = 'width:100%;min-height:90px;display:block;margin:6px 0 14px';
+        label.appendChild(area); box.appendChild(label); fields[name] = area;
+      }
+      const status = document.createElement('p'); box.appendChild(status);
+      const button = document.createElement('button'); button.textContent = 'Gunakan rubrik dari file ini';
+      button.onclick = () => {
+        const values = Object.fromEntries(Object.entries(fields).map(([name, area]) => [name, area.value.trim()]));
+        if (Object.values(values).some(text => !text)) {status.textContent = 'Lengkapi pemetaan empat trait dari teks file sebelum melanjutkan.'; return;}
+        button.disabled = true; status.textContent = 'Rubrik dipakai. Proses Python dilanjutkan.'; resolve(values);
+      };
+      box.appendChild(button); document.body.appendChild(box);
+    })""".replace('PAYLOAD', payload)
+    return output.eval_js(script, timeout_sec=3600)
+
+
+def resolve_rubric_input(path, source, texts, saved_path, upload=None, review=None, force_upload=False):
+    """Default Colab path is files.upload; no terminal input for document names."""
+    names = [name for name, *_ in TRAITS]
     saved_path = Path(saved_path)
-    manual = bool(source.strip()) or any(v.strip() for v in texts.values())
-    if not manual and saved_path.is_file():
-        result = read_rubric_descriptors(saved_path, '', {})
-        print('Rubrik privat tersimpan dipakai ulang:', saved_path)
-        return result
-    texts = dict(texts)  # Do not mutate the editable settings cell.
-    missing = not source.strip() or any(not v.strip() for v in texts.values())
-    if missing:
-        interactive = 'google.colab' in sys.modules or bool(getattr(sys.stdin, 'isatty', lambda: False)())
-        if ask is None and not interactive:
-            raise ValueError('Rubrik belum tersedia. Isi RUBRIC_SOURCE dan RUBRIC_TEXTS atau RUBRIC_PATH pada cell Rubrik.')
-        ask = ask or input
-        print('Pemakaian pertama E35: masukkan pedoman penilaian guru asli.')
-        print('Yang diminta adalah kriteria rubrik, bukan jawaban siswa atau skor individual.')
-        while not source.strip():
-            source = ask('Asal rubrik (nama dokumen/pedoman guru): ').strip()
-        for name in names:
-            if texts[name].strip():
-                continue
-            print(f'Rubrik {name}: tempel teks asli, boleh beberapa baris.')
-            print('Akhiri dengan mengetik SELESAI pada baris baru.')
-            lines = []
-            while True:
-                line = ask(f'{name}> ')
-                if line.strip() == 'SELESAI':
-                    if any(part.strip() for part in lines):
-                        break
-                    print('Deskriptor belum terisi; tempel teks guru terlebih dahulu.')
-                    continue
-                lines.append(line)
-            texts[name] = '\\n'.join(lines)
+    if not path and not force_upload and saved_path.is_file():
+        saved = json.loads(saved_path.read_text(encoding='utf-8'))
+        if isinstance(saved, dict) and saved.get('uploaded_file_sha256'):
+            result = read_rubric_descriptors(saved_path, '', {})
+            print('Rubrik privat dari Drive dipakai ulang:', saved_path)
+            print('Untuk mengganti file, set FORCE_RUBRIC_UPLOAD = True lalu jalankan ulang cell ini.')
+            return result
+        print('Konfigurasi lama memakai input teks. Versi ini meminta file rubrik asli sekali.')
+    if path:
+        filename = Path(path).name
+        content = Path(path).read_bytes()
+    else:
+        if upload is None:
+            if 'google.colab' not in sys.modules:
+                raise ValueError('Buka notebook di Google Colab untuk upload rubrik, atau isi RUBRIC_PATH dengan file rubrik.')
+            from google.colab import files
+            upload = files.upload
+        print('Unggah satu FILE RUBRIK guru (PDF teks/DOCX/XLSX/TXT/JSON), bukan dataset jawaban siswa.')
+        selected = upload()
+        if len(selected) != 1:
+            raise ValueError('Pilih tepat satu file rubrik guru, lalu jalankan ulang cell upload.')
+        original_name, content = next(iter(selected.items()))
+        filename = Path(original_name.replace('\\', '/')).name
+    if not filename or filename in ('.', '..'):
+        raise ValueError('Nama file rubrik tidak sah.')
+    file_sha = hashlib.sha256(content).hexdigest()
+    source = f'File rubrik unggahan: {filename}; SHA-256: {file_sha}'
+    if Path(filename).suffix.lower() == '.json':
+        record = json.loads(content.decode('utf-8-sig'))
+        if not isinstance(record, dict):
+            raise ValueError('JSON rubrik harus berupa objek traits, atau objek empat nama trait.')
+        texts = record.get('traits', record)
+        if not isinstance(texts, dict) or set(texts) != set(names):
+            raise ValueError('JSON harus memuat isi, organisasi, kebahasaan, mekanik.')
+    else:
+        original = rubric_file_text(filename, content)
+        if not original.strip():
+            raise ValueError('File rubrik tidak memuat teks yang dapat dibaca.')
+        sections = split_rubric_sections(original)
+        if review is None and 'google.colab' in sys.modules:
+            review = review_uploaded_rubric
+        if review is not None:
+            texts = review(sections, original, filename)
+        elif all(sections.values()):
+            texts = sections
+        else:
+            raise ValueError('Pemisahan trait belum lengkap. Buka di Colab untuk memeriksa pemetaan dari teks file.')
     texts, identity = read_rubric_descriptors('', source, texts)
-    record = {'source': source.strip(), 'traits': texts}
-    # Keep each version before updating the convenient latest configuration.
+    record = {'source': source, 'traits': texts, 'uploaded_file': filename, 'uploaded_file_sha256': file_sha}
+    original_path = saved_path.parent / 'uploads' / file_sha / filename
+    original_path.parent.mkdir(parents=True, exist_ok=True)
+    original_path.write_bytes(content)
     version_path = saved_path.with_name(f'{saved_path.stem}_{identity}.json')
     dump(version_path, record)
     dump(saved_path, record)
-    print('Rubrik tersimpan privat; versi berdasarkan hash:', version_path)
+    print('File asli disimpan privat:', original_path)
+    print('Pemetaan rubrik tersimpan:', saved_path)
     return texts, identity
 
 
 RUBRIC_SAVED_PATH = ((DRIVE_MOUNT / 'MyDrive' / 'AES' / 'rubrics') if IN_COLAB
                      else Path('private_inputs') / 'rubrics') / 'Rubrik_AES_SemiFinal_E35.json'
 rubric_texts, RUBRIC_DESCRIPTOR_SHA256 = resolve_rubric_input(
-    RUBRIC_PATH, RUBRIC_SOURCE, RUBRIC_TEXTS, RUBRIC_SAVED_PATH,
+    RUBRIC_PATH, '', {name: '' for name, *_ in TRAITS}, RUBRIC_SAVED_PATH,
+    force_upload=FORCE_RUBRIC_UPLOAD,
 )
-print('Rubrik empat trait terisi. SHA-256:', RUBRIC_DESCRIPTOR_SHA256)
-print('Teks rubrik menjadi input tetap model; skor individual guru hanya menjadi target loss.')
+print('Rubrik empat trait siap. SHA-256:', RUBRIC_DESCRIPTOR_SHA256)
+print('Teks dari file rubrik menjadi input tetap; skor individual guru hanya menjadi target loss.')
+
 '''
 
 ENCODING = '''

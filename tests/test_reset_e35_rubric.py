@@ -72,52 +72,134 @@ def test_empty_rubric_rejected_and_text_identity_changes():
     assert first != second
 
 
-def test_blank_colab_settings_prompt_once_and_reuse_private_drive(tmp_path):
+def test_blank_colab_settings_upload_once_and_reuse_private_drive(tmp_path, monkeypatch):
+    import sys
+    from types import ModuleType
     ns, source = namespace(E35), cells(E35)
     exec(source['dataset_definitions'], ns)
     exec(source['rubric_settings'], ns)
-    prompts = []
-    responses = iter(['TECHNICAL FIXTURE SOURCE', 'TECHNICAL FIXTURE isi', 'SELESAI',
-                      'TECHNICAL FIXTURE organisasi', 'SELESAI',
-                      'TECHNICAL FIXTURE kebahasaan line one', 'line two', 'SELESAI',
-                      'TECHNICAL FIXTURE mekanik', 'SELESAI'])
+    calls = []
+    texts = {name: 'TECHNICAL FIXTURE ' + name for name, *_ in ns['TRAITS']}
+    selected = {'rubrik_guru_fixture.json': json.dumps({'traits': texts}).encode()}
 
-    def ask(prompt):
-        prompts.append(prompt)
-        return next(responses)
+    def upload():
+        calls.append(True)
+        return selected
 
-    ns.update(IN_COLAB=True, DRIVE_MOUNT=tmp_path,
-              sys=SimpleNamespace(modules={'google.colab': True}, stdin=None), input=ask)
-    # Execute the exact cell that failed in the user's screenshot, with blank settings.
+    module = ModuleType('google.colab')
+    module.files = SimpleNamespace(upload=upload)
+    monkeypatch.setitem(sys.modules, 'google.colab', module)
+    ns.update(IN_COLAB=True, DRIVE_MOUNT=tmp_path)
+    # Exact blank-settings cell uses files.upload, never asks for a document name.
     exec(source['rubric_validation'], ns)
     first = ns['RUBRIC_DESCRIPTOR_SHA256']
     saved = tmp_path / 'MyDrive/AES/rubrics/Rubrik_AES_SemiFinal_E35.json'
     assert saved.exists()
-    assert json.loads(saved.read_text())['traits']['kebahasaan'].endswith('line one\nline two')
-    assert len(prompts) == 10
+    record = json.loads(saved.read_text())
+    assert record['traits'] == texts
+    assert record['uploaded_file'] == 'rubrik_guru_fixture.json'
+    assert 'rubrik_guru_fixture.json' in record['source']
+    assert len(calls) == 1
     exec(source['rubric_validation'], ns)
-    assert len(prompts) == 10
+    assert len(calls) == 1
     assert ns['RUBRIC_DESCRIPTOR_SHA256'] == first
-    assert ns['RUBRIC_SOURCE'] == '' and all(v == '' for v in ns['RUBRIC_TEXTS'].values())
-    # New explicit rubric input keeps the previous version and updates latest.
-    changed = {**ns['rubric_texts'], 'isi': 'CHANGED TECHNICAL FIXTURE'}
-    _, second = ns['resolve_rubric_input']('', 'TECHNICAL FIXTURE SOURCE', changed, saved)
-    assert first != second
+    texts['isi'] = 'CHANGED TECHNICAL FIXTURE'
+    selected['rubrik_guru_fixture.json'] = json.dumps({'traits': texts}).encode()
+    ns['FORCE_RUBRIC_UPLOAD'] = True
+    exec(source['rubric_validation'], ns)
+    assert len(calls) == 2
+    assert ns['RUBRIC_DESCRIPTOR_SHA256'] != first
     assert len(list(saved.parent.glob('Rubrik_AES_SemiFinal_E35_*.json'))) == 2
+    assert len(list((saved.parent / 'uploads').glob('*/*.json'))) == 2
+    assert 'SELESAI' not in source['rubric_validation']
 
 
-def test_missing_noninteractive_rubric_still_fails_clearly(tmp_path):
+def test_file_extractors_and_mapping_are_used_without_inventing_text(tmp_path):
+    import io
+    import zipfile
+    from openpyxl import Workbook
     ns, source = namespace(E35), cells(E35)
     exec(source['dataset_definitions'], ns)
     exec(source['rubric_validation'].split('RUBRIC_SAVED_PATH =')[0], ns)
-    ns['sys'] = SimpleNamespace(modules={}, stdin=SimpleNamespace(isatty=lambda: False))
-    blank = {name: '' for name, *_ in ns['TRAITS']}
-    with pytest.raises(ValueError, match='Rubrik belum tersedia'):
-        ns['resolve_rubric_input']('', '', blank, tmp_path / 'missing.json')
+    original = 'Isi: TECHNICAL FIXTURE isi\nOrganisasi: TECHNICAL FIXTURE organisasi\nKebahasaan: TECHNICAL FIXTURE bahasa\nMekanik: TECHNICAL FIXTURE mekanik'
+    stream = io.BytesIO()
+    with zipfile.ZipFile(stream, 'w') as z:
+        z.writestr('word/document.xml', '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' + ''.join('<w:p><w:r><w:t>' + line + '</w:t></w:r></w:p>' for line in original.splitlines()) + '</w:body></w:document>')
+    assert ns['rubric_file_text']('rubrik.docx', stream.getvalue()) == original
+    book = Workbook(); sheet = book.active
+    for line in original.splitlines():
+        sheet.append(line.split(': '))
+    xlsx = io.BytesIO(); book.save(xlsx)
+    assert all(ns['split_rubric_sections'](ns['rubric_file_text']('rubrik.xlsx', xlsx.getvalue())).values())
+    reviews = []
+
+    def review(sections, extracted, filename):
+        reviews.append(filename)
+        assert extracted == original
+        assert all(sections.values())
+        return sections
+
+    result, identity = ns['resolve_rubric_input']('', '', {}, tmp_path / 'latest.json',
+        upload=lambda: {'../rubrik_fixture.txt': original.encode()}, review=review)
+    assert reviews == ['rubrik_fixture.txt']
+    assert result == ns['split_rubric_sections'](original)
+    assert len(identity) == 64
+    assert not (tmp_path / 'rubrik_fixture.txt').exists()
+    with pytest.raises(ValueError, match='tepat satu'):
+        ns['resolve_rubric_input']('', '', {}, tmp_path / 'absent.json', upload=lambda: {})
+
+
+def test_missing_colab_and_invalid_file_fail_clearly(tmp_path):
+    ns, source = namespace(E35), cells(E35)
+    exec(source['dataset_definitions'], ns)
+    exec(source['rubric_validation'].split('RUBRIC_SAVED_PATH =')[0], ns)
+    ns['sys'] = SimpleNamespace(modules={})
+    with pytest.raises(ValueError, match='Google Colab'):
+        ns['resolve_rubric_input']('', '', {}, tmp_path / 'missing.json')
     bad = tmp_path / 'bad.json'; bad.write_text('[]')
     with pytest.raises(ValueError, match='berupa objek'):
-        ns['resolve_rubric_input'](bad, '', blank, tmp_path / 'latest.json')
+        ns['resolve_rubric_input'](bad, '', {}, tmp_path / 'latest.json')
     assert bad.read_text() == '[]'
+
+
+def test_pdf_text_and_scan_detection():
+    import io
+    pdf = pytest.importorskip('pypdf')
+    from pypdf.generic import DictionaryObject, NameObject, DecodedStreamObject
+    ns, source = namespace(E35), cells(E35)
+    exec(source['rubric_validation'].split('RUBRIC_SAVED_PATH =')[0], ns)
+    writer = pdf.PdfWriter(); page = writer.add_blank_page(width=300, height=300)
+    font = DictionaryObject({NameObject('/Type'): NameObject('/Font'),
+                             NameObject('/Subtype'): NameObject('/Type1'), NameObject('/BaseFont'): NameObject('/Helvetica')})
+    page[NameObject('/Resources')] = DictionaryObject({NameObject('/Font'): DictionaryObject({NameObject('/F1'): font})})
+    content = DecodedStreamObject()
+    content.set_data(b'BT /F1 12 Tf 20 250 Td (Isi: FIXTURE) Tj 0 -14 Td (Organisasi: FIXTURE) Tj 0 -14 Td (Kebahasaan: FIXTURE) Tj 0 -14 Td (Mekanik: FIXTURE) Tj ET')
+    page[NameObject('/Contents')] = writer._add_object(content)
+    stream = io.BytesIO(); writer.write(stream)
+    extracted = ns['rubric_file_text']('rubrik_fixture.pdf', stream.getvalue())
+    assert all(ns['split_rubric_sections'](extracted).values())
+    blank = pdf.PdfWriter(); blank.add_blank_page(width=300, height=300)
+    stream = io.BytesIO(); blank.write(stream)
+    with pytest.raises(ValueError, match='scan'):
+        ns['rubric_file_text']('blank_fixture.pdf', stream.getvalue())
+
+
+def test_legacy_typed_cache_requires_file_upload(tmp_path):
+    ns, source = namespace(E35), cells(E35)
+    exec(source['dataset_definitions'], ns)
+    exec(source['rubric_validation'].split('RUBRIC_SAVED_PATH =')[0], ns)
+    texts = {name: 'TECHNICAL FIXTURE ' + name for name, *_ in ns['TRAITS']}
+    saved = tmp_path / 'latest.json'
+    saved.write_text(json.dumps({'source': 'OLD TYPED FIXTURE', 'traits': texts}))
+    calls = []
+
+    def upload():
+        calls.append(True)
+        return {'new_fixture.json': json.dumps({'traits': texts}).encode()}
+
+    ns['resolve_rubric_input']('', '', {}, saved, upload=upload)
+    assert calls == [True]
+    assert json.loads(saved.read_text())['uploaded_file'] == 'new_fixture.json'
 
 
 def test_recipe_identity_and_clean_standalone_notebook():

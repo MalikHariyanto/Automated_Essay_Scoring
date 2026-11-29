@@ -18,19 +18,18 @@ attention token jawaban. Empat jalur residual masuk ke hidden64 tiap trait.
 Query/key64, satu head per trait, dropout jalur baru0,1, proyeksi residual nol.
 Fungsi awal evaluasi mengikuti E31. Parameter trainable baru 508.160.
 
-Run all akan meminta deskriptor guru asli dan asal dokumennya pada pemakaian
-pertama; akhiri tiap deskriptor dengan baris SELESAI. Input disimpan privat di
-Drive/AES/rubrics dan otomatis dipakai ulang. Alternatif: isi cell Rubrik atau path JSON
-privat {"source": "...", "traits": {"isi": "...", "organisasi": "...",
-"kebahasaan": "...", "mekanik": "..."}}. Teks tidak boleh berisi jawaban siswa
-atau skor individual. Rubrik tidak diubah berdasarkan error validasi/test.
-Setelan boleh kosong: Colab akan meminta input yang diperlukan. Deskriptor
-guru semi-final belum tersedia di repo. Notebook memeriksa teks input sebelum
-encoding/training dan menyimpan setiap versi rubrik berdasarkan hash. Rubrik bukan dari
-proposal yang belum selesai dan tidak diganti dengan deskripsi buatan model.
+Pilih T4 dan Run all. Setelah Drive/dataset siap, Colab membuka tombol upload
+FILE RUBRIK guru (PDF teks, DOCX, XLSX, TXT, JSON). Nama sumber diambil otomatis
+dari nama dan hash file. Tidak perlu mengetik nama dokumen atau deskriptor lewat
+terminal. Dokumen non-JSON ditampilkan sebagai teks dan empat kotak trait untuk
+memeriksa pemisahan isi/organisasi/kebahasaan/mekanik, lalu klik Gunakan rubrik.
+Jika pemisahan belum lengkap, salin bagian terkait dari hasil ekstraksi ke kotak
+trait pada layar yang sama. PDF scan tanpa teks memerlukan file versi teks.
 
-Pilih T4, Run all, hubungkan Drive/dataset semi-final dan jawab prompt rubrik
-pada pemakaian pertama. Run berikutnya membaca rubrik tersimpan.
+File asli dan pemetaan disimpan privat di MyDrive/AES/rubrics. Run berikutnya
+membaca file tersimpan. Untuk mengganti, set FORCE_RUBRIC_UPLOAD=True.
+Unggah pedoman rubrik asli, bukan dataset jawaban siswa. Deskriptor tidak dibuat
+oleh model dan tidak diubah berdasarkan error validasi/test.
 Lima cell fold terpisah menampilkan progres langsung. Seed dasar44, seed fit45–49;
 satu rangkaian lima fold, belum pengulangan seluruh CV lintas seed dasar.
 EMA, MSE, LR5e-6/1e-4, dropout utama0,2, 25epoch, patience5 dan aturan A/B
@@ -65,6 +64,8 @@ def build():
         source = source.replace('E31', 'E35').replace('e31', 'e35')
         if index == 0:
             source = INTRO
+        elif role == 'dependency_setup':
+            source = source.replace("'openpyxl>=3.1,<4']", "'openpyxl>=3.1,<4', 'pypdf==5.9.0']")
         elif role == 'prepare':
             ref_line = next(line for line in source.splitlines() if line.startswith('E29_REFERENCE ='))
             fold_line = next(line for line in source.splitlines() if line.startswith('E29_FOLD_REFERENCE ='))
