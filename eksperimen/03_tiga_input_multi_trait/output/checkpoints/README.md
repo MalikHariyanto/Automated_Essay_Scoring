@@ -18,6 +18,7 @@ Folder ini menyimpan konfigurasi efektif dan bukti agregat yang bisa dipakai kem
 | E31 | [Hasil EMA pada E29](E31.json), perbaikan RMSE semua trait OOF dan fold 4, dengan trade-off QWK Organisasi/Mekanik. |
 | E32 | [EMA + auxiliary ordinal BCE](E32.json). QWK Isi/Organisasi naik sedikit, RMSE keduanya dan Pearson semua trait memburuk. Fold 4 memburuk pada RMSE/QWK; kontrol E31 dipertahankan. |
 | E33 | [Hasil gerbang antartrait](E33.json), lima fold seed 44. Mean RMSE dan macro QWK belum mengungguli E31; fold 4 memburuk. Gate berubah tetapi tetap dekat 1. Organisasi QWK/AC2 naik, Kebahasaan RMSE/Pearson membaik, Isi/Mekanik turun pada empat metrik. |
+| E34 | [Notebook ablasi E31](../../notebooks/AES_Reset_E34_S3_PerTrait_EMA_NoInterTrait.ipynb) tanpa attention antartrait. Uji teknis lulus; belum ada hasil pretrained atau JSON penelitian. |
 | E17E | Trial pencarian, lima-fold konfirmasi, cek stabilitas, dan konfigurasi akhir. ID 52 dan 60 adalah kandidat dari tahap berbeda. |
 | E14 / E14-S1S2 | Workbook dari unggahan terpisah, dipadankan dengan checksum pada manifest asli dan dikemas sementara untuk proses ekspor. Kolom skenario pada E14-S1S2 membedakan S1 dan S2. |
 | E5 | Pasangan workbook unggahan dengan metadata dataset, split, kode, dan konfigurasi identik. Checksum dibuat dari pasangan tersebut karena manifest run asli belum tersedia. |

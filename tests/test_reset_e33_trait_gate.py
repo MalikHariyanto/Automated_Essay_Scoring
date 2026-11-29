@@ -86,9 +86,10 @@ def test_notebook_identity_and_controlled_recipe():
     assert 'ordinal_threshold_loss' not in '\n'.join(codes)
 
 
-def test_five_fold_fit_ema_resume_and_excel_export(tmp_path):
+def run_five_fold_fixture(tmp_path, notebook=E33):
     torch.set_num_threads(1)
-    ns, source = namespace(E33), cells(E33)
+    ns, source = namespace(notebook), cells(notebook)
+    run = notebook.name.split("_")[2]
     for role in ('dataset_definitions', 'definition:device_name', 'definition:seed_everything',
                  'definition:trait_metrics', 'metrics', 'definition:fit',
                  'definition:excel_value', 'definition:write_excel', 'report',
@@ -118,7 +119,7 @@ def test_five_fold_fit_ema_resume_and_excel_export(tmp_path):
             self.model.eval()
             return self.forward(ids).numpy() * ns['SCORE_SPAN'] + ns['SCORE_MIN']
 
-    cfg = dict(experiment='TECHNICAL_FIXTURE_E33', seed=44, device='cpu', epochs=2,
+    cfg = dict(experiment='TECHNICAL_FIXTURE_' + run, seed=44, device='cpu', epochs=2,
                early_stopping_patience=5, effective_batch=4, micro_batch=2,
                s3_encoder_lr=5e-6, projection_lr=1e-4, s3_mlp_lr=1e-4, s3_layers_lr=1e-4,
                ema_maximum_decay=.99, ema_offset=10, trait_corr_threshold=.7,
@@ -143,12 +144,13 @@ def test_five_fold_fit_ema_resume_and_excel_export(tmp_path):
         result = ns['run_validation_fold'](fold)
         ns['fold_results'][fold] = result
         assert ns['run_validation_fold'](fold) == result
-        assert all(row['n'] == 4 for row in result['training']['gate_B'])
+        if run == 'E33':
+            assert all(row['n'] == 4 for row in result['training']['gate_B'])
         assert result['training']['ema_updates_final'] > 0
-    destination = tmp_path / 'Hasil_AES_Reset_E33_Validasi_04_05.zip'
+    destination = tmp_path / f'Hasil_AES_Reset_{run}_Validasi_04_05.zip'
     tables = ns['export_validation'](destination, final=True)
     assert len(tables['Prediksi OOF A B']) == 40
-    assert len(tables['E33 vs E31 per Trait']) == 16
+    assert len(tables[f'{run} vs E31 per Trait']) == 16
     with zipfile.ZipFile(destination) as archive:
         assert archive.testzip() is None
         manifest = json.loads(archive.read(next(n for n in archive.namelist() if n.endswith('manifest.json'))))
@@ -159,6 +161,13 @@ def test_five_fold_fit_ema_resume_and_excel_export(tmp_path):
         wb = ns['load_workbook'](io.BytesIO(archive.read(training)), read_only=True)
         metadata = dict(list(wb['Info'].values)[1:])
         assert metadata['test_dievaluasi'] is False
-        rows = list(wb['Gate Validasi B'].values)
-        assert len(rows) == 21
+        if run == 'E33':
+            rows = list(wb['Gate Validasi B'].values)
+            assert len(rows) == 21
+        else:
+            assert 'Gate Validasi B' not in wb.sheetnames
         assert 'Diagnostik EMA' in wb.sheetnames
+
+
+def test_five_fold_fit_ema_resume_and_excel_export(tmp_path):
+    run_five_fold_fixture(tmp_path)
