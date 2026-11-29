@@ -9,6 +9,10 @@ untuk mengubah tujuan pengguna.
 
 ## 1. Baca ini lebih dahulu
 
+**Status paling baru:** E38 sudah selesai dan belum menggantikan E37. Pengguna
+meminta perbaikan lebih substantif/cepat. E39 sudah dibuat: E37 ditambah query
+rubrik input-conditioned. Hasil E39 belum diterima; lihat bagian terakhir.
+
 **Kode terbaru:** E38 sudah dibuat atas permintaan pengguna. E37 dengan LR
 query/residual rubrik kebahasaan1e-4; shared key dan rubrik lain tetap3e-5.
 Hasil terakhir tetap E37; hasil E38 belum diterima.
@@ -817,3 +821,64 @@ Transformer kecil acak melewati lima fold, EMA, cache dan ZIP. Belum hasil GPU.
 Angka LR lokal; filter kuartil sumber teknologi masih belum lengkap. Hasil
 berikutnya yang ditunggu adalah ZIP E38. Tidak ada kode/hasil untuk key pertrait
 terpisah; teknologi tersebut baru kandidat lanjutan, bukan bagian E38.
+
+## Hasil E38 dan diagnosis sebelum E39
+
+E38 validasi lima fold selesai, kode/data/split/hash rubrik dan1070 OOF sesuai
+E37. T4, AMP BF16; tidak test. Mean B RMSE0,417531 vsE37 0,416826, macro
+QWK0,510285 vs0,512882. Kebahasaan RMSE0,360906/Pearson0,488428/QWK0,457473/
+AC2 0,768332: perbaikan kecil pada RMSE/QWK/AC2 vsE37, tetapi Pearson turun.
+Organisasi memburuk pada keempat metrik. Fold2 RMSE naik kualitas tipis, QWK
+turun; fold4 RMSE memburuk/QWK naik; fold5 keduanya memburuk. Mean accuracy79,79%,
+joint49,35%, Isi62,15% dan skor1 tetap1/17. Kritik pengguna atas kecilnya
+perbaikan praktis sesuai hasil. Tidak dilakukan uji signifikansi statistik.
+
+Diagnosis privat dari prediksi OOF B, angka agregat:
+
+| Label Isi | Jumlah | Rerata prediksi | RMSE kelas | Bagian squared error Isi |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 17 | 2,1668 | 1,2425 | 6,84% |
+| 2 | 148 | 2,6001 | 0,8309 | 26,62% |
+| 3 | 351 | 3,2246 | 0,5893 | 31,77% |
+| 4 | 554 | 3,6074 | 0,4907 | 34,77% |
+
+Error skor3/4 menyumbang66,5%, jadi fokus skor1 saja tidak cukup menekan RMSE.
+139/351 label3 diprediksi4, 116/554 label4 diprediksi3. Prediksi cenderung
+terkompresi ke tengah. Organisasi label1:90/158 salah ke2; kebahasaan label1:
+118/226 salah ke2. Keduanya memberi sekitar64,7%/68,1% squared error trait.
+Clipping ke rentang sah hanya mengubah RMSE Isi0,598861→0,598574,
+Organisasi0,311200→0,309548, Bahasa0,360906→0,358642, Mekanik0,337724→0,334257.
+Ini diagnosis development, bukan pengganti angka utama atau training baru.
+Tidak ada bukti dari angka ini bahwa label guru salah atau dataset overfitting.
+
+Audit kode: query rubrik_i=Linear_i(embedding_rubrik_i) sama untuk seluruh
+jawaban pada satu trait, karena embedding rubric tetap. Attention weights lama
+masih bergantung token; jangan menyebut seluruh model/attention statis. Cabang
+lama RoBERTa/BGE dan prompt attention tetap membaca tiga input. Keterbatasan
+query baru adalah dasar hipotesis, bukan penyebab tunggal yang terbukti.
+
+## E39 — perbaikan representasi yang konkret
+
+Kembali ke E37, bukan menumpuk perubahan LR E38. Tambahkan empat proyeksi
+fusion1024→query64 tanpa bias, zero-init: query_i=static_rubric_query_i+
+context_query_i(fusion_jawaban). Fusion mencakup CLS RoBERTa dan proyeksi BGE
+hasil tiga input; query menjadi spesifik terhadap jawaban/soal/referensi yang
+sedang dinilai. Tambahan262144parameter, total rubrik770304 padaLR3e-5.
+Key bersama, dropout, MSE/EMA, encoderLR5e-6/modul lama1e-4, seed/split dan
+25epoch/patience5 tetap E37. Target dan threshold tidak diubah. Inisialisasi
+fungsi dan RNG samaE37. Ini satu perubahan arsitektur, tidak menjamin hasil.
+
+Notebook `AES_Reset_E39_S3_Rubric_Context_Query_T4.ipynb`, branch
+`codex/e39-context-rubric-query`. T4 Run all, upload rubrik Excel yang sama,
+lima fold. Output `Hasil_AES_Reset_E39_Validasi_04_05.zip`, termasuk tabel
+Performa per Kategori dan norm proyeksi konteks serta pembanding E37/E38.
+Satu konfigurasi lima fit; E38 memerlukan101,7menit training sebagai acuan biaya,
+E39 belum diukur waktunya. Tidak HPO besar atau refit/test. Belum hasil E39.
+
+Uji CPU lulus: fungsi/RNG awal sama kontrol, query berubah menurut input,
+mask dan gradien, optimizer mencakup tepat semua parameter, serta Engine dan
+Transformer kecil empat layer menjalani lima fold EMA/cache/ZIP. Fixture
+jawaban harus beberapa token: softmax satu token tidak memberi gradien query.
+ProTACT2023/TRATES2025 mendasari ide prompt/rubric-aware, namun kuartil belum
+terverifikasi; arsitektur/dimensi/LR adalah adaptasi lokal, bukan resep optimum
+paper. Jangan mengklaim syarat literatur seluruhnya terpenuhi.
