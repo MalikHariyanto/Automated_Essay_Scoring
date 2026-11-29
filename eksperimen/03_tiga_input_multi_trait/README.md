@@ -46,6 +46,7 @@ E4 terbaik nominal, tetapi peningkatan test terhadap E2 hanya 0,000101 poin (0,0
 | E35 | E31 + attention rubrik, hasil trade-off; [rubrik](rubrik/Rubrik_AES_Guru_E35.xlsx) | 0,418734 (B) | — | [File](notebooks/AES_Reset_E35_S3_PerTrait_EMA_RubricAttention.ipynb) | [Arsip](output/checkpoints/E35.json) |
 | E36 | Kontrol E31 pada T4, BF16 tercatat | 0,420693 (B) | — | [File](notebooks/AES_Reset_E36_S3_PerTrait_EMA_T4_Control.ipynb) | [Arsip](output/checkpoints/E36.json) |
 | E37 | LR rubrik3e-5; kandidat RMSE, trade-off kebahasaan | 0,416826 (B) | — | [File](notebooks/AES_Reset_E37_S3_Rubric_LR3e5_T4.ipynb) | [Arsip](output/checkpoints/E37.json) |
+| E38 | E37 dengan LR query/residual rubrik kebahasaan1e-4 | Siap dijalankan | — | [File](notebooks/AES_Reset_E38_S3_Rubric_LR_PerTrait_T4.ipynb) | Belum hasil GPU |
 | E18A | BGE relevance/cosine pada trait Isi. | Dinonaktifkan; jangan diperlakukan sebagai jalur aktif. | [Branch E18A](https://github.com/MalikHariyanto/Automated_Essay_Scoring/tree/codex/e18a-isi-bge-relevance) |
 
 [Register paper dan konfigurasi](../../docs/skripsi/Register_Bukti_AES_MultiTrait.xlsx) · [Arsip checkpoint](output/checkpoints/README.md)

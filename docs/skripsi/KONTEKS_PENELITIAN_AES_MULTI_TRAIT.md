@@ -9,6 +9,10 @@ untuk mengubah tujuan pengguna.
 
 ## 1. Baca ini lebih dahulu
 
+**Kode terbaru:** E38 sudah dibuat atas permintaan pengguna. E37 dengan LR
+query/residual rubrik kebahasaan1e-4; shared key dan rubrik lain tetap3e-5.
+Hasil terakhir tetap E37; hasil E38 belum diterima.
+
 **Hasil terbaru:** E37 sudah selesai lima fold T4. Mean B RMSE0,416826 dan
 macro QWK0,512882 membaik dari E35; Organisasi/Mekanik naik pada empat metrik,
 Kebahasaan turun pada empat metrik. E37 kandidat pengembangan RMSE pada T4,
@@ -793,3 +797,23 @@ setting E37 pada trait lain; ini harus melatih S3 baru, bukan mencampur prediksi
 E35/E37. Karena key rubrik dipakai bersama, parameter bersama harus mendapat
 satu LR saja dan efek lintas trait tetap perlu diperiksa. Nilai/rancangan E38
 belum ditetapkan atau dikodekan. Belum ada instruksi membuka test atau HPO besar.
+
+## Pembaruan E38 — pilot LR rubrik khusus kebahasaan
+
+Pengguna menyetujui tabel rencana dan meminta kode. Notebook
+`AES_Reset_E38_S3_Rubric_LR_PerTrait_T4.ipynb`, branch `codex/e38-language-rubric-lr`.
+Kontrol E37: query/residual rubrik kebahasaan114752parameter menjadi1e-4,
+393408parameter rubric lain termasuk key bersama tetap3e-5. Model, loss,
+EMA/dropout, LR encoder5e-6/modul lama1e-4, split/seed44, 25epoch/patience5
+serta checkpoint A/B tetap. Ini training S3 baru. Karena key dan encoder
+berbagi parameter, hasil kebahasaan E35 tidak otomatis direplikasi.
+
+T4, Run all, hubungkan Drive/dataset dan unggah Excel Rubrik_AES_Guru_E35.xlsx
+yang sama. Upload ulang aktif, hanya sheet Rubrik dibaca. ZIP
+`Hasil_AES_Reset_E38_Validasi_04_05.zip` berisi Excel04/05, manifest, akurasi,
+Runtime AMP, Pembagian LR, perbandingan E37/E35/E36 per trait/fold. Tidak test.
+Uji CPU memastikan alokasi LR tepat sekali, serta Engine nyata dengan
+Transformer kecil acak melewati lima fold, EMA, cache dan ZIP. Belum hasil GPU.
+Angka LR lokal; filter kuartil sumber teknologi masih belum lengkap. Hasil
+berikutnya yang ditunggu adalah ZIP E38. Tidak ada kode/hasil untuk key pertrait
+terpisah; teknologi tersebut baru kandidat lanjutan, bukan bagian E38.
