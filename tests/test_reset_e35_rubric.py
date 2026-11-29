@@ -126,7 +126,7 @@ def test_file_extractors_and_mapping_are_used_without_inventing_text(tmp_path):
     with zipfile.ZipFile(stream, 'w') as z:
         z.writestr('word/document.xml', '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' + ''.join('<w:p><w:r><w:t>' + line + '</w:t></w:r></w:p>' for line in original.splitlines()) + '</w:body></w:document>')
     assert ns['rubric_file_text']('rubrik.docx', stream.getvalue()) == original
-    book = Workbook(); sheet = book.active
+    book = Workbook(); sheet = book.active; sheet.title = 'Rubrik'
     for line in original.splitlines():
         sheet.append(line.split(': '))
     xlsx = io.BytesIO(); book.save(xlsx)
@@ -205,10 +205,11 @@ def test_legacy_typed_cache_requires_file_upload(tmp_path):
 def test_recipe_identity_and_clean_standalone_notebook():
     source, control = cells(E35), cells(E31)
     for role in ['definition:fit', 'definition:Engine', 'definition:make_split', 'metrics',
-                 'hyperparameters', 'definition:optimizer_groups']:
+                 'hyperparameters', 'definition:optimizer_groups', 'bge_execute']:
         assert source[role] == control[role]
     order = list(source)
     assert order.index('rubric_validation') < order.index('prepare') < order.index('bge_execute') < order.index('fold_1')
+    assert order.index('bge_execute') < order.index('rubric_bge_execute') < order.index('fold_1')
     n = json.loads(E35.read_text());fp = n['metadata']['aes_standalone']['code_sha256'];code = []
     for c in n['cells']:
         if c['cell_type'] == 'code':
@@ -221,6 +222,47 @@ def test_recipe_identity_and_clean_standalone_notebook():
 
 def test_five_fold_ema_cache_and_complete_export(tmp_path):
     run_five_fold_fixture(tmp_path, E35)
+
+
+def test_real_engine_transformer_four_layers_through_five_folds(tmp_path):
+    run_five_fold_fixture(tmp_path, E35, real_engine=True)
+
+
+def test_excel_rubric_only_never_imports_student_sheets(tmp_path):
+    import io
+    from openpyxl import Workbook
+    ns, source = namespace(E35), cells(E35)
+    exec(source['dataset_definitions'], ns)
+    exec(source['rubric_validation'].split('RUBRIC_SAVED_PATH =')[0], ns)
+    book = Workbook(); book.active.title = 'Jawaban'
+    book.active.append(['PRIVATE STUDENT SENTINEL', 'PRIVATE SCORE SENTINEL'])
+    sheet = book.create_sheet('Rubrik'); sheet.append(['Aspek', 'Skor', 'Deskriptor'])
+    for i, label in enumerate(['1. ISI (Content)', '2. ORGANISASI/KOHERENSI',
+                               '3. TATA BAHASA (Grammar)', '4. MEKANIK/EJAAN (Mechanics)']):
+        sheet.append([label, 'maks. 4' if i == 0 else 'maks. 2', None])
+        for score in reversed(range(5 if i == 0 else 3)):
+            sheet.append([None, score, f'TECHNICAL CRITERION {i}-{score}'])
+    sheet.append(['TOTAL PER SOAL', 10, 'NOT A TRAIT DESCRIPTOR'])
+    book.create_sheet('Per Soal').append(['ANOTHER PRIVATE SENTINEL'])
+    stream = io.BytesIO(); book.save(stream)
+    texts, _ = ns['resolve_rubric_input']('', '', {}, tmp_path / 'latest.json',
+        upload=lambda: {'fixture_original.xlsx': stream.getvalue()},
+        review=lambda *args: pytest.fail('Structured Excel must not open a mapping form'))
+    result = '\n'.join(texts.values())
+    assert 'PRIVATE' not in result and 'NOT A TRAIT' not in result
+    assert sum(text.count('TECHNICAL CRITERION') for text in texts.values()) == 14
+    assert 'Skor 0:' in texts['isi']
+    assert ns['rubric_file_text']('fixture.xlsx', stream.getvalue()).find('PRIVATE') == -1
+    latest = tmp_path / 'latest.json'
+    stale = json.loads(latest.read_text())
+    stale['parser_policy'] = 'old_all_sheets_parser'
+    stale['traits']['mekanik'] = 'PRIVATE STUDENT SENTINEL FROM STALE CACHE'
+    latest.write_text(json.dumps(stale))
+    migrated, _ = ns['resolve_rubric_input']('', '', {}, latest,
+        upload=lambda: pytest.fail('Existing original file must be reprocessed without upload'),
+        review=lambda *args: pytest.fail('Excel migration must not open a form'))
+    assert migrated == texts
+    assert json.loads(latest.read_text())['parser_policy'] == ns['RUBRIC_PARSER_POLICY']
 
 
 def test_rubric_embedding_cache_identity_and_corruption(tmp_path):
@@ -255,3 +297,36 @@ def test_rubric_embedding_cache_identity_and_corruption(tmp_path):
         path.write_bytes(b'CORRUPTED TECHNICAL FIXTURE')
     with pytest.raises(ValueError, match='checksum'):
         ns['rubric_bge_features'](texts, cfg, tmp_path)
+
+
+def test_answer_bge_and_rubric_bge_cells_are_separate_and_keep_test_unencoded(tmp_path):
+    import numpy as np
+    ns, source = namespace(E35), cells(E35)
+    exec(source['dataset_definitions'], ns)
+    exec(source['definition:bge_features'], ns)
+    bundle = ns['Bundle']([{'text': 'TECHNICAL FIXTURE'} for _ in range(8)],
+                          np.ones((8, 4)), np.arange(8), 'fixture', {})
+
+    def answer_bge(dev_bundle, cfg, output):
+        assert len(dev_bundle.rows) == 6
+        (output / 'bge_encoding.json').write_text(json.dumps({
+            'reused': False, 'answer_tokens_uncovered': 0}))
+        return torch.nn.functional.normalize(torch.ones(6, 1024), dim=1)
+
+    seen = []
+
+    def rubric_bge(texts, cfg, output):
+        seen.append(True)
+        return torch.nn.functional.normalize(torch.arange(4096).reshape(4, 1024).float()+1, dim=1)
+
+    ns.update(bundle=bundle, manifest={'development': list(range(6))},
+              cfg={'bge': {'checkpoint': 'TECHNICAL FIXTURE'}}, output=tmp_path,
+              bge_features=answer_bge, rubric_bge_features=rubric_bge,
+              rubric_texts={name: 'TECHNICAL FIXTURE' for name, *_ in ns['TRAITS']},
+              model_stage_ready=lambda *args: True, display=lambda *args: None)
+    exec(source['bge_execute'], ns)
+    assert not seen and 'rubric_embeddings' not in ns
+    assert torch.isfinite(ns['bge'][:6]).all() and torch.isnan(ns['bge'][6:]).all()
+    exec(source['rubric_bge_execute'], ns)
+    assert seen == [True]
+    assert ns['rubric_embeddings'].shape == (4, 1024)

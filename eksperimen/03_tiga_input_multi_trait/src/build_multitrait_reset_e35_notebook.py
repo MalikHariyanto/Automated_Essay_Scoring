@@ -18,18 +18,17 @@ attention token jawaban. Empat jalur residual masuk ke hidden64 tiap trait.
 Query/key64, satu head per trait, dropout jalur baru0,1, proyeksi residual nol.
 Fungsi awal evaluasi mengikuti E31. Parameter trainable baru 508.160.
 
-Pilih T4 dan Run all. Setelah Drive/dataset siap, Colab membuka tombol upload
-FILE RUBRIK guru (PDF teks, DOCX, XLSX, TXT, JSON). Nama sumber diambil otomatis
-dari nama dan hash file. Tidak perlu mengetik nama dokumen atau deskriptor lewat
-terminal. Dokumen non-JSON ditampilkan sebagai teks dan empat kotak trait untuk
-memeriksa pemisahan isi/organisasi/kebahasaan/mekanik, lalu klik Gunakan rubrik.
-Jika pemisahan belum lengkap, salin bagian terkait dari hasil ekstraksi ke kotak
-trait pada layar yang sama. PDF scan tanpa teks memerlukan file versi teks.
+Pilih T4 dan Run all. Unggah Rubrik_AES_Guru_E35.xlsx saat tombol upload rubrik
+muncul. Excel dibaca langsung dari sheet Rubrik, kolom Aspek/Skor/Deskriptor.
+Workbook asli yang juga memuat jawaban didukung, tetapi hanya sheet Rubrik
+yang dibaca. Sheet jawaban, rekap nilai dan data siswa tidak masuk embedding.
+Untuk Excel berformat ini tidak ada form pemetaan atau input nama dokumen.
 
 File asli dan pemetaan disimpan privat di MyDrive/AES/rubrics. Run berikutnya
 membaca file tersimpan. Untuk mengganti, set FORCE_RUBRIC_UPLOAD=True.
-Unggah pedoman rubrik asli, bukan dataset jawaban siswa. Deskriptor tidak dibuat
-oleh model dan tidak diubah berdasarkan error validasi/test.
+Cache dari pembaca lama diproses ulang dengan pembaca khusus sheet Rubrik.
+Cell BGE jawaban sama dengan E31; embedding rubrik berada pada cell berikutnya.
+Skala target, split, LR dan training E31 tetap dipertahankan untuk perbandingan.
 Lima cell fold terpisah menampilkan progres langsung. Seed dasar44, seed fit45–49;
 satu rangkaian lima fold, belum pengulangan seluruh CV lintas seed dasar.
 EMA, MSE, LR5e-6/1e-4, dropout utama0,2, 25epoch, patience5 dan aturan A/B
@@ -98,8 +97,6 @@ def build():
                                     "gamma_initial=cfg['scalar_mix_gamma_initial'], rubric_vectors=rubric_embeddings)")
         elif role == 'definition:bge_features':
             source += '\n' + rubric.ENCODING
-        elif role == 'bge_execute':
-            source += "\n    rubric_embeddings = rubric_bge_features(rubric_texts, cfg, output)\n"
         elif role == 'fold_helpers':
             source = source.replace("        del engine, model", "        info['rubric_B'] = [{'trait': name, 'residual_norm': float(model.head.rubric_residuals[i].weight.detach().float().norm().item()), 'query_norm': float(model.head.rubric_queries[i].weight.detach().float().norm().item())} for i, (name, *_) in enumerate(TRAITS)]\n        del engine, model")
         elif role == 'architecture':
@@ -132,6 +129,14 @@ def build():
     notebook['cells'].insert(index + 1, settings_cell)
     index = next(i for i, c in enumerate(notebook['cells']) if c['metadata'].get('aes_multitrait_role') == 'prepare')
     notebook['cells'].insert(index, validate_cell)
+
+    # Keep E31's answer-BGE stage byte-identical and give new work its own cell.
+    index = next(i for i, c in enumerate(notebook['cells']) if c['metadata'].get('aes_multitrait_role') == 'bge_execute')
+    notebook['cells'].insert(index + 1, {
+        'cell_type': 'code', 'execution_count': None, 'outputs': [],
+        'metadata': {'aes_multitrait_role': 'rubric_bge_execute'}, 'id': 'e35-rubric-bge',
+        'source': "if model_stage_ready('Encoding rubrik guru', ('bge', 'rubric_texts')):\n    rubric_embeddings = rubric_bge_features(rubric_texts, cfg, output)\n    print('Embedding rubrik siap. Lanjut ke pemeriksaan model dan training fold 1.')\n",
+    })
 
     fingerprint = hashlib.sha256('\n'.join(c['source'] for c in notebook['cells']
                                            if c['cell_type'] == 'code').encode()).hexdigest()

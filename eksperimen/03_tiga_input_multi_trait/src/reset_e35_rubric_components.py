@@ -7,6 +7,9 @@ RUBRIC_PATH = ''  # Opsional: path file rubrik yang sudah ada di Drive.
 """
 
 VALIDATE = r'''
+RUBRIC_PARSER_POLICY = 'rubrik_sheet_only_v2'
+
+
 def read_rubric_descriptors(path, source, texts):
     if path:
         record = json.loads(Path(path).read_text(encoding='utf-8'))
@@ -53,8 +56,11 @@ def rubric_file_text(filename, content):
     if suffix == '.xlsx':
         book = load_workbook(io.BytesIO(content), read_only=True, data_only=True)
         try:
+            selected = [s for s in book if s.title.strip().casefold() == 'rubrik']
+            if len(selected) != 1:
+                raise ValueError('Excel rubrik harus memiliki satu sheet bernama Rubrik. Sheet jawaban/nilai tidak dibaca.')
             return '\n'.join('\t'.join(str(v) for v in row if v is not None)
-                             for sheet in book for row in sheet.values)
+                             for row in selected[0].values if any(v is not None for v in row))
         finally:
             book.close()
     raise ValueError('Unggah rubrik PDF teks, DOCX, XLSX, TXT, atau JSON; bukan workbook jawaban siswa.')
@@ -69,12 +75,66 @@ def split_rubric_sections(text):
                          r'(tata bahasa|tata_bahasa|kebahasaan|organisasi|mekanik|isi)\b', re.I)
     current = None
     for line in text.splitlines():
+        if re.match(r'^\s*TOTAL\b', line, re.I):
+            current = None
+            continue
         match = heading.match(line)
         if match:
             current = aliases[match.group(1).lower()]
         if current is not None and line.strip():
             sections[current].append(line)
     return {name: '\n'.join(lines) for name, lines in sections.items()}
+
+
+def rubric_excel_descriptors(content):
+    """Read only Rubrik: Aspek/Skor/Deskriptor, including merged aspect headings."""
+    import io
+    book = load_workbook(io.BytesIO(content), read_only=True, data_only=True)
+    names = [name for name, *_ in TRAITS]
+    records = {name: [] for name in names}
+    current, columns = None, None
+    try:
+        sheets = [s for s in book if s.title.strip().casefold() == 'rubrik']
+        if len(sheets) != 1:
+            raise ValueError('Gunakan Excel dengan satu sheet bernama Rubrik; jawaban dan nilai tidak dibaca.')
+        for row in sheets[0].values:
+            headers = {str(value).strip().casefold(): i for i, value in enumerate(row) if value is not None}
+            if all(name in headers for name in ('aspek', 'skor', 'deskriptor')):
+                columns = {key: headers[key] for key in ('aspek', 'skor', 'deskriptor')}
+                continue
+            if columns is None:
+                continue
+            def cell(name):
+                i = columns[name]
+                return row[i] if i < len(row) else None
+            aspect = str(cell('aspek') or '').strip()
+            if aspect.upper().startswith('TOTAL'):
+                break
+            if aspect:
+                probe = split_rubric_sections(aspect)
+                found = [name for name, value in probe.items() if value]
+                if len(found) != 1:
+                    raise ValueError('Nama aspek pada sheet Rubrik belum dikenali: '+aspect)
+                current = found[0]
+            score, descriptor = cell('skor'), cell('deskriptor')
+            if descriptor is None or not str(descriptor).strip():
+                continue
+            if current is None:
+                raise ValueError('Deskriptor pada Rubrik tidak mempunyai aspek.')
+            try:
+                numeric = float(score)
+            except (TypeError, ValueError) as error:
+                raise ValueError('Skor kategori pada sheet Rubrik harus numerik.') from error
+            if not math.isfinite(numeric):
+                raise ValueError('Skor rubrik harus berhingga.')
+            records[current].append((numeric, str(descriptor).strip()))
+    finally:
+        book.close()
+    if any(not records[name] for name in names):
+        raise ValueError('Sheet Rubrik harus memiliki deskriptor untuk empat aspek.')
+    print('Rubrik dibaca dari sheet Rubrik saja:', {name: len(records[name]) for name in names})
+    return {name: name + '\n' + '\n'.join(f'Skor {score:g}: {text}' for score, text in records[name])
+            for name in names}
 
 
 def review_uploaded_rubric(sections, original, filename):
@@ -119,12 +179,17 @@ def resolve_rubric_input(path, source, texts, saved_path, upload=None, review=No
     saved_path = Path(saved_path)
     if not path and not force_upload and saved_path.is_file():
         saved = json.loads(saved_path.read_text(encoding='utf-8'))
-        if isinstance(saved, dict) and saved.get('uploaded_file_sha256'):
+        if isinstance(saved, dict) and saved.get('uploaded_file_sha256') and saved.get('parser_policy') == RUBRIC_PARSER_POLICY:
             result = read_rubric_descriptors(saved_path, '', {})
             print('Rubrik privat dari Drive dipakai ulang:', saved_path)
             print('Untuk mengganti file, set FORCE_RUBRIC_UPLOAD = True lalu jalankan ulang cell ini.')
             return result
-        print('Konfigurasi lama memakai input teks. Versi ini meminta file rubrik asli sekali.')
+        raw = saved_path.parent / 'uploads' / str(saved.get('uploaded_file_sha256', '')) / Path(str(saved.get('uploaded_file', ''))).name if isinstance(saved, dict) else None
+        if raw is not None and raw.is_file():
+            path = str(raw)
+            print('Cache pembaca lama diperbarui dari file asli tersimpan; khusus Excel hanya sheet Rubrik.')
+        else:
+            print('Konfigurasi lama perlu file rubrik asli sekali untuk pembaca yang baru.')
     if path:
         filename = Path(path).name
         content = Path(path).read_bytes()
@@ -144,7 +209,9 @@ def resolve_rubric_input(path, source, texts, saved_path, upload=None, review=No
         raise ValueError('Nama file rubrik tidak sah.')
     file_sha = hashlib.sha256(content).hexdigest()
     source = f'File rubrik unggahan: {filename}; SHA-256: {file_sha}'
-    if Path(filename).suffix.lower() == '.json':
+    if Path(filename).suffix.lower() == '.xlsx':
+        texts = rubric_excel_descriptors(content)
+    elif Path(filename).suffix.lower() == '.json':
         record = json.loads(content.decode('utf-8-sig'))
         if not isinstance(record, dict):
             raise ValueError('JSON rubrik harus berupa objek traits, atau objek empat nama trait.')
@@ -165,7 +232,8 @@ def resolve_rubric_input(path, source, texts, saved_path, upload=None, review=No
         else:
             raise ValueError('Pemisahan trait belum lengkap. Buka di Colab untuk memeriksa pemetaan dari teks file.')
     texts, identity = read_rubric_descriptors('', source, texts)
-    record = {'source': source, 'traits': texts, 'uploaded_file': filename, 'uploaded_file_sha256': file_sha}
+    record = {'source': source, 'traits': texts, 'uploaded_file': filename, 'uploaded_file_sha256': file_sha,
+              'parser_policy': RUBRIC_PARSER_POLICY}
     original_path = saved_path.parent / 'uploads' / file_sha / filename
     original_path.parent.mkdir(parents=True, exist_ok=True)
     original_path.write_bytes(content)

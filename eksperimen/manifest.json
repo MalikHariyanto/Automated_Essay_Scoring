@@ -717,7 +717,7 @@
   {
     "group": "03_tiga_input_multi_trait",
     "path": "eksperimen/03_tiga_input_multi_trait/README.md",
-    "sha256": "50740071b0afed497111e900c4f18ffe22c2bbb9bd89f61918b1dbbfd76635c0"
+    "sha256": "05de8bb7ac16ad6c257a46e2d0f6f5c817a9e44dd715e3b9a7c10631a72fb2b5"
   },
   {
     "group": "03_tiga_input_multi_trait",
@@ -897,7 +897,7 @@
   {
     "group": "03_tiga_input_multi_trait",
     "path": "eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E35_S3_PerTrait_EMA_RubricAttention.ipynb",
-    "sha256": "6dff62ff559b1222ff5ad25d06b6f3c163fa16a528ec8cad6f2a330b9b3a0912"
+    "sha256": "1cc041314a469205575ff5feb5a5aa7f4c05535ba953d46ea7de3f73ef4e999c"
   },
   {
     "group": "03_tiga_input_multi_trait",
@@ -1127,7 +1127,7 @@
   {
     "group": "03_tiga_input_multi_trait",
     "path": "eksperimen/03_tiga_input_multi_trait/output/checkpoints/README.md",
-    "sha256": "932cc416b60fad9fd85c4d0a1d4c909b57e5f94f6530d69ac343b5afd28c7294"
+    "sha256": "5cd7b7f67bc1cfd213fea90479efbe465c77e412bd840e71922114361f7bb6a4"
   },
   {
     "group": "03_tiga_input_multi_trait",
@@ -1138,6 +1138,16 @@
     "group": "03_tiga_input_multi_trait",
     "path": "eksperimen/03_tiga_input_multi_trait/output/checkpoints/S1S2S3/README.md",
     "sha256": "b2e7890ad1ff7d7625b8fb90c0661c68c3df608bc5629cb2283e6c3ce2af385f"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/rubrik/README.md",
+    "sha256": "89ddd3184894e848892958508fc114f3e4e649c9ec877b57c3e7ef7d5d4852f8"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/rubrik/Rubrik_AES_Guru_E35.xlsx",
+    "sha256": "5e36066dfa31d8b158bd54a14211046099ea752ef6f1156866f4c6a34ecf87e3"
   },
   {
     "group": "03_tiga_input_multi_trait",
@@ -1282,7 +1292,7 @@
   {
     "group": "03_tiga_input_multi_trait",
     "path": "eksperimen/03_tiga_input_multi_trait/src/build_multitrait_reset_e35_notebook.py",
-    "sha256": "c05dc5cf7c65eb80225aca56881abadf0793d56c43d3fb759677cc4b7b22ef28"
+    "sha256": "38b6d14db4541a9382fc85b9e7eaefbc459493c1153b6341aa7be70bbed4f76a"
   },
   {
     "group": "03_tiga_input_multi_trait",
@@ -1337,7 +1347,7 @@
   {
     "group": "03_tiga_input_multi_trait",
     "path": "eksperimen/03_tiga_input_multi_trait/src/reset_e35_rubric_components.py",
-    "sha256": "8fd2ad11f3ecf9fe23aefd72b7afa4fcdc146744bbc2f8c1d3665dd7170b8a57"
+    "sha256": "eb0db40763cf8f22a28414dbf594d0bb2f1bc79c5f8022bc79f08316764889cf"
   },
   {
     "group": "03_tiga_input_multi_trait",

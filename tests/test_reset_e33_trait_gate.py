@@ -86,7 +86,7 @@ def test_notebook_identity_and_controlled_recipe():
     assert 'ordinal_threshold_loss' not in '\n'.join(codes)
 
 
-def run_five_fold_fixture(tmp_path, notebook=E33):
+def run_five_fold_fixture(tmp_path, notebook=E33, real_engine=False):
     torch.set_num_threads(1)
     ns, source = namespace(notebook), cells(notebook)
     run = notebook.name.split("_")[2]
@@ -139,6 +139,29 @@ def run_five_fold_fixture(tmp_path, notebook=E33):
               manifest=dict(folds=folds, development=list(range(20)), split_sha256='fixture'),
               Engine=FixtureEngine, contexts_from_bundle=lambda b: None, release=lambda: None,
               make_model=lambda *a: ns['MultiTraitModel']('S3', Encoder(24, 768), s3_mlp_dropout=0., **model_kwargs))
+    if real_engine:
+        from transformers import RobertaConfig, RobertaModel
+        from test_e6_three_input_notebook import ThreeTechnicalTokenizer
+        for role in ('definition:contexts_from_bundle', 'definition:context_token_ids',
+                     'definition:reference_context_positions', 'definition:pair_content_windows',
+                     'definition:pair_batch_windows', 'definition:Engine'):
+            exec(source[role], ns)
+        cfg.update(roberta_max_length=32, roberta_overlap=4, context_max_tokens=12,
+                   question_max_tokens=4, input_format='single_sequence',
+                   roberta={'checkpoint': 'TECHNICAL_FIXTURE_ROBERTA'})
+        for row in bundle.rows:
+            row.update(question='TECHNICAL FIXTURE question', reference='TECHNICAL FIXTURE reference')
+        ns['tokenizer'] = lambda *args: ThreeTechnicalTokenizer()
+
+        def transformer_model(*args):
+            definition = RobertaConfig(vocab_size=64, hidden_size=768, num_hidden_layers=4,
+                num_attention_heads=12, intermediate_size=16, max_position_embeddings=64,
+                pad_token_id=1, bos_token_id=0, eos_token_id=2,
+                hidden_dropout_prob=0., attention_probs_dropout_prob=0.)
+            return ns['MultiTraitModel']('S3', RobertaModel(definition, add_pooling_layer=False),
+                                         s3_mlp_dropout=0., **model_kwargs)
+
+        ns['make_model'] = transformer_model
     # Extract only embedded aggregate references, without reading private data/Drive.
     for line in source['prepare'].splitlines():
         if line.startswith(('E31_REFERENCE =', 'E31_FOLD_REFERENCE =', 'E28_REFERENCE =', 'E25_REFERENCE =')):
