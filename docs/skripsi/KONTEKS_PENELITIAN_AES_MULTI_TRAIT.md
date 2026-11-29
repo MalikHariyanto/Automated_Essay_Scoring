@@ -882,3 +882,44 @@ jawaban harus beberapa token: softmax satu token tidak memberi gradien query.
 ProTACT2023/TRATES2025 mendasari ide prompt/rubric-aware, namun kuartil belum
 terverifikasi; arsitektur/dimensi/LR adalah adaptasi lokal, bukan resep optimum
 paper. Jangan mengklaim syarat literatur seluruhnya terpenuhi.
+
+
+## 30 November 2026 — hasil E39 dan inisiasi E40
+
+ZIP E39 dari pengguna telah diaudit: hash kedua workbook dan hash kode cocok,
+1070 OOF unik untuk A maupun B; RMSE/Pearson/QWK dihitung ulang dan cocok.
+Split f7fba02006ae61f96fa586fb6b87de678038b38679ac0629af101cb66e69c16c,
+T4/bfloat16 aktual,56epoch,0 skipped; training94,29menit. Tidak refit/test.
+Mean A RMSE0,416773 (QWK0,510217); mean B RMSE0,417279 (QWK0,512319).
+E37 B0,416826/0,512882; E38 B0,417531/0,510285. Jangan salah baca
+Ringkasan CV (A) sebagai hasil B atau klaim signifikan dari selisih kecil.
+B pooled pertrait: Isi RMSE0,598507/Pearson0,642635/QWK0,604003/AC2 0,882423;
+Organisasi0,312410/0,494809/0,450086/0,839538;
+Kebahasaan0,357387/0,500805/0,455162/0,764876;
+Mekanik0,339741/0,589572/0,562306/0,796061.
+Akurasi Isi61,96%,Organisasi87,57%,Kebahasaan83,55%,Mekanik86,07%;
+joint49,25%. Baseline mayoritas masing-masing51,78/85,23/78,88/78,04%.
+Recall kategori rendah B: Isi1=0/17,Org1=72/158,Lang1=109/226,Mech1=137/235.
+Isi3+4 menyumbang67,23% SSE, bukan hanya persoalan17label1. Org/Lang/Mech
+kategori1 menyumbang63,52/67,75/64,75% SSE. Fold4/5 RMSE B memburuk vsE37.
+Diagnostik clip saja menghasilkan RMSE0,598328/0,311418/0,355896/0,335868;
+bukan training baru, bukan hasil E40, tidak diadopsi sebagai perbaikan teknologi.
+
+Inisiasi E40 (rancangan, BELUM kode/run): kembali ke E37; ubah output linear
+menjadi distribusi kategori: softmax4 untuk Isi, dua kategori untuk trait lain;
+skor kontinu adalah expected score dari peluang. Objective MSE ternormalisasi
+E37 + lambda0,02 * mean CE/log(K) tiap trait. Bobot MSE organisasi1,2 tetap;
+CE awal tanpa pembobotan kelas baru. Nilai lambda adaptasi lokal, bukan optimum
+paper. Ini perubahan parameterisasi output DAN objective, bukan ablasi tunggal
+atau CORAL; berbeda E32 yang menerapkan auxiliary BCE atas scalar yang sama.
+Head64→K menambah390parameter dibanding empat64→1 (total keluaran650).
+EMA/dropout/encoderLR5e-6/modul lama1e-4/rubrikLR3e-5/seed/split/25epoch/
+patience5/A-B/threshold tetap. Tanpa query konteks E39, oversampling, label baru,
+test atau seed/fold khusus. Kandidat ini bertujuan memperbaiki pemisahan kategori
+serta mempertahankan prediksi kontinu, bukan jaminan target relatif0,1.
+Perlu uji normalisasi peluang, expected score, gradien, ekspor, CPU end-to-end
+sebelum notebook diberikan. Sumber langsung multi-trait 2022–2026 dengan indeks
+Q1–Q3/SINTA1–2 untuk mekanisme baru BELUM diverifikasi: jangan klaim telah
+memenuhi filter pengguna. Akses Crossref gagal tunnel403 pada sesi ini; E40 masih
+hipotesis lokal, belum resep berbasis paper yang disahkan. Jangan otomatis
+menjalankan pencarian besar. Tidak mengubah dashboard.
