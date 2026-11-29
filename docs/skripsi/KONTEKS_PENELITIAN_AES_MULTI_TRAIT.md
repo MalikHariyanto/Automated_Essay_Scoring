@@ -9,6 +9,10 @@ untuk mengubah tujuan pengguna.
 
 ## 1. Baca ini lebih dahulu
 
+**Pekerjaan terbaru:** kode kontrol E31 di T4 sudah dibuat sebagai E36; hasilnya
+belum diterima. Untuk E36 tidak diperlukan upload rubrik. Lihat pembaruan E36
+di akhir dokumen.
+
 - Peneliti: Malik Hariyanto. Repo: `MalikHariyanto/Automated_Essay_Scoring`.
 - Topik aktif: **AES Bahasa Indonesia tiga input, empat trait**, membandingkan
   S1 RoBERTa, S2 BGE-M3, dan S3 gabungan. Fokus sekarang mengembangkan S3.
@@ -515,8 +519,7 @@ bukan bukti kausal bahwa attention telah memahami rubrik secara tepat.
 **Keputusan:** E31 tetap kontrol, E35 belum lanjut refit/test atau HPO empat
 konfigurasi. Usulan prioritas ialah kontrol E31 pada T4 dengan presisi AMP
 dicatat/dipadankan. Sesudah pembanding runtime sepadan, pertimbangkan ablasi
-jalur rubrik per trait, terutama kebahasaan. Usulan berikutnya belum dibuat
-atau diotorisasi sebagai notebook E36. Jangan memilih setting khusus fold.
+jalur rubrik per trait, terutama kebahasaan. Pengguna kemudian menyetujui kontrol runtime E36; lihat pembaruan terakhir. Jangan memilih setting khusus fold.
 
 ## 11. Literatur, indeks, dan provenance angka
 
@@ -639,3 +642,14 @@ historis di luar lingkup perubahan. Uji teknis utama E35 ada pada
 > rubrik terpisah. Pertahankan split/target/resep pembanding, fokus seluruh trait
 > dan fold2/4/5. Jangan update dashboard tanpa diminta. Verifikasi status paper dan
 > jangan menganggap uji teknis CPU sebagai hasil training pretrained.
+
+## Pembaruan E36 — kontrol runtime disetujui pengguna
+
+Pengguna menyetujui pembuatan kode kontrol E31 pada T4. Notebook E36 telah
+dibuat pada branch `codex/e36-e31-t4-control`, nama
+`AES_Reset_E36_S3_PerTrait_EMA_T4_Control.ipynb`. Model, loss, LR, seed dan split
+E31 tetap, tanpa modul/upload rubrik. GPU T4 diperiksa; dtype AMP, BF16 support,
+GradScaler dan skip dicatat di Excel05 sheet Runtime AMP. Kebijakan pemilihan
+dtype mengikuti E31/E35, tidak memaksa presisi baru. Runtime pustaka dibanding
+acuan E35 secara informasi. ZIP Hasil_AES_Reset_E36_Validasi_04_05.zip.
+Belum ada hasil GPU E36; hasil berikutnya yang perlu diminta adalah ZIP E36.

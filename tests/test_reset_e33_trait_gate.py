@@ -164,7 +164,7 @@ def run_five_fold_fixture(tmp_path, notebook=E33, real_engine=False):
         ns['make_model'] = transformer_model
     # Extract only embedded aggregate references, without reading private data/Drive.
     for line in source['prepare'].splitlines():
-        if line.startswith(('E31_REFERENCE =', 'E31_FOLD_REFERENCE =', 'E28_REFERENCE =', 'E25_REFERENCE =')):
+        if line.startswith(('E31_REFERENCE =', 'E31_FOLD_REFERENCE =', 'E28_REFERENCE =', 'E25_REFERENCE =', 'E35_REFERENCE =')):
             exec(line, ns)
     for fold in range(1, 6):
         result = ns['run_validation_fold'](fold)
@@ -193,6 +193,10 @@ def run_five_fold_fixture(tmp_path, notebook=E33, real_engine=False):
         else:
             assert 'Gate Validasi B' not in wb.sheetnames
         assert 'Diagnostik EMA' in wb.sheetnames
+        if run == 'E36':
+            audit = list(wb['Runtime AMP'].values)
+            assert len(audit) == 11
+            assert all(dict(zip(audit[0], row))['amp_dtype'] == 'torch.float32' for row in audit[1:])
         if run == 'E35':
             assert len(list(wb['Diagnostik Rubrik B'].values)) == 21
             assert all(row['residual_norm'] > 0 for result in ns['fold_results'].values() for row in result['training']['rubric_B'])
