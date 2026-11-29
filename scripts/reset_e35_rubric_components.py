@@ -1,7 +1,8 @@
 """Source blocks embedded in the standalone E35 Colab notebook."""
 
-SETTINGS = '''# Isi dengan teks asli dari pedoman penilaian guru dataset semi-final.
-# Alternatif: JSON privat dengan {"source": "...", "traits": {"isi": "...", ...}}.
+SETTINGS = '''# Boleh dibiarkan kosong: Colab meminta rubrik pada pemakaian pertama.
+# Rubrik tersimpan privat di Drive dan otomatis dibaca pada run berikutnya.
+# Untuk mengganti: isi teks di bawah atau path JSON privat dengan source/traits.
 RUBRIC_PATH = ''
 RUBRIC_SOURCE = ''
 RUBRIC_TEXTS = {'isi': '', 'organisasi': '', 'kebahasaan': '', 'mekanik': ''}
@@ -11,6 +12,8 @@ VALIDATE = '''
 def read_rubric_descriptors(path, source, texts):
     if path:
         record = json.loads(Path(path).read_text(encoding='utf-8'))
+        if not isinstance(record, dict):
+            raise ValueError('JSON rubrik harus berupa objek dengan source dan traits.')
         source, texts = record.get('source'), record.get('traits')
     names = [name for name, *_ in TRAITS]
     if not isinstance(source, str) or not source.strip():
@@ -21,13 +24,69 @@ def read_rubric_descriptors(path, source, texts):
         raise ValueError('Deskriptor rubrik masih kosong. Isi teks guru asli pada cell Rubrik sebelum training.')
     # Preserve punctuation and capitalization. Normalize line endings and Unicode only.
     texts = {name: clean(texts[name]).strip() for name in names}
+    if any(not value for value in texts.values()):
+        raise ValueError('Deskriptor kosong setelah pembersihan karakter kontrol.')
     contract = {'source': source.strip(), 'traits': texts}
     identity = hashlib.sha256(json.dumps(contract, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
     return texts, identity
 
 
-rubric_texts, RUBRIC_DESCRIPTOR_SHA256 = read_rubric_descriptors(
-    RUBRIC_PATH, RUBRIC_SOURCE, RUBRIC_TEXTS,
+def resolve_rubric_input(path, source, texts, saved_path, ask=None):
+    """Baca konfigurasi eksplisit, reuse Drive, atau minta teks asli sekali."""
+    names = [name for name, *_ in TRAITS]
+    if path:
+        # Explicit files must validate; never overwrite/replace them after an error.
+        return read_rubric_descriptors(path, source, texts)
+    if not isinstance(texts, dict) or set(texts) != set(names):
+        raise ValueError('RUBRIC_TEXTS harus memuat tepat empat nama trait.')
+    if not isinstance(source, str) or any(not isinstance(v, str) for v in texts.values()):
+        raise ValueError('Asal dan deskriptor rubrik harus berupa teks.')
+    saved_path = Path(saved_path)
+    manual = bool(source.strip()) or any(v.strip() for v in texts.values())
+    if not manual and saved_path.is_file():
+        result = read_rubric_descriptors(saved_path, '', {})
+        print('Rubrik privat tersimpan dipakai ulang:', saved_path)
+        return result
+    texts = dict(texts)  # Do not mutate the editable settings cell.
+    missing = not source.strip() or any(not v.strip() for v in texts.values())
+    if missing:
+        interactive = 'google.colab' in sys.modules or bool(getattr(sys.stdin, 'isatty', lambda: False)())
+        if ask is None and not interactive:
+            raise ValueError('Rubrik belum tersedia. Isi RUBRIC_SOURCE dan RUBRIC_TEXTS atau RUBRIC_PATH pada cell Rubrik.')
+        ask = ask or input
+        print('Pemakaian pertama E35: masukkan pedoman penilaian guru asli.')
+        print('Yang diminta adalah kriteria rubrik, bukan jawaban siswa atau skor individual.')
+        while not source.strip():
+            source = ask('Asal rubrik (nama dokumen/pedoman guru): ').strip()
+        for name in names:
+            if texts[name].strip():
+                continue
+            print(f'Rubrik {name}: tempel teks asli, boleh beberapa baris.')
+            print('Akhiri dengan mengetik SELESAI pada baris baru.')
+            lines = []
+            while True:
+                line = ask(f'{name}> ')
+                if line.strip() == 'SELESAI':
+                    if any(part.strip() for part in lines):
+                        break
+                    print('Deskriptor belum terisi; tempel teks guru terlebih dahulu.')
+                    continue
+                lines.append(line)
+            texts[name] = '\\n'.join(lines)
+    texts, identity = read_rubric_descriptors('', source, texts)
+    record = {'source': source.strip(), 'traits': texts}
+    # Keep each version before updating the convenient latest configuration.
+    version_path = saved_path.with_name(f'{saved_path.stem}_{identity}.json')
+    dump(version_path, record)
+    dump(saved_path, record)
+    print('Rubrik tersimpan privat; versi berdasarkan hash:', version_path)
+    return texts, identity
+
+
+RUBRIC_SAVED_PATH = ((DRIVE_MOUNT / 'MyDrive' / 'AES' / 'rubrics') if IN_COLAB
+                     else Path('private_inputs') / 'rubrics') / 'Rubrik_AES_SemiFinal_E35.json'
+rubric_texts, RUBRIC_DESCRIPTOR_SHA256 = resolve_rubric_input(
+    RUBRIC_PATH, RUBRIC_SOURCE, RUBRIC_TEXTS, RUBRIC_SAVED_PATH,
 )
 print('Rubrik empat trait terisi. SHA-256:', RUBRIC_DESCRIPTOR_SHA256)
 print('Teks rubrik menjadi input tetap model; skor individual guru hanya menjadi target loss.')

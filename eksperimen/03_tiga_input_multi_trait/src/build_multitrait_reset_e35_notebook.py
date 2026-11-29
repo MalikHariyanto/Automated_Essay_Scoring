@@ -18,15 +18,19 @@ attention token jawaban. Empat jalur residual masuk ke hidden64 tiap trait.
 Query/key64, satu head per trait, dropout jalur baru0,1, proyeksi residual nol.
 Fungsi awal evaluasi mengikuti E31. Parameter trainable baru 508.160.
 
-Isi cell Rubrik dengan deskriptor guru asli dan asal dokumennya atau path JSON
+Run all akan meminta deskriptor guru asli dan asal dokumennya pada pemakaian
+pertama; akhiri tiap deskriptor dengan baris SELESAI. Input disimpan privat di
+Drive/AES/rubrics dan otomatis dipakai ulang. Alternatif: isi cell Rubrik atau path JSON
 privat {"source": "...", "traits": {"isi": "...", "organisasi": "...",
 "kebahasaan": "...", "mekanik": "..."}}. Teks tidak boleh berisi jawaban siswa
 atau skor individual. Rubrik tidak diubah berdasarkan error validasi/test.
-Template sengaja kosong karena deskriptor guru semi-final belum tersedia di
-repo. Notebook memeriksa input sebelum encoding/training. Rubrik bukan dari
+Setelan boleh kosong: Colab akan meminta input yang diperlukan. Deskriptor
+guru semi-final belum tersedia di repo. Notebook memeriksa teks input sebelum
+encoding/training dan menyimpan setiap versi rubrik berdasarkan hash. Rubrik bukan dari
 proposal yang belum selesai dan tidak diganti dengan deskripsi buatan model.
 
-Pilih T4, isi Rubrik, Run all dan hubungkan Drive/dataset semi-final seperti E31.
+Pilih T4, Run all, hubungkan Drive/dataset semi-final dan jawab prompt rubrik
+pada pemakaian pertama. Run berikutnya membaca rubrik tersimpan.
 Lima cell fold terpisah menampilkan progres langsung. Seed dasar44, seed fit45–49;
 satu rangkaian lima fold, belum pengulangan seluruh CV lintas seed dasar.
 EMA, MSE, LR5e-6/1e-4, dropout utama0,2, 25epoch, patience5 dan aturan A/B

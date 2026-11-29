@@ -58,7 +58,7 @@ def test_empty_rubric_rejected_and_text_identity_changes():
     ns = namespace(E35)
     source = cells(E35)
     exec(source['dataset_definitions'], ns)
-    validation = source['rubric_validation'].split('rubric_texts, RUBRIC_DESCRIPTOR_SHA256 =')[0]
+    validation = source['rubric_validation'].split('RUBRIC_SAVED_PATH =')[0]
     exec(validation, ns)
     read = ns['read_rubric_descriptors']
     with pytest.raises(ValueError):
@@ -70,6 +70,54 @@ def test_empty_rubric_rejected_and_text_identity_changes():
     texts['isi'] += ' changed'
     _, second = read('', 'TECHNICAL FIXTURE', texts)
     assert first != second
+
+
+def test_blank_colab_settings_prompt_once_and_reuse_private_drive(tmp_path):
+    ns, source = namespace(E35), cells(E35)
+    exec(source['dataset_definitions'], ns)
+    exec(source['rubric_settings'], ns)
+    prompts = []
+    responses = iter(['TECHNICAL FIXTURE SOURCE', 'TECHNICAL FIXTURE isi', 'SELESAI',
+                      'TECHNICAL FIXTURE organisasi', 'SELESAI',
+                      'TECHNICAL FIXTURE kebahasaan line one', 'line two', 'SELESAI',
+                      'TECHNICAL FIXTURE mekanik', 'SELESAI'])
+
+    def ask(prompt):
+        prompts.append(prompt)
+        return next(responses)
+
+    ns.update(IN_COLAB=True, DRIVE_MOUNT=tmp_path,
+              sys=SimpleNamespace(modules={'google.colab': True}, stdin=None), input=ask)
+    # Execute the exact cell that failed in the user's screenshot, with blank settings.
+    exec(source['rubric_validation'], ns)
+    first = ns['RUBRIC_DESCRIPTOR_SHA256']
+    saved = tmp_path / 'MyDrive/AES/rubrics/Rubrik_AES_SemiFinal_E35.json'
+    assert saved.exists()
+    assert json.loads(saved.read_text())['traits']['kebahasaan'].endswith('line one\nline two')
+    assert len(prompts) == 10
+    exec(source['rubric_validation'], ns)
+    assert len(prompts) == 10
+    assert ns['RUBRIC_DESCRIPTOR_SHA256'] == first
+    assert ns['RUBRIC_SOURCE'] == '' and all(v == '' for v in ns['RUBRIC_TEXTS'].values())
+    # New explicit rubric input keeps the previous version and updates latest.
+    changed = {**ns['rubric_texts'], 'isi': 'CHANGED TECHNICAL FIXTURE'}
+    _, second = ns['resolve_rubric_input']('', 'TECHNICAL FIXTURE SOURCE', changed, saved)
+    assert first != second
+    assert len(list(saved.parent.glob('Rubrik_AES_SemiFinal_E35_*.json'))) == 2
+
+
+def test_missing_noninteractive_rubric_still_fails_clearly(tmp_path):
+    ns, source = namespace(E35), cells(E35)
+    exec(source['dataset_definitions'], ns)
+    exec(source['rubric_validation'].split('RUBRIC_SAVED_PATH =')[0], ns)
+    ns['sys'] = SimpleNamespace(modules={}, stdin=SimpleNamespace(isatty=lambda: False))
+    blank = {name: '' for name, *_ in ns['TRAITS']}
+    with pytest.raises(ValueError, match='Rubrik belum tersedia'):
+        ns['resolve_rubric_input']('', '', blank, tmp_path / 'missing.json')
+    bad = tmp_path / 'bad.json'; bad.write_text('[]')
+    with pytest.raises(ValueError, match='berupa objek'):
+        ns['resolve_rubric_input'](bad, '', blank, tmp_path / 'latest.json')
+    assert bad.read_text() == '[]'
 
 
 def test_recipe_identity_and_clean_standalone_notebook():
