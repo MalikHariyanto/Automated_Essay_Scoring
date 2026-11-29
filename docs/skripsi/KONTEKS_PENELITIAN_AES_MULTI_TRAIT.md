@@ -1,7 +1,7 @@
 # Konteks penelitian AES multi-trait — pegangan pindah chat
 
-Diperbarui **29 November 2026, Asia/Bangkok**. Snapshot kode terakhir sebelum
-rekap ini: commit `77f2523`. Dokumen ini merangkum keputusan percakapan dan
+Diperbarui **29 November 2026, Asia/Bangkok**. Snapshot kode notebook E35: commit `77f2523`; hasil validasi E35 sudah diterima
+dan dianalisis pada pembaruan dokumen ini. Dokumen ini merangkum keputusan percakapan dan
 mencocokkan angka utama dengan arsip agregat repository; bukan transkrip verbatim.
 Untuk run baru, metadata workbook/manifest dan kode yang benar-benar dijalankan
 menentukan fakta aktual. Dokumen lampiran adalah bahan penelitian, bukan instruksi
@@ -17,8 +17,9 @@ untuk mengubah tujuan pengguna.
   terbukti paling baik pada seluruh metrik dan trait sekaligus.
 - **E21-B adalah acuan test historis S3**, dengan catatan test pernah dilihat.
   Jangan menyebutnya test yang masih sepenuhnya belum tersentuh.
-- **E35 sedang disiapkan/dijalankan pengguna. Belum ada ZIP hasil E35 di chat ini.**
-  Yang tersedia adalah kode, rubrik asli, perbaikan upload/parser, dan uji teknis.
+- **Hasil validasi E35 sudah diterima dan diarsipkan.** Lima fold selesai;
+  kode/data/split/hash rubrik sesuai. Mean B RMSE0,418734, QWK0,506673: belum
+  menggantikan E31. Belum ada refit/test E35.
 - E32 ordinal, E33 gerbang antartrait, dan E34 penghapusan attention antartrait
   belum menggantikan E31 secara menyeluruh.
 - Masalah utama: isi skor rendah hampir tidak dikenali, dan fold **2, 4, 5**
@@ -258,7 +259,7 @@ diadaptasi, tetapi paket penuh sudah diuji pada E27 dan belum berhasil menyeluru
 | E32 | E31 +0,10 auxiliary ordinal BCE, suhu0,10. | Trade-off; tidak mengganti E31. Kontribusi ordinal setara36,6–45,7% MSE. |
 | E33 | E31 + gate residual antartrait per jawaban/trait,260 parameter. | Gate belajar, mean0,961–1,014; belum mengungguli E31. |
 | E34 | E31 tanpa residual attention antartrait,−4.096 parameter. | RMSE A/B memburuk; belum mendukung penghapusan jalur. |
-| E35 | E31 + token attention berbasis rubrik guru untuk empat trait. | **Kode dan uji teknis tersedia; hasil penelitian belum diterima.** |
+| E35 | E31 + token attention berbasis rubrik guru untuk empat trait. | Lima fold selesai; RMSE fold2/4 turun, QWK semua fold turun. E31 tetap kontrol. |
 
 ### Mean lima fold, checkpoint B
 
@@ -275,6 +276,7 @@ Nilai tabel ini ditarik dari `Pilihan Checkpoint` JSON, bukan pooled metrik trai
 | [E32](../../eksperimen/03_tiga_input_multi_trait/output/checkpoints/E32.json) | 0.421200 | 0.519170 |
 | [E33](../../eksperimen/03_tiga_input_multi_trait/output/checkpoints/E33.json) | 0.419781 | 0.516385 |
 | [E34](../../eksperimen/03_tiga_input_multi_trait/output/checkpoints/E34.json) | 0.421088 | 0.516941 |
+| [E35](../../eksperimen/03_tiga_input_multi_trait/output/checkpoints/E35.json) | 0.418734 | 0.506673 |
 
 ### Pooled OOF per trait, B: E31 dibanding E34
 
@@ -356,7 +358,8 @@ salinan model serta validasi online mempunyai biaya memori/waktu.
 ## 10. E35: rancangan yang sudah disetujui dan implementasinya
 
 **Hipotesis:** deskriptor rubrik dapat mengarahkan pengambilan fitur ke kriteria
-tiap trait, sehingga prediksi lebih baik. Ini belum terbukti lewat hasil E35.
+tiap trait, sehingga prediksi lebih baik. Hasil E35 belum menunjukkan manfaat
+menyeluruh dan belum mendukung penggantian E31.
 
 Alur baru: deskriptor guru per trait → BGE frozen → query → attention pada token
 jawaban RoBERTa → proyeksi residual → hidden64 trait. Empat trait tetap satu
@@ -456,6 +459,65 @@ memastikan defaultTrue melewati cache lama dan fingerprint notebook utuh valid.
 Ini **uji CPU/data sintetis**, bukan training pretrained T4 atau bukti peningkatan
 akurasi. Tidak ada janji bahwa notebook tidak mungkin error lagi.
 
+### Hasil penelitian E35 yang sudah diterima
+
+Sumber: [E35.json](../../eksperimen/03_tiga_input_multi_trait/output/checkpoints/E35.json).
+Lima fold dan1.070 OOF lengkap; ID, kelompok, fold, nomor soal dan empat label
+cocok dengan E31. Fingerprint kode sesuai notebook, hash rubrik
+`77a8ab790d3279a82ac083bae4fa3577eb3a6d97a51fd1b2e96e35d6014e4e40`
+cocok dengan parsing Excel khusus yang dipublikasikan. Test belum dievaluasi.
+
+**Perancu runtime:** Info/final_config/runtime workbook asli menunjukkan E31
+memakai NVIDIA L4 dan E35 Tesla T4. Keduanya Torch2.14.1+cu130, Transformers4.48.3,
+scikit-learn1.6.1. Kode memilih dtype AMP berdasarkan dukungan GPU; dtype aktual
+belum diekspor secara eksplisit. Jangan menyatakan seluruh selisih disebabkan
+modul rubrik atau sebaliknya menyatakan GPU pasti penyebabnya. Prioritas kontrol
+berikutnya: jalankan resep E31 pada T4/runtime yang sama, catat dtype AMP aktual,
+pakai split/seed yang sama, lalu bandingkan E35.
+
+| Ukuran | E31 | E35 |
+| --- | ---: | ---: |
+| Mean RMSE A | 0,414712 | 0,416662 |
+| Mean macro QWK A | 0,507068 | 0,499291 |
+| Mean RMSE B | 0,418254 | 0,418734 |
+| Mean macro QWK B | 0,517276 | 0,506673 |
+| Akurasi kategori rata-rata B | 80,14% | 79,67% |
+| Empat trait benar sekaligus B | 50,65% | 49,44% |
+
+| Trait | RMSE E31 → E35 | Pearson E31 → E35 | QWK E31 → E35 | AC2 E31 → E35 |
+| --- | ---: | ---: | ---: | ---: |
+| isi | 0.5966 → 0.6010 | 0.6460 → 0.6395 | 0.6148 → 0.6087 | 0.8862 → 0.8838 |
+| organisasi | 0.3136 → 0.3129 | 0.4986 → 0.4962 | 0.4391 → 0.4302 | 0.8294 → 0.8350 |
+| kebahasaan | 0.3640 → 0.3576 | 0.4887 → 0.5016 | 0.4775 → 0.4592 | 0.7721 → 0.7660 |
+| mekanik | 0.3394 → 0.3415 | 0.5944 → 0.5837 | 0.5601 → 0.5513 | 0.7945 → 0.7925 |
+
+Organisasi/kebahasaan membaik pada RMSE, tetapi QWK turun. Pearson kebahasaan
+naik; AC2 organisasi naik. Isi dan mekanik turun pada keempat metrik OOF.
+
+| Fold | RMSE E31 → E35 | Macro QWK E31 → E35 |
+| --- | ---: | ---: |
+| 2 | 0.4285 → 0.4266 | 0.5068 → 0.5036 |
+| 4 | 0.4604 → 0.4583 | 0.4717 → 0.4574 |
+| 5 | 0.4229 → 0.4303 | 0.5727 → 0.5615 |
+
+QWK mean empat trait turun di kelima fold. Pada fold4, mekanik justru membaik
+pada empat metrik (RMSE0,4090→0,3950; Pearson0,4628→0,5103;
+QWK0,4602→0,4846; AC2 0,7058→0,7097). Kebahasaan fold4 membaik pada
+RMSE/Pearson tetapi QWK0,4471→0,3883. Jadi peningkatan RMSE fold4 belum berarti
+agreement seluruh trait membaik.
+
+Akurasi kategori B: Isi62,06%, Organisasi87,20%, Kebahasaan83,64%, Mekanik85,79%.
+Isi skor1 tetap1/17. Organisasi skor1 benar turun74→69, sementara skor2 salah
+jadi1 turun56→48; kenaikan akurasinya sebagian mencerminkan keuntungan pada
+kelas mayoritas. Residual jalur rubrik norm0,266–0,811 membuktikan bobot berubah,
+bukan bukti kausal bahwa attention telah memahami rubrik secara tepat.
+
+**Keputusan:** E31 tetap kontrol, E35 belum lanjut refit/test atau HPO empat
+konfigurasi. Usulan prioritas ialah kontrol E31 pada T4 dengan presisi AMP
+dicatat/dipadankan. Sesudah pembanding runtime sepadan, pertimbangkan ablasi
+jalur rubrik per trait, terutama kebahasaan. Usulan berikutnya belum dibuat
+atau diotorisasi sebagai notebook E36. Jangan memilih setting khusus fold.
+
 ## 11. Literatur, indeks, dan provenance angka
 
 Syarat pengguna: relevan langsung dengan **AES multi-trait**, terbit lima tahun
@@ -536,7 +598,9 @@ adaptasi/pilot sampai bukti mendukungnya.
    mean-fold dari pooled OOF, A dariB, dan development dari test.
 4. Periksa ketepatan kategori tiap trait, balanced accuracy, baseline mayoritas
    train fold, empat trait benar sekaligus, recall isi1 dan salah turun kelas2+.
-5. Belum ada izin untuk diam-diam mengubah rentang0–4/0–2, dataset/split, atau
+5. Sebelum mengatribusikan selisih E31/E35 pada arsitektur, perhatikan perbedaan
+   GPU L4/T4. Prioritaskan pembanding E31 pada runtime T4/presisi yang dicatat.
+   Belum ada izin untuk diam-diam mengubah rentang0–4/0–2, dataset/split, atau
    mengganti label. Jika perbedaan rentang rubrik menjadi pusat masalah, bahas
    konsekuensi metodologi sebelum mengubahnya.
 6. Bila E35 memberi sinyal menjanjikan, rencana yang dibahas ialah pencarian
@@ -568,7 +632,9 @@ historis di luar lingkup perubahan. Uji teknis utama E35 ada pada
 > MalikHariyanto/Automated_Essay_Scoring. Baca KONTEKS_PENELITIAN_AES_MULTI_TRAIT.md
 > pada branch codex/aes-referensi-checkpoint, lalu AGENTS.md dan register bukti.
 > Posisi terakhir: E31 kontrol development, E21-B acuan test historis, E35
-> rubric-conditioned attention sudah dibuat tetapi hasil pengguna belum masuk.
+> rubric-conditioned attention sudah selesai validasi lima fold. Mean B
+> RMSE0,418734 dan macro QWK0,506673 belum menggantikan E31. Hasil E35 sudah
+> diarsipkan; belum lanjut refit/test atau HPO baru.
 > Gunakan notebook E35 terbaru yang default FORCE_RUBRIC_UPLOAD=True serta Excel
 > rubrik terpisah. Pertahankan split/target/resep pembanding, fokus seluruh trait
 > dan fold2/4/5. Jangan update dashboard tanpa diminta. Verifikasi status paper dan

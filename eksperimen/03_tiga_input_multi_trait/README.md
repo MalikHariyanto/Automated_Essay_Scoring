@@ -43,7 +43,7 @@ E4 terbaik nominal, tetapi peningkatan test terhadap E2 hanya 0,000101 poin (0,0
 | E32 | E31 EMA dengan auxiliary ordinal BCE pada batas rubrik, hasil trade-off | 0,421200 (B) | — | [File](notebooks/AES_Reset_E32_S3_PerTrait_EMA_Ordinal.ipynb) | [Agregat](output/checkpoints/E32.json) |
 | E33 | E31 EMA + gerbang residual antartrait, hasil beragam | 0,419781 (B) | — | [File](notebooks/AES_Reset_E33_S3_PerTrait_EMA_TraitGate.ipynb) | [Arsip](output/checkpoints/E33.json) |
 | E34 | Ablasi E31 tanpa attention/residual antartrait, belum mengungguli kontrol | 0,421088 (B) | — | [File](notebooks/AES_Reset_E34_S3_PerTrait_EMA_NoInterTrait.ipynb) | [Arsip](output/checkpoints/E34.json) |
-| E35 | E31 + attention token jawaban berbasis rubrik tiap trait | Upload [Excel rubrik](rubrik/Rubrik_AES_Guru_E35.xlsx) | — | [File](notebooks/AES_Reset_E35_S3_PerTrait_EMA_RubricAttention.ipynb) | Uji teknis; belum hasil pretrained |
+| E35 | E31 + attention rubrik, hasil trade-off; [rubrik](rubrik/Rubrik_AES_Guru_E35.xlsx) | 0,418734 (B) | — | [File](notebooks/AES_Reset_E35_S3_PerTrait_EMA_RubricAttention.ipynb) | [Arsip](output/checkpoints/E35.json) |
 | E18A | BGE relevance/cosine pada trait Isi. | Dinonaktifkan; jangan diperlakukan sebagai jalur aktif. | [Branch E18A](https://github.com/MalikHariyanto/Automated_Essay_Scoring/tree/codex/e18a-isi-bge-relevance) |
 
 [Register paper dan konfigurasi](../../docs/skripsi/Register_Bukti_AES_MultiTrait.xlsx) · [Arsip checkpoint](output/checkpoints/README.md)

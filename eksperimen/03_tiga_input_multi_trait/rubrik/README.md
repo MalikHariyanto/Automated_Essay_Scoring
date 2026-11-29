@@ -27,4 +27,5 @@ file asli yang tersimpan, sehingga teks sheet jawaban tidak dipakai sebagai rubr
 Rubrik asli memuat kategori 0. File ini mempertahankannya; skala target dan
 normalisasi training tetap mengikuti E31 agar perbandingan eksperimen terjaga.
 Menggunakan teks deskriptor tidak mengubah label dataset atau memperluas kategori
-keluaran secara otomatis. Tidak ada hasil metrik penelitian E35 pada rilis ini.
+keluaran secara otomatis. Hasil validasi E35 tersedia di [arsip agregat](../output/checkpoints/E35.json);
+ini tidak mengubah deskriptor atau label dataset.
