@@ -1,3 +1,7 @@
+# Konteks lintas chat terbaru
+
+Untuk melanjutkan penelitian AES multi-trait, baca [rekap penelitian 29 November 2026](docs/skripsi/KONTEKS_PENELITIAN_AES_MULTI_TRAIT.md). Snapshot sampai E35; gunakan metadata run baru bila tersedia dan instruksi pengguna terbaru tetap mengikat. Jangan memperlakukan catatan historis di bawah sebagai status eksperimen terkini.
+
 # Register bukti dan checkpoint AES
 
 Setiap kali pengguna meminta notebook kombinasi multi-trait baru atau hasilnya dijadikan acuan, perbarui `docs/skripsi/bukti/`, bangun ulang `docs/skripsi/Register_Bukti_AES_MultiTrait.xlsx` dengan `python scripts/build_aes_evidence_register.py`, dan commit register bersama perubahan. Sinkronkan acuan dari branch `codex/aes-referensi-checkpoint` bila branch eksperimen belum memuat versi terbaru. Catat provenance per komponen: nilai yang dikutip dari paper, nilai adaptasi atau setelan lokal, versi kode, dan hasil yang benar-benar tersedia. Gunakan rentang lima tahun terakhir serta verifikasi Scopus Q1–Q3/SINTA 1–2 dan relevansi langsung AES multi-trait sebelum menyebut sumber memenuhi syarat. Nilai seed, ambang, dan bobot lokal tidak boleh ditampilkan sebagai rekomendasi angka dari paper.
