@@ -126,13 +126,15 @@ def run_five_fold_fixture(tmp_path, notebook=E33, real_engine=False, slow_tokeni
                ema_maximum_decay=.99, ema_offset=10, trait_corr_threshold=.7,
                trait_relation_weight=0., isi_loss_ratio=1., organization_loss_ratio=1.2,
                checkpoint_rmse_margin=.01, weight_decay=.01, warmup_ratio=.1, gradient_clip=1.)
-    if run in ('E37', 'E38', 'E39', 'E40', 'E41', 'E42', 'E43', 'E44', 'E45'):
+    if run in ('E37', 'E38', 'E39', 'E40', 'E41', 'E42', 'E43', 'E44', 'E45', 'E46'):
         cfg['rubric_lr'] = 3e-5
     if run in ('E43','E44'):
         cfg.update(distribution_ce_weight=0.,trait_module_lr=3e-5)
+    if run=='E46':
+        cfg.update(pairwise_weight=0.,teacher_enabled=False,pairwise_enabled=False,e45_gpu_user_reported='A100')
     if run == 'E42':
         cfg.update(distribution_ce_weight=.02, distribution_ce_traits=[0.,0.,0.,1.])
-    if run in ('E41','E45'):
+    if run in ('E41','E45','E46'):
         cfg['distribution_ce_weight'] = 0.
     if run == 'E40':
         cfg['distribution_ce_weight'] = .02
@@ -146,14 +148,14 @@ def run_five_fold_fixture(tmp_path, notebook=E33, real_engine=False, slow_tokeni
     folds = [dict(fold=i+1, validation=list(range(i*4, i*4+4)),
                   train=[j for j in range(20) if not i*4 <= j < i*4+4]) for i in range(5)]
     model_kwargs = {}
-    if run in ('E35', 'E37', 'E38', 'E39', 'E40', 'E41', 'E42', 'E43', 'E44', 'E45'):
+    if run in ('E35', 'E37', 'E38', 'E39', 'E40', 'E41', 'E42', 'E43', 'E44', 'E45', 'E46'):
         model_kwargs['rubric_vectors'] = torch.nn.functional.normalize(torch.randn(4, 1024), dim=1)
     ns.update(cfg=cfg, bundle=bundle, bge=torch.randn(20, 1024), output=tmp_path,
               manifest=dict(folds=folds, development=list(range(20)), split_sha256='fixture'),
               Engine=FixtureEngine, contexts_from_bundle=lambda b: None, release=lambda: None,
               make_model=lambda *a: ns['MultiTraitModel']('S3', Encoder(24, 768), s3_mlp_dropout=0., **model_kwargs))
     if real_engine:
-        if run in ('E39','E40','E41','E42','E43','E44','E45'):
+        if run in ('E39','E40','E41','E42','E43','E44','E45','E46'):
             # One-token answers make softmax identically one and cannot train queries.
             bundle.texts = [f'TECHNICAL FIXTURE essay {i} contains several distinct response tokens.' for i in range(20)]
         if run in ('E43','E44'):
@@ -246,7 +248,7 @@ def run_five_fold_fixture(tmp_path, notebook=E33, real_engine=False, slow_tokeni
         else:
             assert 'Gate Validasi B' not in wb.sheetnames
         assert 'Diagnostik EMA' in wb.sheetnames
-        if run in ('E36', 'E37', 'E38', 'E39', 'E40', 'E41', 'E42', 'E43', 'E44', 'E45'):
+        if run in ('E36', 'E37', 'E38', 'E39', 'E40', 'E41', 'E42', 'E43', 'E44', 'E45', 'E46'):
             audit = list(wb['Runtime AMP'].values)
             assert len(audit) == 11
             assert all(dict(zip(audit[0], row))['amp_dtype'] == 'torch.float32' for row in audit[1:])
@@ -256,7 +258,7 @@ def run_five_fold_fixture(tmp_path, notebook=E33, real_engine=False, slow_tokeni
             assert len(tables['E39 vs E38 per Fold']) == 5
             assert len(tables['Performa per Kategori']) == 20
             assert all(r['context_query_norm'] > 0 for result in ns['fold_results'].values() for r in result['training']['rubric_B'])
-        if run in ('E40','E41','E42','E43','E44','E45'):
+        if run in ('E40','E41','E42','E43','E44','E45','E46'):
             assert len(tables[f'{run} vs E37 per Trait']) == 16
             assert len(tables[f'{run} vs E39 per Fold']) == 5
             assert len(list(wb['Loss Distribusi'].values)) == 11
@@ -290,6 +292,11 @@ def run_five_fold_fixture(tmp_path, notebook=E33, real_engine=False, slow_tokeni
                     assert next(r for r in rows if r['trait']=='organisasi')['residual_l2_mean']==0
                     assert all(r['ratio_l2_mean']>0 for r in rows if r['trait']!='organisasi')
             assert all(r['n_training']==16 for result in ns['fold_results'].values() for r in result['training']['surface_scaler'])
+        if run=='E46':
+            assert len(list(wb['Status Kontrol'].values))==6
+            assert len(list(wb['Loss Pairwise'].values))==11
+            assert len(tables['E46 vs E41 per Trait'])==16
+            assert all(r['pair_loss_contribution']==0 and r['pair_updates']==0 for f in ns['fold_results'].values() for r in f['training']['history'])
         if run=='E45':
             assert len(list(wb['Audit Teacher'].values))==21
             assert len(list(wb['Runtime Teacher'].values))==6
@@ -302,7 +309,7 @@ def run_five_fold_fixture(tmp_path, notebook=E33, real_engine=False, slow_tokeni
             assert len(lr_rows) == 31
             assert len(tables['E38 vs E37 per Trait']) == 16
             assert len(tables['E38 vs E37 per Fold']) == 5
-        if run in ('E35', 'E37', 'E38', 'E39', 'E40', 'E41', 'E42', 'E43', 'E44', 'E45'):
+        if run in ('E35', 'E37', 'E38', 'E39', 'E40', 'E41', 'E42', 'E43', 'E44', 'E45', 'E46'):
             assert len(list(wb['Diagnostik Rubrik B'].values)) == 21
             assert all(row['residual_norm'] > 0 for result in ns['fold_results'].values() for row in result['training']['rubric_B'])
             assert len(tables['Ketepatan Kategori']) == 48

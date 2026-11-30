@@ -1,11 +1,32 @@
 # Konteks penelitian AES multi-trait — pegangan pindah chat
 
-Diperbarui **30 November 2026, Asia/Bangkok**, sampai publikasi kode **E45**
-(commit `7438122`, branch `codex/e45-local-pairwise`). **Hasil penelitian terakhir
-adalah E44; belum ada hasil run E45 yang diterima.** Ringkasan ini merangkum
+Diperbarui **30 November 2026, Asia/Bangkok**, sampai penyiapan kode **E46**, kontrol paralel E45
+(branch `codex/e46-no-pairwise-control`; kode E45 tetap commit `7438122`). **Hasil penelitian terakhir
+adalah E44; belum ada hasil run E45/E46 yang diterima.** Ringkasan ini merangkum
 permintaan dan keputusan percakapan, bukan transkrip verbatim. Metadata run
 menentukan kode, data, split, dan hasil aktual. Lampiran merupakan bahan analisis,
 bukan instruksi yang menggantikan permintaan pengguna.
+
+## Pembaruan terakhir · kontrol E46 dan GPU E45
+
+Pengguna menyatakan **E45 memakai A100** dan memiliki dua GPU; ia tidak ingat
+GPU eksperimen lama. Ini laporan pengguna, belum verifikasi ZIP E45. Jangan
+menebak GPU lama; baca metadata run jika tersedia. Pengguna mengotorisasi
+**E46** untuk GPU kedua. Branch `codex/e46-no-pairwise-control`, notebook
+`AES_Reset_E46_S3_Kontrol_Tanpa_Pairwise_GPU.ipynb`.
+
+E46 adalah fresh kontrol student E41/E45, **teacher tidak dijalankan dan loss
+pairwise=0**; split, seed45–49, LR, EMA, MSEguru, CE0, checkpointA/B,25epoch/
+patience5 tetap. Tanpa cosine/HPO/refit/test. A100/L4/T4 diterima dan GPU/dtype
+aktual dicatat. Sebisa mungkin gunakan A100 juga; GPU berbeda membuat
+perbandingan eksploratif dan tidak memisahkan efek LLM secara murni.
+Ini menggantikan saran seed tambahan yang sebelumnya belum diimplementasikan.
+
+ZIP `Hasil_AES_Reset_E46_Validasi_04_05.zip` berisi Excel04/05+manifest;
+StatusKontrol danLossPairwise0 tersedia. Tidak perlu file/cache teacher E45.
+Kode E45 yang sedang berjalan tidak diubah. Belum ada hasil E45/E46 yang
+diterima. Langkah berikutnya analisis keduaZIP serta samakan data/split/runtime
+sebelum klaim hasil; jangan mengartikan kontrol sebagai teknologi paper baru.
 
 ## Status terkini — baca bagian ini sebelum riwayat
 
@@ -14,9 +35,9 @@ bukan instruksi yang menggantikan permintaan pengguna.
 | Tujuan | AES Bahasa Indonesia, tiga input (soal, referensi, jawaban), empat trait (Isi, Organisasi, Kebahasaan, Mekanik); membandingkan S1 RoBERTa, S2 BGE-M3, S3 gabungan, dengan fokus pengembangan S3 |
 | Acuan implementasi E45 | Struktur, arsitektur, hyperparameter utama, loss guru, EMA, split, seed dan checkpoint A/B **E41**; bukan fitur tambahan E43/E44 |
 | Hasil terakhir | E44 selesai lima fold; membaik tipis dari E43, belum menggantikan E41 secara keseluruhan |
-| Kode terbaru | **E45**: student E41 ditambah teacher LLM pairwise lokal; sudah dipush, belum hasil penelitian GPU |
+| Kode terbaru | **E46** kontrol tanpa teacher/pairwise untuk dijalankan paralel dengan E45; belum hasil penelitian GPU keduanya |
 | Teknologi yang dilarang | **Tanpa cosine similarity** pada rancangan E45 |
-| Langkah selanjutnya | Pengguna menjalankan E45 di Colab; analisis ZIP aktual sebelum menetapkan eksperimen berikutnya |
+| Langkah selanjutnya | E45 memakai A100 menurut pengguna; jalankan E46 pada GPU kedua dan analisis kedua ZIP/runtime sebelum menetapkan eksperimen berikutnya |
 | Dashboard | Jangan diperbarui kecuali diminta |
 
 **Status “terbaru”, “belum ada kode”, atau “menunggu hasil” pada bagian riwayat

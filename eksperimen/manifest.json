@@ -976,6 +976,11 @@
   },
   {
     "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E46_S3_Kontrol_Tanpa_Pairwise_GPU.ipynb",
+    "sha256": "89f80319aef7e69c326d5fcc4340b7d6355178e14dcce1aab7826dab168ee47a"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
     "path": "eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E4_S3_MultiTrait_InterTraitAttention.ipynb",
     "sha256": "a00edc809e293bbacce7427da3400b46fa65db622aab3110fa3311033cec777e"
   },
@@ -1583,6 +1588,11 @@
     "group": "03_tiga_input_multi_trait",
     "path": "eksperimen/03_tiga_input_multi_trait/src/build_multitrait_reset_e45_notebook.py",
     "sha256": "70fd518eb821e52ac1daa892b8561d65c482ea1966d25a8624a8333a2b900676"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/src/build_multitrait_reset_e46_notebook.py",
+    "sha256": "a5a3d67cfad8af87cacb19c0cb60ba5795db69884ec9ab959597c03432f2ded3"
   },
   {
     "group": "03_tiga_input_multi_trait",
