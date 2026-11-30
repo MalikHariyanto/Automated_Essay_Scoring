@@ -1,6 +1,6 @@
 # Konteks lintas chat terbaru
 
-Untuk melanjutkan penelitian AES multi-trait, baca [rekap penelitian 30 November 2026](docs/skripsi/KONTEKS_PENELITIAN_AES_MULTI_TRAIT.md). Snapshot sampai hasil E44 dan kode E45/E46 (E45 teacherpairwise lokal memakaiA100 menurutpengguna;E46kontroltanpateacher,belumhasilkeduanya); gunakan metadata run baru bila tersedia dan instruksi pengguna terbaru tetap mengikat. Jangan memperlakukan catatan historis di bawah sebagai status eksperimen terkini.
+Untuk melanjutkan penelitian AES multi-trait, baca [rekap penelitian](docs/skripsi/KONTEKS_PENELITIAN_AES_MULTI_TRAIT.md). Pengguna menghentikan teacher LLM dan menyetujui E45 baru: Mixture of Experts supervised di atas E41 pada branch codex/e45-trait-moe. E46 tetap kontrol tanpa teacher. Hasil terakhir E44; kode E45 MoE belum memiliki hasil penelitian GPU. Catatan E45 Qwen di bawah merupakan riwayat yang sudah dihentikan.
 
 # Register bukti dan checkpoint AES
 

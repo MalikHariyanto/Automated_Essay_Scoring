@@ -36,6 +36,7 @@ CONFIG_GROUPS = {
     'ABLORG44': 'organization_path_enabled',
     'CTRL46':'teacher_enabled pairwise_enabled e45_gpu_user_reported',
     'PAIR45': 'teacher_model teacher_revision teacher_max_tokens teacher_pairs_per_trait teacher_min_confidence pairwise_weight pairwise_temperature pairwise_every',
+    'MOE45': 'moe_shared_experts moe_width moe_lr',
     'MECHCE42': 'distribution_ce_traits',
     'CTXQUERY39': 'rubric_query_condition',
     'LANGLR38': 'rubric_language_lr',
@@ -59,6 +60,7 @@ CONFIG_GROUPS = {
 }
 CONFIG = {key: decision for decision, keys in CONFIG_GROUPS.items() for key in keys.split()}
 SETTINGS = {
+    'MOE_SHARED_EXPERTS': 'moe_shared_experts', 'MOE_WIDTH': 'moe_width', 'MOE_LR': 'moe_lr',
     'TEACHER_MODEL':'teacher_model','TEACHER_REVISION':'teacher_revision','TEACHER_MAX_TOKENS':'teacher_max_tokens',
     'TEACHER_PAIRS_PER_TRAIT':'teacher_pairs_per_trait','TEACHER_MIN_CONFIDENCE':'teacher_min_confidence',
     'E45_GPU_USER_REPORTED':'e45_gpu_user_reported','PAIRWISE_WEIGHT':'pairwise_weight','PAIRWISE_TEMPERATURE':'pairwise_temperature','PAIRWISE_EVERY':'pairwise_every',
@@ -382,7 +384,9 @@ def build_workbook():
             intro = ''.join(notebook['cells'][0]['source']).splitlines()[0].lstrip('# ')
             link = project_url(path, 'codex/e40-distribusi-kategori') if run == 'E40' else project_url(path)
             if run == 'E46': link=project_url(path,'codex/e46-no-pairwise-control')
-            if run == 'E45': link = project_url(path,'codex/e45-teacher-audit')
+            if run == 'E45':
+                branch = 'codex/e45-trait-moe' if 'Trait_MoE' in path else 'codex/e45-teacher-audit'
+                link = project_url(path, branch)
             if run == 'E44': link = project_url(path, 'codex/e44-ablasi-organisasi')
             if run == 'E43': link = project_url(path, 'codex/e43-empat-jalur-trait')
             if run == 'E42': link = project_url(path, 'codex/e42-ce-khusus-mekanik')

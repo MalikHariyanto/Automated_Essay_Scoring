@@ -1,6 +1,6 @@
 # Konteks penelitian AES multi-trait
 
-**Untuk melanjutkan di chat baru:** baca [rekap penelitian dan status terakhir, 29 November 2026](KONTEKS_PENELITIAN_AES_MULTI_TRAIT.md). Ringkasan ini mencakup seri reset sampai E35, batas hasil dan perbaikan input rubrik.
+**Untuk melanjutkan di chat baru:** baca [rekap penelitian dan status terakhir](KONTEKS_PENELITIAN_AES_MULTI_TRAIT.md). Arah aktif adalah E45 supervised Mixture of Experts di atas E41. E46 tetap kontrol tanpa teacher. Hasil terakhir E44, dengan rincian dan batas bukti pada rekap.
 
 [Naskah skripsi terbaru yang diserahkan penulis](PROPOSAL-MALIK-HARIYANTO-TANPA-NRMSE.docx) menjadi rujukan untuk rumusan masalah, hipotesis, dan rancangan awal penelitian. Naskah disimpan sesuai berkas kiriman. Gunakan catatan berikut saat membaca bagian metode yang masih menggambarkan rencana sebelumnya.
 

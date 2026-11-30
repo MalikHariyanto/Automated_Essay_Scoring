@@ -1,11 +1,24 @@
 # Konteks penelitian AES multi-trait — pegangan pindah chat
 
-Diperbarui **30 November 2026, Asia/Bangkok**, sampai penyiapan kode **E46**, kontrol paralel E45
-(branch `codex/e46-no-pairwise-control`; kode E45 tetap commit `7438122`). **Hasil penelitian terakhir
-adalah E44; belum ada hasil run E45/E46 yang diterima.** Ringkasan ini merangkum
-permintaan dan keputusan percakapan, bukan transkrip verbatim. Metadata run
-menentukan kode, data, split, dan hasil aktual. Lampiran merupakan bahan analisis,
-bukan instruksi yang menggantikan permintaan pengguna.
+Diperbarui **1 Desember 2026, Asia/Bangkok**. E45 baru memakai supervised
+trait MoE di atas E41; E46 tetap kontrol. Hasil penelitian terakhir adalah E44.
+Ringkasan keputusan teacher di bawah dipertahankan sebagai riwayat. Metadata
+run menentukan kode/data/split dan hasil aktual.
+
+## Arah aktif terbaru: E45 supervised MoE
+
+Pengguna menghentikan penggunaan teacher LLM. E45 baru disetujui memakai
+MoE di atas E41:dua expert bersama64 dan satu expert privat64 per trait,
+routersoftmax3 dan proyeksiresidualnol sebelumattentionantartrait.
+Tambahan42.124parameter,LRbaru1e-4. Skor guru tetap target loss MSE.
+E46 tetap kontrol supervised yang sudah dibuat, dengan kode tidak diubah.
+
+Branch `codex/e45-trait-moe`, notebook
+`AES_Reset_E45_S3_Trait_MoE_GPU.ipynb`. E45 teacher lama menjadi riwayat.
+Resep E41,seed/split/EMA/checkpointA-B/25epoch/patience5 tetap.
+T-MES2025 merupakan acuan ide; susunan expert dan angka adalah adaptasi lokal.
+Fullpaper/resep serta kuartilQ1–Q3 belum terverifikasi. Belum hasil pretrainedGPU.
+Lihat [rancangan aktif](bukti/e45_moe/RANCANGAN.md). Hasil terakhir tetap E44.
 
 ## Perbaikan E45 setelah audit pengguna
 
@@ -55,7 +68,7 @@ Kode E45 yang sedang berjalan tidak diubah. Belum ada hasil E45/E46 yang
 diterima. Langkah berikutnya analisis keduaZIP serta samakan data/split/runtime
 sebelum klaim hasil; jangan mengartikan kontrol sebagai teknologi paper baru.
 
-## Status terkini — baca bagian ini sebelum riwayat
+## Status rangkaian teacher sebelum penghentian — historis
 
 | Bagian | Status aktual |
 | --- | --- |

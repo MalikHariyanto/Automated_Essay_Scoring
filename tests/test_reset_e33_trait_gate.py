@@ -26,7 +26,7 @@ def namespace(path):
     ns = {}
     source = cells(path)
     for role in ('imports', 'columns', 'definition:mean_by_essay',
-                 'trait_features', 'trait_structure', 'trait_module_class', 'pairwise_helpers',
+                 'trait_features', 'trait_structure', 'trait_module_class', 'pairwise_helpers', 'moe_helpers',
                  'definition:SingleScoreModel', 'definition:optimizer_groups'):
         if role in source: exec(source[role], ns)
     return ns
@@ -91,6 +91,7 @@ def run_five_fold_fixture(tmp_path, notebook=E33, real_engine=False, slow_tokeni
     torch.set_num_threads(1)
     ns, source = namespace(notebook), cells(notebook)
     run = notebook.name.split("_")[2]
+    uses_moe = 'moe_helpers' in source
     for role in ('dataset_definitions', 'definition:device_name', 'definition:seed_everything',
                  'definition:trait_metrics', 'metrics', 'definition:fit',
                  'definition:excel_value', 'definition:write_excel', 'report',
@@ -136,6 +137,8 @@ def run_five_fold_fixture(tmp_path, notebook=E33, real_engine=False, slow_tokeni
         cfg.update(distribution_ce_weight=.02, distribution_ce_traits=[0.,0.,0.,1.])
     if run in ('E41','E45','E46'):
         cfg['distribution_ce_weight'] = 0.
+    if uses_moe:
+        cfg.update(moe_shared_experts=2, moe_width=64, moe_lr=1e-4)
     if run == 'E40':
         cfg['distribution_ce_weight'] = .02
     if run == 'E38':
@@ -205,7 +208,7 @@ def run_five_fold_fixture(tmp_path, notebook=E33, real_engine=False, slow_tokeni
     for line in source['prepare'].splitlines():
         if line.startswith(('E31_REFERENCE =', 'E31_FOLD_REFERENCE =', 'E28_REFERENCE =', 'E25_REFERENCE =', 'E35_REFERENCE =', 'E36_REFERENCE =', 'E35_FOLD_REFERENCE =', 'E36_FOLD_REFERENCE =', 'E37_REFERENCE =', 'E37_FOLD_REFERENCE =', 'E38_REFERENCE =', 'E38_FOLD_REFERENCE =', 'E39_REFERENCE =', 'E39_FOLD_REFERENCE =', 'E40_REFERENCE =', 'E40_FOLD_REFERENCE =', 'E41_REFERENCE =', 'E41_FOLD_REFERENCE =', 'E42_REFERENCE =', 'E42_FOLD_REFERENCE =', 'E43_REFERENCE =', 'E43_FOLD_REFERENCE =', 'E44_REFERENCE =', 'E44_FOLD_REFERENCE =')):
             exec(line, ns)
-    if run=='E45':
+    if run=='E45' and not uses_moe:
         cfg.update(teacher_model='FIXTURE_NO_DOWNLOAD',teacher_revision='fixture',teacher_max_tokens=4096,
                    teacher_pairs_per_trait=4,teacher_min_confidence=.75,pairwise_weight=.02,
                    pairwise_temperature=.25,pairwise_every=2)
@@ -262,7 +265,7 @@ def run_five_fold_fixture(tmp_path, notebook=E33, real_engine=False, slow_tokeni
             assert len(tables[f'{run} vs E37 per Trait']) == 16
             assert len(tables[f'{run} vs E39 per Fold']) == 5
             assert len(list(wb['Loss Distribusi'].values)) == 11
-            assert len(list(wb['Pembagian LR'].values)) == (31 if run in ('E43','E44') else 26)
+            assert len(list(wb['Pembagian LR'].values)) == (31 if run in ('E43','E44') or uses_moe else 26)
             for result in ns['fold_results'].values():
                 for row in result['training']['history']:
                     if run == 'E42':
@@ -297,13 +300,19 @@ def run_five_fold_fixture(tmp_path, notebook=E33, real_engine=False, slow_tokeni
             assert len(list(wb['Loss Pairwise'].values))==11
             assert len(tables['E46 vs E41 per Trait'])==16
             assert all(r['pair_loss_contribution']==0 and r['pair_updates']==0 for f in ns['fold_results'].values() for r in f['training']['history'])
-        if run=='E45':
+        if run=='E45' and not uses_moe:
             assert len(list(wb['Audit Teacher'].values))==21
             assert len(list(wb['Runtime Teacher'].values))==6
             assert len(list(wb['Loss Pairwise'].values))==11
             assert len(tables['E45 vs E41 per Trait'])==16
             assert len(tables['E45 vs E44 per Fold'])==5
             assert all(r['pair_updates']>0 and r['pair_loss_contribution']>0 for f in ns['fold_results'].values() for r in f['training']['history'])
+        if uses_moe:
+            assert len(list(wb['MoE Validasi B'].values)) == 61
+            assert len(tables['E45 vs E41 per Trait']) == 16
+            assert len(tables['E45 vs E44 per Fold']) == 5
+            assert 'Audit Teacher' not in wb.sheetnames
+            assert all(row['n'] == 4 for result in ns['fold_results'].values() for row in result['training']['moe_B'])
         if run == 'E38':
             lr_rows = list(wb['Pembagian LR'].values)
             assert len(lr_rows) == 31
