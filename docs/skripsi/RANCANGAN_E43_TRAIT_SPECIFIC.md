@@ -1,6 +1,6 @@
 # Rancangan E43: paket representasi khusus empat trait
 
-Status 30 November 2026: **kode eksperimen E43 tersedia atas permintaan pengguna; belum hasil GPU. Batas verifikasi literatur tetap berlaku.**
+Status 30 November 2026: **hasil E43 pengguna tersedia: lima fold Tesla T4 selesai. Paket belum menggantikan E41/E40. Batas verifikasi literatur tetap berlaku.**
 Pengguna mengotorisasi observasi, penelusuran paper sesuai indeks dan rancangan.
 Tidak mengubah dashboard. Kontrol E41; E40 tetap pembanding QWK. Seluruh nilai
 arsitektur baru merupakan pilot lokal, bukan angka optimum yang dikutip paper.
@@ -163,3 +163,11 @@ Versifix mempertahankan inputencoder slow,memakai konverterlokal hanyauntuk
 offset dan memeriksa IDyangidentik. Preflight seluruhdevelopment kini sebelum
 BGE/CV;hasil dicatat pada Audit TokenizerOffset. Bukan perubahan teknologi,
 label atau hyperparameter. Gunakan notebookperbaikan danRestartsession/Runall.
+
+
+## Hasil pengguna diterima
+
+Mean B RMSE0,418381/QWK0,515863;E41 0,416036/0,521385. Run TeslaT4,52epoch,
+93,58menit,1070OOF. Empatjalurberubahbobot,tetapi manfaatpaket belumterbukti.
+Akurasi rata-rata79,70%,joint51,12%;Isi1 tetap0/17. Lihat register/checkpointE43
+untuk hasil lengkap. Rancangan tidak boleh dianggap resep optimum.

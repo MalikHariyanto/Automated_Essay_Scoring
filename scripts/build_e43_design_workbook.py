@@ -27,7 +27,7 @@ def build():
         ws.auto_filter.ref=ws.dimensions
         return ws
     sheet('Mulai',['Bagian','Isi'],[
-        ['Status','Kode eksperimen E43 tersedia; BELUM hasil GPU atau pemenuhan penuh filter paper. Implementasi diotorisasi sebagai adaptasi lokal.'],
+        ['Status','Hasil pengguna E43 selesai5fold TeslaT4:meanB RMSE0,418381/QWK0,515863. Paket belum menggantikan E41/E40;filter literatur tetap bersyarat.'],
         ['Tujuan','Uji satu paket jalur khusus4trait pada S3, kontrol E41; CEoff, bukan gabungprediksi eksperimen.'],
         ['Bukti sumber','Pisahkan venueQ1/Q2 dari bukti mekanisme spesifik. CorpusQ1 tidak membuktikan BiGRU atau angka hyperparameter.'],
         ['Jendela','30Nov2021–30Nov2026;SJRberbasisScopusQ1–Q3/SINTA1–2 dan topik analitik langsung.'],
@@ -76,7 +76,7 @@ def build():
         ['Belum fullfilter','Maskedmean/BiGRU belum didukung langsung paper multi-trait5tahun dengan kuartil terverifikasi. Rancangan belum dinyatakan memenuhi semua syarat.'],
         ['Keputusan teknik','Empat modul adalah adaptasi lokal berhipotesis;tidak boleh dilabeli resep dari paper tanpa bukti.'],
         ['Publikasi','SJR adalahlevelvenue. Choi2026 memakaiQ1 2025 terakhirtersedia, bukan klaim kuartil2026 atau Scopus artikel diperiksa.'],
-        ['Eksekusi','Kode tersedia atas permintaan pengguna; belum hasil GPU, estimasi waktu GPU terukur atau bukti perbaikan AES.'],
+        ['Eksekusi','Run pengguna selesai5foldT4,93,58menit,1070OOF;belum test atau bukti perbaikan menyeluruh. Lihat register/checkpointE43.'],
         ['Pengujian','Baselineeval/RNG,parser/scaler/maskoverlap/gradien/optimizer/EMA/cache/ZIP wajib diuji sebelumrilis.'],
         ['Evaluasi paket','Lima foldE41 sama;A-A/B-B;laporkansemuametrik+recallkelas+joint. Paketmembaik tidak membuktikan tiapmodulbermanfaat.'],
         ['Klaimfusion','Paket khususS3 menang tidak mengisolasi manfaatRoBERTa+BGE;butuh kontrol/ablasi yang sesuai.'],

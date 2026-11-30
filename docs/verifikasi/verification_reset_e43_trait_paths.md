@@ -62,3 +62,15 @@ dengan mocked CUDA T4/L4/absentGPU serta fingerprint/syntax/mirror/protokol.
 2passed,6deselected; bukan eksekusi GPUfisik.10test offset di atas dilakukan
 pada revisi sebelum perubahan guard;tidak menjumlahkan sebagai12test penuh
 versi baru. Log /tmp/e43-gpu-guard.log.
+
+
+## Hasil penelitian pengguna diterima 30 November 2026
+
+ZIP E43 pengguna telah diterima terpisah dari tesCPU di atas. Metadatahashkode
+467a1218382dca622f52c3cddbbe7d0b73cdff14b0a03f88e28641de125a42c0 cocokversi
+CUDAfix030b7f2,actualTeslaT4/BF16,52epoch/0skip,1070OOF A/B unik. Checksum
+keduaExcel dan dataset/split sama;ID/fold/kelompok/no_soal/label cocokE41.
+RMSE/Pearson/QWK dihitung ulang sesuai export;tokenizerparityTrue,90scalerrow,
+20residualnormnonzero. Ini bukti hasilrun pengguna, bukan klaim agen menjalankan
+GPU sendiri. MeanB RMSE0,418381/QWK0,515863;belumtest. Hasil dan batas
+ketidakpastian ada di checkpointE43 serta register terbaru.
