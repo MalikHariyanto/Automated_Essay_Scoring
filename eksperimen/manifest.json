@@ -962,7 +962,7 @@
   {
     "group": "03_tiga_input_multi_trait",
     "path": "eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E43_S3_Empat_Jalur_Trait_T4.ipynb",
-    "sha256": "de81b49030efc5f8bb77d90d3dacf468b289bc686e5cdd253c54acb1009b1950"
+    "sha256": "b2fe68995d2d0399cf383e79be70159cb61376920195cc32ee16b16e58182c11"
   },
   {
     "group": "03_tiga_input_multi_trait",
@@ -1552,7 +1552,7 @@
   {
     "group": "03_tiga_input_multi_trait",
     "path": "eksperimen/03_tiga_input_multi_trait/src/build_multitrait_reset_e43_notebook.py",
-    "sha256": "9a455c736691e2abd55622ae408436088dc15a5f397d645707e31a951ea9f46c"
+    "sha256": "16c3b8421c74c9a41e13f05716c771f556a1a359e8ac83a222266dbe0fae5308"
   },
   {
     "group": "03_tiga_input_multi_trait",

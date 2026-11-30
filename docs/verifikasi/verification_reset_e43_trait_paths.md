@@ -50,3 +50,15 @@ runtimepengguna memvalidasi IDjawaban sebenarnya sebelumtraining. Tidak
 mengeksekusi seluruhcell upload/DriveColab,tidak menjamin semuaenvironment atau
 hasilAES. Literaturadaptasilokal tetapberlaku. Tidak mempublikasikan dataset,
 ID/teks/skorper siswa,checkpoint atau output penelitian privat.
+
+
+## Guard CUDA aktual: T4/L4
+
+Fingerprint versi guardbaru `467a1218382dca622f52c3cddbbe7d0b73cdff14b0a03f88e28641de125a42c0`,notebookSHA256 `b2fe68995d2d0399cf383e79be70159cb61376920195cc32ee16b16e58182c11`.
+Pengaman sebelumprepare kini menerima CUDA dan mencatat perangkat aktual,
+menolak CPU;L4 tidak ditulis sebagai kontrolT4. Model/fit/offset tidak diubah.
+Perintah `HF_HOME=/tmp/e43-hf .venv/bin/python -m pytest tests/test_reset_e43_trait_paths.py -q -k 'cuda_guard or standalone_identity' --tb=short` memeriksa guard
+dengan mocked CUDA T4/L4/absentGPU serta fingerprint/syntax/mirror/protokol.
+2passed,6deselected; bukan eksekusi GPUfisik.10test offset di atas dilakukan
+pada revisi sebelum perubahan guard;tidak menjumlahkan sebagai12test penuh
+versi baru. Log /tmp/e43-gpu-guard.log.

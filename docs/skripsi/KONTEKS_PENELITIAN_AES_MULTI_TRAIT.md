@@ -1111,3 +1111,14 @@ menangkapbug. Perbaikan menambah kasus nyataRobertaTokenizerPython dengan
 vocabBPElokal,Unicode/spasi/specialtokens,parity/mismatchguard,dan Engineasli
 lima fold dengan tokenizerPython. Itu bukan tokenizercheckpointIndonesia asli
 atau trainingGPUpretrained;HuggingFacelive terblokir di lingkunganpengujian.
+
+
+## E43 — GPU pengguna L4, 30 November 2026
+
+Pengguna memastikan CUDA=True dan GPU NVIDIA L4. Guard T4-only menghentikan
+prepare;ini batas kode,bukan GPU rusak. Pengguna diarahkan melalui perbaikan
+notebookCUDA: require_cuda_for_e43 menerima GPUCUDA,menolakCPU,menampilkan
+nama/versi aktual dan menandai perbedaan dengan referensiT4. runtime_information,
+metadata cfg dan RuntimeAMP sudah mencatatGPU/dtype aktual. Model/LR/seed/loss
+E43 tetap. HasilL4 tidak disebut kontrolT4 sepadan;konfirmasi nanti perlu runtime
+sama bila ingin atribusi murni arsitektur. Tidak mengklaim trainingL4 sudah diuji.

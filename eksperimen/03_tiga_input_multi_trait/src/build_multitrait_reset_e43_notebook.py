@@ -24,7 +24,8 @@ ada token dibuang atau kalimat dipotong. Satu encoder forward per microbatch.
 Fitur tidak membaca labelguru; indikator bukan otomatis kesalahan/skor rendah.
 Pengaruh lintastrait tetap mungkin karena encoder dan attention berbagi informasi.
 
-Pilih T4,Runall,hubungkanDrive,dataset sama,unggah Rubrik_AES_Guru_E35.xlsx.
+Pilih runtime GPU CUDA (T4/L4 didukung),Runall,hubungkanDrive,dataset sama,unggah Rubrik_AES_Guru_E35.xlsx.
+GPU dan dtype aktual dicatat; L4 bukan kontrol runtime identik dengan E41 T4.
 Upload ulangrubrik aktif, hanya sheetRubrik. Lima fold seed45–49,25epoch/patience5.
 Tanpa HPO/refit/test. Folder E43 sendiri, cache E41/E42 tidak dipakai sebagai hasil.
 Preflight offset seluruh development berjalan sebelum encoding/CV. Tokenizer input
@@ -56,6 +57,21 @@ def build():
         if i==0:s=INTRO
         elif role=='hyperparameters':s+='\n# LR pilot lokal untuk seluruh jalur baru.\nTRAIT_MODULE_LR = 3e-5\n'
         elif role=='prepare':
+            begin=s.index('def require_t4_for_control():')
+            end=s.index('cfg = config(',begin)
+            s=s[:begin]+"""def require_cuda_for_e43():
+    if not torch.cuda.is_available():
+        raise RuntimeError('E43 membutuhkan GPU CUDA. Pilih runtime GPU, lalu Run all.')
+    actual = torch.cuda.get_device_name(0)
+    print('GPU aktual E43:', actual)
+    if 'T4' not in actual:
+        print('Pembanding E41/E42 memakai T4; hasil ini dicatat sebagai runtime berbeda, bukan kontrol T4 identik.')
+    return actual
+
+require_cuda_for_e43()
+print('Runtime aktual:', runtime_information())
+
+"""+s[end:]
             s=s.replace("'distribution_ce_weight': DISTRIBUTION_CE_WEIGHT,", "'distribution_ce_weight': DISTRIBUTION_CE_WEIGHT, 'trait_module_lr': TRAIT_MODULE_LR, 'trait_specific_paths': 'mean_sentence_gru_surface_v1',")
             text='\n'.join(f"{r}_REFERENCE = {snapshot(r)!r}\n{r}_FOLD_REFERENCE = {[v for v in refs[r]['tables']['Pilihan Checkpoint'] if v['pilihan']=='B']!r}"for r in refs)
             s=s.replace('output = run_folder(cfg, bundle)',text+'\noutput = run_folder(cfg, bundle)')

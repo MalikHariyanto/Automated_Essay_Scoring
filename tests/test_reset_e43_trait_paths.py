@@ -149,3 +149,17 @@ def test_real_python_roberta_offsets_conversion_preserves_every_id(tmp_path):
 
 def test_real_slow_tokenizer_engine_five_folds_ema_cache_export(tmp_path):
     run_five_fold_fixture(tmp_path,E43,real_engine=True,slow_tokenizer=True)
+
+
+def test_cuda_guard_accepts_l4_t4_and_rejects_missing_gpu(capsys):
+    from types import SimpleNamespace
+    source=cells(E43)['prepare']
+    node=next(n for n in ast.parse(source).body if isinstance(n,ast.FunctionDef) and n.name=='require_cuda_for_e43')
+    code=compile(ast.Module(body=[node],type_ignores=[]),'E43 CUDA guard','exec')
+    for gpu in ['Tesla T4','NVIDIA L4']:
+        ns={'torch':SimpleNamespace(cuda=SimpleNamespace(is_available=lambda:True,get_device_name=lambda i:gpu))}
+        exec(code,ns);assert ns['require_cuda_for_e43']()==gpu
+        assert gpu in capsys.readouterr().out
+    ns={'torch':SimpleNamespace(cuda=SimpleNamespace(is_available=lambda:False))}
+    exec(code,ns)
+    with pytest.raises(RuntimeError,match='CUDA'):ns['require_cuda_for_e43']()
