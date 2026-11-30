@@ -1178,3 +1178,14 @@ kontribusinya lebihterisolasi daripada menambahteknologi/HPO baru. LaporkanA-A,
 B-B dan efeksemuatrait. Tambahdiagnostik rasioaktivasiresidual terhadap hidden
 kontrol jika kode dibuat;normbobot sendiri tidakcukup. Jangan mengklaim semua
 empatmodul gagal atau mengubahfold khusus. Belum mengotorisasi trainingtest.
+
+## Hasil E44 · 30 November 2026
+
+E44 sudah selesai lima fold T4,51epoch,111,04menit. Mean B RMSE0,417353/
+macroQWK0,519633 membaik tipis dari E43,belum mengalahkan E41. Organisasi
+masih kalah E41 diempatmetrik. Jointaccuracy552/1070=51,59%;Isi1recall0/17.
+Diagnostik normratio jalur tambahan: Isi12,19%,Kebahasaan0,216%,Mekanik0,232%,
+Organisasi0%sesuaiablasi. Norma bukan kontribusi kausal. Hipotesis berikutnya
+adalah memeriksa skala/gradien jalur fitur sebelum normalisasi/gain terkontrol;
+belum ada kode/hasil E45. Semua RMSE relatif masih diatas0,10.
+Lihat `bukti/e44/HASIL_RUN.md`;hasilagregat E44.json,testbelumdibuka.
