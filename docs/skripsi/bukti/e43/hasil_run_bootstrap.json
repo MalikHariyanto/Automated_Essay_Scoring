@@ -1,0 +1,14 @@
+{
+  "comparison": "E43 B minus E41 B, mean five fold raw RMSE",
+  "observed_delta": 0.002344333186949743,
+  "paired_group_bootstrap_95pct": [
+    -0.0015334918286916033,
+    0.0062292998835785625
+  ],
+  "resamples": 2000,
+  "matched_oof": 1070,
+  "groups": 107,
+  "conditional_scope": "paired groups resampled within each validation fold; conditional on trained models/selected checkpoints; not multi-seed confirmation, not adjustment for repeated adaptive experiments",
+  "bootstrap_seed": 20261130,
+  "seed_scope": "local Monte Carlo reproducibility only; not a training seed or hyperparameter"
+}

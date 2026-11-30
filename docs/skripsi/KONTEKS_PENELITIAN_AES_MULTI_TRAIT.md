@@ -1122,3 +1122,41 @@ nama/versi aktual dan menandai perbedaan dengan referensiT4. runtime_information
 metadata cfg dan RuntimeAMP sudah mencatatGPU/dtype aktual. Model/LR/seed/loss
 E43 tetap. HasilL4 tidak disebut kontrolT4 sepadan;konfirmasi nanti perlu runtime
 sama bila ingin atribusi murni arsitektur. Tidak mengklaim trainingL4 sudah diuji.
+
+
+## Hasil E43, 30 November 2026
+
+ZIPpengguna lengkap,checksumworkbookvalid,hashkode467a1218382dca622f52c3cddbbe7d0b73cdff14b0a03f88e28641de125a42c0
+cocokversiCUDAfix030b7f2.1070OOF A/B unik;ID/fold/kelompok/no_soal/empatlabel
+cocokE41;RMSE/Pearson/QWK dihitungulang cocok. Datasetsource/split tetap.
+Metadata aktualTeslaT4,torch2.14.1+cu130/transformers4.48.3/sklearn1.6.1,
+BF16tercatat52epoch,skip0,training93,58menit. Jangan memakaiGPU L4 dari pesan
+sebelumnya untukmendeskripsikanZIPini.90scalerrows fit850/850/860/860/860
+trainingfold,semuastd>0;20normresidualbaru nonzero;5auditoffsetconverted_slow_local
+parityTrue. Itu bukti jalur berubah,bukan kontribusi kausal/kebermanfaatan.
+Tidak refit/test;warningRNNcontiguous dari loglama bukan bukti prediksi salah.
+
+MeanA RMSE0,415734242/QWK0,507505302;B0,418380770/0,515862570.
+E41B0,416036437/0,521384552;E40B0,416816867/0,526120713.
+B pooled(RMSE/Pearson/QWK/AC2):Isi0,599523/0,635114/0,600129/0,882989;
+Org0,316419/0,480320/0,452127/0,826521;Lang0,355991/0,500376/0,489453/0,765555;
+Mech0,343249/0,569318/0,563498/0,787464. Isi/Org4metrikmemburukvsE41;
+LangQWKnaik,3lainmemburuk;MechQWK/AC2naik,RMSE/Pearsonmemburuk.
+AccuracyB Isi667/1070=62,34%,Org929=86,82%,Lang898=83,93%,Mech917=85,70%;
+mean79,70%,joint547/1070=51,12% vsE41 560/1070=52,34%. Isi1tetap0/17,
+Isi3 recall30,77%. Fold5B membaikRMSE/QWKvsE41;fold2/4 memburukkeduanya.
+
+Diagnostik bootstrap2000berpasangan107kelompok,resamplingdi dalam5fold,
+delta meanfoldRMSE E43B−E41B0,002344333;95%interval[-0,001533492;0,006229300].
+Intervalmelintasi0;tidak membuktikan perbedaanstabil. Kondisional model/checkpoint
+terpilih,bukan multi-seed atau koreksi pemakaianvalidationadaptif berulang.
+Ringkasanagregatdi bukti/e43/hasil_run_bootstrap.json;tidak adaIDprivat.
+E43belummenggantikanE41 kandidatRMSE atauE40kandidatQWK.
+
+KandidatE44 BELUMkode/run: ablasi jalurOrganisasi saja dariE43, tiga jalurbaru
+lain tetap, resep/LR/seed/split/CE0/T4tetap. Organisasi turun4metrik dan seqbranch
+palingkompleks, tetapi belum terbukti penyebab. Uji paketminusjalurOrg agar
+kontribusinya lebihterisolasi daripada menambahteknologi/HPO baru. LaporkanA-A,
+B-B dan efeksemuatrait. Tambahdiagnostik rasioaktivasiresidual terhadap hidden
+kontrol jika kode dibuat;normbobot sendiri tidakcukup. Jangan mengklaim semua
+empatmodul gagal atau mengubahfold khusus. Belum mengotorisasi trainingtest.
