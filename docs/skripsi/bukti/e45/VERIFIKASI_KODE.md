@@ -1,0 +1,46 @@
+# Verifikasi kode E45 · 30 November 2026
+
+- Fingerprint code: `f01e61a16a3c8c0912e7a4f1df766caf4b424d79c9a47897a8e7545d0c1da0b4`.
+- Notebook SHA256: `acc8640ad96289c2c1c884e9e8b8b3fe0ca73ca7fef117e95e9204d8b258f6cd`.
+- Source baseline E41 SHA256: `56260b3522d9feda8e85c75d513d924db7d7bc861e039d02517458e05836aa7b`.
+- Branch: `codex/e45-local-pairwise`.
+- Workspace: `/workspace/Automated_Essay_Scoring`.
+
+## Hasil pemeriksaan
+
+1. `HF_HOME=/tmp/e45-hf .venv/bin/python -m pytest -q tests/test_reset_e45_pairwise.py tests/test_reset_e41_no_ce.py tests/test_reset_e44_organization_ablation.py`
+   **17 passed**,90,70detik;1FutureWarningdefaultclean_up_tokenization_spaces.
+   Lingkungan CPU Torch2.6+Transformers4.44.2;tidakadabobotpretraineddiunduh.
+2. `PYTHONPATH=/tmp/e45-tf448 HF_HOME=/tmp/e45-hf .venv/bin/python -m pytest -q tests/test_reset_e45_pairwise.py`
+   **8 passed**,22,53detik. Transformers4.48.3+tokenizers0.21.4 dipasang
+   terpisahdi/tmp,tidakmengubah.venv. MasihTorch2.6CPU,bukanTorch2.14GPUColab.
+3. Semua codecell dikompilasi;root/groupnotebook danbuilder/helper mirrors
+   identik. Output/count kosong. Register danworkbookaudit dibaca kembali.
+
+## Cakupan
+
+- Kandidat/contract/prompt tidak berubah saat validationlabels/textdirusak;
+  pairharustrainingonly/soalreferensisama/traitvalid/tanpaduplikasi.
+- Prompt berisi rubrik/soal/kunci/jawaban,tanpalabelindividualguru.
+- Confidence/swapfilter diuji acceptedduaorientasi,lowconfidence,orderbias,
+  nonfiniteprobability,toolong. Cachecorrectreuse/staleconfigreject diuji.
+- Zeroaccepted gagal sebelumCVdanmenyimpanaudit;tidakbaselinefallback.
+- Rumusgradientdua-pass dibandingfullpairautograddanmengubahbobot;mode/RNG
+  tidakberubah. Tidakmenahanduagraphstudentbersamaan.
+- Teacher inferencewrapper diuji padaQwen2CausalLMacaknyata(vocab32,hidden32,
+  satu layer),AutoTokenizer/AutoModeldownload dimock. Lasttokenbackbone+
+  lmhead menghasilkanprobabilitasA/Bfinite;maxpromptoversizeddilewati.
+- Cellteacherexecute dijalankan denganfixtureteacher,yangmembentukcache5fold.
+- RealEngine+randomRoBERTa4layer768,20jawabansintetis,5fold,2epoch;
+  EMA/optimizer/checkpointA-B/cachereuse/teacheridentity/exportExcelZIP diuji.
+- Cellrekapakhir dijalankan hinggaZIPtersedia,tabelpembandingE41/E44ada,
+  20aggregateauditteacherrows,5runtimeteacherrows,10losspairrows.
+
+## Yang belum diuji
+
+Belum menjalankan bobot Qwen1.5B/RoBERTa/BGE pretrained padaGPU T4/L4,
+belum mengukur kualitaspreferensiLLM/retentionrate data asli,waktuGPU atau
+hasilmetrikE45. CPUfixturebukanbuktikenaikanRMSE/QWK. Tidakmenjaminsemua
+kondisiColab/dowloadOOMbebaserror. Jika teacher tidakmenghasilkanpasangan
+lolos,notebookberhentijelasdenganaudit;ketidakcukupansinyalbukanhasilpositif.
+Tidakadasumberklaimbahwaangka/modelbaruadalahoptimumBayesian/paper.

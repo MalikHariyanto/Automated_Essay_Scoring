@@ -34,6 +34,7 @@ CONFIG_GROUPS = {
     'DIST40': 'output_parameterization distribution_ce_weight',
     'PACK43': 'trait_specific_paths trait_module_lr',
     'ABLORG44': 'organization_path_enabled',
+    'PAIR45': 'teacher_model teacher_revision teacher_max_tokens teacher_pairs_per_trait teacher_min_confidence pairwise_weight pairwise_temperature pairwise_every',
     'MECHCE42': 'distribution_ce_traits',
     'CTXQUERY39': 'rubric_query_condition',
     'LANGLR38': 'rubric_language_lr',
@@ -57,6 +58,9 @@ CONFIG_GROUPS = {
 }
 CONFIG = {key: decision for decision, keys in CONFIG_GROUPS.items() for key in keys.split()}
 SETTINGS = {
+    'TEACHER_MODEL':'teacher_model','TEACHER_REVISION':'teacher_revision','TEACHER_MAX_TOKENS':'teacher_max_tokens',
+    'TEACHER_PAIRS_PER_TRAIT':'teacher_pairs_per_trait','TEACHER_MIN_CONFIDENCE':'teacher_min_confidence',
+    'PAIRWISE_WEIGHT':'pairwise_weight','PAIRWISE_TEMPERATURE':'pairwise_temperature','PAIRWISE_EVERY':'pairwise_every',
     'TRAIT_MODULE_LR': 'trait_module_lr',
     'DISTRIBUTION_CE_WEIGHT': 'distribution_ce_weight',
     'EPOCHS': 'epochs', 'EARLY_STOPPING_PATIENCE': 'early_stopping_patience',
@@ -108,6 +112,11 @@ TABS = {
     'Loss Distribusi': ['fold','epoch','train_weighted_mse_scaled','train_ce_normalized','train_ce_contribution','train_total_loss','ce_isi','ce_organisasi','ce_kebahasaan','ce_mekanik'],
     'Audit Tokenizer Offset': ['fold','encoder_tokenizer','offset_mode','answer_id_parity'],
     'Diagnostik Jalur B': ['fold','trait','active','residual_norm'],
+    'Audit Teacher':['fold','trait','candidates','accepted','low_confidence','order_inconsistent','too_long','agreement_with_training_labels'],
+    'Runtime Teacher':['fold','seconds','identity','model','requested_revision','resolved_commit','tokenizer_class','dtype','device','scoring'],
+    'Loss Pairwise':['fold','epoch','train_weighted_mse_scaled','pair_loss_mean','pair_loss_contribution','pair_updates','pair_unique','train_total_loss'],
+    **{f'E45 vs {ref} per Trait':['trait','metrik','E45 (B)','Pembanding (B)','delta E45 minus pembanding'] for ref in ('E31','E35','E36','E37','E38','E39','E40','E41','E44','E28','E25')},
+    **{f'E45 vs {ref} per Fold':['fold','E45 epoch',f'{ref} epoch','E45 RMSE',f'{ref} RMSE','E45 macro QWK',f'{ref} macro QWK','delta RMSE','delta macro QWK'] for ref in ('E31','E35','E36','E37','E38','E39','E40','E41','E44')},
     'Aktivasi Residual B': ['fold','trait','active','n','hidden_l2_mean','residual_l2_mean','ratio_valid_n','zero_hidden_n','ratio_l2_mean','ratio_l2_std','ratio_l2_max'],
     **{f'E44 vs {ref} per Trait': ['trait','metrik','E44 (B)','Pembanding (B)','delta E44 minus pembanding'] for ref in ('E31','E35','E36','E37','E38','E39','E40','E41','E42','E43','E28','E25')},
     **{f'E44 vs {ref} per Fold': ['fold','E44 epoch',f'{ref} epoch','E44 RMSE',f'{ref} RMSE','E44 macro QWK',f'{ref} macro QWK','delta RMSE','delta macro QWK'] for ref in ('E31','E35','E36','E37','E38','E39','E40','E41','E42','E43')},
@@ -155,7 +164,7 @@ TABS = {
     'Progres Fold': 'fold RMSE epoch_terpilih epoch_dijalankan menit_training'.split(),
     'Riwayat Training': (
         'fold skenario epoch validation_RMSE train_mse_scaled train_weighted_mse_scaled train_relation_loss '
-        'train_total_loss best_epoch_so_far epochs_without_improvement optimizer_steps active_lr_steps amp_skipped_steps validation_online_RMSE ema_updates ema_decay train_ordinal_bce'
+        'train_total_loss best_epoch_so_far epochs_without_improvement optimizer_steps active_lr_steps amp_skipped_steps validation_online_RMSE ema_updates ema_decay train_ordinal_bce pair_loss_mean pair_loss_contribution pair_updates pair_unique'
     ).split(),
     'Isi 1 Latih dan Validasi B': ['fold', 'bagian', 'jumlah jawaban', 'label 1',
                                  'label 1 terdeteksi', 'label 2–4 salah jadi 1'],
@@ -368,6 +377,7 @@ def build_workbook():
             path, notebook, fingerprint = folders[run]
             intro = ''.join(notebook['cells'][0]['source']).splitlines()[0].lstrip('# ')
             link = project_url(path, 'codex/e40-distribusi-kategori') if run == 'E40' else project_url(path)
+            if run == 'E45': link = project_url(path,'codex/e45-local-pairwise')
             if run == 'E44': link = project_url(path, 'codex/e44-ablasi-organisasi')
             if run == 'E43': link = project_url(path, 'codex/e43-empat-jalur-trait')
             if run == 'E42': link = project_url(path, 'codex/e42-ce-khusus-mekanik')

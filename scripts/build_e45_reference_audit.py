@@ -32,7 +32,7 @@ def build():
       ('Kesalahan sebelumnya','Ada kandidat paper. Tidak lolos verifikasi indeks tidak sama dengan tidak ada referensi. E45 checkpointrelatif/normalisasi/gain belum diterima sebagai resep paper.'),
       ('Dua syarat terpisah','Relevansi dan bukti metode harus diperiksa; venue bertahun/kuartil juga harus tepat. Reputasi ACL tidak menggantikan syarat Q1–Q3 pengguna.'),
       ('Akses sekarang','README Choi diambil langsung rawGitHub. RepositoriTRATES/ProTACT tersedia lokal. Crossref/OpenAlex/SCImago dan api.github.com gagalCONNECT403 oleh kebijakanlingkungan; tidak dicoba bypass.'),
-      ('Status E45','Belum ditetapkan. TRATES prioritas teknis; Choi prioritas jurnal. Tidak mengklaim hyperparameter baru optimum atau hasilE45 tersedia.'),
+      ('Status E45','Audit awal mendahului kode. Pengguna kemudian mengotorisasi adapterpairwise dari ideChoi2026;lihat sheet ImplementasiE45. Tidak mengklaim angka baru optimum atau fullpaper sudahterverifikasi.'),
       ('Koreksi rentang waktu','2021 perlu bulan publikasi: pada30Nov2026, artikel sebelum30Nov2021 di luar jendela5tahun bergulir.2023–2026 kandidat di sini berada dalamrentang.'),
       ('Setting lama Excel','BagianE14 di Excel pertama mencatat resep historis yang kemudian dikoreksi pengguna. Jangan mengambil patience2/maxepoch10 sebagai training terbaru; ikuti kodeE41/E44.'),
     ])
@@ -41,11 +41,22 @@ def build():
         p=papers[key]
         rows.append([key,p['Judul'],p['Penulis'],p['Tahun'],p['Venue'],p['DOI / URL'],p['Tahun SJR'],p['Kuartil / kategori'],status,tech,adapt,result,hp,url,p['Batas penerapan']])
     sheet('Audit paper dan teknologi',['ID','Judul','Penulis','Tahun','Venue','DOI','Tahun buktiindeks','Kuartil','Putusan audit','Teknologi menurut sumber','Hubungan keproyek','Hasil dan provenance angka','Hyperparameter dan batas','Sumber metode','Batas lama register'],rows)
-    sheet('Keputusan E45',['Usulan sebelumnya','Bukti langsung sesuai filter','Keputusan'],[
+    sheet('Keputusan audit awal',['Usulan sebelumnya','Bukti langsung sesuai filter','Keputusan saat audit sebelum kode'],[
       ('LayerNorm + gain fitur','Belumterverifikasi di sumberyangdiperiksa','Tidakdipromosikan sebagai resep paper atau dimasukkan kodeE45'),
       ('Checkpoint normalizedMSE','Alasanmetodologislokal; bukan metodepaperterpilih','Bukan penggantiteknologi paper;E45belumditetapkan'),
       ('Fitur bukti rubrik alaTRATES','Ada metode/artefak langsung,indeksbelumterbukti','Prioritasteknis;perluverifikasiindekssebelumpakai sebagai paperinti'),
       ('CAnUSe/EASY Choi2026','READMEpenulisdanvenueQ1SJR2025tersedia;fulltextbelum','Prioritasjurnal untukpendalamanmetode;belumresep implementasi siap'),
+    ])
+    sheet('Implementasi E45',['Komponen','Nilai / rancangan','Asal dan batas'],[
+      ('Student','Struktur,arsitektur,LR,EMA,MSEguru,CE0,checkpointA/B E41','Resep proyek E41; bukan klaim terbaikseluruhmetrik'),
+      ('Teacher','Qwen/Qwen2.5-1.5B-Instruct lokalFP16;revisionmain,resolvedcommitdicatat','Modelpilotlokal,bukan pilihanmodel yangdiverifikasidariChoi'),
+      ('Idepaper','Rubricpairwiseassessmentdanuncertainty-awarelearning','Choi2026,CAnUSe;READMEpenulis/venueQ1SJR2025snapshot,fulltextbelum'),
+      ('Adaptasiproyek','Auxlogisticrankingexpectedscore0–1;labelgurutetaptargetutama','Bukanreplikasi selftrainingCAnUSe'),
+      ('Penyaringan','DuaorderA/BdanB/Akonsisten;conditionalconfidence>=0,75','Ambanglocal;softmaxduaopsibukanketidakpastianterkalibrasi'),
+      ('Budget','32pasanganpertrait/fold;maxprompt4096token;toolongdiskip','Pilotlokal;tidakmemotongjawaban'),
+      ('Losspair','Lambda0,02;suhu0,25;satupasangsaatbatchindex%4==0','Seluruhangkaadaptasilokal,bukanhasilBayesianHPO/paper'),
+      ('Leakage','Teacherhanyatrainingfold;tanpavalidation/test;tidakadaAPIteksatauCosine','Cacheterikatdatatrain/rubrik/model/prompt;trainingfoldterikathashpasangan'),
+      ('Status','KodeE45dibuat;belumhasilpenelitianGPU','UjiCPUfixtureterpisahdariklaimperbaikanmetrik;lihatVERIFIKASI_KODE.md'),
     ])
     dest=ROOT/'docs/skripsi/Audit_Referensi_dan_Kandidat_E45.xlsx';w.save(dest)
     check=load_workbook(dest,read_only=True);assert check['Audit paper dan teknologi'].max_row==8

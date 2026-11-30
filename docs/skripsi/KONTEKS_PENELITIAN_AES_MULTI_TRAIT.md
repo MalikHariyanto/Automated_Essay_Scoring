@@ -1201,3 +1201,17 @@ tidakada kode/runbaru. Usulan checkpointrelatif/LayerNormgain bukanrespepaper
 terverifikasi. Jangan mengulang klaim tidak ada referensi atau mengaku
 semuasyarat sudahlolos. Instruksi pengguna mengutamakan paperAESmulti-trait
 5tahunterakhir/Q1–Q3atauSINTA1–2; statusmetode dan indeks harus dipisah.
+
+## Kode E45 diotorisasi dan dibuat · 30 November 2026
+
+Instruksi terbaru:buat kode/upGitHub,strukturE41,resepacuanE41,tanpacosine.
+Notebook`AES_Reset_E45_S3_LLM_Pairwise_Lokal_GPU.ipynb`,branch
+`codex/e45-local-pairwise`. TeacherQwen2.5-1.5BlokalFP16hanyatrainingfold;
+32pasangan/trait,confidenceA/B0,75duaorderkonsisten,max4096tokens.
+StudentE41,MSEguru+auxlogisticrankinglambda0,02temp0,25setiap4batch.
+Semuaangka/model baru adaptasilokal,belumoptimumHPO/paper;acuanideChoi2026
+CAnUSe,venueQ1SJR2025snapshot,fulltextbelum. E45bukanreplikasiCAnUSe.
+TeacherunloadsebelumBGE/CV,5fold,25epoch/patience5,seed45–49;checkpointA/B
+mentahtetap. Tanpatest/refit. ZIP04/05+manifest menambah auditTeacher/loss.
+Cacheprivat dan teacherresolvedcommit dicatat;janganpushdataDrive.
+BelumhasilGPU. Rincian `bukti/e45/RANCANGAN_DAN_PROVENANCE.md`.
