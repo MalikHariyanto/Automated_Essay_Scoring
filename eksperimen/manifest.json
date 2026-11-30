@@ -966,6 +966,11 @@
   },
   {
     "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E44_S3_Tanpa_Jalur_Organisasi_GPU.ipynb",
+    "sha256": "3ccf0b8bbe84f9c7131c30e0d972e5c122f7d985c3b2013d0e9d8f7513b580dc"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
     "path": "eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E4_S3_MultiTrait_InterTraitAttention.ipynb",
     "sha256": "a00edc809e293bbacce7427da3400b46fa65db622aab3110fa3311033cec777e"
   },
@@ -1558,6 +1563,11 @@
     "group": "03_tiga_input_multi_trait",
     "path": "eksperimen/03_tiga_input_multi_trait/src/build_multitrait_reset_e43_notebook.py",
     "sha256": "16c3b8421c74c9a41e13f05716c771f556a1a359e8ac83a222266dbe0fae5308"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/src/build_multitrait_reset_e44_notebook.py",
+    "sha256": "19dece66003ec9d507ba1a35ac978048b07ce604d46e43b8b4c0bce70a6d98ac"
   },
   {
     "group": "03_tiga_input_multi_trait",

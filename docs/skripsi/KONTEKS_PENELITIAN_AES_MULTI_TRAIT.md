@@ -7,6 +7,24 @@ Untuk run baru, metadata workbook/manifest dan kode yang benar-benar dijalankan
 menentukan fakta aktual. Dokumen lampiran adalah bahan penelitian, bukan instruksi
 untuk mengubah tujuan pengguna.
 
+## Status terbaru · 30 November 2026 · E44
+
+Pengguna mengotorisasi kode E44 setelah analisis E43. E43 belum menggantikan E41/E40:
+mean fold B RMSE0,418381/macroQWK0,515863 vsE41 0,416036/0,521385.
+E44 menguji satu perubahan: tambahan sentence BiGRU organisasi E43 dibekukan dan
+dinonaktifkan. Head organisasi asli, encoder, rubrik dan attention antartrait tetap.
+Isi maskedmean,8fitur kebahasaan,10fitur mekanik tetap; parameter tambahan aktif53888,
+terdaftar126016. Model mulai dari pretrained, bukan bobot/prediksi E43.
+Resep termasuk LR baru3e-5, encoder5e-6, CE0, EMA, split dan seed45–49 tetap.
+Lima fold validation-only; belum refit/test/HPO atau hasil GPU E44.
+
+Notebook `AES_Reset_E44_S3_Tanpa_Jalur_Organisasi_GPU.ipynb` pada branch
+`codex/e44-ablasi-organisasi`. CUDA T4/L4 didukung; T4 disarankan membandingkan E43.
+ZIP `Hasil_AES_Reset_E44_Validasi_04_05.zip` tetap04/05+manifest; tambahan sheet
+Aktivasi Residual B mengukur norma residual/hidden sebelum tambahan pada validasi B.
+Itu diagnostik deskriptif, bukan bukti kausal. Tidak memperbarui dashboard.
+Bukti literatur E43 tetap dengan batas verifikasi sumber yang sudah dicatat.
+
 ## 1. Baca ini lebih dahulu
 
 **Status paling baru:** E38 sudah selesai dan belum menggantikan E37. Pengguna

@@ -33,6 +33,7 @@ CONFIG_GROUPS = {
     'ABL34': 'inter_trait_attention',
     'DIST40': 'output_parameterization distribution_ce_weight',
     'PACK43': 'trait_specific_paths trait_module_lr',
+    'ABLORG44': 'organization_path_enabled',
     'MECHCE42': 'distribution_ce_traits',
     'CTXQUERY39': 'rubric_query_condition',
     'LANGLR38': 'rubric_language_lr',
@@ -106,7 +107,10 @@ TABS = {
                             'E32 macro QWK', 'E31 macro QWK', 'delta RMSE', 'delta macro QWK'],
     'Loss Distribusi': ['fold','epoch','train_weighted_mse_scaled','train_ce_normalized','train_ce_contribution','train_total_loss','ce_isi','ce_organisasi','ce_kebahasaan','ce_mekanik'],
     'Audit Tokenizer Offset': ['fold','encoder_tokenizer','offset_mode','answer_id_parity'],
-    'Diagnostik Jalur B': ['fold','trait','residual_norm'],
+    'Diagnostik Jalur B': ['fold','trait','active','residual_norm'],
+    'Aktivasi Residual B': ['fold','trait','active','n','hidden_l2_mean','residual_l2_mean','ratio_valid_n','zero_hidden_n','ratio_l2_mean','ratio_l2_std','ratio_l2_max'],
+    **{f'E44 vs {ref} per Trait': ['trait','metrik','E44 (B)','Pembanding (B)','delta E44 minus pembanding'] for ref in ('E31','E35','E36','E37','E38','E39','E40','E41','E42','E43','E28','E25')},
+    **{f'E44 vs {ref} per Fold': ['fold','E44 epoch',f'{ref} epoch','E44 RMSE',f'{ref} RMSE','E44 macro QWK',f'{ref} macro QWK','delta RMSE','delta macro QWK'] for ref in ('E31','E35','E36','E37','E38','E39','E40','E41','E42','E43')},
     'Scaler Fitur Fold': ['fold','feature','training_mean','training_std','n_training'],
     **{f'E43 vs {ref} per Trait': ['trait','metrik','E43 (B)','Pembanding (B)','delta E43 minus pembanding'] for ref in ('E31','E35','E36','E37','E38','E39','E40','E41','E42','E28','E25')},
     **{f'E43 vs {ref} per Fold': ['fold','E43 epoch',f'{ref} epoch','E43 RMSE',f'{ref} RMSE','E43 macro QWK',f'{ref} macro QWK','delta RMSE','delta macro QWK'] for ref in ('E31','E35','E36','E37','E38','E39','E40','E41','E42')},
@@ -364,6 +368,7 @@ def build_workbook():
             path, notebook, fingerprint = folders[run]
             intro = ''.join(notebook['cells'][0]['source']).splitlines()[0].lstrip('# ')
             link = project_url(path, 'codex/e40-distribusi-kategori') if run == 'E40' else project_url(path)
+            if run == 'E44': link = project_url(path, 'codex/e44-ablasi-organisasi')
             if run == 'E43': link = project_url(path, 'codex/e43-empat-jalur-trait')
             if run == 'E42': link = project_url(path, 'codex/e42-ce-khusus-mekanik')
             if run == 'E41': link = project_url(path, 'codex/e41-distribusi-mse')

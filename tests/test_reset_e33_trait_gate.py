@@ -126,9 +126,9 @@ def run_five_fold_fixture(tmp_path, notebook=E33, real_engine=False, slow_tokeni
                ema_maximum_decay=.99, ema_offset=10, trait_corr_threshold=.7,
                trait_relation_weight=0., isi_loss_ratio=1., organization_loss_ratio=1.2,
                checkpoint_rmse_margin=.01, weight_decay=.01, warmup_ratio=.1, gradient_clip=1.)
-    if run in ('E37', 'E38', 'E39', 'E40', 'E41', 'E42', 'E43'):
+    if run in ('E37', 'E38', 'E39', 'E40', 'E41', 'E42', 'E43', 'E44'):
         cfg['rubric_lr'] = 3e-5
-    if run == 'E43':
+    if run in ('E43','E44'):
         cfg.update(distribution_ce_weight=0.,trait_module_lr=3e-5)
     if run == 'E42':
         cfg.update(distribution_ce_weight=.02, distribution_ce_traits=[0.,0.,0.,1.])
@@ -146,17 +146,17 @@ def run_five_fold_fixture(tmp_path, notebook=E33, real_engine=False, slow_tokeni
     folds = [dict(fold=i+1, validation=list(range(i*4, i*4+4)),
                   train=[j for j in range(20) if not i*4 <= j < i*4+4]) for i in range(5)]
     model_kwargs = {}
-    if run in ('E35', 'E37', 'E38', 'E39', 'E40', 'E41', 'E42', 'E43'):
+    if run in ('E35', 'E37', 'E38', 'E39', 'E40', 'E41', 'E42', 'E43', 'E44'):
         model_kwargs['rubric_vectors'] = torch.nn.functional.normalize(torch.randn(4, 1024), dim=1)
     ns.update(cfg=cfg, bundle=bundle, bge=torch.randn(20, 1024), output=tmp_path,
               manifest=dict(folds=folds, development=list(range(20)), split_sha256='fixture'),
               Engine=FixtureEngine, contexts_from_bundle=lambda b: None, release=lambda: None,
               make_model=lambda *a: ns['MultiTraitModel']('S3', Encoder(24, 768), s3_mlp_dropout=0., **model_kwargs))
     if real_engine:
-        if run in ('E39','E40','E41','E42','E43'):
+        if run in ('E39','E40','E41','E42','E43','E44'):
             # One-token answers make softmax identically one and cannot train queries.
             bundle.texts = [f'TECHNICAL FIXTURE essay {i} contains several distinct response tokens.' for i in range(20)]
-        if run == 'E43':
+        if run in ('E43','E44'):
             bundle.texts = [f'TECHNICAL FIXTURE essay {i} has several tokens. Second sentence contains distinct words.\nFinal sentence ends here.' for i in range(20)]
         from transformers import RobertaConfig, RobertaModel
         from test_e6_three_input_notebook import ThreeTechnicalTokenizer
@@ -201,7 +201,7 @@ def run_five_fold_fixture(tmp_path, notebook=E33, real_engine=False, slow_tokeni
         ns['make_model'] = transformer_model
     # Extract only embedded aggregate references, without reading private data/Drive.
     for line in source['prepare'].splitlines():
-        if line.startswith(('E31_REFERENCE =', 'E31_FOLD_REFERENCE =', 'E28_REFERENCE =', 'E25_REFERENCE =', 'E35_REFERENCE =', 'E36_REFERENCE =', 'E35_FOLD_REFERENCE =', 'E36_FOLD_REFERENCE =', 'E37_REFERENCE =', 'E37_FOLD_REFERENCE =', 'E38_REFERENCE =', 'E38_FOLD_REFERENCE =', 'E39_REFERENCE =', 'E39_FOLD_REFERENCE =', 'E40_REFERENCE =', 'E40_FOLD_REFERENCE =', 'E41_REFERENCE =', 'E41_FOLD_REFERENCE =', 'E42_REFERENCE =', 'E42_FOLD_REFERENCE =')):
+        if line.startswith(('E31_REFERENCE =', 'E31_FOLD_REFERENCE =', 'E28_REFERENCE =', 'E25_REFERENCE =', 'E35_REFERENCE =', 'E36_REFERENCE =', 'E35_FOLD_REFERENCE =', 'E36_FOLD_REFERENCE =', 'E37_REFERENCE =', 'E37_FOLD_REFERENCE =', 'E38_REFERENCE =', 'E38_FOLD_REFERENCE =', 'E39_REFERENCE =', 'E39_FOLD_REFERENCE =', 'E40_REFERENCE =', 'E40_FOLD_REFERENCE =', 'E41_REFERENCE =', 'E41_FOLD_REFERENCE =', 'E42_REFERENCE =', 'E42_FOLD_REFERENCE =', 'E43_REFERENCE =', 'E43_FOLD_REFERENCE =')):
             exec(line, ns)
     for fold in range(1, 6):
         result = ns['run_validation_fold'](fold)
@@ -230,7 +230,7 @@ def run_five_fold_fixture(tmp_path, notebook=E33, real_engine=False, slow_tokeni
         else:
             assert 'Gate Validasi B' not in wb.sheetnames
         assert 'Diagnostik EMA' in wb.sheetnames
-        if run in ('E36', 'E37', 'E38', 'E39', 'E40', 'E41', 'E42', 'E43'):
+        if run in ('E36', 'E37', 'E38', 'E39', 'E40', 'E41', 'E42', 'E43', 'E44'):
             audit = list(wb['Runtime AMP'].values)
             assert len(audit) == 11
             assert all(dict(zip(audit[0], row))['amp_dtype'] == 'torch.float32' for row in audit[1:])
@@ -240,11 +240,11 @@ def run_five_fold_fixture(tmp_path, notebook=E33, real_engine=False, slow_tokeni
             assert len(tables['E39 vs E38 per Fold']) == 5
             assert len(tables['Performa per Kategori']) == 20
             assert all(r['context_query_norm'] > 0 for result in ns['fold_results'].values() for r in result['training']['rubric_B'])
-        if run in ('E40','E41','E42','E43'):
+        if run in ('E40','E41','E42','E43','E44'):
             assert len(tables[f'{run} vs E37 per Trait']) == 16
             assert len(tables[f'{run} vs E39 per Fold']) == 5
             assert len(list(wb['Loss Distribusi'].values)) == 11
-            assert len(list(wb['Pembagian LR'].values)) == (31 if run == 'E43' else 26)
+            assert len(list(wb['Pembagian LR'].values)) == (31 if run in ('E43','E44') else 26)
             for result in ns['fold_results'].values():
                 for row in result['training']['history']:
                     if run == 'E42':
@@ -256,23 +256,30 @@ def run_five_fold_fixture(tmp_path, notebook=E33, real_engine=False, slow_tokeni
             frame=tables['Prediksi OOF A B']
             for trait, _, low, high in ns['TRAITS']:
                 assert frame[f'{trait}_prediksi_mentah'].between(low, high).all()
-        if run == 'E43':
-            assert len(tables['E43 vs E41 per Trait']) == 16
-            assert len(tables['E43 vs E42 per Fold']) == 5
+        if run in ('E43','E44'):
+            assert len(tables[f'{run} vs E41 per Trait']) == 16
+            assert len(tables[f'{run} vs E42 per Fold']) == 5
             assert len(list(wb['Diagnostik Jalur B'].values)) == 21
             assert len(list(wb['Scaler Fitur Fold'].values)) == 91
             assert len(list(wb['Audit Tokenizer Offset'].values)) == 6
             if slow_tokenizer:
                 assert all(result['training']['tokenizer_offsets']['offset_mode']=='converted_slow_local' for result in ns['fold_results'].values())
             assert len(list(wb['Pembagian LR'].values)) == 31
-            assert all(r['residual_norm'] > 0 for result in ns['fold_results'].values() for r in result['training']['trait_paths_B'])
+            assert all((r['residual_norm'] == 0 if run=='E44' and r['trait']=='organisasi' else r['residual_norm'] > 0) for result in ns['fold_results'].values() for r in result['training']['trait_paths_B'])
+            if run=='E44':
+                assert len(list(wb['Aktivasi Residual B'].values))==21
+                for result in ns['fold_results'].values():
+                    rows=result['training']['residual_activations_B']
+                    assert all(r['n']==4 and r['zero_hidden_n']==0 for r in rows)
+                    assert next(r for r in rows if r['trait']=='organisasi')['residual_l2_mean']==0
+                    assert all(r['ratio_l2_mean']>0 for r in rows if r['trait']!='organisasi')
             assert all(r['n_training']==16 for result in ns['fold_results'].values() for r in result['training']['surface_scaler'])
         if run == 'E38':
             lr_rows = list(wb['Pembagian LR'].values)
             assert len(lr_rows) == 31
             assert len(tables['E38 vs E37 per Trait']) == 16
             assert len(tables['E38 vs E37 per Fold']) == 5
-        if run in ('E35', 'E37', 'E38', 'E39', 'E40', 'E41', 'E42', 'E43'):
+        if run in ('E35', 'E37', 'E38', 'E39', 'E40', 'E41', 'E42', 'E43', 'E44'):
             assert len(list(wb['Diagnostik Rubrik B'].values)) == 21
             assert all(row['residual_norm'] > 0 for result in ns['fold_results'].values() for row in result['training']['rubric_B'])
             assert len(tables['Ketepatan Kategori']) == 48
