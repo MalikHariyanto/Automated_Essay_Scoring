@@ -1011,3 +1011,29 @@ Loss Distribusi CE tiaptrait/kontribusiaktif/MSE, serta pembanding E40/E41/E37.
 Cache E42/hash terpisah. Belum hasil GPU atau sumber baru memenuhi filter;
 ini inisiasi lokal dari hasil E40/E41, bukan janji hasil atau rekomendasi paper.
 Tidak dashboard baru.
+
+
+## Hasil E42, 30 November 2026
+
+Checksum workbook dan fingerprint535015a11e28f5015a2b0ba0044b0db0c24c1339accb79d8f586cd4c50df1928
+cocok,split tetap,1070OOF A/B unik;RMSE/Pearson/QWK dihitungulang cocok.
+Loss contribution=0,005×CE_Mekanik/log2,total=MSE+contribution;testFalse.
+MeanA RMSE0,415096736/QWK0,505312330;B0,417638402/0,524041430.
+E41B0,416036437/0,521384552;E40B0,416816867/0,526120713.
+B pooled Isi0,602142/0,631787/0,599186/0,883079;
+Org0,312249/0,491580/0,485346/0,839395;
+Lang0,356740/0,497901/0,480547/0,767501;
+Mech0,338876/0,583144/0,560687/0,788158 (RMSE/Pearson/QWK/AC2).
+Mech membaik4metrik vsE41,masih kalahE40 empatmetrik;Isi turun4metrik.
+AccuracyB Isi672/1070,Org939/1070,Lang898/1070,Mech917/1070;
+mean80,05%,joint559/1070=52,24% vsE41 560/1070. Isi1 tetap0/17.
+Fold2/4/5 B RMSE memburukvsE41. Fold4 B memilihepoch12 vsE41epoch7.
+Diagnostik E42 pada epochB E41 tetap[8,8,3,7,4] meanRMSE0,416687960;
+ini analisis bukan resep/modelbaru,menunjukkan checkpointselection berpengaruh.
+RMSEoverall dihitungsqrt(mean empatRMSEtraitkuadrat),bukan mean aritmetiktrait.
+E42 belum defaultbaru:E41 kandidatRMSE,E40 kandidatQWK.
+Kandidat berikutnya belumkode: audit poolingCLS Isi versus maskedmean hanya
+answer tokens dari ScalarMix Isi, tanpa BiGRU/coattentionpaketE27. Satu perubahan
+representasi dari E41,tidak menambah objective atau parameter. Hipotesis lokal
+mengurangi hilangnyainformasi jawaban untuk membedakanIsi2/3/4,belum terbukti.
+Tidak mengklaim sumberbaru sesuai filter atau hasilpasti. Belum konfirmasi seed/test.
