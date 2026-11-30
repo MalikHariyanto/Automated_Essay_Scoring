@@ -32,6 +32,7 @@ CONFIG_GROUPS = {
     'TG33': 'trait_gate',
     'ABL34': 'inter_trait_attention',
     'DIST40': 'output_parameterization distribution_ce_weight',
+    'PACK43': 'trait_specific_paths trait_module_lr',
     'MECHCE42': 'distribution_ce_traits',
     'CTXQUERY39': 'rubric_query_condition',
     'LANGLR38': 'rubric_language_lr',
@@ -55,6 +56,7 @@ CONFIG_GROUPS = {
 }
 CONFIG = {key: decision for decision, keys in CONFIG_GROUPS.items() for key in keys.split()}
 SETTINGS = {
+    'TRAIT_MODULE_LR': 'trait_module_lr',
     'DISTRIBUTION_CE_WEIGHT': 'distribution_ce_weight',
     'EPOCHS': 'epochs', 'EARLY_STOPPING_PATIENCE': 'early_stopping_patience',
     'TRAIN_SEED': 'seed', 'TRAIN_SEEDS': 'seed', 'SPLIT_SEED': 'split_seed', 'FOLDS': 'folds',
@@ -103,6 +105,10 @@ TABS = {
     'E32 vs E31 per Fold': ['fold', 'E32 epoch', 'E31 epoch', 'E32 RMSE', 'E31 RMSE',
                             'E32 macro QWK', 'E31 macro QWK', 'delta RMSE', 'delta macro QWK'],
     'Loss Distribusi': ['fold','epoch','train_weighted_mse_scaled','train_ce_normalized','train_ce_contribution','train_total_loss','ce_isi','ce_organisasi','ce_kebahasaan','ce_mekanik'],
+    'Diagnostik Jalur B': ['fold','trait','residual_norm'],
+    'Scaler Fitur Fold': ['fold','feature','training_mean','training_std','n_training'],
+    **{f'E43 vs {ref} per Trait': ['trait','metrik','E43 (B)','Pembanding (B)','delta E43 minus pembanding'] for ref in ('E31','E35','E36','E37','E38','E39','E40','E41','E42','E28','E25')},
+    **{f'E43 vs {ref} per Fold': ['fold','E43 epoch',f'{ref} epoch','E43 RMSE',f'{ref} RMSE','E43 macro QWK',f'{ref} macro QWK','delta RMSE','delta macro QWK'] for ref in ('E31','E35','E36','E37','E38','E39','E40','E41','E42')},
     **{f'E42 vs {ref} per Trait': ['trait','metrik','E42 (B)','Pembanding (B)','delta E42 minus pembanding'] for ref in ('E31','E35','E36','E37','E38','E39','E40','E41','E28','E25')},
     **{f'E42 vs {ref} per Fold': ['fold','E42 epoch',f'{ref} epoch','E42 RMSE',f'{ref} RMSE','E42 macro QWK',f'{ref} macro QWK','delta RMSE','delta macro QWK'] for ref in ('E31','E35','E36','E37','E38','E39','E40','E41')},
     **{f'E41 vs {ref} per Trait': ['trait','metrik','E41 (B)','Pembanding (B)','delta E41 minus pembanding'] for ref in ('E31','E35','E36','E37','E38','E39','E40','E28','E25')},
@@ -357,6 +363,7 @@ def build_workbook():
             path, notebook, fingerprint = folders[run]
             intro = ''.join(notebook['cells'][0]['source']).splitlines()[0].lstrip('# ')
             link = project_url(path, 'codex/e40-distribusi-kategori') if run == 'E40' else project_url(path)
+            if run == 'E43': link = project_url(path, 'codex/e43-empat-jalur-trait')
             if run == 'E42': link = project_url(path, 'codex/e42-ce-khusus-mekanik')
             if run == 'E41': link = project_url(path, 'codex/e41-distribusi-mse')
             code_hash = notebook.get('metadata', {}).get('aes_standalone', {}).get('code_sha256')

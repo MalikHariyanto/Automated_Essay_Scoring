@@ -1,6 +1,6 @@
 # Rancangan E43: paket representasi khusus empat trait
 
-Status 30 November 2026: **rancangan riset, belum notebook atau hasil E43**.
+Status 30 November 2026: **kode eksperimen E43 tersedia atas permintaan pengguna; belum hasil GPU. Batas verifikasi literatur tetap berlaku.**
 Pengguna mengotorisasi observasi, penelusuran paper sesuai indeks dan rancangan.
 Tidak mengubah dashboard. Kontrol E41; E40 tetap pembanding QWK. Seluruh nilai
 arsitektur baru merupakan pilot lokal, bukan angka optimum yang dikutip paper.
@@ -108,8 +108,8 @@ kasus uji agar penghitung tidak salah. Ini indikator, bukan labelkesalahan.
 - Final Linear residual seluruhjalur awalnol; inisialisasi modul dalam forkRNG
   menjaga bobot/RNG komponen lama pada konstruksi. Kesamaan diuji eval; draw
   dropout saat training bisa berbeda, jangan mengklaim lintasantraining identik.
-- Estimasi tambahanparameter126.016: Isi49.152;Org72.128;Lang2.336;Mech2.400.
-  Belum diukur dari implementasi, bukan hasilkode atau ukuran optimum paper.
+- Tambahanparameter126.016 terukur pada implementasi: Isi49.152;Org72.128;Lang2.336;Mech2.400.
+  Jumlah ini diperiksa pada model CPU; bukan ukuran optimum dari paper.
 - Scaler dan clippingfitur hanya dari trainpartisi fold; std0 diganti1. Simpan
   statistik perfit. Tidak fit scaler, batasfitur atau kamus dari validation/test.
 - Tokenoverlap window harus dideduplikasi menurut posisi jawaban asli sebelum

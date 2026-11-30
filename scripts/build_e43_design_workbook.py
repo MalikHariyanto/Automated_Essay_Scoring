@@ -27,7 +27,7 @@ def build():
         ws.auto_filter.ref=ws.dimensions
         return ws
     sheet('Mulai',['Bagian','Isi'],[
-        ['Status','Rancangan E43 bersyarat; BELUM notebook, training, hasil GPU atau pemenuhan penuh filter paper.'],
+        ['Status','Kode eksperimen E43 tersedia; BELUM hasil GPU atau pemenuhan penuh filter paper. Implementasi diotorisasi sebagai adaptasi lokal.'],
         ['Tujuan','Uji satu paket jalur khusus4trait pada S3, kontrol E41; CEoff, bukan gabungprediksi eksperimen.'],
         ['Bukti sumber','Pisahkan venueQ1/Q2 dari bukti mekanisme spesifik. CorpusQ1 tidak membuktikan BiGRU atau angka hyperparameter.'],
         ['Jendela','30Nov2021–30Nov2026;SJRberbasisScopusQ1–Q3/SINTA1–2 dan topik analitik langsung.'],
@@ -55,7 +55,7 @@ def build():
     rows=[
         ['Kontrol','E41','Run pengguna; belum konfirmasi seed'],['Objective','weightedMSE normalized;CEseluruhtrait0','Resep E41'],
         ['LR encoder','5e-6','Resep E41'],['BGE','frozen;proyeksi1e-4','Resep E41'],['LR modul lama','1e-4','Resep E41'],['LR rubrik','3e-5','Resep E41'],['LR semua modul baru','3e-5','Pilot lokal; bukan optimum paper'],
-        ['Isi residual','Linear768→64,biasFalse,weight0','49.152parameter estimasi'],['Org sequence','Linear768→64+GELU;BiGRU32/arah,1layer;terminalstates64;Linear64→64biasFalse0','72.128parameter estimasi; dropoutbaru0,1 di luarGRU'],['Lang residual','8→32+GELU+dropout0,1→64;finalbiasFalse0','2.336parameter estimasi'],['Mech residual','10→32+GELU+dropout0,1→64;finalbiasFalse0','2.400parameter estimasi'],['Total baru','126.016parameter estimasi','Belum hitungan model terimplementasi'],
+        ['Isi residual','Linear768→64,biasFalse,weight0','49.152parameter terukur'],['Org sequence','Linear768→64+GELU;BiGRU32/arah,1layer;terminalstates64;Linear64→64biasFalse0','72.128parameter terukur; dropoutbaru0,1 di luarGRU'],['Lang residual','8→32+GELU+dropout0,1→64;finalbiasFalse0','2.336parameter terukur'],['Mech residual','10→32+GELU+dropout0,1→64;finalbiasFalse0','2.400parameter terukur'],['Total baru','126.016parameter terukur','Hitungan terverifikasi pada model CPU; bukan optimum paper'],
         ['Batch','micro1,efektif8','E41'],['Epoch/patience','25/5','E41'],['Optimizer','AdamW,weightdecay0,01,warmup10%,linear,clip1','E41'],['EMA','cap0,99,offset10','E41'],['Seed/split','44→45–49;split2026,5fold','E41;tanpa seed/fold khusus'],['Scaler fitur','fit hanya training fold,std0→1','Engineering anti-leakage'],['Pooling','Dedup token overlap;mask hanya answer;kalimatberurutan','Tidak silenttruncate'],['Refit/test/HPO','Tidak dijalankan E43','Validasi development dulu'],
     ]
     sheet('Hyperparameter',['Komponen','Rancangan','Asal / batas'],rows,[32,78,72])
@@ -76,7 +76,7 @@ def build():
         ['Belum fullfilter','Maskedmean/BiGRU belum didukung langsung paper multi-trait5tahun dengan kuartil terverifikasi. Rancangan belum dinyatakan memenuhi semua syarat.'],
         ['Keputusan teknik','Empat modul adalah adaptasi lokal berhipotesis;tidak boleh dilabeli resep dari paper tanpa bukti.'],
         ['Publikasi','SJR adalahlevelvenue. Choi2026 memakaiQ1 2025 terakhirtersedia, bukan klaim kuartil2026 atau Scopus artikel diperiksa.'],
-        ['Eksekusi','Belum kode/notebook, hasilrun, estimasiGPU terukur atau bukti perbaikan.'],
+        ['Eksekusi','Kode tersedia atas permintaan pengguna; belum hasil GPU, estimasi waktu GPU terukur atau bukti perbaikan AES.'],
         ['Pengujian','Baselineeval/RNG,parser/scaler/maskoverlap/gradien/optimizer/EMA/cache/ZIP wajib diuji sebelumrilis.'],
         ['Evaluasi paket','Lima foldE41 sama;A-A/B-B;laporkansemuametrik+recallkelas+joint. Paketmembaik tidak membuktikan tiapmodulbermanfaat.'],
         ['Klaimfusion','Paket khususS3 menang tidak mengisolasi manfaatRoBERTa+BGE;butuh kontrol/ablasi yang sesuai.'],

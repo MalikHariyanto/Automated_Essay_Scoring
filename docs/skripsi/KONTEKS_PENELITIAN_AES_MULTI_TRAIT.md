@@ -1065,3 +1065,27 @@ AksesliveCrossref/OpenAlex/ACL/SCImago ditolak proxy;GitHubpenulis/penerbit dan
 mirrorSJR diizinkan. Evidencecommit/checksum/ekstrakSJR di bukti/e43/.
 Jika user tetap mensyaratkan setiapmekanisme dari paperlolos, jangan merilis
 paket sebagai metode yang telah disahkan;statuspendingbukti tetap terlihat.
+
+
+## E43 — implementasi paket diotorisasi pengguna
+
+Pengguna meminta kode setelah penjelasan rancangan bersyarat;implementasi bukan
+perubahan klaim literatur. Notebook AES_Reset_E43_S3_Empat_Jalur_Trait_T4.ipynb,
+branch codex/e43-empat-jalur-trait. Kontrol E41,CE0,representasi lama tetap,
+126016parameter baru terukur (bukan lagiestimasi). Isi meananswer→64zero;
+Org tokenmean perkalimat→64+GELU→BiGRU32/arah→terminal64→64zero;
+Lang8→32→64zero,Mech10→32→64zero. LRbaru3e-5,dropoutbaru0,1. Bobot/RNG
+inisialisasi komponenlama dipertahankan dalam forkRNG,prediksievalawal samaE41.
+Token asli dipetakan ke kalimat dengan offsettokenizer;occurrence token overlap
+window dirata-rata dulu sebelum pooling. Tidak truncationteks/kalimat atau
+forwardencoderkedua. GRU saja FP32 di luarautocast untukT4;encoderAMP E41 tetap.
+Parserheuristik menjaga teks;fiturkalimat/ortografis bukanlabelkesalahan.
+Scaler18fitur hanya trainingfold,mean/std jadi buffermodel sebelum salinanEMA;
+cachefeatures/offset hanyaRAM,tidak mempublikasikan sumber siswa.
+T4/Drive/dataset/rubrik sama,uploadulangsheetRubrik,5fold45–49,25epoch/patience5,
+MSE/EMA/LRlama/split/seed/thresholdA-Btetap. Tanpa HPO/refit/test/dashboard.
+ZIP Hasil_AES_Reset_E43_Validasi_04_05.zip:Excel04/05+manifest,Diagnostik JalurB,
+Scaler Fitur Fold,LR6group dan perbandinganE41/E42/E40. Kode native3cellbaru
+memisahkan fitur,strukturtoken dan modulkelas agar mudahdibaca.
+Belum hasilpretrainedGPU;ujiCPU tidak membuktikan improvementAES. Sumber
+meanpool/BiGRU spesifik sesuaifilter masihpending,tidak mengklaim semuapaperlolos.
