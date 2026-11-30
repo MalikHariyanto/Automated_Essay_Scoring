@@ -50,13 +50,15 @@ def build():
     sheet('Implementasi E45',['Komponen','Nilai / rancangan','Asal dan batas'],[
       ('Student','Struktur,arsitektur,LR,EMA,MSEguru,CE0,checkpointA/B E41','Resep proyek E41; bukan klaim terbaikseluruhmetrik'),
       ('Teacher','Qwen/Qwen2.5-1.5B-Instruct lokalFP16;revisionmain,resolvedcommitdicatat','Modelpilotlokal,bukan pilihanmodel yangdiverifikasidariChoi'),
+      ('Pembacaan v2','Alasan singkat lalu PILIHAN: A/B; probabilitas pada token keputusan aktual, termasuk spasi','Perubahan prompt dan pembacaan lokal; kualitas pretrained perlu diperiksa pada GPU pengguna'),
+      ('Preflight v2','Dua kandidat per trait, maksimal delapan; berhenti dan simpan audit bila tidak ada pasangan lolos','Budget pemeriksaan lokal; kandidat preflight dipakai ulang; cache versi lama tetap terpisah'),
       ('Idepaper','Rubricpairwiseassessmentdanuncertainty-awarelearning','Choi2026,CAnUSe;READMEpenulis/venueQ1SJR2025snapshot,fulltextbelum'),
       ('Adaptasiproyek','Auxlogisticrankingexpectedscore0–1;labelgurutetaptargetutama','Bukanreplikasi selftrainingCAnUSe'),
       ('Penyaringan','DuaorderA/BdanB/Akonsisten;conditionalconfidence>=0,75','Ambanglocal;softmaxduaopsibukanketidakpastianterkalibrasi'),
       ('Budget','32pasanganpertrait/fold;maxprompt4096token;toolongdiskip','Pilotlokal;tidakmemotongjawaban'),
       ('Losspair','Lambda0,02;suhu0,25;satupasangsaatbatchindex%4==0','Seluruhangkaadaptasilokal,bukanhasilBayesianHPO/paper'),
       ('Leakage','Teacherhanyatrainingfold;tanpavalidation/test;tidakadaAPIteksatauCosine','Cacheterikatdatatrain/rubrik/model/prompt;trainingfoldterikathashpasangan'),
-      ('Status','KodeE45dibuat;belumhasilpenelitianGPU','UjiCPUfixtureterpisahdariklaimperbaikanmetrik;lihatVERIFIKASI_KODE.md'),
+      ('Status','Log v1: 87 order_inconsistent,41 low_confidence,0 too_long; belum training S3. Pembacaan v2 siap diuji','UjiCPUfixtureterpisahdariklaimperbaikanmetrik;lihatVERIFIKASI_KODE.md'),
     ])
     dest=ROOT/'docs/skripsi/Audit_Referensi_dan_Kandidat_E45.xlsx';w.save(dest)
     check=load_workbook(dest,read_only=True);assert check['Audit paper dan teknologi'].max_row==8

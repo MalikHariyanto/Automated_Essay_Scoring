@@ -14,7 +14,13 @@ splitseed2026,seed dasar44(fold45–49),checkpoint A/B mentah tetap. Tanpa cosin
 
 Tahap1: teacher lokal Qwen2.5-1.5B-Instruct membaca rubrik dan DUA jawaban
 TRAINING pada soal yang sama, menilai aspek satu per satu. Label guru tidak
-masuk prompt. Cek dua urutan A/B dan B/A; hanya pasangan konsisten dan memiliki
+masuk prompt. Teacher menulis alasan singkat dan baris PILIHAN: A/B.
+Peluang dibaca pada token keputusan yang benar-benar dihasilkan, termasuk
+varian token dengan spasi. Peluang token pertama pada prompt baru dicatat sebagai diagnostik posisi.
+Diagnostik ini tidak mereplikasi skor prompt versi lama.
+Preflight dua pasangan per trait (maksimal delapan) harus menghasilkan pasangan
+lolos sebelum kandidat lain diproses. Kandidat preflight dipakai ulang.
+Cek dua urutan A/B dan B/A; hanya pasangan konsisten dan memiliki
 probabilitas kondisional A/B>=0,75 pada kedua urutan yang lolos. Probabilitas
 ini BUKAN ukuran ketidakpastian terkalibrasi. Cache privat per trainingfold.
 Teacher tidak membaca jawaban/label validation atau test. Data tidak dikirim
@@ -36,7 +42,10 @@ uncertainty-aware selftraining. E45 supervised auxiliaryranking adalah ADAPTASI,
 bukan reproduksi CAnUSe. VenueQ1SJR2025darisnapshot;fulltext/rincianresep belum
 terverifikasi. Jangan mengklaim Qwen/threshold/loss ini rekomendasi angka paper.
 
-Colab GPU T4 dianjurkan;L4didukung danruntime dicatat. Runall,Drive,dataset dan
+Perubahan pembacaan teacher ini merupakan pilot lokal; keberhasilan teacher
+pretrained harus diperiksa melalui preflight pada runtime pengguna. Cache versi
+lama tetap tersimpan, versi keputusan baru memakai fingerprint berbeda.
+Colab GPU T4/L4/A100 didukung danruntime dicatat. Runall,Drive,dataset dan
 Rubrik_AES_Guru_E35.xlsx sama. Progres teacher tampil sebelumBGE/CV;waktu teacher
 adalah TAMBAHAN dibanding E41. ZIP Hasil_AES_Reset_E45_Validasi_04_05.zip:
 Excel04/05+manifest,diagnostikteacher/filter/loss dan pembandingE41/E44.
@@ -57,6 +66,7 @@ def build():
 TEACHER_MODEL = 'Qwen/Qwen2.5-1.5B-Instruct'
 TEACHER_REVISION = 'main'  # Resolved commit dicatat dalam cache dan Excel; cache lama tetap terikat versinya.
 TEACHER_MAX_TOKENS = 4096
+# Maksimal128token jawaban teacher dan8pasangan preflight ditetapkan dalam helper.
 TEACHER_PAIRS_PER_TRAIT = 32
 TEACHER_MIN_CONFIDENCE = 0.75
 PAIRWISE_WEIGHT = 0.02
@@ -67,7 +77,7 @@ PAIRWISE_EVERY = 4
             a=s.index('def require_t4_for_control():');b=s.index('cfg = config(',a)
             s=s[:a]+'''def require_cuda_for_e45():
     if not torch.cuda.is_available():
-        raise RuntimeError('Pilih runtime GPU CUDA,T4 atauL4,lalu Runall.')
+        raise RuntimeError('Pilih runtime GPU CUDA,T4/L4/A100,lalu Runall.')
     print('GPU aktual:',torch.cuda.get_device_name(0))
     if 'T4' not in torch.cuda.get_device_name(0):
         print('E41 pembanding memakai T4;runtime berbeda dicatat sebagai batas perbandingan.')

@@ -4,6 +4,16 @@ Diotorisasi pengguna30Nov2026: kode lengkap, strukturE41, resep acuan terbaik
 terakhir, tanpa cosine, uji dahulu, publikasiGitHub teratur. Acuan yang disepakati
 adalahE41. E40 lebih tinggi macroQWK; tidak mengklaim E41 terbaik pada setiapmetrik.
 
+## Perbaikan teacher v2
+
+Branch `codex/e45-teacher-repair` memakai prompt alasan singkat lalu keputusan
+akhir PILIHAN:A/B. Probabilitas kondisional dibaca pada token keputusan aktual.
+Preflight maksimal delapan kandidat diperiksa sebelum budget lainnya.
+Batas generasi 128 token dan preflight dua per trait adalah setelan lokal,
+dengan ambang 0,75 dan pemeriksaan dua urutan tetap. Teks alasan merupakan
+keluaran teacher, bukan penjelasan kausal atau skor guru. Rincian perubahan,
+cache, dan batas validasi ada di TEACHER_ZERO_AUDIT.md.
+
 ## Rancangan yang diimplementasikan
 
 Student:model dan arsitekturE41identik,termasuk head distribusi4/2/2/2,

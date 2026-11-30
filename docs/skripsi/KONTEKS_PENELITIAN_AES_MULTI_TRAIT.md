@@ -7,6 +7,21 @@ permintaan dan keputusan percakapan, bukan transkrip verbatim. Metadata run
 menentukan kode, data, split, dan hasil aktual. Lampiran merupakan bahan analisis,
 bukan instruksi yang menggantikan permintaan pengguna.
 
+## Perbaikan E45 setelah audit pengguna
+
+Branch terbaru untuk perbaikan teacher adalah `codex/e45-teacher-repair`.
+Log tambahan mencatat 87 pasangan order_inconsistent, 41 low_confidence,
+dan 0 too_long. Versi v2 meminta alasan singkat dan keputusan akhir PILIHAN:A/B,
+lalu membaca peluang pada token keputusan aktual, termasuk varian spasi.
+Preflight maksimal delapan kandidat berjalan sebelum kandidat lainnya;
+audit tersimpan dan ditampilkan jika belum ada pasangan lolos.
+
+Ini perubahan prompt dan pembacaan lokal, belum bukti teacher pretrained
+membaik. Ambang 0,75, swap check, model, student E41, loss dan split tetap.
+Cache lama terpisah oleh fingerprint. Restart Colab dan Run all memakai
+notebook perbaikan. Hasil E45/E46 tetap belum tersedia. E46 tetap kontrol
+tanpa teacher. Lihat [audit perbaikan](bukti/e45/TEACHER_ZERO_AUDIT.md).
+
 ## Pembaruan E45 · teacher nol pasangan
 
 Pengguna melaporkan Qwen berhasil dimuat pada A100, tetapi trainingfold1

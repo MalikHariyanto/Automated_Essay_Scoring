@@ -96,15 +96,125 @@ def test_actual_qwen_backbone_scoring_without_download(monkeypatch):
     model=Qwen2ForCausalLM(config).eval()
     class Tokenizer:
         pad_token_id=0
+        eos_token_id=31
         def encode(self,s,**kwargs):return [1 if s=='A' else 2]
         def apply_chat_template(self,*args,**kwargs):return [3,4,5,6]
+        def decode(self,ids,**kwargs):return 'x'*len(ids)
     monkeypatch.setattr(transformers.AutoTokenizer,'from_pretrained',lambda *a,**k:Tokenizer())
     monkeypatch.setattr(transformers.AutoModelForCausalLM,'from_pretrained',lambda *a,**k:model)
     teacher=ns['LocalPairTeacher'](settings(),device='cpu');result=teacher.score('Fixture')
-    assert result['status']=='ok' and np.isclose(result['p_A']+result['p_B'],1)
+    assert result['status']=='invalid_decision'
+    assert np.isclose(result['initial_p_A']+result['initial_p_B'],1)
+    assert 1<=result['generated_tokens']<=128
     assert teacher.metadata['resolved_commit']=='TECHNICAL_FIXTURE'
     teacher.cfg['teacher_max_tokens']=2;assert teacher.score('Fixture')['status']=='too_long'
     teacher.close()
+
+
+def test_generated_choice_parser_and_space_token_probabilities():
+    ns=namespace(E45)
+    parse=ns['decision_span']
+    assert parse('Jawaban pertama lebih relevan.\nPILIHAN: A') is not None
+    for text in ['B','PILIHAN: C','PILIHAN: A\nPILIHAN: B','PILIHAN: A\nTeks lain']:
+        assert parse(text) is None
+    class Tokenizer:
+        vocabulary={1:'Alasan.\nPILIHAN:',2:' A',3:' B'}
+        def decode(self,ids,**kwargs):return ''.join(self.vocabulary[i] for i in ids)
+        def encode(self,text,**kwargs):return [{' A':2,' B':3}[text]]
+    teacher=object.__new__(ns['LocalPairTeacher'])
+    teacher.tokenizer=Tokenizer()
+    text=teacher.tokenizer.decode([1,2])
+    result=teacher._decision_probabilities([1,2],text,parse(text),[{2:-5.,3:5.},{2:5.,3:-5.}])
+    # Position-zero strongly prefers B, but the generated final choice confidently selects A.
+    assert result['p_A']>.99 and result['p_B']<.01
+    record={'status':'ok','choice':'A',**result}
+    reverse={'status':'ok','choice':'B','p_A':result['p_B'],'p_B':result['p_A']}
+    assert ns['filter_pair'](record,reverse,.75)==('accepted',1)
+    assert ns['filter_pair']({**record,'choice':'B'},reverse,.75)[0]=='invalid_decision'
+    assert ns['filter_pair'](record,{'status':'invalid_decision'},.75)[0]=='invalid_decision'
+
+
+def test_teacher_reads_generated_final_token_instead_of_first_token():
+    ns=namespace(E45)
+    class Tokenizer:
+        eos_token_id=7
+        vocabulary={1:'A',2:'B',3:'Alasan.\nPILIHAN:',4:' A',5:' B',6:'\n',7:''}
+        def apply_chat_template(self,*args,**kwargs):return [6,6]
+        def decode(self,ids,**kwargs):return ''.join(self.vocabulary[i] for i in ids)
+        def encode(self,text,**kwargs):
+            if text=='\nA':return [6,1]
+            if text=='\nB':return [6,2]
+            return [{v:k for k,v in self.vocabulary.items()}[text]]
+    class Backbone:
+        steps=0
+        def __call__(self,input_ids,attention_mask,past_key_values,use_cache):
+            assert use_cache and attention_mask.shape[1]==2+self.steps
+            assert input_ids.shape[1]==(2 if self.steps==0 else 1)
+            record=SimpleNamespace(last_hidden_state=torch.tensor([[[float(self.steps)]]]),past_key_values=())
+            self.steps+=1
+            return record
+    def head(hidden):
+        values=torch.full((1,8),-10.)
+        if int(hidden[0,0])==0:values[0,1]=-5.;values[0,2]=5.;values[0,3]=9.
+        else:values[0,4]=8.;values[0,5]=-8.
+        return values
+    teacher=object.__new__(ns['LocalPairTeacher'])
+    teacher.cfg=settings();teacher.device='cpu';teacher.tokenizer=Tokenizer();teacher.option_ids=[1,2]
+    teacher.model=SimpleNamespace(model=Backbone(),lm_head=head)
+    result=teacher.score('TECHNICAL FIXTURE ONLY')
+    assert result['status']=='ok' and result['choice']=='A'
+    assert result['initial_p_A']<.01 and result['p_A']>.99
+    assert result['generated_tokens']==2
+
+
+@pytest.mark.parametrize('complete_traits',[False,True])
+def test_zero_preflight_stops_early_and_preserves_audit(tmp_path,complete_traits):
+    ns=namespace(E45);b=data();names=['isi','organisasi','kebahasaan','mekanik']
+    if complete_traits:b.y[:,1]=b.y[:,2]
+    expected=8 if complete_traits else 6
+    class Teacher:
+        metadata={'model':'FIXTURE','resolved_commit':'fixture'}
+        calls=0
+        closed=False
+        def __init__(self,cfg):pass
+        def score(self,prompt):
+            Teacher.calls+=1
+            return {'status':'ok','choice':'B','p_A':.01,'p_B':.99,'initial_p_A':.01,'initial_p_B':.99}
+        def close(self):Teacher.closed=True
+    path=tmp_path/'preflight.json'
+    with pytest.raises(RuntimeError,match=f'preflight {expected}'):
+        ns['prepare_teacher_fold'](b,list(range(10)),{n:'rubrik' for n in names},names,settings(),45,path,Teacher)
+    result=json.loads(path.read_text())
+    assert Teacher.calls==2*expected and Teacher.closed
+    assert result['phase']=='preflight_rejected' and len(result['candidate_audit'])==expected
+    assert [r['candidates'] for r in result['summary']]==([2,2,2,2] if complete_traits else [2,0,2,2])
+    assert all(r['order_inconsistent']==r['candidates'] for r in result['summary'])
+
+
+def test_resume_after_preflight_skips_completed_pairs(tmp_path):
+    ns=namespace(E45);b=data();names=['isi','organisasi','kebahasaan','mekanik']
+    b.y[:,1]=b.y[:,2]
+    class Teacher:
+        metadata={'model':'FIXTURE','resolved_commit':'fixture'}
+        calls=0
+        interrupt=True
+        closed=False
+        def __init__(self,cfg):pass
+        def score(self,prompt):
+            Teacher.calls+=1
+            if Teacher.interrupt and Teacher.calls==17:raise RuntimeError('fixture interruption')
+            p=json.loads(prompt.split('\n',1)[1]);left=p['jawaban_A']>p['jawaban_B']
+            return {'status':'ok','p_A':.99 if left else .01,'p_B':.01 if left else .99}
+        def close(self):Teacher.closed=True
+    path=tmp_path/'resume.json';train=list(range(10));rubrics={n:'rubrik' for n in names}
+    with pytest.raises(RuntimeError,match='fixture interruption'):
+        ns['prepare_teacher_fold'](b,train,rubrics,names,settings(),45,path,Teacher)
+    assert Teacher.closed and json.loads(path.read_text())['phase']=='preflight_passed'
+    Teacher.calls=0;Teacher.interrupt=False
+    result=ns['prepare_teacher_fold'](b,train,rubrics,names,settings(),45,path,Teacher)
+    assert result['phase']=='complete'
+    assert Teacher.calls==2*(len(result['candidate_audit'])-8)
+    assert len(result['pairs'])==len(result['candidate_audit'])
 
 
 def test_standalone_protocol_fingerprint_and_teacher_precedes_bge():
