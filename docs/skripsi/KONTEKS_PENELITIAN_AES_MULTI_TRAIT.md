@@ -991,3 +991,23 @@ Hipotesis eksploratif efekCE berbeda antartrait, bukan buktipenyebab tunggal;
 sharedencoder berarti efek lintastrait mungkin. SemuaLR/split/seed/modeltetap.
 Nilaiadaptasilokal, bukan optimum paper atau filterliteratur baruyang diverifikasi.
 Tidak test/refit/dashboard. E41 kandidatRMSE,B-QWK E40lebih tinggi,belum pemenangmutlak.
+
+
+## E42 — kode CE khusus Mekanik, 30 November 2026
+
+Pengguna meminta kode. Notebook AES_Reset_E42_S3_CE_Khusus_Mekanik_T4.ipynb,
+branch codex/e42-ce-khusus-mekanik. Arsitektur/Engine/LR/EMA/dropout/seed/split
+E41 dipertahankan. Model tunggal dilatih ulang dari pretrained awal, bukan
+menggabungkan prediksi atau bobot E40/E41. CE nominal0,02 khusus Mekanik:
+loss=MSEweighted+(0×CEIsi+0×CEOrg+0×CELang+0,02×CEMech)/4, setiapCE/log(K).
+Denominator tetap4 menjaga kekuatan komponen Mekanik samaE40, bukan4×.
+CE pertrait disimpan terpisah sebagai diagnostik; ce_normalized terpilih adalah
+CEMech/log2/4. CE langsung tidak mengirim gradien ke logits tiga traitlain,
+namun sharedencoder berarti efek tidak langsung tetap ada. MSE melatih semua.
+FORCE_RUBRIC_UPLOADTrue, Excel sheetRubrik, Drive/dataset sama, T4,Runall.
+Lima fold seed45–49,25epoch/patience5, tanpa refit/test/HPO/parameter per fold.
+ZIP Hasil_AES_Reset_E42_Validasi_04_05.zip berisi Excel04/05+manifest dan
+Loss Distribusi CE tiaptrait/kontribusiaktif/MSE, serta pembanding E40/E41/E37.
+Cache E42/hash terpisah. Belum hasil GPU atau sumber baru memenuhi filter;
+ini inisiasi lokal dari hasil E40/E41, bukan janji hasil atau rekomendasi paper.
+Tidak dashboard baru.
