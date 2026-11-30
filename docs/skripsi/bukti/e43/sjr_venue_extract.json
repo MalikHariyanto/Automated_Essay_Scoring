@@ -1,0 +1,35 @@
+{
+  "snapshot_repo": "https://github.com/ikashnitsky/sjrdata",
+  "snapshot_commit": "f7ed8273edd350cfd36db0a4832a5ce1542cf77f",
+  "snapshot_file": "data-raw/sjr-journal/sjr_journals-2026.parquet",
+  "warning": "Nama file2026 mencakup data sampai2025. Q1 2025 tidak disebut sebagai kuartil2026. Ini mirror SJR, bukan pemeriksaan indeks Scopus artikel secara langsung.",
+  "rows": [
+    {
+      "year": 2023.0,
+      "sourceid": 21101048850.0,
+      "title": "International Journal of Learner Corpus Research",
+      "issn": "22151486, 22151478",
+      "sjr_best_quartile": "Q1",
+      "categories": "Linguistics and Language (Q1); Education (Q2)",
+      "sjr": 0.486
+    },
+    {
+      "year": 2024.0,
+      "sourceid": 23429.0,
+      "title": "Assessing Writing",
+      "issn": "10752935",
+      "sjr_best_quartile": "Q1",
+      "categories": "Education (Q1); Linguistics and Language (Q1)",
+      "sjr": 2.847
+    },
+    {
+      "year": 2025.0,
+      "sourceid": 13579.0,
+      "title": "Data Mining and Knowledge Discovery",
+      "issn": "13845810, 1573756X",
+      "sjr_best_quartile": "Q1",
+      "categories": "Computer Networks and Communications (Q1); Computer Science Applications (Q1); Information Systems (Q1)",
+      "sjr": 1.2
+    }
+  ]
+}

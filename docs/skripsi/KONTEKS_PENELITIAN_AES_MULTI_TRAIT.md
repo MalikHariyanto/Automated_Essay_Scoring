@@ -1037,3 +1037,31 @@ answer tokens dari ScalarMix Isi, tanpa BiGRU/coattentionpaketE27. Satu perubaha
 representasi dari E41,tidak menambah objective atau parameter. Hipotesis lokal
 mengurangi hilangnyainformasi jawaban untuk membedakanIsi2/3/4,belum terbukti.
 Tidak mengklaim sumberbaru sesuai filter atau hasilpasti. Belum konfirmasi seed/test.
+
+
+## 30 November 2026 — observasi dan riset paket E43
+
+Pengguna meminta beberapa teknologi khusustrait diuji sekaligus, lalu secara
+spesifik meminta observasi/paper sesuai indeks/rancangan, BELUM kodeE43.
+Detail: RANCANGAN_E43_TRAIT_SPECIFIC.md dan Excel
+Rancangan_E43_Trait_Specific_dan_Bukti.xlsx. Tidak mengubah dashboard.
+Observasi hanya1070development E42 yang ID/empatlabel cocok eksporData01,
+sourcehash sama;median66kata/5segmen;72,43%≥3segmen;raw dan clean identik.
+Tanda baca/kapitalisasi tidak dihapus preprocessing; indikator bukan labelerror.
+E41 sudah attention soal/rubrik:proposal attentionbaruLang ditarik karena redundan.
+Kandidatpaket residual: Isi meanpoolanswer→64;Org sentencepool+BiGRU32/arah→64;
+Lang8fiturpermukaan→32→64;Mech10indikator→32→64. Lastlinearzero,CLS lama tetap,
+fungsi evalawal E41 dipertahankan. LRbaru3e-5,CEoff,semuaresep E41 lain tetap.
+Estimasi126016parameter tambahan,belum implementasi atau pengukuran model.
+
+Paperbaru CHOI26(DMKD2026;SJRterbaru2025Q1) dibaca dariREADME/eval_prompt
+penulis,fulltextpenerbit belum tersedia; relevan ASAP++/ELLIPSE dan fitur sederhana.
+PERS24(AssessingWriting2024Q1) mendukung konstrukdiscourse/argumentasi,bukan
+empattraitidentik atau resepBiGRU. ELL2023 tetapdasarrubrik. TMES25/GRAM24
+metadata+abstrak penerbitACL dibaca;kuartilQ1–Q3 belumterbukti,tidak dihitunginti.
+Tidak mengklaim keempatmodul telah memenuhi filter atau angka dari paper.
+Meanpool/BiGRU masihadaptasi lokal bersyarat sampai bukti langsung lolosfilter.
+AksesliveCrossref/OpenAlex/ACL/SCImago ditolak proxy;GitHubpenulis/penerbit dan
+mirrorSJR diizinkan. Evidencecommit/checksum/ekstrakSJR di bukti/e43/.
+Jika user tetap mensyaratkan setiapmekanisme dari paperlolos, jangan merilis
+paket sebagai metode yang telah disahkan;statuspendingbukti tetap terlihat.

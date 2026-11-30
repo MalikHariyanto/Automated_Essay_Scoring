@@ -1,0 +1,48 @@
+{
+  "checked_on": "2026-11-30",
+  "scope": "Penelusuran terarah GitHub repositori penulis/penerbit, pustaka lokal dan mirror SJR. Bukan systematic review atau verifikasi Scopus live.",
+  "blocked_hosts": [
+    "api.crossref.org",
+    "api.openalex.org",
+    "aclanthology.org",
+    "www.scimagojr.com",
+    "api.github.com"
+  ],
+  "sources": [
+    {
+      "repo": "hongking9/exploring_zero_shot_aes",
+      "commit": "70b9369ba877cbc24766a20a4b271a34fc1074bb",
+      "path": "README.md",
+      "sha256": "2ec1b58dd57c24c1952880118330c34b9216810cff1a7ee8a48107b91152c667",
+      "url": "https://github.com/hongking9/exploring_zero_shot_aes/blob/70b9369ba877cbc24766a20a4b271a34fc1074bb/README.md"
+    },
+    {
+      "repo": "scrosseye/persuade_corpus_2.0",
+      "commit": "5bdbad1175d1d5adec082b3f1c4e3ce37b7bd1bf",
+      "path": "README.md",
+      "sha256": "2f984c8712650050a71e3adc536dac6995721f6a44a64b05cb869881892e0108",
+      "url": "https://github.com/scrosseye/persuade_corpus_2.0/blob/5bdbad1175d1d5adec082b3f1c4e3ce37b7bd1bf/README.md"
+    },
+    {
+      "repo": "acl-org/acl-anthology",
+      "commit": "cbf1d983e2da83d2d5c01cca16a92f329a789aef",
+      "path": "data/xml/2024.bea.xml",
+      "sha256": "3d8736f24a295a21ef5530a02f3da01a1540539ee10fcbe97bea7284ced6212a",
+      "url": "https://github.com/acl-org/acl-anthology/blob/cbf1d983e2da83d2d5c01cca16a92f329a789aef/data/xml/2024.bea.xml"
+    },
+    {
+      "repo": "acl-org/acl-anthology",
+      "commit": "cbf1d983e2da83d2d5c01cca16a92f329a789aef",
+      "path": "data/xml/2025.coling.xml",
+      "sha256": "19825d367d67076d47e3a48b6dd47350dcafbe8ac2254a65801e83139b42b6f1",
+      "url": "https://github.com/acl-org/acl-anthology/blob/cbf1d983e2da83d2d5c01cca16a92f329a789aef/data/xml/2025.coling.xml"
+    },
+    {
+      "repo": "hongking9/exploring_zero_shot_aes",
+      "commit": "70b9369ba877cbc24766a20a4b271a34fc1074bb",
+      "path": "eval_prompt.py",
+      "sha256": "b5010d5a5671c63dd15effaac8d441f256556f85c3120ed24e78ce465d9aedcc",
+      "url": "https://github.com/hongking9/exploring_zero_shot_aes/blob/70b9369ba877cbc24766a20a4b271a34fc1074bb/eval_prompt.py"
+    }
+  ]
+}
