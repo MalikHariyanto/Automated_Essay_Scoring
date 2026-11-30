@@ -153,7 +153,10 @@ def prepare_teacher_fold(bundle, training, rubric_texts, trait_names, cfg, seed,
         result=json.loads(path.read_text())
         if result['identity']!=identity:raise ValueError('Cache teacher berbeda data/rubrik/konfigurasi; gunakan folder run baru.')
         validate_pair_records(result['pairs'],training,bundle)
-        if not result['pairs']:raise ValueError('Cache teacher tidak memiliki pasangan lolos.')
+        if not result['pairs']:
+            print('Audit teacher tersimpan (tanpa mengulang inference):',flush=True)
+            print(json.dumps(result['summary'],ensure_ascii=False,indent=2),flush=True)
+            raise ValueError(f'Cache teacher nol pasangan. Audit: {path}. Baca penyebab penolakan; jangan langsung menurunkan ambang.')
         print('Cache teacher training-only dipakai ulang:',path.name,flush=True)
         return result
     started=time.perf_counter();audits=[];accepted=[]
@@ -189,7 +192,9 @@ def prepare_teacher_fold(bundle, training, rubric_texts, trait_names, cfg, seed,
         'seconds':time.perf_counter()-started,'candidate_audit':audits}
     path.parent.mkdir(parents=True,exist_ok=True)
     temporary=path.with_suffix('.tmp');temporary.write_text(json.dumps(result,ensure_ascii=False));temporary.replace(path)
-    if not accepted:raise RuntimeError('Tidak ada pasangan teacher yang lolos; audit disimpan, CV belum dimulai. Jangan menjalankan baseline diam-diam.')
+    print('Ringkasan penyaringan teacher per trait:',flush=True)
+    print(json.dumps(summary,ensure_ascii=False,indent=2),flush=True)
+    if not accepted:raise RuntimeError(f'Tidak ada pasangan teacher yang lolos; CV belum dimulai. Audit: {path}. Ringkasan di atas menunjukkan alasan penolakan; baseline tidak dijalankan.')
     return result
 
 

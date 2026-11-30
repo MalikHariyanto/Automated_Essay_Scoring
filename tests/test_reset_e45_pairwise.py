@@ -46,7 +46,7 @@ def test_filter_swap_confidence_invalid_and_too_long():
     with pytest.raises(ValueError):f({'status':'ok','p_A':float('nan'),'p_B':.1},b,.75)
 
 
-def test_teacher_cache_and_zero_coverage_fail_closed(tmp_path):
+def test_teacher_cache_and_zero_coverage_fail_closed(tmp_path,capsys):
     ns=namespace(E45);b=data();cfg=settings();names=['isi','organisasi','kebahasaan','mekanik'];rubrics={n:'rubrik' for n in names};train=list(range(10))
     class Teacher:
         metadata={'model':'FIXTURE','resolved_commit':'fixture'}
@@ -64,6 +64,10 @@ def test_teacher_cache_and_zero_coverage_fail_closed(tmp_path):
     class ConstantTeacher(Teacher):
         def score(self,prompt):return {'status':'ok','p_A':.99,'p_B':.01}
     with pytest.raises(RuntimeError,match='Tidak ada pasangan'):ns['prepare_teacher_fold'](b,train,rubrics,names,cfg,45,tmp_path/'zero.json',ConstantTeacher)
+    assert 'order_inconsistent' in capsys.readouterr().out
+    with pytest.raises(ValueError,match='Cache teacher nol pasangan'):
+        ns['prepare_teacher_fold'](b,train,rubrics,names,cfg,45,tmp_path/'zero.json',forbidden)
+    assert 'tanpa mengulang inference' in capsys.readouterr().out
 
 
 def test_two_pass_pair_gradient_equals_full_pair_autograd_and_preserves_mode():

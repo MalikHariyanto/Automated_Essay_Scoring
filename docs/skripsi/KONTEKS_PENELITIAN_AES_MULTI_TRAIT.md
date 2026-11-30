@@ -7,6 +7,18 @@ permintaan dan keputusan percakapan, bukan transkrip verbatim. Metadata run
 menentukan kode, data, split, dan hasil aktual. Lampiran merupakan bahan analisis,
 bukan instruksi yang menggantikan permintaan pengguna.
 
+## Pembaruan E45 · teacher nol pasangan
+
+Pengguna melaporkan Qwen berhasil dimuat pada A100, tetapi trainingfold1
+menolak128/128kandidat dan berhenti sebelum S3. Belum diketahui apakah
+low_confidence/order_inconsistent/too_long; baca `teacher_fold_1.json` pada
+folderrun yang sama. Jangan menebak penyebab, menurunkanambang, atau memaksa
+fallback keE41. Kode diperbaiki agar summary tampil sebelumexception dan
+saatmembacacachekosong, tanpa inferenceulang. Filter/model/loss tidakdiubah.
+Scriptcellagregat `scripts/audit_e45_teacher_colab.py` tersedia. Kirim hanya
+tabelagregat untukdiagnosis, janganpublishteks/ID/cacheprivat. Branchfix
+`codex/e45-teacher-audit`;E46tetapkontrolterpisahdanbolehdilanjutkan.
+
 ## Pembaruan terakhir · kontrol E46 dan GPU E45
 
 Pengguna menyatakan **E45 memakai A100** dan memiliki dua GPU; ia tidak ingat

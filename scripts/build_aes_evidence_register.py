@@ -382,7 +382,7 @@ def build_workbook():
             intro = ''.join(notebook['cells'][0]['source']).splitlines()[0].lstrip('# ')
             link = project_url(path, 'codex/e40-distribusi-kategori') if run == 'E40' else project_url(path)
             if run == 'E46': link=project_url(path,'codex/e46-no-pairwise-control')
-            if run == 'E45': link = project_url(path,'codex/e45-local-pairwise')
+            if run == 'E45': link = project_url(path,'codex/e45-teacher-audit')
             if run == 'E44': link = project_url(path, 'codex/e44-ablasi-organisasi')
             if run == 'E43': link = project_url(path, 'codex/e43-empat-jalur-trait')
             if run == 'E42': link = project_url(path, 'codex/e42-ce-khusus-mekanik')

@@ -972,7 +972,7 @@
   {
     "group": "03_tiga_input_multi_trait",
     "path": "eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E45_S3_LLM_Pairwise_Lokal_GPU.ipynb",
-    "sha256": "acc8640ad96289c2c1c884e9e8b8b3fe0ca73ca7fef117e95e9204d8b258f6cd"
+    "sha256": "e52e54c929dbec2bb1755a26454215fe35c4b419ad8f4219f44f4ec6bfff7c60"
   },
   {
     "group": "03_tiga_input_multi_trait",
@@ -1662,7 +1662,7 @@
   {
     "group": "03_tiga_input_multi_trait",
     "path": "eksperimen/03_tiga_input_multi_trait/src/reset_e45_pairwise.py",
-    "sha256": "2be3c87d811f25deeb3da5358c17d845c70ec5b415a1c2a335ba1ed106e4e3f4"
+    "sha256": "e2225dff2eefc6ec71a3a664a6c1de196ba2b9457ad52dbb46df31260cc3029f"
   },
   {
     "group": "03_tiga_input_multi_trait",
