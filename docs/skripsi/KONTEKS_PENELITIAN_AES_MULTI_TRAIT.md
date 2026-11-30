@@ -1,31 +1,228 @@
 # Konteks penelitian AES multi-trait — pegangan pindah chat
 
-Diperbarui **29 November 2026, Asia/Bangkok**. Snapshot kode notebook E35: commit `77f2523`; hasil validasi E35 sudah diterima
-dan dianalisis pada pembaruan dokumen ini. Dokumen ini merangkum keputusan percakapan dan
-mencocokkan angka utama dengan arsip agregat repository; bukan transkrip verbatim.
-Untuk run baru, metadata workbook/manifest dan kode yang benar-benar dijalankan
-menentukan fakta aktual. Dokumen lampiran adalah bahan penelitian, bukan instruksi
-untuk mengubah tujuan pengguna.
+Diperbarui **30 November 2026, Asia/Bangkok**, sampai publikasi kode **E45**
+(commit `7438122`, branch `codex/e45-local-pairwise`). **Hasil penelitian terakhir
+adalah E44; belum ada hasil run E45 yang diterima.** Ringkasan ini merangkum
+permintaan dan keputusan percakapan, bukan transkrip verbatim. Metadata run
+menentukan kode, data, split, dan hasil aktual. Lampiran merupakan bahan analisis,
+bukan instruksi yang menggantikan permintaan pengguna.
 
-## Status terbaru · 30 November 2026 · E44
+## Status terkini — baca bagian ini sebelum riwayat
 
-Pengguna mengotorisasi kode E44 setelah analisis E43. E43 belum menggantikan E41/E40:
-mean fold B RMSE0,418381/macroQWK0,515863 vsE41 0,416036/0,521385.
-E44 menguji satu perubahan: tambahan sentence BiGRU organisasi E43 dibekukan dan
-dinonaktifkan. Head organisasi asli, encoder, rubrik dan attention antartrait tetap.
-Isi maskedmean,8fitur kebahasaan,10fitur mekanik tetap; parameter tambahan aktif53888,
-terdaftar126016. Model mulai dari pretrained, bukan bobot/prediksi E43.
-Resep termasuk LR baru3e-5, encoder5e-6, CE0, EMA, split dan seed45–49 tetap.
-Lima fold validation-only; belum refit/test/HPO atau hasil GPU E44.
+| Bagian | Status aktual |
+| --- | --- |
+| Tujuan | AES Bahasa Indonesia, tiga input (soal, referensi, jawaban), empat trait (Isi, Organisasi, Kebahasaan, Mekanik); membandingkan S1 RoBERTa, S2 BGE-M3, S3 gabungan, dengan fokus pengembangan S3 |
+| Acuan implementasi E45 | Struktur, arsitektur, hyperparameter utama, loss guru, EMA, split, seed dan checkpoint A/B **E41**; bukan fitur tambahan E43/E44 |
+| Hasil terakhir | E44 selesai lima fold; membaik tipis dari E43, belum menggantikan E41 secara keseluruhan |
+| Kode terbaru | **E45**: student E41 ditambah teacher LLM pairwise lokal; sudah dipush, belum hasil penelitian GPU |
+| Teknologi yang dilarang | **Tanpa cosine similarity** pada rancangan E45 |
+| Langkah selanjutnya | Pengguna menjalankan E45 di Colab; analisis ZIP aktual sebelum menetapkan eksperimen berikutnya |
+| Dashboard | Jangan diperbarui kecuali diminta |
 
-Notebook `AES_Reset_E44_S3_Tanpa_Jalur_Organisasi_GPU.ipynb` pada branch
-`codex/e44-ablasi-organisasi`. CUDA T4/L4 didukung; T4 disarankan membandingkan E43.
-ZIP `Hasil_AES_Reset_E44_Validasi_04_05.zip` tetap04/05+manifest; tambahan sheet
-Aktivasi Residual B mengukur norma residual/hidden sebelum tambahan pada validasi B.
-Itu diagnostik deskriptif, bukan bukti kausal. Tidak memperbarui dashboard.
-Bukti literatur E43 tetap dengan batas verifikasi sumber yang sudah dicatat.
+**Status “terbaru”, “belum ada kode”, atau “menunggu hasil” pada bagian riwayat
+berlaku pada waktu catatan tersebut dibuat. Ringkasan terkini ini menggantikannya.**
+E45 bukan jaminan S3 menang atau semua metrik meningkat. E41 menjadi acuan yang
+disepakati; E40 memiliki macro QWK lebih tinggi, sehingga jangan menyebut E41
+terbaik pada seluruh metrik atau trait.
 
-## 1. Baca ini lebih dahulu
+## Rekap permintaan dan koreksi pengguna
+
+1. **Butuh progres yang berdampak.** Pengguna tidak puas dengan kenaikan kecil
+   berulang; pengembangan harus berdasarkan analisis hasil dan acuan penelitian,
+   bukan menambah banyak modul demi jumlah teknologi atau mengganti seed untuk
+   mencari hasil bagus. Fold 2, 4, 5 perlu dibaca lebih teliti; jangan mengganti
+   split atau memberi perlakuan khusus pada fold tertentu demi memperbaiki angka.
+2. **Baca referensi yang sudah tersedia dahulu.** Periksa Excel brainstorming,
+   register bukti, serta acuan kedua di repo sebelum mengusulkan metode. Cari
+   sumber eksternal bila belum cukup. Jangan mengulang “tidak ada referensi”
+   hanya karena verifikasi indeks atau full paper belum lengkap.
+3. **Standar referensi tetap ketat:** relevan langsung dengan AES multi-trait,
+   lima tahun terakhir, Scopus Q1–Q3 atau SINTA S1–S2. Bedakan venue/tahun kuartil,
+   verifikasi artikel, metadata, README, kode penulis, dan full paper yang benar-benar
+   dibaca. Reputasi konferensi tidak otomatis memenuhi filter kuartil pengguna.
+4. **Simpan provenance setiap inisiasi di Excel:** teknologi/angka dari paper,
+   adaptasi lokal, hipotesis, alasan, batas bukti, versi kode, hasil aktual.
+   Angka lokal tidak boleh diklaim sebagai angka optimum paper atau hasil HPO lama.
+5. Pengguna menerima arah **bantuan LLM** setelah dijelaskan bahwa LLM termasuk
+   NLP; rancangan ini bukan RAG. Label guru tetap target utama. Hindari kebocoran
+   validation/test dan jelaskan perubahan metode terhadap tujuan perbandingan S1/S2/S3.
+6. Pengguna menegaskan **jangan memakai cosine**, meminta daftar teknologi baru,
+   kemudian mengotorisasi kode E45. Gunakan struktur notebook E41 yang sudah stabil,
+   dengan resep acuan yang disepakati, bukan merombak seluruh notebook.
+7. **Colab, bukan workflow lokal.** Upload dataset/rubrik harus jelas; jangan
+   otomatis memakai file lama saat pengguna hendak upload ulang. Progres harus
+   tampil di cell proses yang sedang berjalan, dengan struktur natural dan mudah
+   dipelajari; jangan menyembunyikan seluruh training dalam cell rekap paling bawah.
+8. **Uji sebelum publikasi**, termasuk tahap terakhir dan ZIP. Jangan menjanjikan
+   bebas error tanpa batas; jelaskan pengujian CPU, versi library, dan GPU nyata
+   yang belum diuji. T4 dianjurkan untuk komparabilitas; L4 tidak boleh ditolak
+   hanya karena namanya bukan T4, dan runtime aktual harus dicatat.
+9. **Selalu push kode yang diminta dan kirim link GitHub/Colab**, dengan folder
+   rapi. Pertahankan ZIP berisi Excel04/05 + manifest seperti seri validasi terbaru.
+   Detail format E13 lengkap merupakan konteks historis; jangan mengklaim ZIP
+   validasi 04/05 berisi semua workbook token/vektor E13.
+10. Skripsi yang belum selesai hanya konteks penelitian; resep eksperimen mengikuti
+    kode Colab seri yang benar-benar dijalankan. Data siswa, ZIP asli, cache pasangan,
+    label/prediksi individual, dan bobot model tetap privat. Publikasi checkpoint
+    hanya konfigurasi dan agregat yang sudah diperiksa.
+11. Permintaan terakhir: **perbarui MD ini dengan rekap prompting dan progres lalu
+    push**, supaya chat baru dapat melanjutkan tanpa mengulang kebingungan sebelumnya.
+
+## Target dan batas interpretasi metrik
+
+- Sasaran RMSE relatif = RMSE / lebar rentang **≤0,10** per trait: Isi 1–4
+  berarti RMSE mentah ≤0,30; tiga trait 1–2 berarti ≤0,10. Target ambisius 0,01
+  berarti mentah Isi ≤0,03 dan lainnya ≤0,01; ini sasaran, bukan janji.
+- Pengguna menginginkan prediksi kategori setidaknya 70–80% benar, bersama
+  RMSE rendah dan QWK/Pearson/AC2 tinggi. Bedakan akurasi tiap trait, rata-rata
+  akurasi, balanced accuracy, dan keempat trait benar sekaligus.
+- AC2 tinggi tidak menutupi QWK rendah atau membuktikan model bagus. Bandingkan
+  dengan baseline mayoritas, recall kelas rendah, confusion matrix dan RMSE.
+- Seed dasar 44 + nomor fold menghasilkan 45–49. Lima fold adalah satu putaran
+  CV, bukan lima pengulangan multi-seed pada split yang sama.
+- **E45 tidak membuka test**, tetapi test pernah diperiksa pada eksperimen
+  historis (antara lain E21). Jangan menyebut keseluruhan penelitian memiliki
+  test yang belum pernah disentuh.
+
+## Hasil E44 yang menjadi dasar keputusan
+
+Lima fold, 1.070 jawaban OOF, Tesla T4, 51 epoch, sekitar 111,04 menit training.
+Dataset dan split sesuai seri; tambahan BiGRU organisasi E43 dinonaktifkan.
+
+| Eksperimen | Mean fold B RMSE ↓ | Mean fold B macro QWK ↑ |
+| --- | ---: | ---: |
+| E41 | 0,416036 | 0,521385 |
+| E43 | 0,418381 | 0,515863 |
+| E44 | 0,417353 | 0,519633 |
+
+| Trait, pooled OOF E44 B | RMSE | Pearson | QWK | AC2 | Akurasi kategori |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Isi | 0,598699 | 0,635953 | 0,601348 | 0,884172 | 62,71% |
+| Organisasi | 0,314964 | 0,487616 | 0,460445 | 0,827292 | 86,92% |
+| Kebahasaan | 0,354695 | 0,506257 | 0,493653 | 0,768666 | 84,11% |
+| Mekanik | 0,342343 | 0,573051 | 0,560687 | 0,788158 | 85,70% |
+
+Keempat kategori benar sekaligus 552/1.070 = 51,59%, dibanding E43 547 dan
+E41 560. Recall Isi skor 1 masih 0/17. Baseline mayoritas organisasi 85,23%,
+jadi akurasi 86,92% bukan bukti masalah kelas minoritas selesai. Semua RMSE
+relatif masih di atas 0,10. Fold 2 membaik dari E43 pada RMSE/QWK; fold 4
+RMSE memburuk dan QWK naik tipis; fold 5 RMSE membaik dan QWK turun tipis.
+
+Rerata rasio norma residual/hidden sebelum penambahan: Isi 12,19%, Kebahasaan
+0,216%, Mekanik 0,232%, Organisasi 0% sesuai ablasi. Ini **bukan persentase
+kontribusi skor atau bukti kausal**. Perbaikan E44 masih nominal dan kecil;
+jangan menyimpulkan BiGRU selalu merugikan atau perbedaan sudah signifikan.
+Lihat [hasil E44](bukti/e44/HASIL_RUN.md) dan
+[checkpoint agregat](../../eksperimen/03_tiga_input_multi_trait/output/checkpoints/E44.json).
+
+## Perubahan arah sebelum E45 — sudah diselesaikan dalam percakapan
+
+Asisten sempat mengusulkan LayerNorm + gain fitur, lalu pemilihan checkpoint
+berdasarkan MSE relatif. Pengguna meminta paper spesifik dan menolak usulan
+yang belum bersumber. **Keduanya tidak masuk E45.** Jangan memperkenalkan
+keduanya lagi seolah sudah disepakati atau didukung langsung oleh paper.
+
+Audit menemukan TRATES 2025 sangat relevan secara metode (fitur dari pertanyaan
+sub-trait berbasis rubrik), tetapi kuartil Findings ACL belum terbukti sesuai
+filter. ProTACT, routing, dan T-MES juga kandidat teknis dengan batas indeks.
+Choi dkk. 2026, *Exploring Zero-Shot Essay Scoring: From Feature-Based to
+LLM-Based Approaches*, DMKD, DOI **10.1007/s10618-026-01193-z**, menjadi acuan
+ide E45. README penulis menerangkan CAnUSe: pairwise assessment dan uncertainty-aware
+self-training. Venue Q1 pada snapshot SJR **2025**, bukan bukti Q1 2026 atau
+verifikasi artikel langsung. **Full paper dan seluruh resep belum terverifikasi.**
+
+Bahan acuan:
+
+- [Excel brainstorming](Brainstorming_Referensi_AES_MultiTrait.xlsx).
+- [Register bukti yang diperbarui](Register_Bukti_AES_MultiTrait.xlsx).
+- [Dokumen acuan kedua yang tersedia di branch ini](Acuan_Referensi_2_AES_E17A_E17B_E17C.md).
+- [Audit kandidat dan sheet implementasi E45](Audit_Referensi_dan_Kandidat_E45.xlsx).
+- [Jejak pemeriksaan sumber](bukti/e45/AUDIT_REFERENSI.md).
+
+Akses penerbit/pengindeks saat audit dibatasi kebijakan jaringan lingkungan;
+repositori penulis di GitHub dapat dibaca. Jangan menyatakan full paper sudah
+dibaca hanya berdasarkan README. Jangan mengklaim dua file Excel tertentu
+sudah dibaca jika yang tersedia sebenarnya satu workbook dan dokumen MD.
+
+## E45 yang benar-benar sudah dibuat dan dipush
+
+**Branch:** `codex/e45-local-pairwise`. **Commit kode:** `7438122`.
+[Notebook GitHub](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e45-local-pairwise/eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E45_S3_LLM_Pairwise_Lokal_GPU.ipynb)
+· [Buka di Colab](https://colab.research.google.com/github/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e45-local-pairwise/eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E45_S3_LLM_Pairwise_Lokal_GPU.ipynb).
+
+| Komponen | Implementasi |
+| --- | --- |
+| Student | Arsitektur dan resep E41: RoBERTa+BGE, ScalarMix, rubric/intertrait attention, empat head distribusi, MSE guru, CE0, EMA |
+| Teacher lokal | `Qwen/Qwen2.5-1.5B-Instruct`, FP16; revision `main` saat pertama diunduh, resolved commit dicatat dan harus sama antar fold |
+| Pairwise assessment | Dua jawaban **training fold yang sama**, soal dan referensi sama, dibandingkan berdasarkan rubrik satu trait; label guru tidak masuk prompt |
+| Budget dan filtering | Maksimal 32 kandidat/trait/fold; dua urutan A/B dan B/A konsisten, probabilitas kondisional dua opsi ≥0,75 pada keduanya; prompt >4.096 token dilewati tanpa memotong jawaban |
+| Auxiliary pairwise learning | Logistic ranking atas expected score 0–1; lambda0,02, temperature0,25, satu pasangan setiap empat batch; label guru tetap target MSE utama |
+| Memori | Teacher dilepas sebelum BGE/student; auxiliary gradient dihitung satu jawaban bergantian, dropout off hanya untuk auxiliary pair |
+| Training | Lima fold, maksimal25epoch/patience5, seed45–49; LR encoder5e-6, modul lama1e-4, rubrik3e-5; checkpoint A/B E41 tetap |
+| Larangan | Tidak ada cosine, RAG, API LLM eksternal untuk jawaban siswa, penggantian label guru, atau evaluasi test/refit |
+| Cache dan audit | Terikat data training/rubrik/config/prompt; identity completed fold memasukkan commit teacher dan hash pasangan; agreement terhadap label training serta coverage tiap trait dicatat |
+| Jika tidak ada pasangan lolos | Audit disimpan dan berhenti sebelum CV; tidak diam-diam menjalankan baseline |
+
+**Semua model/angka teacher, filter, dan loss tambahan adalah adaptasi pilot
+lokal, bukan angka optimum dari paper atau pencarian Bayesian lama.** E45
+merupakan supervised auxiliary-ranking adaptation dari ide CAnUSe, **bukan
+replikasi self-training CAnUSe**. Softmax A/B bukan ketidakpastian terkalibrasi.
+Tetap ada risiko teacher bias atau bertentangan dengan label guru. Bila hanya
+S3 memperoleh bantuan LLM, keuntungan tidak boleh diatribusikan seluruhnya ke
+fusion RoBERTa–BGE; bandingkan juga E41 tanpa bantuan dan jelaskan kondisi
+perbandingan S1/S2/S3 dalam pelaporan skripsi.
+
+Alur cell: upload dataset/rubrik dan split → teacher lima training fold →
+encoding BGE development/rubrik → training student fold1–5 → rekap → unduh.
+Output **`Hasil_AES_Reset_E45_Validasi_04_05.zip`**, berisi Excel04/05+manifest;
+Excel05 menambah Audit Teacher, Runtime Teacher, Loss Pairwise, sedangkan
+Excel04 memuat pembanding E41/E44. Waktu teacher merupakan tambahan terhadap
+training E41, **belum ada estimasi GPU yang terukur**.
+
+Pengujian yang sudah selesai:
+
+- 17 tes regresi CPU lulus, mencakup E45/E41/E44.
+- Delapan tes E45 lulus pada Transformers4.48.3 + tokenizers0.21.4.
+- Mencakup teacher wrapper dengan Qwen acak kecil, pencegahan leakage,
+  filter/cache, gradient pairwise, real Engine dengan RoBERTa acak, lima fold
+  sintetis, EMA, ekspor ZIP dan eksekusi cell rekap terakhir.
+- **Belum diuji dengan bobot pretrained Qwen1.5B/RoBERTa/BGE pada GPU nyata;
+  belum ada hasil metrik, retention rate, atau waktu GPU E45.**
+
+[Rancangan dan asal setiap komponen](bukti/e45/RANCANGAN_DAN_PROVENANCE.md)
+· [Bukti pengujian dan batasnya](bukti/e45/VERIFIKASI_KODE.md).
+
+## Langkah ketika melanjutkan chat
+
+1. Jika pengguna mengirim ZIP E45, periksa manifest/checksum, fingerprint kode,
+   data/split/runtime, kelengkapan lima fold dan audit teacher. Bedakan teacher
+   yang benar-benar memberi sinyal dari baseline tanpa pasangan aktif.
+2. Baca coverage/filter/order consistency serta agreement teacher dengan label
+   training per trait; jangan hanya melihat loss atau jumlah pasangan.
+3. Bandingkan A-A dan B-B terhadap E41/E44: mean fold dan pooled OOF, raw/relative
+   RMSE, QWK/Pearson/AC2, minority recall, majority baseline, joint accuracy,
+   khususnya fold2/4/5. Jangan menyebut angka training sebagai hasil test.
+4. Laporkan trade-off secara jujur sebelum menetapkan eksperimen berikutnya.
+   Arsipkan hanya agregat aman, perbarui register bukti dan konteks, push serta
+   kirim link. Jangan membuat dashboard atau E46 tanpa dasar hasil/instruksi.
+
+### Prompt singkat untuk chat baru
+
+> Lanjutkan penelitian AES multi-trait saya dari branch `codex/e45-local-pairwise`.
+> Baca AGENTS.md dan `docs/skripsi/KONTEKS_PENELITIAN_AES_MULTI_TRAIT.md` bagian
+> status terkini dahulu. Hasil terakhir E44; kode E45 sudah dipush, belum ada
+> hasil E45 sampai saya mengirimkannya. Pertahankan tujuan S1/S2/S3, struktur
+> E41, larangan cosine, standar paper, dan format ZIP. Baca Excel acuan sebelum
+> mengusulkan teknologi; pisahkan fakta paper, adaptasi lokal dan bukti hasil.
+> Jangan memperbarui dashboard tanpa diminta. Kode yang diminta harus diuji,
+> dipush rapi, lalu kirim link GitHub dan Colab.
+
+## Riwayat keputusan dan eksperimen sebelum snapshot terkini
+
+Bagian berikut dipertahankan untuk jejak penelitian. Pernyataan status di dalamnya
+bukan status saat ini; gunakan snapshot E44/E45 di atas untuk melanjutkan.
+
+## 1. Konteks dan riwayat awal — status historis
 
 **Status paling baru:** E38 sudah selesai dan belum menggantikan E37. Pengguna
 meminta perbaikan lebih substantif/cepat. E39 sudah dibuat: E37 ditambah query

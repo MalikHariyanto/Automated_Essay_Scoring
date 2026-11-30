@@ -1,6 +1,6 @@
 # Konteks lintas chat terbaru
 
-Untuk melanjutkan penelitian AES multi-trait, baca [rekap penelitian 29 November 2026](docs/skripsi/KONTEKS_PENELITIAN_AES_MULTI_TRAIT.md). Snapshot sampai hasil E44 dan kode E45 (E41 + teacher pairwise lokal, tanpa cosine; belum hasil GPU E45); gunakan metadata run baru bila tersedia dan instruksi pengguna terbaru tetap mengikat. Jangan memperlakukan catatan historis di bawah sebagai status eksperimen terkini.
+Untuk melanjutkan penelitian AES multi-trait, baca [rekap penelitian 30 November 2026](docs/skripsi/KONTEKS_PENELITIAN_AES_MULTI_TRAIT.md). Snapshot sampai hasil E44 dan kode E45 (E41 + teacher pairwise lokal, tanpa cosine; belum hasil GPU E45); gunakan metadata run baru bila tersedia dan instruksi pengguna terbaru tetap mengikat. Jangan memperlakukan catatan historis di bawah sebagai status eksperimen terkini.
 
 # Register bukti dan checkpoint AES
 
