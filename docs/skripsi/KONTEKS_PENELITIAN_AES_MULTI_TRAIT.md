@@ -972,3 +972,22 @@ T4,Runall,Drive,dataset sama dan unggah ulang rubrik Excel sheetRubrik.
 Tidak refit/test, dashboard, HPO, relabel, perubahan seed atau parameter per fold.
 Belum hasil GPU atau bukti mencapai target relatif0,1. Ini ablasi lokal,
 bukan klaim baru bahwa filter paper seluruh komponen sudah terpenuhi.
+
+
+## Hasil E41, 30 November 2026
+
+ZIP pengguna E41 lengkap1070OOF, CEcontribution0 dan total loss samaMSE
+pada seluruh epoch. Checksum workbook valid. MeanB RMSE0,416036437/QWK0,521384552;
+E40B0,416816867/0,526120713. A0,415024873/QWK0,512949083 vsE40A
+0,414916821/0,513914797: jangan mengklaim CEoff selalu memperbaikiRMSE.
+B pooled Isi RMSE0,598509/Pearson0,637158/QWK0,601519/AC20,883119;
+Org0,312084/0,491736/0,490983/0,838824;Lang0,352013/0,510991/0,476614/0,766344;
+Mech0,341818/0,571412/0,547745/0,782976. Org/Lang empatmetrik membaikvsE40,
+Mech empatmetrik memburuk. Isi1 recall0/17;Isi3 recall30,48%,Isi4 86,82%.
+JointB560/1070=52,34%. Fold2/4 tetapmemburuk vsE37;fold3/5 membaik.
+Kandidat lanjutan E42 BELUM kode/run: CE khususMekanik0,02, tiga traitlain0,
+trainulang satu model bersama dari awal, bukan gabungprediksi/checkpointE40/E41.
+Hipotesis eksploratif efekCE berbeda antartrait, bukan buktipenyebab tunggal;
+sharedencoder berarti efek lintastrait mungkin. SemuaLR/split/seed/modeltetap.
+Nilaiadaptasilokal, bukan optimum paper atau filterliteratur baruyang diverifikasi.
+Tidak test/refit/dashboard. E41 kandidatRMSE,B-QWK E40lebih tinggi,belum pemenangmutlak.
