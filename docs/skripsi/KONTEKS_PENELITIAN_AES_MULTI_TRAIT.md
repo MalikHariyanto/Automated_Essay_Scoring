@@ -1189,3 +1189,15 @@ Organisasi0%sesuaiablasi. Norma bukan kontribusi kausal. Hipotesis berikutnya
 adalah memeriksa skala/gradien jalur fitur sebelum normalisasi/gain terkontrol;
 belum ada kode/hasil E45. Semua RMSE relatif masih diatas0,10.
 Lihat `bukti/e44/HASIL_RUN.md`;hasilagregat E44.json,testbelumdibuka.
+
+## Koreksi arah E45 · 30 November 2026
+
+Pengguna menolak usulan tanpa acuan ahli dan meminta membaca Excel referensi.
+Audit7kandidat ada di `Audit_Referensi_dan_Kandidat_E45.xlsx` dan
+`bukti/e45/AUDIT_REFERENSI.md`. TRATES2025 prioritasteknis(fitur bukti rubrik),
+Choi2026 prioritasjurnal(CAnUSe/EASY,Q1venue2025darisnapshot). TRATESkuartil
+belumterbukti;Choi fulltext/hyperparameter belumdiperiksa. E45belumditetapkan,
+tidakada kode/runbaru. Usulan checkpointrelatif/LayerNormgain bukanrespepaper
+terverifikasi. Jangan mengulang klaim tidak ada referensi atau mengaku
+semuasyarat sudahlolos. Instruksi pengguna mengutamakan paperAESmulti-trait
+5tahunterakhir/Q1–Q3atauSINTA1–2; statusmetode dan indeks harus dipisah.
