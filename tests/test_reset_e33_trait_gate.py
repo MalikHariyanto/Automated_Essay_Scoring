@@ -87,7 +87,7 @@ def test_notebook_identity_and_controlled_recipe():
     assert 'ordinal_threshold_loss' not in '\n'.join(codes)
 
 
-def run_five_fold_fixture(tmp_path, notebook=E33, real_engine=False):
+def run_five_fold_fixture(tmp_path, notebook=E33, real_engine=False, slow_tokenizer=False):
     torch.set_num_threads(1)
     ns, source = namespace(notebook), cells(notebook)
     run = notebook.name.split("_")[2]
@@ -169,11 +169,30 @@ def run_five_fold_fixture(tmp_path, notebook=E33, real_engine=False):
                    roberta={'checkpoint': 'TECHNICAL_FIXTURE_ROBERTA'})
         for row in bundle.rows:
             row.update(question='TECHNICAL FIXTURE question', reference='TECHNICAL FIXTURE reference')
-        ns['tokenizer'] = lambda *args: ThreeTechnicalTokenizer()
+        vocabulary_size = 64
+        if slow_tokenizer:
+            from tokenizers import ByteLevelBPETokenizer
+            from transformers import RobertaTokenizer, RobertaTokenizerFast
+            folder=tmp_path/'local_bpe';folder.mkdir()
+            trainer=ByteLevelBPETokenizer()
+            trainer.train_from_iterator(bundle.texts+['TECHNICAL FIXTURE question reference Jawaban siswa: Soal:'],vocab_size=512,special_tokens=['<s>','<pad>','</s>','<unk>','<mask>'])
+            trainer.save_model(str(folder))
+            parameters=dict(vocab_file=str(folder/'vocab.json'),merges_file=str(folder/'merges.txt'))
+            actual_slow=RobertaTokenizer(**parameters)
+            actual_fast=RobertaTokenizerFast(**parameters)
+            actual_slow._aes_reference_fast=actual_fast  # Existing reference-offset companion, local fixture only.
+            vocabulary_size=len(actual_slow)
+            cfg.update(roberta_max_length=96,context_max_tokens=48,question_max_tokens=12)
+            ns['tokenizer']=lambda cfg,role,fast=False: actual_fast if fast else actual_slow
+            assert not actual_slow.is_fast
+            audit=ns['validate_development_offsets'](bundle.texts,list(range(20)),actual_slow)
+            assert audit['offset_mode']=='converted_slow_local' and audit['answer_id_parity'] is True
+        else:
+            ns['tokenizer'] = lambda *args: ThreeTechnicalTokenizer()
 
         def transformer_model(*args):
-            definition = RobertaConfig(vocab_size=64, hidden_size=768, num_hidden_layers=4,
-                num_attention_heads=12, intermediate_size=16, max_position_embeddings=64,
+            definition = RobertaConfig(vocab_size=vocabulary_size, hidden_size=768, num_hidden_layers=4,
+                num_attention_heads=12, intermediate_size=16, max_position_embeddings=max(64,cfg['roberta_max_length']+4),
                 pad_token_id=1, bos_token_id=0, eos_token_id=2,
                 hidden_dropout_prob=0., attention_probs_dropout_prob=0.)
             return ns['MultiTraitModel']('S3', RobertaModel(definition, add_pooling_layer=False),
@@ -242,6 +261,9 @@ def run_five_fold_fixture(tmp_path, notebook=E33, real_engine=False):
             assert len(tables['E43 vs E42 per Fold']) == 5
             assert len(list(wb['Diagnostik Jalur B'].values)) == 21
             assert len(list(wb['Scaler Fitur Fold'].values)) == 91
+            assert len(list(wb['Audit Tokenizer Offset'].values)) == 6
+            if slow_tokenizer:
+                assert all(result['training']['tokenizer_offsets']['offset_mode']=='converted_slow_local' for result in ns['fold_results'].values())
             assert len(list(wb['Pembagian LR'].values)) == 31
             assert all(r['residual_norm'] > 0 for result in ns['fold_results'].values() for r in result['training']['trait_paths_B'])
             assert all(r['n_training']==16 for result in ns['fold_results'].values() for r in result['training']['surface_scaler'])

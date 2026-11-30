@@ -105,6 +105,7 @@ TABS = {
     'E32 vs E31 per Fold': ['fold', 'E32 epoch', 'E31 epoch', 'E32 RMSE', 'E31 RMSE',
                             'E32 macro QWK', 'E31 macro QWK', 'delta RMSE', 'delta macro QWK'],
     'Loss Distribusi': ['fold','epoch','train_weighted_mse_scaled','train_ce_normalized','train_ce_contribution','train_total_loss','ce_isi','ce_organisasi','ce_kebahasaan','ce_mekanik'],
+    'Audit Tokenizer Offset': ['fold','encoder_tokenizer','offset_mode','answer_id_parity'],
     'Diagnostik Jalur B': ['fold','trait','residual_norm'],
     'Scaler Fitur Fold': ['fold','feature','training_mean','training_std','n_training'],
     **{f'E43 vs {ref} per Trait': ['trait','metrik','E43 (B)','Pembanding (B)','delta E43 minus pembanding'] for ref in ('E31','E35','E36','E37','E38','E39','E40','E41','E42','E28','E25')},

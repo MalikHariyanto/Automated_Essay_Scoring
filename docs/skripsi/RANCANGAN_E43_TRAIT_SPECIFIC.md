@@ -154,3 +154,12 @@ membuktikan seluruh kenaikan disebabkan fusionRoBERTa–BGE.
   dan sumberfeature jelas. Tidak ada source siswa/rubrikbaru/bobot diGitHub.
 
 Rancangan mengutamakan fungsi yang berbeda pertrait, bukan jumlah teknologi.
+
+
+## Catatan implementasi: offset tokenizer Python
+
+Run awal pengguna gagal padaCV1 karena slowtokenizer tidakmenyediakanoffset.
+Versifix mempertahankan inputencoder slow,memakai konverterlokal hanyauntuk
+offset dan memeriksa IDyangidentik. Preflight seluruhdevelopment kini sebelum
+BGE/CV;hasil dicatat pada Audit TokenizerOffset. Bukan perubahan teknologi,
+label atau hyperparameter. Gunakan notebookperbaikan danRestartsession/Runall.

@@ -84,8 +84,20 @@ def token_sentence_ids(text, tokenizer):
     try:
         record = tokenizer(text, add_special_tokens=False, return_offsets_mapping=True)
         ids, offsets = list(record['input_ids']), list(record['offset_mapping'])
-    except (TypeError, KeyError, NotImplementedError) as error:
-        raise ValueError('E43 membutuhkan tokenizer fast dengan offset_mapping.') from error
+    except (TypeError, KeyError, NotImplementedError):
+        # Preserve the slow tokenizer for ALL encoder inputs. This companion only supplies offsets.
+        backend = getattr(tokenizer, '_aes_e43_offsets_backend', None)
+        if backend is None:
+            try:
+                from transformers.convert_slow_tokenizer import convert_slow_tokenizer
+                backend = convert_slow_tokenizer(tokenizer)
+                added = getattr(tokenizer, 'added_tokens_decoder', {})
+                if added: backend.add_tokens([token for _,token in sorted(added.items())])
+            except (ValueError, TypeError, ImportError, AttributeError) as error:
+                raise ValueError('Tokenizer tidak dapat menyediakan offset. Konversi lokal slow→fast gagal; input encoder belum diubah.') from error
+            tokenizer._aes_e43_offsets_backend = backend
+        encoded = backend.encode(text, add_special_tokens=False)
+        ids, offsets = list(encoded.ids), list(encoded.offsets)
     if not ids or len(ids) != len(offsets) or ids != tokenizer.encode(text, add_special_tokens=False):
         raise ValueError('Offset tokenizer tidak cocok dengan token jawaban.')
     spans = sentence_spans(text); ends = [b for _,b in spans]
@@ -97,6 +109,20 @@ def token_sentence_ids(text, tokenizer):
     # A span with no tokenizer token is omitted; no answer token is dropped.
     used = sorted(set(assignment)); compact = {old:i for i,old in enumerate(used)}
     return ids, [compact[x] for x in assignment], len(used)
+
+
+def validate_development_offsets(texts, development, tokenizer):
+    if not len(development): raise ValueError('Development kosong untuk preflight offset.')
+    tokens = 0
+    for index in development:
+        ids, assignment, count = token_sentence_ids(texts[int(index)], tokenizer)
+        if len(ids) != len(assignment) or not count:
+            raise ValueError('Pemetaan kalimat tidak lengkap.')
+        tokens += len(ids)
+    return {'development_checked':len(development), 'answer_tokens_checked':tokens,
+            'encoder_tokenizer':type(tokenizer).__name__,
+            'offset_mode':'converted_slow_local' if hasattr(tokenizer,'_aes_e43_offsets_backend') else 'native_offsets',
+            'answer_id_parity':True}
 
 
 def answer_structure(details, token_records, width, padding_side, device):

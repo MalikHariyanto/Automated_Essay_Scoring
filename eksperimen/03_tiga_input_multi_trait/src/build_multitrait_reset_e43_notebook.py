@@ -27,6 +27,8 @@ Pengaruh lintastrait tetap mungkin karena encoder dan attention berbagi informas
 Pilih T4,Runall,hubungkanDrive,dataset sama,unggah Rubrik_AES_Guru_E35.xlsx.
 Upload ulangrubrik aktif, hanya sheetRubrik. Lima fold seed45–49,25epoch/patience5.
 Tanpa HPO/refit/test. Folder E43 sendiri, cache E41/E42 tidak dipakai sebagai hasil.
+Preflight offset seluruh development berjalan sebelum encoding/CV. Tokenizer input
+encoder tetap slow; companion lokal hanya offset,ID harus sama persis.
 Progres tampil per fold, termasuk scalertrainonly, parameterbaru dan diagnostik.
 ZIP Hasil_AES_Reset_E43_Validasi_04_05.zip:Excel04/05+manifest seperti E41/E42,
 plus Diagnostik Jalur B,Scaler Fitur Fold,LRgroup dan perbandingan E41/E42/E40.
@@ -104,18 +106,37 @@ def build():
         elif role=='definition:fit':
             s=s.replace('    engine = Engine(model,', "    scaler_audit = model.fit_surface_scaler(bundle.texts,training)\n    print(f'Scaler18fitur hanya fit {len(training)} jawaban training; parameter baru: {sum(p.numel() for p in model.trait_modules.parameters())}',flush=True)\n    engine = Engine(model,",1)
             s=s.replace('    groups = optimizer_groups(model, cfg)', '    ema_engine._trait_input_cache = engine._trait_input_cache\n    groups = optimizer_groups(model, cfg)',1)
-            s=s.replace("'inference_weights': 'ema',", "'surface_scaler': scaler_audit, 'inference_weights': 'ema',",1)
+            s=s.replace("'inference_weights': 'ema',", "'surface_scaler': scaler_audit, 'tokenizer_offsets': {'encoder_tokenizer':type(engine.tokenizer).__name__, 'offset_mode':'converted_slow_local' if hasattr(engine.tokenizer,'_aes_e43_offsets_backend') else 'native_offsets', 'answer_id_parity':True}, 'inference_weights': 'ema',",1)
         elif role=='fold_helpers':
             s=s.replace('        del engine, model', "        info['trait_paths_B'] = model.trait_modules.report()\n        del engine, model",1)
         elif role=='validation_report':
             s=s.replace("('E40', E40_REFERENCE, E40_FOLD_REFERENCE)]", "('E40', E40_REFERENCE, E40_FOLD_REFERENCE), ('E41', E41_REFERENCE, E41_FOLD_REFERENCE), ('E42', E42_REFERENCE, E42_FOLD_REFERENCE)]")
-            s=s.replace("            'Konfigurasi': pd.DataFrame", "            'Diagnostik Jalur B': pd.DataFrame([{'fold':number,**row} for number,result in sorted(fold_results.items()) for row in result['training']['trait_paths_B']]),\n            'Scaler Fitur Fold': pd.DataFrame([{'fold':number,**row} for number,result in sorted(fold_results.items()) for row in result['training']['surface_scaler']]),\n            'Konfigurasi': pd.DataFrame")
+            s=s.replace("            'Konfigurasi': pd.DataFrame", "            'Diagnostik Jalur B': pd.DataFrame([{'fold':number,**row} for number,result in sorted(fold_results.items()) for row in result['training']['trait_paths_B']]),\n            'Scaler Fitur Fold': pd.DataFrame([{'fold':number,**row} for number,result in sorted(fold_results.items()) for row in result['training']['surface_scaler']]),\n            'Audit Tokenizer Offset': pd.DataFrame([{'fold':number,**result['training']['tokenizer_offsets']} for number,result in sorted(fold_results.items())]),\n            'Konfigurasi': pd.DataFrame")
         elif role=='final_report':
             s=s.replace("        print(f'ZIP validasi A/B", "        display(sheets['E43 vs E41 per Trait'].round(4))\n        display(sheets['E43 vs E42 per Trait'].round(4))\n        display(sheets['E43 vs E41 per Fold'].round(4))\n        print(f'ZIP validasi A/B")
         c['source']=s
         if c['cell_type']=='code':c['outputs']=[];c['execution_count']=None
         new_cells.append(c)
-    n['cells']=new_cells
+    # Define and run offset validation BEFORE the token preview/BGE/CV stages.
+    moved=[c for c in new_cells if c['metadata'].get('aes_multitrait_role') in ('trait_features','trait_structure')]
+    ordered=[]
+    for c in new_cells:
+        role=c['metadata'].get('aes_multitrait_role')
+        if role in ('trait_features','trait_structure'):continue
+        if role=='token_preview':
+            ordered.extend(moved)
+            preflight=deepcopy(c);preflight['metadata']['aes_multitrait_role']='trait_offset_preflight'
+            preflight['source']="""# Fail early before encoding/training if actual answer token IDs cannot be mapped.
+if model_stage_ready('Preflight offset E43', ()):
+    checked_tokenizer = tokenizer(cfg, 'roberta')
+    offset_audit = validate_development_offsets(bundle.texts, manifest['development'], checked_tokenizer)
+    dump(output / 'tokenizer_offsets.json', offset_audit)
+    display(pd.DataFrame([offset_audit]))
+    print('Offset seluruh development cocok dengan ID tokenizer encoder. Siap lanjut encoding dan CV.')
+"""
+            ordered.append(preflight)
+        ordered.append(c)
+    n['cells']=ordered
     fp=hashlib.sha256('\n'.join(c['source'] for c in n['cells'] if c['cell_type']=='code').encode()).hexdigest()
     for i,c in enumerate(n['cells']):
         c['source']=c['source'].replace(MARKER,fp);c['id']=f'reset-e43-{i}'

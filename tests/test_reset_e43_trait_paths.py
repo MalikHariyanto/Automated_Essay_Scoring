@@ -111,8 +111,41 @@ def test_standalone_identity_and_preserved_protocol():
             code.append(c['source'].replace(fp,'__RESET_E43_CODE_SHA256__'))
     assert hashlib.sha256('\n'.join(code).encode()).hexdigest()==fp
     assert E43.read_bytes()==(ROOT/'eksperimen/03_tiga_input_multi_trait/notebooks'/E43.name).read_bytes()
+    assert list(b).index('trait_offset_preflight') < list(b).index('bge_execute')
     assert list(b).index('fold_1')<list(b).index('fold_5')<list(b).index('final_report')
 
 
 def test_real_engine_five_folds_ema_scaler_cache_and_export(tmp_path):
     run_five_fold_fixture(tmp_path,E43,real_engine=True)
+
+
+
+def test_real_python_roberta_offsets_conversion_preserves_every_id(tmp_path):
+    from tokenizers import ByteLevelBPETokenizer
+    from transformers import RobertaTokenizer
+    ns=namespace(E43)
+    corpus=['Soal: apa itu poster? Jawaban siswa: Café Indonesia. Kalimat kedua!']*3
+    trained=ByteLevelBPETokenizer()
+    trained.train_from_iterator(corpus,vocab_size=300,special_tokens=['<s>','<pad>','</s>','<unk>','<mask>'])
+    trained.save_model(str(tmp_path))
+    slow=RobertaTokenizer(vocab_file=str(tmp_path/'vocab.json'),merges_file=str(tmp_path/'merges.txt'))
+    assert not slow.is_fast
+    with pytest.raises(NotImplementedError):slow('Jawaban.',return_offsets_mapping=True)
+    samples=['Café Indonesia. Kalimat kedua!','  spasi awal dan akhir  ','😀 é Ā\nJawaban siswa: benar?','<mask> bukan jawaban <s>!', 'poster '*100]
+    for text in samples:
+        ids,assignments,count=ns['token_sentence_ids'](text,slow)
+        assert ids==slow.encode(text,add_special_tokens=False)
+        assert len(ids)==len(assignments) and count>=1
+    backend=slow._aes_e43_offsets_backend
+    ns['token_sentence_ids']('Berikutnya.',slow);assert backend is slow._aes_e43_offsets_backend
+    audit=ns['validate_development_offsets'](samples,[0,1,2,3,4],slow)
+    assert audit['development_checked']==5 and audit['offset_mode']=='converted_slow_local'
+    # A mismatching offset backend must never silently change encoder input IDs.
+    class Wrong:
+        def encode(self,*args,**kwargs):return SimpleNamespace(ids=[999999],offsets=[(0,1)])
+    slow._aes_e43_offsets_backend=Wrong()
+    with pytest.raises(ValueError,match='tidak cocok'):ns['token_sentence_ids']('poster',slow)
+
+
+def test_real_slow_tokenizer_engine_five_folds_ema_cache_export(tmp_path):
+    run_five_fold_fixture(tmp_path,E43,real_engine=True,slow_tokenizer=True)

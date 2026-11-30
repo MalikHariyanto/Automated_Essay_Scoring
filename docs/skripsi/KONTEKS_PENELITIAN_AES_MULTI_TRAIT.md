@@ -1089,3 +1089,25 @@ Scaler Fitur Fold,LR6group dan perbandinganE41/E42/E40. Kode native3cellbaru
 memisahkan fitur,strukturtoken dan modulkelas agar mudahdibaca.
 Belum hasilpretrainedGPU;ujiCPU tidak membuktikan improvementAES. Sumber
 meanpool/BiGRU spesifik sesuaifilter masihpending,tidak mengklaim semuapaperlolos.
+
+
+## E43 — perbaikan offset tokenizer Python, 30 November 2026
+
+Runpengguna berhentiCV1 sebelum epoch karena token_sentence_ids meminta
+return_offsets_mapping pada tokenizerPython (default tokenizer(cfg,roberta)
+memangfastFalse). Ini bugimplementasi E43;tidak ada hasilpenelitian E43.
+Perbaikan mempertahankan tokenizerSLOW untuksemua inputencoder. Companion
+Rustoffset dibuatlokal dari tokenizer yang sama melalui convert_slow_tokenizer,
+termasuk addedtokens;tidak mengganti kosakata/encoder/checkpoint atauparameter.
+IDcompanion dibandingkan dengan slow.encode pada setiapjawaban. Preflight
+seluruhdevelopment berjalan sebelumtokenpreview/BGE/CV,memverifikasi cakupan
+kalimat/ID dan menyimpan tokenizer_offsets.json. Sheetbaru Audit TokenizerOffset
+menyimpan tipe/mode/parity per fold. Tanpa label/test dalamproses offset.
+Pengguna perlu membuka notebookperbaikan,Restartsession laluRunall dariatas
+agar definisidan fingerprint baru dipakai. Folder/cache bersumberfingerprint
+baru;tidak memakai bobot setengahtraining sebagai hasil. Rubrik/dataset tetap.
+Tes awal8kasus memakai tokenizerfixture yang mendukungoffset sehingga tidak
+menangkapbug. Perbaikan menambah kasus nyataRobertaTokenizerPython dengan
+vocabBPElokal,Unicode/spasi/specialtokens,parity/mismatchguard,dan Engineasli
+lima fold dengan tokenizerPython. Itu bukan tokenizercheckpointIndonesia asli
+atau trainingGPUpretrained;HuggingFacelive terblokir di lingkunganpengujian.
