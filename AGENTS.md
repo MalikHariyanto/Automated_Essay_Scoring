@@ -1,5 +1,7 @@
 # Konteks lintas chat terbaru
 
+**Keputusan finalisasi 1 Desember 2026:** naskah tetap membandingkan S1/S2/S3, dengan S3 menggunakan metode E41 sebagai implementasi final. Pada naskah, gunakan nama model S1/S2/S3 dan hapus label eksperimen E14/E41 serta cerita pemilihan paket. Pertahankan tema, struktur, dan komposisi tiga diagram awal; hanya teks teknologi yang disesuaikan. Berkas unggahan terakhir penulis menjadi dasar sehingga halaman resmi yang ia kosongkan tidak diisi ulang. Pengguna mengonfirmasi test S3 belum dilakukan dan meminta notebook lanjutan **tanpa CV ulang**, empat input rubrik/dataset/kode Colab.py/ZIP CV, satu refit median epoch CV (7 pada ZIP aktual), test270, simpan bobot EMA dan prediksi baru. Kode `AES_Reset_E41_Lanjut_Refit_Test_Prediksi_GPU.ipynb`; belum ada hasil refit/test penelitian. Lihat `docs/skripsi/bukti/e41_final/RANCANGAN_DAN_VERIFIKASI.md`.
+
 Untuk melanjutkan penelitian AES multi-trait, baca [rekap penelitian](docs/skripsi/KONTEKS_PENELITIAN_AES_MULTI_TRAIT.md). Pengguna menghentikan teacher LLM dan menyetujui E45 baru: Mixture of Experts supervised di atas E41 pada branch codex/e45-trait-moe. E45 MoE dan kontrol E46 sudah selesai 5-fold, 1070 OOF, runtime tercatat sama Tesla T4/BF16. E45 B RMSE0,416905/macroQWK0,518664; E46 B0,416931/0,516637. Selisih kecil dan bercampur antartrait, bootstrap berpasangan mencakup nol. E41 tetap acuan keseluruhan, bukan terbaik seluruh metrik. Catatan E45 Qwen di bawah merupakan riwayat yang sudah dihentikan.
 
 # Register bukti dan checkpoint AES

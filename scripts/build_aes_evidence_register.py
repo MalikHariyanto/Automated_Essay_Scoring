@@ -311,6 +311,8 @@ def notebook_index():
             run_id = prefix[1] + '-' + path.stem.split('_')[-1]
         elif 'E14_S1_S2_Banding' in path.name:
             run_id = 'E14-S1S2'
+        elif 'E41_Lanjut_Refit_Test_Prediksi' in path.name:
+            run_id = 'E41-Final'
         else:
             run_id = prefix[1]
         raw = path.read_bytes()
@@ -322,7 +324,7 @@ def inventory(notebook):
     results = {}
     for cell in notebook['cells']:
         role = cell.get('metadata', {}).get('aes_multitrait_role', '')
-        if role not in ('hyperparameters', 'prepare', 'pilot_settings'):
+        if role not in ('hyperparameters', 'base_settings', 'prepare', 'pilot_settings'):
             continue
         source = ''.join(cell['source'])
         if role == 'pilot_settings':
@@ -330,7 +332,7 @@ def inventory(notebook):
                 if field in ('MODEL_ID', 'MODEL_REVISION', 'DEVICE', 'BATCH', 'MAX_TOKENS', 'AUDIT_THRESHOLD', 'REQUIRED_CRITERIA',
                              'DOC_STRIDE', 'MAX_ANSWER_TOKENS', 'REVIEW_SEED', 'REVIEW_PER_FOLD'):
                     results[field] = (value.strip(), 'pilot_nli', role)
-        elif role == 'hyperparameters':
+        elif role in ('hyperparameters', 'base_settings'):
             for field, value in re.findall(r'^([A-Z][A-Z0-9_]+)\s*=\s*([^#\n]+)', source, re.M):
                 if field in SETTINGS or re.search('LOSS|DROPOUT|GATE|ATTENTION|WARMUP|CLIP|SEED|LR|BATCH|TOKENS', field):
                     results[field] = (value.strip(), SETTINGS.get(field, field.lower()), role)
@@ -388,6 +390,7 @@ def build_workbook():
             intro = ''.join(notebook['cells'][0]['source']).splitlines()[0].lstrip('# ')
             link = project_url(path, 'codex/e40-distribusi-kategori') if run == 'E40' else project_url(path)
             if run == 'E46': link=project_url(path,'codex/e46-no-pairwise-control')
+            if run == 'E41-Final': link=project_url(path,'codex/aes-finalisasi')
             if run == 'E45':
                 branch = 'codex/e45-trait-moe' if 'Trait_MoE' in path else 'codex/e45-teacher-audit'
                 link = project_url(path, branch)

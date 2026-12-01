@@ -1,8 +1,14 @@
 # Konteks penelitian AES multi-trait
 
-**Untuk melanjutkan di chat baru:** baca [rekap penelitian dan status terakhir](KONTEKS_PENELITIAN_AES_MULTI_TRAIT.md). Arah aktif adalah E45 supervised Mixture of Experts di atas E41. E46 tetap kontrol tanpa teacher. Hasil terakhir E44, dengan rincian dan batas bukti pada rekap.
+**Status 1 Desember 2026:** naskah membandingkan S1/S2/S3; metode S3 memakai implementasi E41 sebagai metode final. Hasil CV tersedia, sedangkan refit dan test S3 belum dijalankan. E45 MoE dan E46 sudah dianalisis dan tidak menggantikan metode final tersebut. Baca [rekap penelitian dan status terakhir](KONTEKS_PENELITIAN_AES_MULTI_TRAIT.md).
 
-[Naskah skripsi terbaru yang diserahkan penulis](PROPOSAL-MALIK-HARIYANTO-TANPA-NRMSE.docx) menjadi rujukan untuk rumusan masalah, hipotesis, dan rancangan awal penelitian. Naskah disimpan sesuai berkas kiriman. Gunakan catatan berikut saat membaca bagian metode yang masih menggambarkan rencana sebelumnya.
+- Skripsi revisi: [Word](Skripsi-Malik-Revisi.docx) · [PDF](Skripsi-Malik-Revisi.pdf). Label eksperimen dihapus dari naskah; tema dan susunan tiga diagram mengikuti gambar semula. Angka hasil tetap sesuai bukti yang tersedia.
+- [Notebook lanjutan refit, test, dan prediksi](../../eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E41_Lanjut_Refit_Test_Prediksi_GPU.ipynb): empat input, tanpa CV ulang, satu refit 7 epoch pada 1.070 jawaban development, kemudian test 270 jawaban. [Bukti pemeriksaan teknis dan batasnya](bukti/e41_final/RANCANGAN_DAN_VERIFIKASI.md).
+- [Register bukti dan konfigurasi](Register_Bukti_AES_MultiTrait.xlsx).
+
+## Konteks rancangan awal dan riwayat
+
+[Proposal asli penulis](PROPOSAL-MALIK-HARIYANTO-TANPA-NRMSE.docx) dan catatan di bawah mendokumentasikan rancangan awal serta eksperimen historis. Untuk metode naskah saat ini, gunakan skripsi revisi dan rekap terbaru di atas.
 
 ## Rumusan penelitian
 
@@ -24,11 +30,11 @@
 - **E18A** dinonaktifkan. Jalur BGE relevance/cosine tidak digunakan untuk eksperimen aktif.
 - Status notebook/kode tidak sama dengan hasil. Hasil E17C perlu diverifikasi melalui training GPU, CV, refit, test, dan ekspor workbook/ZIP sebelum dilaporkan.
 
-## Acuan eksperimen terbaru
+## Acuan eksperimen historis
 
 [Dashboard progres](progres/Progress_AES_MultiTrait.html) · [Pratinjau flowchart](progres/Progress_AES_MultiTrait.png)
 
-E21-B menjadi acuan test S3. E23 seed 43 adalah kandidat bobot loss isi 2× yang masih berada di tahap development. Status konfirmasi seed 44 dan konfigurasi efektif ada di [register bukti](Register_Bukti_AES_MultiTrait.xlsx).
+E21-B pernah menjadi acuan test S3 untuk implementasi historis; hasilnya tidak mengisi test metode final. E23 seed 43 merupakan kandidat historis bobot loss isi 2×. Status konfirmasi seed 44 dan konfigurasi efektif ada di [register bukti](Register_Bukti_AES_MultiTrait.xlsx).
 
 ## Implikasi untuk pengembangan S3
 

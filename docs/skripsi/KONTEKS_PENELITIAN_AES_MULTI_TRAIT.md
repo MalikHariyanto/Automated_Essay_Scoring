@@ -5,7 +5,36 @@ trait MoE di atas E41; E46 tetap kontrol. Hasil E45 dan E46 sudah diterima dan d
 Ringkasan keputusan teacher di bawah dipertahankan sebagai riwayat. Metadata
 run menentukan kode/data/split dan hasil aktual.
 
-## Arah aktif terbaru: E45 supervised MoE
+## Finalisasi naskah dan lanjutan evaluasi — 1 Desember 2026
+
+Pengguna menetapkan S3 dari metode E41 sebagai implementasi final untuk skripsi;
+S1/S2 tetap pembanding. Label E14/E41 dan cerita pemilihan paket dihapus dari
+naskah, sedangkan identitas teknis repositori tetap dipertahankan. Tiga diagram
+memakai struktur/komposisi/tema awal (hijau, jingga, kuning dan dua jalur);
+teks blok menyesuaikan metode final. Isi halaman pengesahan, orisinalitas,
+dan kata pengantar yang dikosongkan pada unggahan terakhir tidak dipulihkan.
+
+Pengguna mengonfirmasi **test S3 belum dijalankan**. Ia meminta empat input
+rubrik, dataset, ekspor kode Colab `.py`, dan ZIP hasil CV E41. Notebook lanjutan
+mengambil hanya definisi yang cocok dari ekspor kode melalui validasi AST;
+sel tingkat atas dan CV tidak dijalankan ulang. Pembagian dipulihkan dari
+identitas OOF dan harus menghasilkan hash split yang sama, tanpa splitter baru.
+Bobot fold pada kode CV lama hanya sementara, sehingga tahap final melakukan
+**satu refit** pada seluruh 1070 development. Median epoch pilihan B
+[8,8,3,7,4] adalah7; A juga7. Seed final44, EMA/MSE berbobot/arsitektur/LR
+mengikuti E41. Setelah selesai, model disimpan dan dievaluasi pada270 test.
+Cache model/test lengkap diverifikasi agar tidak dilatih/dievaluasi ulang.
+Prediksi jawaban baru memerlukan tiga teks tanpa skor guru.
+
+Dataset yang dikonfirmasi penulis adalah134siswa ×10jawaban=1340,
+SMA Negeri1Bangkalan, GoogleForm, dinilai guru BahasaIndonesia. Minimum skor1;
+tidak ada pilot rubrik atau penilaian ulang10%. Judul lama dipertahankan.
+Naskah masih menandai test S3 dan syarat panjang yang belum terpenuhi; angka
+validasi tidak dipindahkan ke tabel test. Tabel test lama berjudul Hasil Test S1
+dan S2. Hasil refit/test notebook lanjutan baru belum tersedia; uji CPU teknis
+tidak disebut hasil penelitian. Notebook dan bukti di folder `bukti/e41_final`.
+
+## Riwayat pengembangan: E45 supervised MoE
 
 Pengguna menghentikan penggunaan teacher LLM. E45 baru disetujui memakai
 MoE di atas E41:dua expert bersama64 dan satu expert privat64 per trait,
