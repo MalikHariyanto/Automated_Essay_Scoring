@@ -1,5 +1,7 @@
 # Belajar penelitian dan persiapan sidang
 
+**Versi ringan:** [Download ZIP](Bahan-Belajar-Ringan.zip), [ringkasan dataset](Ringkasan-Dataset-AES.md), dan [prompt ringkas](Prompt-Belajar-Ringkas.txt). Gunakan ini jika dataset CSV lengkap tidak dapat diunggah. Ringkasan bukan pengganti data lengkap untuk menghitung eksperimen.
+
 [Download ZIP bahan belajar E47](Bahan-Belajar-Sidang-AES-E47.zip)
 
 Ekstrak ZIP terlebih dahulu. Folder `belajar` di dalamnya berisi:
