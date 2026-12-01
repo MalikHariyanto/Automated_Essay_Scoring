@@ -1,0 +1,37 @@
+{
+  "archive": "Bahan-Belajar-Sidang-AES-E47.zip",
+  "sha256": "926f4c5532404e6cd735191bd4325e0e256616a69e7155e66717035e90857ace",
+  "files": [
+    {
+      "name": "Baca-Dahulu.md",
+      "bytes": 350,
+      "sha256": "0f81f69f6c9124f822af13b5f2b238c59d54a87934d2e210b0ad00ad2e216747"
+    },
+    {
+      "name": "Dataset-AES-2690-Jawaban.csv",
+      "bytes": 3486932,
+      "sha256": "3e83868dca8f1ac9012753e9eddde968db56f47f882cc35e35e4aa581e3a5479"
+    },
+    {
+      "name": "Kode-E47.txt",
+      "bytes": 106227,
+      "sha256": "e98b99570857115f91333da77b94c0346b9d5fe4e829e1c2e5d44d95841547dd"
+    },
+    {
+      "name": "Rancangan-dan-Verifikasi-E47.md",
+      "bytes": 6456,
+      "sha256": "ad9eab73b2f37996ffb52dfb0058f047cc1666fd4b80fb4bd180f620464b9e6e"
+    },
+    {
+      "name": "Rubrik-Guru.md",
+      "bytes": 1198,
+      "sha256": "e60a8596c22cdef146c6af1b74b34f9cd3c179ee7f826a254bef99c557e08d3c"
+    },
+    {
+      "name": "Total-per-Siswa.csv",
+      "bytes": 11313,
+      "sha256": "515092c2e269dea5e345b4dfa693a2fc074e2c8fc9abe74c87d83ee3be849504"
+    }
+  ],
+  "note": "Source E47 without research run outputs; dataset2690 rows before code excludes2 zero-score answers."
+}
