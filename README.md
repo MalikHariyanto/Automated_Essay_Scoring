@@ -1,5 +1,7 @@
 # Automated Essay Scoring
 
+**Dataset acuan terbaru, 1 Desember 2026:** [Download Excel gabungan empat sekolah](datasets/penelitian/Dataset_AES_4Sekolah.xlsx) — **269 siswa, 2.690 jawaban**. [Sumber, verifikasi, dan status skor 0](datasets/penelitian/README.md). Dataset ini menjadi acuan penelitian berikutnya; hasil eksperimen lama tetap terikat versi datanya masing-masing.
+
 [Konteks penelitian dan naskah skripsi terbaru](docs/skripsi/README.md)
 
 Eksperimen dipisahkan menjadi tiga kelompok. Buka folder kelompok untuk notebook Colab, source code, dan hasilnya.
@@ -10,9 +12,9 @@ Eksperimen dipisahkan menjadi tiga kelompok. Buka folder kelompok untuk notebook
 | 3 variabel · single-trait | [Notebook, source dan HTML](eksperimen/02_tiga_input_single_trait/README.md) |
 | 3 variabel · multi-trait | [Eksperimen reset, E16–E17C, source dan progres](eksperimen/03_tiga_input_multi_trait/README.md) |
 
-## Status eksperimen multi-trait · 24 November 2026
+## Riwayat status eksperimen multi-trait · 24 November 2026
 
-**Jalur aktif: E17C concat dengan dropout MLP 0,1.** Notebook E17C tersedia pada branch default ini. E17C menggunakan RoBERTa full fine-tuning, BGE-M3 frozen, proyeksi BGE 1.024→256, concat dengan RoBERTa 768 dimensi, lalu MLP bersama 256 unit. Cosine similarity tidak digunakan.
+**Jalur pada 24 November: E17C concat dengan dropout MLP 0,1.** Notebook E17C tersedia pada branch ini sebagai riwayat. E17C menggunakan RoBERTa full fine-tuning, BGE-M3 frozen, proyeksi BGE 1.024→256, concat dengan RoBERTa 768 dimensi, lalu MLP bersama 256 unit. Cosine similarity tidak digunakan.
 
 | Eksperimen | Posisi | Ringkasan |
 | --- | --- | --- |

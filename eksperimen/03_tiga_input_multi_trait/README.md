@@ -1,4 +1,6 @@
-> **Acuan test S3 per 28 November 2026:** [E21-B](output/checkpoints/E21.json). [E23 seed 43](output/checkpoints/E23.json) adalah kandidat pembobotan isi pada development. [E23 seed 44](notebooks/AES_Reset_E23_Konfirmasi_Seed44.ipynb) sudah selesai, dengan deteksi isi 2/17 pada kasus yang sama.
+> **Dataset acuan terbaru, 1 Desember 2026:** [Excel empat sekolah](../../datasets/penelitian/Dataset_AES_4Sekolah.xlsx), 269 siswa / 2.690 jawaban. [Provenance dan batas pemakaian](../../datasets/penelitian/README.md). Seluruh hasil di bawah adalah historis dan bukan hasil pada dataset gabungan.
+
+> **Riwayat acuan test S3 per 28 November 2026:** [E21-B](output/checkpoints/E21.json). [E23 seed 43](output/checkpoints/E23.json) adalah kandidat pembobotan isi pada development. [E23 seed 44](notebooks/AES_Reset_E23_Konfirmasi_Seed44.ipynb) sudah selesai, dengan deteksi isi 2/17 pada kasus yang sama.
 
 # 3 variabel · multi-trait · eksperimen reset
 

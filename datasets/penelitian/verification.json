@@ -1,0 +1,22 @@
+{
+  "dataset_id": "AES_4SEKOLAH_2026_12_01",
+  "workbook_sha256": "9889f3e4046a87af89a2477648016fbf1ccb41051054cde45e55b152d4b341ad",
+  "checks": {
+    "xlsx_crc": "passed",
+    "published_file_checksum": "passed",
+    "all_2690_rows_match_source_texts_and_scores": "passed",
+    "one_row_per_student_question": "passed",
+    "exactly_10_answers_per_student": "passed",
+    "all_subtotals_equal_four_trait_sum": "passed",
+    "all_269_student_totals_equal_ten_subtotal_sum": "passed",
+    "only_SMKN55_added_from_old_source": "passed",
+    "two_source_zero_cases_preserved": "passed",
+    "source_ids_email_timestamp_not_published_as_columns": "passed",
+    "group_codes_match_student_codes": "passed",
+    "workbook_contains_no_formulas": "passed"
+  },
+  "students": 269,
+  "answers": 2690,
+  "zero_validity": "not_yet_confirmed_by_teacher",
+  "new_model_training": "not_run"
+}

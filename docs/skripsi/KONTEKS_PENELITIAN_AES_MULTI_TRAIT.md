@@ -1,5 +1,26 @@
 # Konteks penelitian AES multi-trait — pegangan pindah chat
 
+## Keputusan terbaru: dataset empat sekolah
+
+Pada 1 Desember 2026 penulis menetapkan
+`datasets/penelitian/Dataset_AES_4Sekolah.xlsx` sebagai acuan penelitian berikutnya
+dan mengizinkan publikasi GitHub. Sumber baru259siswa digabung dengan hanya10siswa
+SMKN55Jakarta dari workbook lama: total269siswa,2690jawaban,10soal/siswa.
+Sekolah: SMAN1Porong21, SMAN3Pamekasan103, SMKKrian1Sidoarjo135, SMKN55Jakarta10.
+Lihat [README dataset](../../datasets/penelitian/README.md) dan manifest untuk
+provenance, checksum, data anonim, serta dua jawaban berskor0 yang masih menunggu
+konfirmasi guru. Seluruh teks dan skor sumber dipertahankan; ID diganti kode.
+
+Penulis memilih empat head trait plus satu head subtotal yang ikut dilatih;
+bandingkan subtotal prediksi langsung dengan jumlah prediksi trait. Total100
+adalah jumlah sepuluh subtotal, bukan label holistik independen. Implementasi
+baru belum dibuat. Tidak ada training atau hasil baru pada2690jawaban.
+Seluruh hasil E41/E45/E46 serta split1070/270 di bawah adalah HISTORIS untuk
+dataset1340jawaban; jangan menggunakannya sebagai hasil dataset gabungan.
+Status skor0 belum mengizinkan perubahan otomatis kontrak minimum rubrik.
+
+## Riwayat sebelum penggabungan dataset
+
 Diperbarui **1 Desember 2026, Asia/Bangkok**. E45 baru memakai supervised
 trait MoE di atas E41; E46 tetap kontrol. Hasil E45 dan E46 sudah diterima dan diaudit.
 Ringkasan keputusan teacher di bawah dipertahankan sebagai riwayat. Metadata
@@ -26,8 +47,11 @@ mengikuti E41. Setelah selesai, model disimpan dan dievaluasi pada270 test.
 Cache model/test lengkap diverifikasi agar tidak dilatih/dievaluasi ulang.
 Prediksi jawaban baru memerlukan tiga teks tanpa skor guru.
 
-Dataset yang dikonfirmasi penulis adalah134siswa ×10jawaban=1340,
-SMA Negeri1Bangkalan, GoogleForm, dinilai guru BahasaIndonesia. Minimum skor1;
+Workbook asli E41 memuat134siswa ×10jawaban=1340: SMAN3Pamekasan103,
+SMAN1Porong21 dan SMKN55Jakarta10. Keterangan SMA Negeri1Bangkalan dari
+konfirmasi naratif sebelumnya tidak cocok dengan workbook; gunakan asal data
+yang tercatat di sumber dan manifest. Pengumpulan GoogleForm serta penilaian
+guru BahasaIndonesia mengikuti keterangan penulis. Minimum skor run E41 adalah1;
 tidak ada pilot rubrik atau penilaian ulang10%. Judul lama dipertahankan.
 Naskah masih menandai test S3 dan syarat panjang yang belum terpenuhi; angka
 validasi tidak dipindahkan ke tabel test. Tabel test lama berjudul Hasil Test S1

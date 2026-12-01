@@ -1,0 +1,69 @@
+{
+  "dataset_id": "AES_4SEKOLAH_2026_12_01",
+  "status": "acuan_dataset_penelitian_terbaru",
+  "students": 269,
+  "answers": 2690,
+  "questions_per_student": 10,
+  "schools_students": {
+    "SMAN 1 Porong": 21,
+    "SMAN 3 Pamekasan": 103,
+    "SMK Krian 1 Sidoarjo": 135,
+    "SMKN 55 Jakarta": 10
+  },
+  "schools_answers": {
+    "SMAN 1 Porong": 210,
+    "SMAN 3 Pamekasan": 1030,
+    "SMK Krian 1 Sidoarjo": 1350,
+    "SMKN 55 Jakarta": 100
+  },
+  "sources": [
+    {
+      "role": "semua_data_unggahan_baru",
+      "filename": "dataset-essai-scoring-2026-11-28.xlsx",
+      "sha256": "fac9dbb528b0984595bbf1066a8909d26e88f5af3829895b0e92b7411bfb1c4d",
+      "students": 259
+    },
+    {
+      "role": "hanya_SMKN55_Jakarta",
+      "filename": "data_cleaned_3sekolah.xlsx",
+      "sha256": "dfbd97128b09a4eb488dd890ccc3efd9b9fe232e74fcc00ee5504a03acc58226",
+      "answers": 100
+    }
+  ],
+  "old_other_school_rows_not_appended": 1240,
+  "content_sha256": "a6b341d567ab59fbf8cdbc024582fcb184858bfe2fbcfceb697ae9de0d9bfe74",
+  "zero_cases_preserved_pending_confirmation": [
+    {
+      "id_jawaban": "AES-S0011-Q06",
+      "sumber": "unggahan_2026-11-28",
+      "baris_sumber": 13,
+      "no_soal": 6
+    },
+    {
+      "id_jawaban": "AES-S0026-Q10",
+      "sumber": "unggahan_2026-11-28",
+      "baris_sumber": 28,
+      "no_soal": 10
+    }
+  ],
+  "question_wording_variants": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "6": 2,
+    "7": 2,
+    "8": 2,
+    "9": 2,
+    "10": 2
+  },
+  "duplicate_answer_text_sets_retained": 18,
+  "duplicate_policy": "one row per student/question; identical text from different students retained",
+  "identity_policy": "source IDs/emails/timestamps replaced or omitted; no public mapping",
+  "total_definition": "sum of four teacher traits per answer; sum of ten subtotals per student",
+  "score_policy": "source values unchanged; zero validity pending, rubric minimum not redefined",
+  "historical_results": "E41 CV/test split and all old metrics remain tied to original 1340 answers",
+  "future_model_request": "four trait heads plus trained subtotal head and sum-of-traits comparator",
+  "workbook_sha256": "9889f3e4046a87af89a2477648016fbf1ccb41051054cde45e55b152d4b341ad"
+}

@@ -1,5 +1,7 @@
 # Konteks penelitian AES multi-trait
 
+**Dataset acuan terbaru:** [Dataset_AES_4Sekolah.xlsx](../../datasets/penelitian/Dataset_AES_4Sekolah.xlsx), **269 siswa / 2.690 jawaban / empat sekolah**, ditetapkan penulis 1 Desember 2026. [Asal data, skor nol, dan batas penggunaan](../../datasets/penelitian/README.md). Hasil dan naskah E41 di bawah masih memakai data lama; belum ada hasil model pada dataset gabungan.
+
 **Status 1 Desember 2026:** naskah membandingkan S1/S2/S3; metode S3 memakai implementasi E41 sebagai metode final. Hasil CV tersedia, sedangkan refit dan test S3 belum dijalankan. E45 MoE dan E46 sudah dianalisis dan tidak menggantikan metode final tersebut. Baca [rekap penelitian dan status terakhir](KONTEKS_PENELITIAN_AES_MULTI_TRAIT.md).
 
 - Skripsi revisi: [Word](Skripsi-Malik-Revisi.docx) · [PDF](Skripsi-Malik-Revisi.pdf). Label eksperimen dihapus dari naskah; tema dan susunan tiga diagram mengikuti gambar semula. Angka hasil tetap sesuai bukti yang tersedia.
