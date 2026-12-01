@@ -2,6 +2,8 @@
 
 ## Aplikasi peta pikiran interaktif
 
+**Unduhan yang disarankan:** [ZIP aplikasi](Aplikasi-Peta-Pikiran-AES.zip). Ekstrak lalu buka HTML di browser. Tautan HTML mentah GitHub dapat menampilkan kode.
+
 [Download satu file HTML](https://github.com/MalikHariyanto/Automated_Essay_Scoring/raw/refs/heads/codex/belajar-sidang/belajar/Peta-Pikiran-AES.html)
 
 Buka file `.html` di browser modern. Seluruh CSS, JavaScript, dan 54 node
