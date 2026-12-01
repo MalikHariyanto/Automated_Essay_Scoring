@@ -1,5 +1,7 @@
 # Konteks penelitian AES multi-trait
 
+**E47 tersedia:** [Notebook S1/S2/S3 dengan lima head](../../eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E47_S1S2S3_MultiTrait_Total_GPU.ipynb). Pengguna memilih eksklusi dua jawaban berskor0 di Colab:2688jawaban,269siswa. [Provenance, rancangan, dan uji teknis](bukti/e47/RANCANGAN_DAN_VERIFIKASI.md). Belum ada hasil training GPU; naskah lama tidak otomatis diberi hasil E47.
+
 **Dataset acuan terbaru:** [Dataset_AES_4Sekolah.xlsx](../../datasets/penelitian/Dataset_AES_4Sekolah.xlsx), **269 siswa / 2.690 jawaban / empat sekolah**, ditetapkan penulis 1 Desember 2026. [Asal data, skor nol, dan batas penggunaan](../../datasets/penelitian/README.md). Hasil dan naskah E41 di bawah masih memakai data lama; belum ada hasil model pada dataset gabungan.
 
 **Status 1 Desember 2026:** naskah membandingkan S1/S2/S3; metode S3 memakai implementasi E41 sebagai metode final. Hasil CV tersedia, sedangkan refit dan test S3 belum dijalankan. E45 MoE dan E46 sudah dianalisis dan tidak menggantikan metode final tersebut. Baca [rekap penelitian dan status terakhir](KONTEKS_PENELITIAN_AES_MULTI_TRAIT.md).

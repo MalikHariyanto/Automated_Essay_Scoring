@@ -1,3 +1,5 @@
+**E47 terbaru:** [S1/S2/S3 · empat trait + subtotal](notebooks/AES_Reset_E47_S1S2S3_MultiTrait_Total_GPU.ipynb). Dataset dibersihkan menjadi2.688jawaban, sharedsplit2.148/540,30CVfits+3refit. [Rancangan dan batas bukti](../../docs/skripsi/bukti/e47/RANCANGAN_DAN_VERIFIKASI.md). Belum ada hasilGPU E47.
+
 > **Dataset acuan terbaru, 1 Desember 2026:** [Excel empat sekolah](../../datasets/penelitian/Dataset_AES_4Sekolah.xlsx), 269 siswa / 2.690 jawaban. [Provenance dan batas pemakaian](../../datasets/penelitian/README.md). Seluruh hasil di bawah adalah historis dan bukan hasil pada dataset gabungan.
 
 > **Riwayat acuan test S3 per 28 November 2026:** [E21-B](output/checkpoints/E21.json). [E23 seed 43](output/checkpoints/E23.json) adalah kandidat pembobotan isi pada development. [E23 seed 44](notebooks/AES_Reset_E23_Konfirmasi_Seed44.ipynb) sudah selesai, dengan deteksi isi 2/17 pada kasus yang sama.

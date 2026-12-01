@@ -390,6 +390,7 @@ def build_workbook():
             intro = ''.join(notebook['cells'][0]['source']).splitlines()[0].lstrip('# ')
             link = project_url(path, 'codex/e40-distribusi-kategori') if run == 'E40' else project_url(path)
             if run == 'E46': link=project_url(path,'codex/e46-no-pairwise-control')
+            if run == 'E47': link=project_url(path,'codex/e47-joint-trait-total')
             if run == 'E41-Final': link=project_url(path,'codex/aes-finalisasi')
             if run == 'E45':
                 branch = 'codex/e45-trait-moe' if 'Trait_MoE' in path else 'codex/e45-teacher-audit'
@@ -496,6 +497,14 @@ def build_workbook():
     sheet(book, 'Bukti pencarian HPO', ['Run', 'Tahap', 'Trial', 'Seed', 'Status', 'RMSE pencarian', 'Mean CV RMSE',
           'Macro QWK', 'Encoder LR', 'Aux LR', 'Dropout', 'Weight decay', 'Warmup', 'Best epoch',
           'Epoch refit'], hpo, [16, 21, 12, 12, 16, 20, 20, 16, 18, 18, 16, 16, 16, 16, 16])
+    e47_summary = DOCS / 'bukti/e47/recipe_summary.json'
+    if e47_summary.exists():
+        recipe_rows = [(r['candidate'], key, value,
+                        'Transfer S3 Trial60, bukan HPO S1/S2' if r['scenario'] != 'S3'
+                        else 'Resep E41 + adaptasi lokal; LoRA bukan angka optimum paper')
+                       for r in json.loads(e47_summary.read_text()) for key, value in r.items()]
+        sheet(book, 'Resep E47 per kandidat', ['Kandidat', 'Parameter', 'Nilai', 'Provenance dan batas'],
+              recipe_rows, [44, 33, 60, 80])
     book.save(BOOK)
 
 

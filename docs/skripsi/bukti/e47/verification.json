@@ -1,0 +1,26 @@
+{
+  "experiment": "E47",
+  "code_sha256": "ddf55072f29a203481004c6d176e061a1841ae810f74c82f8137e3176cd5d750",
+  "notebook_file_sha256": "c67808ef4a48ae365877c0b3449b4045947c88feede2825549a298c0a4a94d54",
+  "cells": 43,
+  "check_command": "PYTHONPATH=outputs/e45-repair-tf448 HF_HOME=outputs/hf_cache outputs/notebook_env/bin/python scripts/check_reset_e47.py",
+  "exit_code": 0,
+  "checks": [
+    "clean code cells and fingerprint; identical notebook mirrors",
+    "official dataset2690->2688/269;267complete student totals",
+    "shared student+duplicate split2148development/540test",
+    "forward/backward all6configurations with real E41 scorer and random4layerRoBERTa",
+    "five-output shape; LoRA+subtotal gradients; optimizer coverage",
+    "teacher label mutation does not change forward predictions",
+    "question/reference context before student answer",
+    "nearest integer/tie lower",
+    "safe state dict reload with matching predictions",
+    "actual optimizer/EMA technical CV/refit/test",
+    "completion reuse; corrupted CV/test cache rejected",
+    "selection seal stable under reordered cell execution",
+    "full Excel ZIP and label-free inference",
+    "public default dataset/rubric HTTP200 and SHA256 match"
+  ],
+  "pretrained_gpu_research_run": false,
+  "fixture_note": "CPU random encoder/synthetic features are only technical evidence; no E47 research metrics published."
+}

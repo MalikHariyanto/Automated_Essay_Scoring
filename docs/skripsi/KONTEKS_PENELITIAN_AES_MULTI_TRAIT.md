@@ -1,5 +1,27 @@
 # Konteks penelitian AES multi-trait — pegangan pindah chat
 
+## Eksperimen berikutnya: E47
+
+Pengguna meminta notebookS1/S2/S3 bernomor berurutan setelahE46. Soal dan kunci
+menjadi satu konteks, lalu jawaban siswa. Nilai guru adalah TARGET loss, bukan
+fitur atau tokeninput. RoBERTa tetap bidirectional, bukan tiga tahap belajar.
+Empat head trait + satu head subtotal, plus subtotaljumlahtrait sebagai pembanding.
+S1/S2 transfer hyperparameter HPO S3Trial60; tidak mengklaim HPO terpisahS1/S2.
+S3 memakai kontrolE41+headtotal, kandidatlambda0,5, ablasifusionLayerNorm, dan
+LoRApilot r8/alpha16/dropout0/LR1e-4 lokal. TetapAdamW/WD/warmup/EMA, tanpaLLM.
+
+Pengguna memilih membuang jawaban berskor0 pada preprocessing, bukan mengubah
+skor atau membuang seluruhsiswa. Sumber2690 tetaputuh; modelmenerima2688jawaban,
+269siswa. Dua siswa tidaklengkap; total100hanya siswa lengkap. Splitbaru dengan
+group siswa+duplikat:2148development/540test,5fold yangsama untuksemuaskenario.
+Default30CVfits+3refit. Pilihdaridevelopment, kunci sebelumtest. Cacheberhash
+mereusefit/test lengkap; fit terputus diulang, tidakcheckpoint tiapepoch.
+
+Kode `AES_Reset_E47_S1S2S3_MultiTrait_Total_GPU.ipynb`, builder dan runtime
+native percell; lihat [buktiE47](bukti/e47/RANCANGAN_DAN_VERIFIKASI.md).
+UjiCPUactualarchitecture+encoderacak/fitursintetis lulus; belumhasilGPU E47.
+Tidakmenyalin hasilE41lama ke datasetbaru dan tidakmengubahDOCX denganangkafixture.
+
 ## Keputusan terbaru: dataset empat sekolah
 
 Pada 1 Desember 2026 penulis menetapkan

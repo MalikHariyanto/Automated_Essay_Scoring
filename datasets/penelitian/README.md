@@ -48,7 +48,11 @@ Dua jawaban dari file baru memiliki empat skor 0: `AES-S0011-Q06` dan
 `AES-S0026-Q10`. Nilai tersebut dipertahankan, ditandai
 `Perlu_Konfirmasi_Nol=True`, dan belum dikonfirmasi apakah sah menurut guru.
 Tidak ada penggantian ke 1, penghapusan baris, atau penetapan otomatis minimum
-rubrik baru. Konfirmasi ini diperlukan sebelum menetapkan skema label training.
+rubrik baru. **Keputusan lanjutan penulis untuk E47:** dua jawaban tersebut
+dikeluarkan saat preprocessing Colab, sehingga2688jawaban tetap mencakup269siswa.
+Ini bukan koreksi skor sumber atau konfirmasi kategori0. Dua siswa tinggal9soal;
+total100 hanya dievaluasi pada siswa dengan sepuluhsoal lengkap. File acuan ini
+tetap menyimpan2690jawaban agar provenance dan keputusan eksklusi dapat diaudit.
 
 ## Hubungan dengan eksperimen sebelumnya
 

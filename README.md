@@ -1,5 +1,7 @@
 # Automated Essay Scoring
 
+**Kode eksperimen terbaru:** [E47 · S1/S2/S3, empat trait + subtotal](eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E47_S1S2S3_MultiTrait_Total_GPU.ipynb). [Rancangan dan verifikasi](docs/skripsi/bukti/e47/RANCANGAN_DAN_VERIFIKASI.md). Kode siap Colab; belum ada hasil penelitian GPU E47.
+
 **Dataset acuan terbaru, 1 Desember 2026:** [Download Excel gabungan empat sekolah](datasets/penelitian/Dataset_AES_4Sekolah.xlsx) — **269 siswa, 2.690 jawaban**. [Sumber, verifikasi, dan status skor 0](datasets/penelitian/README.md). Dataset ini menjadi acuan penelitian berikutnya; hasil eksperimen lama tetap terikat versi datanya masing-masing.
 
 [Konteks penelitian dan naskah skripsi terbaru](docs/skripsi/README.md)
