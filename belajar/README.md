@@ -1,5 +1,46 @@
 # Belajar penelitian dan persiapan sidang
 
+## Ikuti Jawabannya — E47, Fase 1
+
+**Versi terbaru:** [Download ZIP aplikasi Fase 1](Ikuti-Jawabannya-E47-Fase-1.zip).
+Ekstrak ZIP, lalu buka `Ikuti-Jawabannya-E47.html` di browser modern.
+HTML mentah di GitHub dapat tampil sebagai kode; gunakan unduhan ZIP.
+
+Satu file HTML sekitar 80KB, dengan CSS, JavaScript dan konten tertanam.
+Tidak ada library, font atau layanan jaringan yang dibutuhkan untuk belajar.
+Tautan audit sumber GitHub bersifat opsional dan memerlukan internet.
+
+- Tiga stasiun aktif: Masalah dan Data; Teks Menjadi Angka; Encoder dan S1/S2/S3.
+- Satu jawaban ilustrasi diikuti melalui tiga lapisan penjelasan, diagram,
+  tebakan sebelum membaca, latihan hitung dan penjelasan dengan kata sendiri.
+- Lab tokenisasi memakai token/ID ilustrasi, bukan tokenizer model asli.
+  Diagram encoder mengikuti kode; browser tidak menjalankan Transformer.
+- Progres, catatan, keyakinan, tema, ukuran teks dan tanggal sidang disimpan
+  di browser. Jika penyimpanan ditolak, aplikasi memakai memori sesi.
+- Desktop memakai scroll di dalam kartu; ponsel memakai pita geser dan panel
+  contoh/catatan yang bisa dibuka. Mode fokus menyembunyikan pita dan panel.
+- Stasiun 4–9 dan lima mode berikutnya ditandai belum tersedia. Pengembangan
+  menunggu instruksi `lanjut`, sesuai pembagian empat fase dalam brief.
+
+E47 menjadi acuan utama. E41 hanya sumber arsitektur dasar kontrol S3.
+Konten memisahkan sumber repo, kode, brief, ilustrasi dan yang perlu verifikasi.
+Belum ada hasil lengkap E47 yang disajikan sebagai hasil CV/refit/test.
+Naskah proposal lama pada branch `codex/aes-learning` ditandai tidak selaras
+dengan dataset empat sekolah, bukan diam-diam disamakan dengan versi terbaru.
+
+Verifikasi Fase 1: alur tiga stasiun, penyimpanan setelah muat ulang,
+penolakan localStorage, reset dengan konfirmasi, pintasan, tanggal sidang,
+lab, dan viewport 1366×768, 1920×1080, 360×800 serta 360×640 diperiksa
+di Chromium tanpa error JavaScript atau permintaan dependensi eksternal.
+Potongan `SingleEncoderJoint` cocok dengan AST sumber E47.
+Hitungan diperiksa: 269×10=2690; 2690−2=2688;
+2477/2688×100≈92,15%; 768×256+256=196864;
+8 token dengan kapasitas 4 dan overlap 1 menghasilkan 3 window.
+
+Catatan aplikasi ini terpisah dari aplikasi peta pikiran lama di bawah.
+Cadangkan catatan secara manual sebelum membersihkan browser atau pindah
+perangkat; ekspor/impor belum termasuk Fase 1.
+
 ## Aplikasi peta pikiran interaktif
 
 **Unduhan yang disarankan:** [ZIP aplikasi](Aplikasi-Peta-Pikiran-AES.zip). Ekstrak lalu buka HTML di browser. Tautan HTML mentah GitHub dapat menampilkan kode.
