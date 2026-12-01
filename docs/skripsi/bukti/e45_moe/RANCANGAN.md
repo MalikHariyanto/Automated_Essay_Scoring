@@ -67,4 +67,21 @@ expert, entropi router, norma dan rasio residual pada checkpointB.
 Sheet pembagian LR menunjukkan enam grup optimizer.
 Pembanding agregat E41 dan E44 disertakan. Hasil E46 ditambahkan setelah tersedia.
 Data, teks, skor/prediksi individual dan ZIP penelitian tetap privat.
-Belum ada hasil training pretrained GPU atau bukti kenaikan performa AES.
+## Hasil aktual, 1 Desember 2026
+
+ZIP pengguna lengkap dan cocok dengan fingerprint kode. Lima fold, 1070 OOF;
+data/label/split/rubrik serta runtime tercatat sepadan dengan E46 (Tesla T4,
+AMP BF16). Tidak ada refit/test. Keempat metrik dihitung ulang dan cocok.
+
+E45 A mean fold RMSE0,414736/macroQWK0,512307; B0,416905/0,518664.
+E46 A0,415098/0,510545; B0,416931/0,516637. E45 B membaik pada Isi dan
+Kebahasaan, menurun pada Organisasi dan Mekanik untuk empat metrik.
+Selisih B RMSE−0,000026/QWK+0,002027 sangat kecil; CI95% bootstrap cluster
+berpasangan mencakup nol. Prediksi/checkpoint tetap dalam bootstrap, tanpa refit.
+Hipotesis keuntungan menyeluruh belum didukung pada run ini.
+
+Router/residual aktif tetapi aktivasi bukan bukti keberagaman expert.
+Isi1 tetap0/17; joint accuracy B557/1070 versus kontrol558/1070.
+E41 tetap acuan keseluruhan (B0,416036/0,521385), bukan terbaik semua metrik.
+Rincian agregat di [E45.json](../../../../eksperimen/03_tiga_input_multi_trait/output/checkpoints/E45.json)
+dan [rekap penelitian](../../KONTEKS_PENELITIAN_AES_MULTI_TRAIT.md).

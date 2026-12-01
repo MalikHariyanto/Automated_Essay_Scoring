@@ -115,6 +115,10 @@ TABS = {
     'Loss Distribusi': ['fold','epoch','train_weighted_mse_scaled','train_ce_normalized','train_ce_contribution','train_total_loss','ce_isi','ce_organisasi','ce_kebahasaan','ce_mekanik'],
     'Audit Tokenizer Offset': ['fold','encoder_tokenizer','offset_mode','answer_id_parity'],
     'Diagnostik Jalur B': ['fold','trait','active','residual_norm'],
+    'MoE Validasi B': ['fold', 'trait', 'expert', 'n', 'weight_mean', 'weight_std',
+                       'weight_min', 'weight_max', 'router_entropy_mean', 'hidden_l2_mean',
+                       'residual_l2_mean', 'residual_to_hidden_l2_mean', 'zero_hidden_n',
+                       'residual_weight_norm'],
     'Status Kontrol':['fold','teacher_executed','pairwise_enabled','pairwise_weight','e45_gpu_user_reported'],
     **{f'E46 vs {ref} per Trait':['trait','metrik','E46 (B)','Pembanding (B)','delta E46 minus pembanding'] for ref in ('E31','E35','E36','E37','E38','E39','E40','E41','E44','E28','E25')},
     **{f'E46 vs {ref} per Fold':['fold','E46 epoch',f'{ref} epoch','E46 RMSE',f'{ref} RMSE','E46 macro QWK',f'{ref} macro QWK','delta RMSE','delta macro QWK'] for ref in ('E31','E35','E36','E37','E38','E39','E40','E41','E44')},
@@ -427,7 +431,8 @@ def build_workbook():
             continue
         source = archive['source']
         meta = archive['metadata']
-        result_link = project_url((ARCHIVE / f'{run}.json').relative_to(ROOT).as_posix())
+        result_branch = 'codex/e45-trait-moe' if run in ('E45', 'E46') else 'codex/aes-referensi-checkpoint'
+        result_link = project_url((ARCHIVE / f'{run}.json').relative_to(ROOT).as_posix(), result_branch)
         run_code = meta.get('notebook_code_sha256')
         if run == 'E14' and run_code == 'bbf4d90cd070913fd39fa2b86abc3ac2873443929d40e04390d28dd324a756a4':
             link = project_url('notebooks/multitrait_reset/AES_Reset_E14_S1_S2_S3_MultiTrait.ipynb',

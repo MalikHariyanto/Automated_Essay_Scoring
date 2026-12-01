@@ -1,5 +1,18 @@
 # E46 · Kontrol paralel E45 · 30 November 2026
 
+## Status aktual, 1 Desember 2026
+
+E46 selesai lima fold/1070 OOF, tanpa teacher/pairwise/refit/test.
+StatusKontrol dan loss menunjukkan teacher False serta kontribusi pairwise0.
+Metadata runtime mencatat Tesla T4/AMP BF16, sama dengan E45 MoE baru.
+Mean fold A RMSE0,415098/macroQWK0,510545; B0,416931/0,516637.
+Joint accuracy B558/1070; Isi1 tetap0/17. E45 MoE hanya lebih baik nominal
+sangat kecil pada mean RMSE/QWK dan manfaatnya bercampur antartrait.
+E41 tetap acuan keseluruhan. Arsip agregat [E46.json](../../../../eksperimen/03_tiga_input_multi_trait/output/checkpoints/E46.json).
+
+Uraian berikut mencatat rancangan kontrol sebelum teacher dihentikan.
+Perbandingan aktif kini dengan E45 supervised MoE, bukan E45 Qwen.
+
 Pengguna memiliki dua GPU dan melaporkan E45 memakai A100. GPU lama tidak
 semuanya diingat. Jangan melengkapi GPU yang tidak diketahui dengan tebakan.
 E46 menerima CUDA A100/L4/T4; bila tersedia gunakan A100 juga. GPU/dtype/library

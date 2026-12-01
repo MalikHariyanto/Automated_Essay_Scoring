@@ -1,7 +1,7 @@
 # Konteks penelitian AES multi-trait — pegangan pindah chat
 
 Diperbarui **1 Desember 2026, Asia/Bangkok**. E45 baru memakai supervised
-trait MoE di atas E41; E46 tetap kontrol. Hasil penelitian terakhir adalah E44.
+trait MoE di atas E41; E46 tetap kontrol. Hasil E45 dan E46 sudah diterima dan diaudit.
 Ringkasan keputusan teacher di bawah dipertahankan sebagai riwayat. Metadata
 run menentukan kode/data/split dan hasil aktual.
 
@@ -17,8 +17,66 @@ Branch `codex/e45-trait-moe`, notebook
 `AES_Reset_E45_S3_Trait_MoE_GPU.ipynb`. E45 teacher lama menjadi riwayat.
 Resep E41,seed/split/EMA/checkpointA-B/25epoch/patience5 tetap.
 T-MES2025 merupakan acuan ide; susunan expert dan angka adalah adaptasi lokal.
-Fullpaper/resep serta kuartilQ1–Q3 belum terverifikasi. Belum hasil pretrainedGPU.
-Lihat [rancangan aktif](bukti/e45_moe/RANCANGAN.md). Hasil terakhir tetap E44.
+Fullpaper/resep serta kuartilQ1–Q3 belum terverifikasi.
+Lihat [rancangan dan hasil aktif](bukti/e45_moe/RANCANGAN.md).
+
+## Hasil aktual E45 MoE dan E46 — 1 Desember 2026
+
+Kedua ZIP lengkap: lima fold, 1070 jawaban OOF dari 107 kelompok development,
+masing-masing dengan checkpoint A dan B. Hash dataset, rubrik dan split sama,
+ID/label/fold sama, konfigurasi bersama sama. Fingerprint kode sesuai notebook.
+Keempat metrik dan pemilihan epoch dihitung ulang dari workbook dan cocok.
+Runtime yang tercatat pada keduanya adalah Tesla T4, AMP torch.bfloat16,
+BF16-supported True, scaler False, tanpa skipped step. Ini metadata AMP,
+bukan bukti dukungan BF16 native pada perangkat. Versi pustaka kedua run sama.
+Laporan A100 sebelumnya berlaku pada teacher lama, bukan run MoE ini.
+E46 teacher_executed False, pairwise False dan kontribusi pairwise nol.
+Tidak ada refit atau evaluasi test pada kedua ZIP.
+
+| Run | A mean fold RMSE | A mean macro QWK | B mean fold RMSE | B mean macro QWK |
+| --- | ---: | ---: | ---: | ---: |
+| E41 historis | 0,415025 | 0,512949 | 0,416036 | 0,521385 |
+| E46 kontrol baru | 0,415098 | 0,510545 | 0,416931 | 0,516637 |
+| E45 MoE | 0,414736 | 0,512307 | 0,416905 | 0,518664 |
+
+A memilih minimum RMSE; B memilih macro QWK tertinggi dalam margin RMSE0,01.
+Bandingkan A–A dan B–B. E45 dibanding E46: delta A RMSE−0,000362/QWK+0,001761;
+delta B RMSE−0,000026/QWK+0,002027. Ini kenaikan nominal sangat kecil.
+Paired cluster bootstrap 2000 kali, seed2026, resampling 107 kelompok di dalam
+fold asal, menghasilkan CI95% delta B RMSE[−0,001857;0,001900] dan
+QWK[−0,008160;0,010764]. CI A juga mencakup nol. Bootstrap memakai prediksi
+checkpoint terpilih yang tetap, tidak melatih ulang atau mengulang seleksi epoch.
+Ini ketidakpastian bersyarat pada run tersebut, bukan uji multi-seed atau test baru.
+
+Pooled OOF B E45 versus E46 membaik pada seluruh empat metrik untuk Isi dan
+Kebahasaan, tetapi menurun pada Organisasi dan Mekanik. E45 B versus E41 B
+masih lebih buruk pada mean RMSE dan mean macro QWK. E45 A sedikit lebih
+baik RMSE-nya dari E41 A, tetapi QWK-nya lebih rendah. Belum menggantikan E41
+sebagai acuan keseluruhan. E40 tetap memiliki macro QWK historis lebih tinggi.
+
+Isi1 tetap 0/17 benar pada kedua run. Recall label rendah B E45/E46:
+Organisasi80/158 versus81/158; Kebahasaan119/226 versus116/226;
+Mekanik140/235 versus145/235. Akurasi semua empat trait sekaligus B:
+E45 557/1070 (52,06%), E46 558/1070 (52,15%), E41 560/1070 (52,34%).
+E45 B akurasi pertrait Isi62,62%, Organisasi87,29%, Kebahasaan83,74%,
+Mekanik85,70%; balanced accuracy43,61%/72,14%/72,36%/76,31%.
+Akurasi agregat tinggi belum menunjukkan kemampuan merata pada skor rendah.
+
+MoE aktif: rerata bobot expert privat Isi49,79%, Organisasi36,83%,
+Kebahasaan36,23%, Mekanik48,75%. Rerata rasio norma residual/hidden per fold
+sekitar6,49%/3,76%/3,25%/4,59%. Aktivasi ini menunjukkan jalur terpakai,
+belum membuktikan expert beragam atau perbaikan skor disebabkan routing tertentu.
+Hipotesis MoE memperbaiki semua trait dengan trade-off lebih kecil belum didukung.
+RMSE E45 A membaik pada fold1–3 dan memburuk pada4–5. B mengubah epoch pilihan
+fold1/4, sehingga tidak boleh mengatribusikan semua selisih B ke expert semata.
+Total waktu training tercatat119,10 menit E45 versus106,53 menit E46 (55epoch
+masing-masing); selisih waktu satu run juga dipengaruhi kondisi runtime.
+
+Arsip agregat aman: `eksperimen/03_tiga_input_multi_trait/output/checkpoints/E45.json`
+dan `E46.json`. Register bukti diperbarui; ZIP, workbook dan prediksi individual
+tetap privat. Dashboard serta kode model/training tidak diubah.
+
+Bagian teacher dan status menunggu hasil di bawah adalah riwayat sebelum run ini.
 
 ## Perbaikan E45 setelah audit pengguna
 

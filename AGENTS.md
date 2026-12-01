@@ -1,6 +1,6 @@
 # Konteks lintas chat terbaru
 
-Untuk melanjutkan penelitian AES multi-trait, baca [rekap penelitian](docs/skripsi/KONTEKS_PENELITIAN_AES_MULTI_TRAIT.md). Pengguna menghentikan teacher LLM dan menyetujui E45 baru: Mixture of Experts supervised di atas E41 pada branch codex/e45-trait-moe. E46 tetap kontrol tanpa teacher. Hasil terakhir E44; kode E45 MoE belum memiliki hasil penelitian GPU. Catatan E45 Qwen di bawah merupakan riwayat yang sudah dihentikan.
+Untuk melanjutkan penelitian AES multi-trait, baca [rekap penelitian](docs/skripsi/KONTEKS_PENELITIAN_AES_MULTI_TRAIT.md). Pengguna menghentikan teacher LLM dan menyetujui E45 baru: Mixture of Experts supervised di atas E41 pada branch codex/e45-trait-moe. E45 MoE dan kontrol E46 sudah selesai 5-fold, 1070 OOF, runtime tercatat sama Tesla T4/BF16. E45 B RMSE0,416905/macroQWK0,518664; E46 B0,416931/0,516637. Selisih kecil dan bercampur antartrait, bootstrap berpasangan mencakup nol. E41 tetap acuan keseluruhan, bukan terbaik seluruh metrik. Catatan E45 Qwen di bawah merupakan riwayat yang sudah dihentikan.
 
 # Register bukti dan checkpoint AES
 
