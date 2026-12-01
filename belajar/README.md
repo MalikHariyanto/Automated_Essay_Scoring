@@ -1,5 +1,31 @@
 # Belajar penelitian dan persiapan sidang
 
+## Aplikasi peta pikiran interaktif
+
+[Download satu file HTML](https://github.com/MalikHariyanto/Automated_Essay_Scoring/raw/refs/heads/codex/belajar-sidang/belajar/Peta-Pikiran-AES.html)
+
+Buka file `.html` di browser modern. Seluruh CSS, JavaScript, dan 54 node
+tersimpan di file ini; tidak ada library/font eksternal. Ukuran sekitar54KB.
+Teks peta dipertahankan sesuai permintaan penulis; penjelasan lengkap awal kosong.
+
+- Delapan tab, kartu, petaSVG seluruh cabang, paneldetail, tema gelap/terang.
+- Statusempattingkat, catatan/penjelasan pribadi, progres, dan ekspor/imporJSON.
+- Penyimpanan lokal otomatis jika tersedia; fallbackmemori jika ditolak.
+  EksporJSON untuk memindahkan catatan atau menyimpan saat mode memori.
+- Fokus, kartuhafalan, acak, pencarianglobal, timer25/5 yang dapat diubah,
+  dan hitungmundur tanggal sidang.
+- Buka tombol `?` untuk daftar pintasan: `/`, panah/J/K,
+  Enter, angka1–4, F danEsc. Pintasan tidak mengganggu ketikan catatan.
+- Desktop1366×768: seluruh delapan kartu cabang terbesar tanpa scrollhalaman.
+  Ponsel memakai tabhorizontal dan detailbottomsheet; daftar kartu boleh scroll
+  di dalam area aplikasi. Peta ringkas dapat dibuka juga.
+
+Catatan tersimpan di browser/perangkat yang digunakan, bukan diGitHub.
+SimpanJSON sebelum pindah perangkat atau membersihkan data browser.
+Objek `DATA` di sumberHTML memuat cabang/node yang bisa diedit; field
+`explanation` kosong dapat diisi atau gunakan editorpenjelasan di aplikasi.
+
+
 **Versi ringan:** [Download ZIP](Bahan-Belajar-Ringan.zip), [ringkasan dataset](Ringkasan-Dataset-AES.md), dan [prompt ringkas](Prompt-Belajar-Ringkas.txt). Gunakan ini jika dataset CSV lengkap tidak dapat diunggah. Ringkasan bukan pengganti data lengkap untuk menghitung eksperimen.
 
 [Download ZIP bahan belajar E47](Bahan-Belajar-Sidang-AES-E47.zip)
