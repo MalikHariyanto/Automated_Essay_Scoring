@@ -9,7 +9,7 @@ Status belumhasilGPU E47 di bagian historis di bawah sudah digantikan hasil ini.
 
 E48 disetujui: TPE8konfigurasi S3 termasuk kontrol E47lambda0,50. Cari LR
 RoBERTa/headtrait/headsubtotal/dropout; komponen model/WD/warmup/EMA tetap.
-Tiga upload dataset/rubrik/ZIPE47.35fitCV baru, atau40jika kontrol perlu fresh
+Dataset/rubrik GitHub otomatis; ZIPE47 dariDrive/uploadsekali.35fitCV baru, atau40jika kontrol perlu fresh
 karena runtimebeda. S1/S2 tidak diulang. Satu refit/test setelahseleksi,
 hasil fit lengkap direuse. TestE47 telahditinjau, sehingga perbandinganlanjut
 eksploratif; OOF HPO postselection. BelumhasilGPU E48, belumE49consistencyloss.

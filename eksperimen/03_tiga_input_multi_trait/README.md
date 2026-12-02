@@ -1,7 +1,7 @@
 # E48 · tuning S3 setelah hasil E47
 
 [Buka notebook E48 di Colab](https://colab.research.google.com/github/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E48_S3_Bayesian_MultiTrait_Total_GPU.ipynb).
-Tiga input: dataset empat sekolah, rubrik Excel E47, ZIP hasil E47.
+Dataset dan rubrik otomatis dari GitHub (revisi/checksum terkunci). ZIP hasil E47 dicari di Drive; upload hanya jika belum ada atau ambigu.
 Delapan konfigurasi termasuk kontrol;35fitCV baru, atau40jika runtime kontrol
 berbeda. Setelah seleksi: satu refit/test dan prediksi baru. S1/S2 tidak diulang.
 Belum hasil penelitian GPU E48. [Rancangan/provenance](../../docs/skripsi/bukti/e48/RANCANGAN_DAN_VERIFIKASI.md).

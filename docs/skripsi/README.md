@@ -2,7 +2,7 @@
 
 **2 Desember 2026 — E48:** [Notebook tuning Bayesian S3](../../eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E48_S3_Bayesian_MultiTrait_Total_GPU.ipynb),
 delapan konfigurasi termasuk kontrol E47 lambda0,50; lima fold sama, empat
-hyperparameter training. Tiga input dataset/rubrik/ZIP E47. S1/S2 tidak dilatih
+hyperparameter training. Dataset/rubrik otomatis dari GitHub; ZIP E47 dicari di Drive. S1/S2 tidak dilatih
 ulang; satu refit/test setelah seleksi. [Rancangan dan batas](bukti/e48/RANCANGAN_DAN_VERIFIKASI.md).
 Belum hasil penelitian E48. Hasil GPU E47 sudah diterima dan diperiksa:
 S3 lambda0,50 terpilih OOF0,227205485; subtotal penjumlahan lebih baik daripada

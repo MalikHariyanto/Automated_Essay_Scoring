@@ -346,7 +346,8 @@ def e48_report(bundle, split, results, winner, seal, output, archive_path, test_
     if path.exists():
         refit = json.loads(path.read_text())['info']['history']
     metadata = {**bundle.summary, 'experiment': 'E48_S3_Bayesian_JointTraitTotal',
-                'code': E48_CODE_SHA256, 'parent_E47_code': E47_BASE_CODE,
+                'code': E48_CODE_SHA256, 'notebook_code_sha256': NOTEBOOK_CODE_SHA256,
+                'training_code_sha256': E48_CODE_SHA256, 'parent_E47_code': E47_BASE_CODE,
                 'split_sha256': split['split_sha256'], 'selection_sha256': seal['sha256'],
                 'development_rows': len(split['development']), 'test_rows': len(split['test']),
                 'test_evaluated': test_prediction is not None, 'test_used_for_selection': False,

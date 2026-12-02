@@ -8,6 +8,8 @@ ROOT = Path(__file__).resolve().parents[1]
 GROUP = ROOT / 'eksperimen/03_tiga_input_multi_trait'
 NAME = 'AES_Reset_E48_S3_Bayesian_MultiTrait_Total_GPU.ipynb'
 MARKER = '__E48_CODE_SHA256__'
+# Input/report-only revision: retain the validated training/cache contract.
+TRAINING_CODE_SHA256 = 'b5a26666ba7cdb11c190ee832f556e74be3ec06ccb7fe8043b48c6c9c5f66be0'
 
 
 def build():
@@ -26,10 +28,11 @@ Lanjutan **E47** pada dataset empat sekolah yang sama. Hanya S3 dilatih;
 S1/S2 tetap pembanding historis E47. Soal+kunci menjadi satu konteks, lalu
 jawaban siswa; skor guru masuk loss/metrik saja. Tidak ada LLM teacher.
 
-**Tiga input wajib:** dataset `Dataset_AES_4Sekolah.xlsx`, rubrik Excel yang
-sama dengan E47, serta `Hasil_AES_Reset_E47_04_05.zip` (workbook04/05+manifest).
-Default akan meminta upload ketiganya satu per satu. File hasil dan bobot privat
-tersimpan di Drive. File publik ini tidak memuat hasil running atau data siswa.
+**Input otomatis:** dataset dan rubrik publik diunduh dari revisi GitHub terkunci,
+lalu diperiksa checksum-nya. File Drive yang cocok dipakai ulang. ZIP hasil E47
+privat dicari di folder input E48 dan hasil run E47 pada Drive; upload hanya
+diminta jika belum ditemukan atau ada beberapa versi berbeda. File hasil dan
+bobot privat tetap tersimpan di Drive, tidak diunggah ke GitHub.
 
 **Rencana:** delapan konfigurasi termasuk kontrol S3 E47 lambda0,50, lima fold
 identik. Empat hyperparameter dicari: LR RoBERTa, LR head trait, LR head subtotal,
@@ -49,7 +52,7 @@ HPO. Konfirmasi lintas seed/nested CV/data siswa baru tidak dijalankan otomatis.
     code(setup,'dependency_setup')
     imports=sources['imports'].replace("SCENARIOS = ('S1', 'S2', 'S3')", "SCENARIOS = ('S3',)")
     imports=imports.replace('NOTEBOOK_CODE_SHA256='+repr(parent_hash),'NOTEBOOK_CODE_SHA256='+repr(MARKER))
-    code(imports+'\nE48_CODE_SHA256 = '+repr(MARKER)+'\n','imports')
+    code(imports+'\nE48_CODE_SHA256 = '+repr(TRAINING_CODE_SHA256)+'\n','imports')
     code(sources['base_settings'],'base_settings')
     md('## 2 · Pengaturan E48\nDelapan konfigurasi termasuk kontrol; empat rentang adalah pilot lokal, bukan optimum paper. Weight decay dan warmup tetap digunakan.')
     code('''from google.colab import drive, files
@@ -57,7 +60,8 @@ drive.mount('/content/drive')
 ROOT_DRIVE = Path('/content/drive/MyDrive/AES/E48')
 INPUT_DIR = ROOT_DRIVE / 'inputs'
 INPUT_DIR.mkdir(parents=True, exist_ok=True)
-# Kosong = upload diminta. Isi path sendiri jika file sudah tersedia di Drive.
+# Kosong = GitHub otomatis untuk dataset/rubrik; cari Drive untuk ZIP E47.
+# Isi path sendiri hanya jika ingin memilih file tertentu.
 DATASET_PATH = ''
 RUBRIC_PATH = ''
 E47_RESULTS_PATH = ''
@@ -90,28 +94,20 @@ DEVICE = 'cuda'
                               'Pencarian Bayesian yang bisa dilanjutkan','Seleksi dan laporan E48'],
                              ['e48_search_space','e48_optimizer','e48_reference','e48_search','e48_reports'],parts):
         md('## '+title);code('\n\n'.join(part),role)
-    md('## 3 · Upload tiga input dan verifikasi\nNama sumber boleh berbeda; isi dataset/rubrik harus sama dengan E47. Tidak mengunduh dataset secara diam-diam. Nilai0 dikecualikan pada memori tanpa mengubah workbook sumber.')
-    code('''def upload_or_path(configured, label, suffix):
-    if configured:
-        path = Path(configured)
-        if not path.is_file() or path.suffix.lower() != suffix:
-            raise ValueError('Path input tidak sah: ' + label)
-        print(label, ':', path)
-        return path
-    print('UPLOAD:', label, '— pilih tepat satu file', suffix)
-    selected = files.upload()
-    if len(selected) != 1:
-        raise ValueError('Pilih tepat satu file untuk ' + label)
-    name, content = next(iter(selected.items()))
-    if Path(name).suffix.lower() != suffix:
-        raise ValueError('Jenis file salah untuk ' + label)
-    path = INPUT_DIR / Path(name).name
-    path.write_bytes(content)
-    return path
-
-dataset_path = upload_or_path(DATASET_PATH, '1/3 Dataset empat sekolah', '.xlsx')
-rubric_path = upload_or_path(RUBRIC_PATH, '2/3 Rubrik yang dipakai E47', '.xlsx')
-e47_path = upload_or_path(E47_RESULTS_PATH, '3/3 ZIP hasil E47', '.zip')
+    md('## 3 · Ambil input otomatis dan verifikasi\nDataset/rubrik berasal dari GitHub dengan revisi dan checksum terkunci. ZIP hasil E47 tetap privat di Drive; upload hanya jika belum ditemukan. Nilai0 dikecualikan pada memori tanpa mengubah workbook sumber.')
+    input_helpers=(ROOT/'scripts/e48_inputs.py').read_text()
+    code(input_helpers,'e48_input_helpers')
+    public_commit='8f1fd236b9b53dd08e0547914dc39bb1ab312e79'
+    public_root='https://raw.githubusercontent.com/MalikHariyanto/Automated_Essay_Scoring/'+public_commit+'/'
+    rubric_sha=hashlib.sha256((GROUP/'rubrik/Rubrik_AES_Guru_E35.xlsx').read_bytes()).hexdigest()
+    code(f"PUBLIC_INPUT_ROOT = {public_root!r}\nDATASET_SHA256 = '9889f3e4046a87af89a2477648016fbf1ccb41051054cde45e55b152d4b341ad'\nRUBRIC_SHA256 = {rubric_sha!r}\n"+'''
+dataset_path = e48_public_input(DATASET_PATH, 'Dataset_AES_4Sekolah.xlsx',
+    PUBLIC_INPUT_ROOT+'datasets/penelitian/Dataset_AES_4Sekolah.xlsx', DATASET_SHA256)
+rubric_path = e48_public_input(RUBRIC_PATH, 'Rubrik_AES_Guru_E35.xlsx',
+    PUBLIC_INPUT_ROOT+'eksperimen/03_tiga_input_multi_trait/rubrik/Rubrik_AES_Guru_E35.xlsx',
+    RUBRIC_SHA256, allow_custom=True)
+e47_path = e48_private_archive(E47_RESULTS_PATH)
+'''+'''
 archive = read_e47_archive(e47_path)
 DATASET_SHA256 = '9889f3e4046a87af89a2477648016fbf1ccb41051054cde45e55b152d4b341ad'
 bundle = read_joint_data(dataset_path, DATASET_SHA256)
@@ -224,11 +220,12 @@ if new_frame is not None:
     notebook={'nbformat':4,'nbformat_minor':5,'cells':cells,'metadata':{
         'colab':{'name':NAME,'provenance':[]},'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'},
         'accelerator':'GPU','aes_standalone':{'experiment':'Reset_E48_S3_Bayesian','code_sha256':fingerprint,
-                                             'parent_e47_code_sha256':parent_hash}}}
+                                             'parent_e47_code_sha256':parent_hash,'training_code_sha256':TRAINING_CODE_SHA256}}}
     data=json.dumps(notebook,ensure_ascii=False,indent=1)+'\n'
     for directory in [ROOT/'notebooks/multitrait_reset',GROUP/'notebooks']:(directory/NAME).write_text(data)
     (GROUP/'src'/Path(__file__).name).write_text(Path(__file__).read_text())
     (GROUP/'src/reset_e48_hpo.py').write_text(runtime)
+    (GROUP/'src/e48_inputs.py').write_text(input_helpers)
     print(NAME,len(cells),'cells',fingerprint)
 
 

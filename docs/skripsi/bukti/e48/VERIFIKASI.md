@@ -1,6 +1,6 @@
 # Verifikasi teknis E48 — 2 Desember 2026
 
-Identitas kode notebook: `b5a26666ba7cdb11c190ee832f556e74be3ec06ccb7fe8043b48c6c9c5f66be0`.
+Identitas training/cache versi awal: `b5a26666ba7cdb11c190ee832f556e74be3ec06ccb7fe8043b48c6c9c5f66be0`.
 
 Perintah dari root repository:
 
@@ -36,3 +36,17 @@ Tidak menjalankan setup/upload/Drive Colab atau training pretrained GPU E48.
 Tidak ada metrik fixture yang dijadikan hasil penelitian. Konfirmasi seed dan
 pengujian pada siswa baru belum dilakukan. E47 agregat sumber adalah hasil
 penelitian lama yang sudah diaudit, bukan keluaran E48.
+
+## Pemeriksaan revisi input otomatis
+
+`scripts/check_e48_inputs.py --e47-zip /path/private/Hasil_AES_Reset_E47_04_05.zip`
+memeriksa download GitHub nyata untuk dataset/rubrik dan kecocokan SHA dengan
+repo, reuse file Drive/cached/bernama lain tanpa jaringan atau upload, pencarian
+ZIP pada hasil E47 Drive, upload sekali walau nama unggahan berbeda, dan
+pemilihan eksplisit saat beberapa arsip berbeda. Checksum/file unggahan rusak
+ditolak sebelum disimpan sebagai input sah. AST model, loss, optimizer,
+training, pencarian, seleksi dan test dibandingkan dengan db3f804 dan identik.
+Identitas training/cache tetap; fingerprint notebook dan laporan dicatat terpisah.
+
+Fingerprint notebook sesudah revisi input otomatis: `e50dae604f9ba1226f0f8acbfaf7aa87ed8d405c8f4b73258e86a8bfc06b7e26`.
+Kedua perintah pemeriksaan selesai exit0; identitas training tetap seperti di atas.

@@ -7,9 +7,12 @@ head terlatih. Tidak ada teacher LLM atau E49 consistency loss pada eksperimen i
 
 ## Input dan anggaran
 
-Notebook meminta tiga upload: Dataset_AES_4Sekolah.xlsx, rubrik Excel yang
-sama dengan E47, dan ZIP hasil E47 berisi workbook04/05+manifest. Path Drive
-boleh diisi sebagai alternatif eksplisit. Tidak mengambil dataset diam-diam.
+Dataset_AES_4Sekolah.xlsx dan rubrik Excel yang sama dengan E47 diambil otomatis
+dari GitHub pada commit8f1fd236 dengan pemeriksaan SHA256. File Drive dengan
+bytes cocok dipakai ulang. ZIP E47 privat dicari di input E48 dan folder hasil
+run E47 di Drive; upload hanya jika belum ada atau beberapa versi berbeda.
+Upload disimpan dengan nama kanonis agar sesi berikutnya tidak perlu upload lagi.
+Path Drive boleh diisi sebagai pilihan eksplisit. Sumber otomatis dicetak di log.
 Dataset SHA dikunci; dua jawaban0 dikecualikan pada preprocessing tanpa mengubah
 workbook sumber.2688jawaban/269siswa;2148development/540test,267siswa lengkap.
 OOF kontrol diperiksa terhadap ID/label, split/fold/minimum epoch dan hash rubrik.
@@ -74,3 +77,12 @@ Bischl dkk.2023 DOI10.1002/widm.1484 adalah rujukan HPO umum. Bergstra2011/TPE
 dan Akiba2019/Optuna DOI10.1145/3292500.3330701 adalah fondasi di luar5tahun;
 tidak diklaim paperinti AES multi-trait terindeks sesuai filter pengguna.
 Seluruh rentang, budget dan seed di atas keputusan lokal, bukan optimum paper.
+
+## Revisi pengambilan file, 2 Desember 2026
+
+Metode training/loss/search tetap. Identitas training/cache dipertahankan pada
+versi teruji b5a26666; fingerprint notebook penuh dicatat terpisah karena UI
+input dan metadata laporan berubah. Cache masih memeriksa data, rubrik, split,
+seluruh konfigurasi dan runtime; bukan menerima cache dari metode berbeda.
+Path dataset Drive yang bytes-nya cocok dipertahankan agar cache lama bisa
+dipakai. Perubahan path/config/runtime tetap dapat menghasilkan runID baru.
