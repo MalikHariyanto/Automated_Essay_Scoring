@@ -1,5 +1,29 @@
 # Dataset acuan penelitian AES
 
+## Versi ringkas satu sheet — 3 Desember 2026
+
+[Download Dataset_AES_4Sekolah_Ringkas.xlsx](Dataset_AES_4Sekolah_Ringkas.xlsx).
+Berisi hanya `Sheet1`, 2.690 jawaban dari 269 siswa, dengan 11 kolom:
+`ID_Siswa`, `Nama Sekolah`, `No_Soal`, `Pertanyaan`, `Kunci_Jawaban`, `Jawaban`,
+`Skor_Isi`, `Skor_Organisasi`, `Skor_Tata_Bahasa`, `Skor_Mekanik`, `Skor_Total`.
+
+Kunci gabungan **(`ID_Siswa`, `No_Soal`)** unik untuk setiap baris. `ID_Siswa`
+sendiri adalah pengenal siswa, bukan primary key tabel jawaban karena muncul
+sepuluh kali. `ID_Jawaban` dan kolom `Email Address` yang menduplikasi ID siswa
+dilepas. Kolom status penilaian, sumber, baris sumber dan konfirmasi nol serta
+sheet `Total_per_Siswa`/`Metadata` juga dilepas. Teks dan skor guru pada seluruh
+baris dipertahankan persis; dua jawaban berskor nol tetap ada dalam salinan ini.
+`Skor_Total` tetap subtotal turunan penjumlahan empat trait, bukan skor holistik
+yang diberikan secara independen.
+
+File asli di bawah tetap menjadi sumber yang dikunci checksum oleh E47/E48.
+Versi ringkas berbeda skema dan checksum; jangan menggantikan file input run
+E48 yang sedang berjalan dengannya. Notebook saat ini tetap mengunduh sumber
+asli. Versi ringkas disediakan untuk penyajian dataset dan tidak mengubah run.
+Reproduksi: `python scripts/build_research_dataset_ringkas.py`.
+
+## Sumber lengkap untuk kompatibilitas E47/E48
+
 **Acuan terbaru, ditetapkan penulis pada 1 Desember 2026:**
 [Dataset_AES_4Sekolah.xlsx](Dataset_AES_4Sekolah.xlsx).
 Identitas versi: `AES_4SEKOLAH_2026_12_01`.
