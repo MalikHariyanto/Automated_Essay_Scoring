@@ -107,4 +107,4 @@ fitur sintetis untuk forward/backward enam kandidat, optimizercoverage, gradien
 LoRA/headsubtotal, no-label-leakage, reloadstate, optimizer/EMA, CV/refit/test,
 reuse/tamperrejection, ExcelZIP lengkap dan inferensi tanpa skor guru.
 Lingkungan CPU Torch2.6/Transformers4.48.3/PEFT0.14.0. Exit0.
-Fixture bukan runpretrained atau hasil penelitian. Belum ada hasilGPU E47.
+Fixture bukan runpretrained atau hasil penelitian. Pada publikasi kode awal belum ada hasilGPU E47; hasil aktual sudah diterima dan diaudit 2 Desember 2026, lihat checkpoint publik E47.json.

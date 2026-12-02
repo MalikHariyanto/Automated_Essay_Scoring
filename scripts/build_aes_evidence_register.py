@@ -22,6 +22,9 @@ COMMON = (
     'SEED WORG WISI CHECK ENS CUES MET TPE GATE'
 ).split()
 CONFIG_GROUPS = {
+    'JOINT47': 'total_loss_weight fusion_layer_norm simple_hidden simple_dropout',
+    'HPO48': 'total_head_lr optuna_version',
+    'LORA47': 'lora lora_r lora_alpha lora_dropout lora_lr',
     'DATA': 'expected_rows dataset_version traits',
     'ROBERTA': 'roberta',
     'BGEM3': 'bge bge_batch',
@@ -194,6 +197,13 @@ TABS.update({name: ['fold', 'skor', 'n_training', 'bobot_loss']
 TABS.update({name: HPO_COLUMNS for name in ('HPO Trials', 'HPO Konfirmasi', 'HPO Stabilitas')})
 TABS.update({f'CM_{split}_{trait}': ['aktual', 'prediksi_1', 'prediksi_2', 'prediksi_3', 'prediksi_4']
              for split in ('OOF', 'Test') for trait in ('isi', 'organisasi', 'kebahasaan', 'mekanik')})
+JOINT_METRICS = ('candidate stage output n RMSE MAE Pearson QWK QWK_undefined AC2 '
+                 'correct_category_count correct_tolerance_05_count accuracy_category accuracy_tolerance_05 '
+                 'balanced_accuracy_present_classes majority_baseline_accuracy').split()
+TABS.update({name: JOINT_METRICS for name in ('Metrik OOF dan Test', 'Metrik Total100')})
+TABS['Recall per Skor'] = 'candidate stage output label support recall'.split()
+TABS['Seleksi'] = 'candidate objective refit_epochs'.split()
+TABS['Riwayat CV'] = 'candidate fold epoch loss trait_loss subtotal_loss ema_updates validation_normalized_RMSE_5outputs'.split()
 RUN_FIELDS = (
     'rows connected_groups development_rows test_rows split_sha256 notebook_code_sha256 notebook_code_id '
     'source_sha256 fold_selesai selection_scope cv_is_post_selection test_previously_inspected_in_research '
@@ -226,7 +236,7 @@ def ingest(run_id, path):
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
         manifest_path, = [n for n in archive.namelist() if Path(n).name == 'manifest.json']
         manifest = json.loads(archive.read(manifest_path))
-        tables, info, checksums = {}, {}, {}
+        tables, info, checksums, joint_configs = {}, {}, {}, []
         for item in manifest['workbooks']:
             name = item['file']
             if name not in ('04_Prediksi_dan_Evaluasi.xlsx', '05_Riwayat_Pelatihan.xlsx'):
@@ -240,11 +250,45 @@ def ingest(run_id, path):
             try:
                 if name.startswith('04'):
                     info = dict(list(book['Info'].values)[1:])
+                elif 'Konfigurasi' in book:
+                    rows = iter(book['Konfigurasi'].values)
+                    header = next(rows)
+                    joint_configs = [dict(zip(header, row)) for row in rows]
                 tables.update(aggregate_tables(book))
             finally:
                 book.close()
-    if len(checksums) != 2 or 'Ringkasan CV' not in tables:
+    joint = info.get('experiment') == 'E47_S1S2S3_JointTraitTotal'
+    if len(checksums) != 2 or (not joint and 'Ringkasan CV' not in tables):
         raise ValueError('Arsip membutuhkan workbook 04–05 yang lengkap.')
+    if joint:
+        if not joint_configs or len(tables.get('Seleksi', [])) != 6:
+            raise ValueError('E47 membutuhkan enam konfigurasi/hasil seleksi.')
+        def safe(config):
+            result = {k: v for k, v in config.items() if k in CONFIG and v is not None}
+            for encoder in ('roberta', 'bge'):
+                if encoder in result:
+                    spec = json.loads(result[encoder]) if isinstance(result[encoder], str) else result[encoder]
+                    result[encoder] = {k: spec[k] for k in ('checkpoint', 'revision') if k in spec}
+            return result
+        candidates = [{'candidate': c['candidate'], 'config': safe(c),
+                       'runtime': {k: c[k] for k in ('accelerator_name', 'bf16_supported', 'python_version', 'runtime_versions') if k in c}}
+                      for c in joint_configs]
+        common = {k: v for k, v in candidates[0]['config'].items()
+                  if all(c['config'].get(k) == v for c in candidates)}
+        for candidate in candidates:
+            fits = [r for r in tables.get('Riwayat CV', []) if r['candidate'] == candidate['candidate']]
+            if {r['fold'] for r in fits} != set(range(1, 6)):
+                raise ValueError('Lima fold E47 belum lengkap.')
+        payload = {'run': run_id, 'experiment': info['experiment'],
+            'source': {'name': path.name, 'sha256': sha(raw), 'workbook_sha256': checksums},
+            'metadata': {**{k: info[k] for k in RUN_FIELDS if k in info}, 'notebook_code_sha256': info['code']},
+            'config': common, 'candidate_configurations': candidates, 'tables': tables}
+        target = ARCHIVE / f'{run_id}.json'
+        content = json.dumps(payload, ensure_ascii=False, indent=2, allow_nan=False) + '\n'
+        if target.exists() and target.read_text() != content:
+            raise ValueError(f'Arsip {run_id} sudah ada dengan isi berbeda.')
+        target.write_text(content, encoding='utf-8')
+        return
     config = json.loads(info['final_config'])
     safe_config = {key: config[key] for key in CONFIG if key in config}
     for encoder in ('roberta', 'bge'):
@@ -391,6 +435,7 @@ def build_workbook():
             link = project_url(path, 'codex/e40-distribusi-kategori') if run == 'E40' else project_url(path)
             if run == 'E46': link=project_url(path,'codex/e46-no-pairwise-control')
             if run == 'E47': link=project_url(path,'codex/e47-joint-trait-total')
+            if run == 'E48': link=project_url(path,'codex/e48-s3-bayesian')
             if run == 'E41-Final': link=project_url(path,'codex/aes-finalisasi')
             if run == 'E45':
                 branch = 'codex/e45-trait-moe' if 'Trait_MoE' in path else 'codex/e45-teacher-audit'
@@ -435,7 +480,8 @@ def build_workbook():
             continue
         source = archive['source']
         meta = archive['metadata']
-        result_branch = 'codex/e45-trait-moe' if run in ('E45', 'E46') else 'codex/aes-referensi-checkpoint'
+        result_branch = ('codex/e45-trait-moe' if run in ('E45', 'E46') else
+                         'codex/e48-s3-bayesian' if run == 'E47' else 'codex/aes-referensi-checkpoint')
         result_link = project_url((ARCHIVE / f'{run}.json').relative_to(ROOT).as_posix(), result_branch)
         run_code = meta.get('notebook_code_sha256')
         if run == 'E14' and run_code == 'bbf4d90cd070913fd39fa2b86abc3ac2873443929d40e04390d28dd324a756a4':
@@ -452,6 +498,14 @@ def build_workbook():
         for key, value in archive['config'].items():
             actual.append((run, key, value, CONFIG[key], result_link))
         tables = archive['tables']
+        for row in tables.get('Metrik OOF dan Test', []):
+            metrics.append((run, row['stage'], None, row['candidate'], row['output'], row['n'],
+                            row['RMSE'], row['Pearson'], row['QWK'], row['AC2'], result_link))
+        for row in tables.get('Seleksi', []) if run == 'E47' else []:
+            four = [r['QWK'] for r in tables['Metrik OOF dan Test'] if r['candidate'] == row['candidate']
+                    and r['stage'] == 'OOF' and r['output'] in ('isi', 'organisasi', 'kebahasaan', 'mekanik')]
+            overview.append((run, 'OOF normalized RMSE 5 outputs', row['candidate'], row['objective'],
+                             sum(four)/len(four) if four else None, meta.get('development_rows'), result_link))
         for name in ('CV OOF per Trait', 'OOF A B per Trait', 'Test per Trait', 'Test A B per Trait'):
             if name == 'CV OOF per Trait' and 'OOF A B per Trait' in tables:
                 continue
@@ -497,6 +551,11 @@ def build_workbook():
     sheet(book, 'Bukti pencarian HPO', ['Run', 'Tahap', 'Trial', 'Seed', 'Status', 'RMSE pencarian', 'Mean CV RMSE',
           'Macro QWK', 'Encoder LR', 'Aux LR', 'Dropout', 'Weight decay', 'Warmup', 'Best epoch',
           'Epoch refit'], hpo, [16, 21, 12, 12, 16, 20, 20, 16, 18, 18, 16, 16, 16, 16, 16])
+    joint_rows = [(run, c['candidate'], key, value) for run, record in records.items()
+                  for c in record.get('candidate_configurations', []) for key, value in c['config'].items()]
+    if joint_rows:
+        sheet(book, 'Joint per kandidat aktual', ['Run', 'Kandidat', 'Parameter', 'Nilai efektif'],
+              joint_rows, [18, 44, 33, 65])
     e47_summary = DOCS / 'bukti/e47/recipe_summary.json'
     if e47_summary.exists():
         recipe_rows = [(r['candidate'], key, value,

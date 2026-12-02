@@ -1,3 +1,13 @@
+## E47 sudah selesai; E48 tersedia sebagai kode
+
+[E47.json](E47.json): agregat hasil enam kandidat CV dan tiga refit/test pada
+2.688jawaban dataset baru. S3 lambda0,50 terpilih; perbedaan global kecil dan
+head subtotal belum mengalahkan jumlahtrait. Teks, ID dan skor per siswa tidak
+dipublikasikan dalam arsip ini. [Register](../../../../docs/skripsi/Register_Bukti_AES_MultiTrait.xlsx).
+[E48](../../notebooks/AES_Reset_E48_S3_Bayesian_MultiTrait_Total_GPU.ipynb)
+melakukan HPO S3 pada split sama; belum hasil GPU E48. Test E47 sudah ditinjau,
+sehingga perbandingan holdout selanjutnya bersifat eksploratif.
+
 # Checkpoint eksperimen AES multi-trait
 
 Folder ini menyimpan konfigurasi efektif dan bukti agregat yang bisa dipakai kembali saat merancang eksperimen atau menulis skripsi. **E21-B** adalah acuan test S3. **E23 seed 43** adalah kandidat pembobotan isi di development. Seed 44 mengulang deteksi 2/17 pada dua jawaban yang sama. Status run selanjutnya tercatat di [register bukti](../../../../docs/skripsi/Register_Bukti_AES_MultiTrait.xlsx).

@@ -1,4 +1,13 @@
-**E47 terbaru:** [S1/S2/S3 · empat trait + subtotal](notebooks/AES_Reset_E47_S1S2S3_MultiTrait_Total_GPU.ipynb). Dataset dibersihkan menjadi2.688jawaban, sharedsplit2.148/540,30CVfits+3refit. [Rancangan dan batas bukti](../../docs/skripsi/bukti/e47/RANCANGAN_DAN_VERIFIKASI.md). Belum ada hasilGPU E47.
+# E48 · tuning S3 setelah hasil E47
+
+[Buka notebook E48 di Colab](https://colab.research.google.com/github/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E48_S3_Bayesian_MultiTrait_Total_GPU.ipynb).
+Tiga input: dataset empat sekolah, rubrik Excel E47, ZIP hasil E47.
+Delapan konfigurasi termasuk kontrol;35fitCV baru, atau40jika runtime kontrol
+berbeda. Setelah seleksi: satu refit/test dan prediksi baru. S1/S2 tidak diulang.
+Belum hasil penelitian GPU E48. [Rancangan/provenance](../../docs/skripsi/bukti/e48/RANCANGAN_DAN_VERIFIKASI.md).
+
+
+**E47 — hasil sudah tersedia:** [S1/S2/S3 · empat trait + subtotal](notebooks/AES_Reset_E47_S1S2S3_MultiTrait_Total_GPU.ipynb). Dataset dibersihkan menjadi2.688jawaban, sharedsplit2.148/540,30CVfits+3refit. [Rancangan dan batas bukti](../../docs/skripsi/bukti/e47/RANCANGAN_DAN_VERIFIKASI.md). Hasil CV/refit/test E47 sudah diaudit 2 Desember; lihat [agregat aman](output/checkpoints/E47.json).
 
 > **Dataset acuan terbaru, 1 Desember 2026:** [Excel empat sekolah](../../datasets/penelitian/Dataset_AES_4Sekolah.xlsx), 269 siswa / 2.690 jawaban. [Provenance dan batas pemakaian](../../datasets/penelitian/README.md). Seluruh hasil di bawah adalah historis dan bukan hasil pada dataset gabungan.
 

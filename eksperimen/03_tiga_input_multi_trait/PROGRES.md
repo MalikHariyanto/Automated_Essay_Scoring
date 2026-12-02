@@ -1,5 +1,24 @@
 # Progres eksperimen multi-trait
 
+## 2 Desember 2026 · E47 selesai, E48 kode tersedia
+
+E47:2688jawaban empat sekolah;2148development/540test, lima fold bersama.
+Enam kandidat selesai CV, tiga skenario refit/test; runtime tercatat NVIDIA L4.
+Kontrol S3 OOF normalized5RMSE0,227995425; lambda subtotal0,50 terpilih0,227205485.
+LoRA0,227644920; tanpa fusionLN0,228556886. Perbedaan global kecil.
+Test S3 normalized5≈0,238846 vsS1≈0,242364; bootstrapkelompok melintasi0.
+Empat trait benar serentak317/540 vsS1 300/540; menambah syarat headsubtotal
+benar membuat244vs260. Total100 S3 sumtraitRMSE5,117178 vshead6,057501.
+Arsip hanya agregat: [E47.json](output/checkpoints/E47.json). Data prediksi
+individual/workbook asli tetap privat. Hasil lama1340jawaban bukan pembanding
+numerik langsung dengan data baru. Catatan24November di bawah merupakan riwayat.
+
+E48 disetujui: [TPE S3](notebooks/AES_Reset_E48_S3_Bayesian_MultiTrait_Total_GPU.ipynb),
+delapan konfigurasi termasukkontrol,empat hyperparameter,35CVbaru atau40jika
+runtimebeda membutuhkan kontrolfresh. Satu refit/test; belumhasil penelitian.
+Pemilihan development saja; OOF postHPO dan holdout E47 yang sudahditinjau
+tidak diklaim evaluasi independen baru. E49 belum diimplementasikan.
+
 ## Hasil historis E1–E4 reset
 
 Keempat eksperimen telah selesai training dan evaluasi pada Tesla T4; hasil diambil dari workbook pengguna. Dataset sama: 1.340 jawaban, 134 kelompok, 10 soal; development 1.070/test 270. Keanggotaan split dan lima fold dicocokkan langsung, tidak hanya hash metadata. RMSE test dihitung ulang dari prediksi dan cocok. E3/E4 diverifikasi terhadap checksum seluruh pecahan dan manifest.

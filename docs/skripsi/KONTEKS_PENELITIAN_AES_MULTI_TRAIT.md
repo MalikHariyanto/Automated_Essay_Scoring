@@ -1,5 +1,20 @@
 # Konteks penelitian AES multi-trait — pegangan pindah chat
 
+## Keputusan terbaru: E48, 2 Desember 2026
+
+Hasil E47 aktual sudah diaudit:30CV+3refit pada L4,2688jawaban,
+2148development/540test. S3 lambda0,50 OOF0,227205485 dipilih; test normalized5
+RMSE≈0,238846. Sumtrait lebih baik daripada head subtotal; global gain kecil.
+Status belumhasilGPU E47 di bagian historis di bawah sudah digantikan hasil ini.
+
+E48 disetujui: TPE8konfigurasi S3 termasuk kontrol E47lambda0,50. Cari LR
+RoBERTa/headtrait/headsubtotal/dropout; komponen model/WD/warmup/EMA tetap.
+Tiga upload dataset/rubrik/ZIPE47.35fitCV baru, atau40jika kontrol perlu fresh
+karena runtimebeda. S1/S2 tidak diulang. Satu refit/test setelahseleksi,
+hasil fit lengkap direuse. TestE47 telahditinjau, sehingga perbandinganlanjut
+eksploratif; OOF HPO postselection. BelumhasilGPU E48, belumE49consistencyloss.
+Lihat [rancangan E48](bukti/e48/RANCANGAN_DAN_VERIFIKASI.md).
+
 ## Eksperimen berikutnya: E47
 
 Pengguna meminta notebookS1/S2/S3 bernomor berurutan setelahE46. Soal dan kunci
