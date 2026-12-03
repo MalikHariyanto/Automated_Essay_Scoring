@@ -1,5 +1,12 @@
 # Wajib mulai dari konteks lintas chat
 
+Update E53: hasil E51 weighted dan E52 consistency sudah diterima, keduanya
+belum mengalahkan E48 pada test. Gated belum memiliki hasil. Pengguna meminta
+gated + router khusus trait dalam satu konfigurasi gabungan E53, bukan dua
+kandidat/sweep. Baca bukti/e53 dan SERAH_TERIMA_AI. Status paper WAN masih
+kuartil belum terverifikasi; jangan klaim memenuhi filter indeks. Kode diuji
+CPU, belum GPU. Input GitHub/output Excel04/05 tetap. HTML tidak diubah.
+
 Baca [SERAH_TERIMA_AI.md](SERAH_TERIMA_AI.md) terlebih dahulu. Ikuti tautan
 branch/MD terbaru di sana; status historis di bawah bukan progres terkini.
 Setiap pembaruan hasil/keputusan harus memperbarui serah terima dan tautan

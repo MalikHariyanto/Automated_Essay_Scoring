@@ -22,6 +22,7 @@ COMMON = (
     'SEED WORG WISI CHECK ENS CUES MET TPE GATE'
 ).split()
 CONFIG_GROUPS = {
+    'GATE53':'fusion_router_scope',
     'FUS51':'fusion_mode',
     'CONS52':'consistency_weight',
     'WEIGHT50': 'class_loss_ratios selection_criterion',
@@ -308,11 +309,12 @@ def ingest(run_id, path):
             raise ValueError(f'Arsip {run_id} sudah ada dengan isi berbeda.')
         target.write_text(content, encoding='utf-8')
         return
-    joint = info.get('experiment') in ('E47_S1S2S3_JointTraitTotal', 'E48_S3_Bayesian_JointTraitTotal', 'E50_S3_WeightedMSE_FourTraitQWK')
+    single_fusion = info.get('experiment') in tuple(f'E{n}_S3_WeightedMSE_FourTraitQWK' for n in (51, 52, 53))
+    joint = single_fusion or info.get('experiment') in ('E47_S1S2S3_JointTraitTotal', 'E48_S3_Bayesian_JointTraitTotal', 'E50_S3_WeightedMSE_FourTraitQWK')
     if len(checksums) != 2 or (not joint and 'Ringkasan CV' not in tables):
         raise ValueError('Arsip membutuhkan workbook 04–05 yang lengkap.')
     if joint:
-        expected_configs = 6 if info['experiment'].startswith('E47_') else 3 if info['experiment'].startswith('E50_') else 8
+        expected_configs = 1 if single_fusion else 6 if info['experiment'].startswith('E47_') else 3 if info['experiment'].startswith('E50_') else 8
         expected_selections = 6 if expected_configs == 6 else 1
         if len(joint_configs) != expected_configs or len(tables.get('Seleksi', [])) != expected_selections:
             raise ValueError('Jumlah konfigurasi/seleksi joint tidak lengkap.')
@@ -501,6 +503,7 @@ def build_workbook():
             if run == 'E48': link=project_url(path,'codex/e48-s3-bayesian')
             if run == 'E49': link=project_url(path,'codex/e49-s3-threshold')
             if run in ('E51','E52'):link=project_url(path,'codex/fusion-next-candidates')
+            if run == 'E53':link=project_url(path,'codex/e53-trait-gated-concat')
             if run == 'E50': link=project_url(path,'codex/e50-s3-weighted-mse')
             if run == 'E41-Final': link=project_url(path,'codex/aes-finalisasi')
             if run == 'E45':

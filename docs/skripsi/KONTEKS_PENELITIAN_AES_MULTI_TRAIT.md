@@ -1,3 +1,20 @@
+# Update terbaru: E53 dan hasil E51/E52
+
+Branch `codex/e53-trait-gated-concat`. E51 weighted test QWK4 0,412399 /
+NRMSE4 0,253349; E52 concat + consistency QWK4 0,399734 / NRMSE4 0,253397.
+Belum mengalahkan E48. Gated belum ada hasil, meskipun judul E51 memuat
+weighted/gated; hanya satu mode dijalankan per run. Notebook eksekusi E52
+pengguna diperiksa dan memang tidak memasang gated concat.
+
+Pengguna mengotorisasi dua perubahan sekaligus dalam satu konfigurasi E53:
+gated concat dan empat router khusus trait. 5CV+1refit, otomatis dataset/rubrik
+GitHub, output ZIP Excel04/05+manifest; tanpa consistency E52, cosine, atau
+HPO baru. Hipotesis dan uji di `bukti/e53/RANCANGAN_DAN_VERIFIKASI.md`.
+WAN Wang & Yu2025 dari kedua Excel adalah dasar konsep routing per trait;
+kuartil belum terverifikasi, metadata/abstrak saja, penerbit403. Adaptasi lokal,
+bukan replikasi terverifikasi. CPU diuji, belum hasil penelitian GPU E53.
+Bagian historis berikut yang menyebut E51/E52 belum ada hasil sudah digantikan.
+
 # Pintu masuk lintas chat · 4 Desember 2026
 
 Baca [SERAH_TERIMA_AI.md](../../SERAH_TERIMA_AI.md) untuk ringkasan status dan
