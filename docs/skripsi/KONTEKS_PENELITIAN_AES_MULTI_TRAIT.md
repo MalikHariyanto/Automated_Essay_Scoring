@@ -1,3 +1,16 @@
+# Update modul belajar · 4 Desember 2026
+
+Pengguna menolak MateriInti yangberupa narasipanjang,memintaUIvisualnyaman
+serta penjelasanlengkap,runtutfundamental→teorispesifik. Semua14bab kini
+memuatpeta3konsep,alur4langkah,contoh/peringatan,kuisfeedbackdanaccordion
+teorilengkap. TambahanERD,AI/ML/DL/NLP,encoder,fivefoldsimulator,labRMSE,
+roadmapsidang. Sumber `templates/aes_study/visual-lessons.json` danlessons.js;
+paketHTMLoffline danMDsudahdibangunulang. Test112interaksi+70viewportbaru,
+50checkslama lulus. MateriMDinti lengkapdipertahankan. Gambar sidangpengguna
+menjadiacuanstruktur. IG/YTdicobalagi403;tidakmengklaimsudahmembacapostingan.
+StatuspenelitianE51/E52 di bawah tetap;tidakadahasilGPUbaru dari pembaruanUI.
+Branchpublikasi `codex/study-visual-lessons`.
+
 # Status terbaru · E51/E52 · 3 Desember 2026
 
 Pengguna mengotorisasi dua kode danHTML. E51weightedconcat(default)/gatedconcat

@@ -1,0 +1,674 @@
+[
+  {
+    "title": "Dari masalah ke bukti",
+    "definition": "Penelitian menjawab pertanyaan dengan prosedur dan bukti yang dapat diperiksa. Skripsi menyajikan penelitian itu sesuai ketentuan akademik.",
+    "concepts": [
+      {
+        "term": "Masalah",
+        "meaning": "Kondisi atau pertanyaan yang perlu dijawab; harus ditunjang bukti, bukan hanya dugaan."
+      },
+      {
+        "term": "Metode",
+        "meaning": "Cara memperoleh jawaban: data, rancangan pembanding, pelatihan, dan evaluasi."
+      },
+      {
+        "term": "Kontribusi",
+        "meaning": "Pengetahuan atau manfaat yang didukung hasil; bukan kewajiban menciptakan algoritma baru."
+      }
+    ],
+    "steps": [
+      {
+        "title": "Kebutuhan",
+        "explanation": "Mulai dari kebutuhan penilaian esai per aspek. Jangan mengklaim waktu kerja guru atau ketidakadilan sudah diukur bila belum."
+      },
+      {
+        "title": "Pertanyaan",
+        "explanation": "Tanyakan apakah representasi gabungan membantu penilaian empat trait dibanding S1 dan S2."
+      },
+      {
+        "title": "Pengujian",
+        "explanation": "Gunakan rubrik, data, split dan metrik yang jelas; catat perbedaan resep yang membuat pembanding tidak setara."
+      },
+      {
+        "title": "Kesimpulan",
+        "explanation": "Jawab sesuai hasil. S3 yang tidak menang tetap memberi temuan tentang batas metode pada data ini."
+      }
+    ],
+    "example": "Contoh tujuan: membandingkan RMSE, QWK, Pearson dan AC2 pada setiap trait. Contoh manfaat yang belum diukur: guru menghemat waktu. Tujuan yang dievaluasi dan manfaat yang diharapkan adalah dua klaim berbeda.",
+    "trap": "Menulis “S3 pasti sempurna” sebelum eksperimen mengubah hipotesis menjadi kesimpulan tanpa bukti.",
+    "quiz": {
+      "question": "Jika S3 kalah dari S1, apakah penelitian otomatis gagal?",
+      "options": [
+        "Ya, S3 wajib menang",
+        "Tidak; pertanyaan dan bukti tetap dapat dianalisis",
+        "Hapus S1 dari pembahasan"
+      ],
+      "answer": 1,
+      "explanation": "Hasil yang tidak mendukung hipotesis tetap perlu dilaporkan; kualitas penelitian ditentukan juga oleh ketepatan rancangan dan keterlacakan bukti."
+    }
+  },
+  {
+    "title": "Kenali satu baris sebelum satu model",
+    "definition": "Unit observasi proyek ini adalah satu jawaban siswa untuk satu soal. Targetnya empat skor rubrik, bukan identitas siswa.",
+    "concepts": [
+      {
+        "term": "Input X",
+        "meaning": "Pertanyaan, kunci jawaban, dan jawaban siswa; informasi yang tersedia saat model memprediksi."
+      },
+      {
+        "term": "Target y",
+        "meaning": "Skor guru untuk Isi, Organisasi, Kebahasaan dan Mekanik; digunakan saat training dan evaluasi."
+      },
+      {
+        "term": "Kelompok",
+        "meaning": "Siswa serta hubungan duplikasi teks yang dipakai untuk menjaga pemisahan split, bukan fitur pemberi nilai."
+      }
+    ],
+    "steps": [
+      {
+        "title": "Sumber",
+        "explanation": "Workbook penuh: 2.690 jawaban, 269 siswa. Tiap siswa semula memiliki 10 jawaban."
+      },
+      {
+        "title": "Validasi",
+        "explanation": "Periksa teks kosong, kategori rubrik, kunci siswa-soal dan duplikasi. Jangan memperbaiki label dengan menebak."
+      },
+      {
+        "title": "Eksklusi",
+        "explanation": "Dua jawaban dengan seluruh skor 0 dikecualikan sesuai keputusan penulis. Sumber tetap utuh; data model 2.688 jawaban."
+      },
+      {
+        "title": "Pisahkan",
+        "explanation": "Buat development 2.148 dan test 540 pada split kelompok yang dikunci. Dua siswa memiliki 9 jawaban valid."
+      }
+    ],
+    "example": "Ilustrasi satu baris: siswa S001, soal 3, tiga teks, lalu empat label. S001 dapat muncul sepuluh kali, sehingga jumlah baris bukan jumlah siswa. Tidak ada teks atau identitas siswa asli di latihan ini.",
+    "trap": "Menganggap semua jawaban independen dapat membuat jawaban satu siswa muncul di training dan test.",
+    "quiz": {
+      "question": "Apa unit satu baris pada dataset ini?",
+      "options": [
+        "Satu sekolah",
+        "Satu jawaban untuk satu soal",
+        "Satu model"
+      ],
+      "answer": 1,
+      "explanation": "Satu siswa menyumbang beberapa jawaban. Identitas siswa diperlukan untuk pengelompokan, tetapi bukan input skor."
+    }
+  },
+  {
+    "title": "Peta relasi data",
+    "definition": "Database mengelola data dengan skema, integritas dan akses. Excel dan DataFrame adalah bentuk penyimpanan atau pengolahan, bukan otomatis DBMS.",
+    "concepts": [
+      {
+        "term": "Primary key",
+        "meaning": "Nilai unik dan tidak kosong yang mengidentifikasi satu baris."
+      },
+      {
+        "term": "Foreign key",
+        "meaning": "Kolom yang merujuk kunci pada tabel lain untuk menjaga hubungan."
+      },
+      {
+        "term": "Constraint",
+        "meaning": "Aturan integritas, misalnya UNIQUE(siswa, soal). Validasi Python tidak otomatis menjadi constraint DBMS."
+      }
+    ],
+    "steps": [
+      {
+        "title": "Siswa",
+        "explanation": "Tabel ilustrasi Siswa: satu ID unik per siswa; sekolah menjadi atribut atau relasi."
+      },
+      {
+        "title": "Soal",
+        "explanation": "Tabel ilustrasi Soal: satu ID unik per pertanyaan dan referensinya."
+      },
+      {
+        "title": "Jawaban",
+        "explanation": "Satu baris merujuk siswa dan soal. Pasangan siswa-soal harus unik pada versi data penelitian."
+      },
+      {
+        "title": "Skor trait",
+        "explanation": "Label dapat disimpan empat kolom atau tabel analitik terpisah; jelaskan pilihan dan validasinya."
+      }
+    ],
+    "example": "Skema ini usulan untuk menjelaskan relasi, bukan database yang sudah dijalankan. Implementasi eksperimen memakai workbook, DataFrame, JSON, NPZ dan bobot model. SQLite study Optuna menyimpan pencarian, bukan seluruh database siswa.",
+    "trap": "ID_Siswa berulang per soal, jadi tidak cocok menjadi primary key tunggal tabel jawaban.",
+    "quiz": {
+      "question": "Siswa S001 menjawab soal 1 dan soal 2. Kunci mana dapat membedakannya?",
+      "options": [
+        "ID_Siswa saja",
+        "Pasangan ID_Siswa + No_Soal",
+        "Nama sekolah saja"
+      ],
+      "answer": 1,
+      "explanation": "Pada workbook ringkas, pasangan siswa-soal unik. Dalam DBMS, surrogate ID dan UNIQUE gabungan dapat dipakai bersama."
+    }
+  },
+  {
+    "title": "Belajar pola, lalu uji generalisasi",
+    "definition": "Machine learning mempelajari parameter dari contoh. Generalisasi adalah kemampuan pada data yang tidak digunakan untuk menyesuaikan parameter atau memilih resep.",
+    "concepts": [
+      {
+        "term": "Parameter",
+        "meaning": "Bobot model yang diperbarui optimizer, misalnya matriks Linear."
+      },
+      {
+        "term": "Hyperparameter",
+        "meaning": "Pengaturan seperti learning rate, dropout dan batch; ditentukan atau dicari melalui development."
+      },
+      {
+        "term": "Generalisasi",
+        "meaning": "Kinerja pada kondisi yang belum dipakai mengoptimalkan model; harus dijelaskan sesuai protokol."
+      }
+    ],
+    "steps": [
+      {
+        "title": "Deskripsikan",
+        "explanation": "Baca support kelas, rata-rata, variasi dan ketidakseimbangan. Rata-rata saja dapat menyembunyikan kelas rendah."
+      },
+      {
+        "title": "Latih",
+        "explanation": "Gunakan training untuk memperbarui bobot dan menghitung statistik preprocessing yang perlu di-fit."
+      },
+      {
+        "title": "Validasi",
+        "explanation": "Pilih epoch dan resep dari validation atau OOF. Hasil seleksi bukan bukti independen bebas optimasi."
+      },
+      {
+        "title": "Evaluasi",
+        "explanation": "Baca test yang dipisahkan. Holdout proyek yang telah berulang kali ditinjau harus disebut eksploratif."
+      }
+    ],
+    "example": "Ilustrasi: training membaik sementara validation memburuk dapat mengindikasikan overfitting. Satu perubahan kecil metrik belum membuktikan metode lebih stabil. Periksa variasi fold, seed dan kualitas pembanding.",
+    "trap": "Tidak ada nilai QWK 0,9 yang menjadi standar kelulusan universal untuk semua penelitian AES.",
+    "quiz": {
+      "question": "Mana yang merupakan hyperparameter?",
+      "options": [
+        "Learning rate",
+        "Label guru",
+        "ID siswa"
+      ],
+      "answer": 0,
+      "explanation": "Learning rate mengatur langkah optimizer. Label adalah target dan ID berfungsi untuk identitas atau kelompok."
+    }
+  },
+  {
+    "title": "Dari tabel ke tensor",
+    "definition": "Tensor adalah array numerik dengan shape dan dtype. MLP mengubah fitur melalui lapisan Linear serta aktivasi untuk mempelajari hubungan dengan target.",
+    "concepts": [
+      {
+        "term": "Shape",
+        "meaning": "Ukuran setiap sumbu; [B,4] berarti B jawaban dengan empat keluaran."
+      },
+      {
+        "term": "Linear",
+        "meaning": "Transformasi y = xW + b; ukuran input dan output menentukan bentuk matriks bobot."
+      },
+      {
+        "term": "Aktivasi",
+        "meaning": "Fungsi nonlinier seperti GELU; memungkinkan model mempelajari hubungan di luar satu transformasi linear."
+      }
+    ],
+    "steps": [
+      {
+        "title": "Bentuk input",
+        "explanation": "Vektor gabungan S3 memiliki 1.024 fitur per jawaban/trait. Dimensi fitur bukan jumlah kata."
+      },
+      {
+        "title": "Hitung hidden",
+        "explanation": "Lapisan Linear memetakan fitur ke hidden. Head trait memakai hidden 64 pada arsitektur ini."
+      },
+      {
+        "title": "Bentuk keluaran",
+        "explanation": "Head distribusi memberi peluang kategori: empat untuk Isi, dua untuk masing-masing trait lain."
+      },
+      {
+        "title": "Periksa shape",
+        "explanation": "Expected score dibentuk dari peluang kategori. Pastikan shape target sama agar broadcasting tidak membuat loss salah."
+      }
+    ],
+    "example": "Ilustrasi bukan data penelitian: masukan [8,1024] diteruskan Linear1024→64 menjadi [8,64]. Angka 8 adalah banyak contoh dalam batch, bukan banyak neuron atau trait.",
+    "trap": "Gradient accumulation menggabungkan gradien beberapa microbatch; tidak otomatis menggabungkan semua aktivasi sebagai satu batch besar.",
+    "quiz": {
+      "question": "Shape [8,4] berarti apa?",
+      "options": [
+        "8 jawaban × 4 keluaran",
+        "8 epoch × 4 GPU",
+        "4 jawaban × 8 fold"
+      ],
+      "answer": 0,
+      "explanation": "Sumbu batch menghitung jawaban dan sumbu keluaran menghitung target. Nama sumbu harus jelas sebelum menghitung loss."
+    }
+  },
+  {
+    "title": "Teks menjadi representasi",
+    "definition": "Tokenizer mengubah teks menjadi ID token. Transformer menggunakan attention untuk mempelajari hubungan token dan menghasilkan representasi kontekstual.",
+    "concepts": [
+      {
+        "term": "Token",
+        "meaning": "Unit tokenizer: bisa kata, bagian kata, tanda baca atau simbol; bukan selalu satu kata."
+      },
+      {
+        "term": "Attention mask",
+        "meaning": "Penanda token yang boleh diperhatikan, termasuk pembedaan padding dan isi untuk operasi terkait."
+      },
+      {
+        "term": "Encoder",
+        "meaning": "Jaringan yang mengubah urutan token menjadi vektor. RoBERTa dan BGE sama-sama encoder teks kontekstual."
+      }
+    ],
+    "steps": [
+      {
+        "title": "Susun teks",
+        "explanation": "Soal dan referensi membentuk konteks; jawaban siswa menjadi teks yang dinilai. Skor guru tidak masuk token input."
+      },
+      {
+        "title": "Tokenisasi",
+        "explanation": "Gunakan tokenizer yang sesuai dengan checkpoint. ID token harus cocok dengan vocabulary model."
+      },
+      {
+        "title": "Bagi window",
+        "explanation": "Jika jawaban panjang, gunakan window dan overlap sesuai kode. Hindari mengklaim semua teks tercakup tanpa pemeriksaan."
+      },
+      {
+        "title": "Encode",
+        "explanation": "RoBERTa di-fine-tune; BGE frozen menghasilkan fitur. Pooling mengubah representasi beberapa token/window menjadi fitur jawaban."
+      }
+    ],
+    "example": "Projection BGE1024→256 mengurangi dimensi fitur, bukan memotong 768 token. RoBERTa tidak hanya “kontekstual” dan BGE tidak hanya “semantik”; kemungkinan saling melengkapi merupakan hipotesis yang diuji.",
+    "trap": "Fine-tuning berarti memperbarui bobot pretrained, bukan melatih seluruh pengetahuan model dari nol.",
+    "quiz": {
+      "question": "Apa yang berubah pada projection 1024→256?",
+      "options": [
+        "Jumlah token menjadi 256",
+        "Dimensi vektor fitur",
+        "Jumlah siswa"
+      ],
+      "answer": 1,
+      "explanation": "Projection adalah transformasi fitur. Pengaturan panjang token ditentukan tokenizer/window, bukan lebar Linear."
+    }
+  },
+  {
+    "title": "Dua jalur bertemu, empat trait dinilai",
+    "definition": "S3 menggabungkan representasi RoBERTa dengan fitur BGE yang diproyeksikan. Jalur per trait mempelajari representasi untuk aspek rubrik yang berbeda.",
+    "concepts": [
+      {
+        "term": "ScalarMix",
+        "meaning": "Campuran beberapa hidden layer Transformer dengan bobot yang dipelajari; berbeda dari multi-head attention."
+      },
+      {
+        "term": "Fusion",
+        "meaning": "Operator untuk menggabungkan dua representasi teks. Concat mempertahankan keduanya pada koordinat terpisah."
+      },
+      {
+        "term": "Head trait",
+        "meaning": "Lapisan penilai per aspek. Head subtotal tambahan memprediksi target yang diturunkan dari jumlah empat label."
+      }
+    ],
+    "steps": [
+      {
+        "title": "RoBERTa",
+        "explanation": "Empat ScalarMix per trait membaca layer encoder yang sama. Pooling dan normalisasi menghasilkan vektor 768."
+      },
+      {
+        "title": "BGE",
+        "explanation": "Encoder frozen memberi vektor 1.024; proyeksi trainable dan LayerNorm menghasilkan vektor 256."
+      },
+      {
+        "title": "Gabungkan",
+        "explanation": "Concat 768+256 menjadi 1.024. Attention soal, rubrik dan antartrait mempunyai fungsi berbeda dari fusion encoder."
+      },
+      {
+        "title": "Keluarkan skor",
+        "explanation": "Head distribusi per trait menghasilkan expected score. Head subtotal tambahan tidak menggantikan empat penilaian utama."
+      }
+    ],
+    "example": "E51 weighted belajar dua bobot global; gated membuat bobot dari fitur jawaban. Inisialisasi alpha 0,5 dengan pengali 2 membuat fitur awal identik concat. Belum ada hasil GPU E51/E52 pada materi ini.",
+    "trap": "Bobot gate yang besar bukan bukti kontribusi kausal encoder terhadap skor atau bukti model memahami rubrik secara sempurna.",
+    "quiz": {
+      "question": "Apakah S3 wajib mengungguli S1 dan S2?",
+      "options": [
+        "Ya, karena parameternya lebih banyak",
+        "Tidak, itu pertanyaan empiris",
+        "Ya, karena BGE selalu lebih baik"
+      ],
+      "answer": 1,
+      "explanation": "Gabungan bisa membantu atau menambah overfitting. Pembanding dan hasil per trait menentukan kesimpulan."
+    }
+  },
+  {
+    "title": "Satu siklus training",
+    "definition": "Loss mengukur tujuan optimasi; backward menghitung gradien; optimizer memperbarui parameter. Validation memilih checkpoint tanpa memperbarui bobot dari label validasinya.",
+    "concepts": [
+      {
+        "term": "Loss",
+        "meaning": "Fungsi yang diminimalkan; berbeda dari semua metrik yang sekadar dilaporkan."
+      },
+      {
+        "term": "Learning rate",
+        "meaning": "Ukuran langkah pembaruan; warmup dan scheduler mengubahnya sepanjang training."
+      },
+      {
+        "term": "EMA",
+        "meaning": "Rata-rata bergerak bobot untuk evaluasi/inferensi; bukan menambah contoh atau mengubah label."
+      }
+    ],
+    "steps": [
+      {
+        "title": "Forward",
+        "explanation": "Hitung prediksi dari teks. Normalisasi label memakai lebar rentang trait 3/1/1/1 agar skala target 0–1."
+      },
+      {
+        "title": "Loss",
+        "explanation": "Hitung MSE guru, bobot kelas dari training fold, dan loss subtotal yang sudah ditetapkan."
+      },
+      {
+        "title": "Backward & update",
+        "explanation": "Akumulasi microbatch, hitung gradien, clip, optimizer step. EMA diupdate pada langkah optimizer berhasil sesuai implementasi."
+      },
+      {
+        "title": "Validation",
+        "explanation": "Pilih checkpoint dengan kriteria yang dikunci. E50 dan kandidat berikut memakai QWK empat trait, tie NRMSE empat trait; refit dilakukan setelah seleksi."
+      }
+    ],
+    "example": "E52 menambah consistency: pSubtotal mendekati (3*pIsi+pOrg+pLang+pMech)/6 pada skala 0–1. Head subtotal tetap mendapat loss guru λ 0,50. Bobot consistency 0,10 adalah pilot lokal, bukan angka optimum paper.",
+    "trap": "Menampilkan QWK di log tidak berarti optimizer langsung meminimalkan 1−QWK. Periksa fungsi loss dan aturan pemilihan checkpoint.",
+    "quiz": {
+      "question": "Apakah validation boleh menjalankan backward untuk memperbaiki model?",
+      "options": [
+        "Boleh setelah setiap epoch",
+        "Tidak dalam protokol validation ini",
+        "Boleh jika QWK rendah"
+      ],
+      "answer": 1,
+      "explanation": "Jika label validation dipakai memperbarui bobot, perannya telah berubah menjadi data training dan evaluasinya tidak lagi setara."
+    }
+  },
+  {
+    "title": "Error, hubungan, dan kesepakatan",
+    "definition": "RMSE mengukur besar kesalahan kontinu. Pearson mengukur hubungan linear. QWK dan AC2 mengukur kesepakatan kategori dengan koreksi peluang yang berbeda.",
+    "concepts": [
+      {
+        "term": "RMSE / NRMSE",
+        "meaning": "RMSE dalam poin rubrik; NRMSE = RMSE / (maks−min). Nilai kecil lebih baik."
+      },
+      {
+        "term": "Pearson",
+        "meaning": "Hubungan linear dua deret skor. Korelasi tinggi tidak menjamin prediksi tepat pada skala yang sama."
+      },
+      {
+        "term": "QWK / AC2",
+        "meaning": "Koefisien agreement, bukan persentase jawaban benar; dipengaruhi kategori dan distribusi dengan cara berbeda."
+      }
+    ],
+    "steps": [
+      {
+        "title": "Simpan mentah",
+        "explanation": "Prediksi kontinu dipakai untuk RMSE/MAE/Pearson. Jangan menggantinya dengan hasil pembulatan."
+      },
+      {
+        "title": "Bentuk kategori",
+        "explanation": "Untuk agreement/accuracy, gunakan kategori rubrik terdekat; implementasi proyek memakai tie ke bawah."
+      },
+      {
+        "title": "Baca kelas",
+        "explanation": "Hitung support, recall, confusion dan baseline. Accuracy tinggi dapat didominasi kelas 2."
+      },
+      {
+        "title": "Gabungkan hati-hati",
+        "explanation": "Macro QWK empat trait adalah mean empat QWK; NRMSE empat trait adalah akar mean kuadrat error ternormalisasi, bukan 1−accuracy."
+      }
+    ],
+    "example": "Ilustrasi: RMSE Isi 0,60 dibagi rentang 3 menjadi 0,20. RMSE Organisasi 0,30 dibagi 1 tetap 0,30. Isi lebih besar dalam poin, tetapi lebih kecil secara relatif. Ini tidak menentukan QWK mana yang lebih tinggi.",
+    "trap": "AC2 tinggi tidak “menutup” QWK rendah. Laporkan keduanya dan jelaskan pola kelas serta besarnya error.",
+    "quiz": {
+      "question": "QWK0,80 berarti 80% prediksi tepat?",
+      "options": [
+        "Ya",
+        "Tidak; itu koefisien agreement",
+        "Sama dengan RMSE0,20"
+      ],
+      "answer": 1,
+      "explanation": "Persentase tepat dihitung langsung dari jumlah kategori benar. Koefisien agreement tidak dapat diperlakukan sebagai accuracy."
+    }
+  },
+  {
+    "title": "Baca angka dengan identitasnya",
+    "definition": "Satu angka baru bermakna jika dataset, kandidat, stage, unit evaluasi dan sumbernya jelas. OOF yang dipakai memilih kandidat berbeda dari test.",
+    "concepts": [
+      {
+        "term": "OOF",
+        "meaning": "Prediksi validation yang digabung dari fold; tiap jawaban diprediksi model yang tidak melatihnya pada fold tersebut."
+      },
+      {
+        "term": "Post-selection",
+        "meaning": "OOF yang dipakai memilih resep sudah terlibat seleksi; jangan menyebutnya validasi independen bebas optimasi."
+      },
+      {
+        "term": "Trade-off",
+        "meaning": "Peningkatan satu metrik atau kelas dapat disertai penurunan yang lain."
+      }
+    ],
+    "steps": [
+      {
+        "title": "Identifikasi",
+        "explanation": "Dataset baru: 2.688 jawaban valid. OOF 2.148 berbeda dari test 540; jangan campur dengan data lama 1.340."
+      },
+      {
+        "title": "Periksa kontrol",
+        "explanation": "Kontrol E50 OOF macro QWK empat trait=0,531715. Rasio 1,5 terpilih OOF 0,541953; bukan angka test."
+      },
+      {
+        "title": "Baca test",
+        "explanation": "E50 test: macro QWK empat trait = 0,418662; NRMSE empat trait = 0,255335; 1.823 dari 2.160 kategori benar. Pembanding E48 test: 0,434555; 0,249730; 1.824 kategori benar."
+      },
+      {
+        "title": "Batasi klaim",
+        "explanation": "E50 belum menggantikan E48 secara menyeluruh. Holdout telah ditinjau berulang; perbandingan lanjut bersifat eksploratif."
+      }
+    ],
+    "example": "84,3981% E50 adalah rata-rata akurasi empat trait: 1.823 benar dari 2.160 skor. Empat trait sekaligus benar pada 313/540 jawaban. Dua ukuran itu menjawab pertanyaan berbeda.",
+    "trap": "Memilih trait dari beberapa eksperimen setelah melihat test lalu menamainya satu model terbaik berisiko bias seleksi.",
+    "quiz": {
+      "question": "Rasio 1,5 menang OOF, tetapi kalah pada test. Klaim mana tepat?",
+      "options": [
+        "Pasti model terbaik",
+        "Dipilih dari development, belum unggul menyeluruh pada test",
+        "Buang hasil test"
+      ],
+      "answer": 1,
+      "explanation": "Laporkan proses seleksi dan hasil test apa adanya. Jangan mengubah resep berdasarkan test lalu mengklaim evaluasi independen."
+    }
+  },
+  {
+    "title": "Jawab sidang dengan bukti",
+    "definition": "Jawaban sidang yang kuat menghubungkan pertanyaan, alasan, keputusan penelitian, dan bukti yang benar-benar tersedia.",
+    "concepts": [
+      {
+        "term": "Klaim",
+        "meaning": "Pernyataan spesifik yang menjawab pertanyaan penguji."
+      },
+      {
+        "term": "Alasan",
+        "meaning": "Penjelasan mengapa keputusan metode sesuai tujuan dan batas data."
+      },
+      {
+        "term": "Bukti & batas",
+        "meaning": "Artefak atau hasil pendukung, berikut hal yang belum dapat disimpulkan."
+      }
+    ],
+    "steps": [
+      {
+        "title": "Dengarkan",
+        "explanation": "Pastikan inti pertanyaan. Jika ambigu, minta penjelasan singkat sebelum menjawab."
+      },
+      {
+        "title": "Jawab inti",
+        "explanation": "Mulai satu kalimat langsung. Contoh: label guru adalah target, bukan fitur input."
+      },
+      {
+        "title": "Tunjukkan bukti",
+        "explanation": "Tunjuk kolom input, fungsi loss, manifest atau tabel metrik yang sesuai pertanyaan."
+      },
+      {
+        "title": "Nyatakan batas",
+        "explanation": "Bila belum menguji, katakan belum diuji. Catat saran tanpa mengarang hasil atau menyetujui kesimpulan yang keliru."
+      }
+    ],
+    "example": "Penguji: “Mengapa gabungkan dua encoder?” Jawaban: “Saya menguji apakah dua representasi membantu penilaian per trait. Pembandingnya S1/S2/S3. Hasil yang tersedia menunjukkan trade-off, sehingga saya tidak menyimpulkan gabungan selalu unggul.”",
+    "trap": "Menghafal paragraf tanpa tahu artefak pendukung membuat jawaban sulit dipertahankan saat pertanyaan diperdalam.",
+    "quiz": {
+      "question": "Jika belum punya bukti untuk satu klaim, apa tindakan tepat?",
+      "options": [
+        "Tebak dengan percaya diri",
+        "Nyatakan batas dan jelaskan cara mengujinya",
+        "Alihkan ke metrik lain"
+      ],
+      "answer": 1,
+      "explanation": "Kejujuran batas bukti lebih dapat dipertanggungjawabkan daripada jawaban yang terdengar pasti tetapi tidak diperiksa."
+    }
+  },
+  {
+    "title": "Bangun cerita presentasi",
+    "definition": "Presentasi penelitian adalah alur masalah → metode → hasil → makna. Slide membantu menunjuk bukti, bukan menggantikan penjelasan.",
+    "concepts": [
+      {
+        "term": "Alur sistem",
+        "meaning": "Bagaimana data diproses menjadi prediksi; bedakan training dan inferensi."
+      },
+      {
+        "term": "Slide hasil",
+        "meaning": "Tabel/grafik dengan kandidat, stage, unit dan metrik yang dinyatakan jelas."
+      },
+      {
+        "term": "Lampiran bukti",
+        "meaning": "Rubrik, manifest, kode, contoh sintetis, dan hasil agregat untuk menjawab pertanyaan lanjutan."
+      }
+    ],
+    "steps": [
+      {
+        "title": "Pembuka",
+        "explanation": "Nyatakan masalah, tujuan dan keluaran empat trait. Ringkasan abstrak mencakup metode, hasil dan kesimpulan tanpa klaim baru."
+      },
+      {
+        "title": "Metode",
+        "explanation": "Tampilkan sumber data, split kelompok, arsitektur, loss dan evaluasi. Skor guru panahnya menuju loss, bukan input prediksi."
+      },
+      {
+        "title": "Hasil & diskusi",
+        "explanation": "Tunjukkan tabel utama empat trait dan trade-off kelas. Pisahkan hasil jumlah trait/total 100 sebagai tambahan."
+      },
+      {
+        "title": "Penutup",
+        "explanation": "Jawab tujuan, sebutkan batas dan saran berdasarkan temuan. Siapkan referensi/lampiran saat diminta."
+      }
+    ],
+    "example": "Gambar pertanyaan sidang yang dikirim penulis memuat urutan: abstrak, pendahuluan, tinjauan pustaka, metode, hasil, Diskusi/simpulan, referensi, lampiran. Gunakan sebagai checklist topik, bukan ketentuan resmi kampus atau atribusi akun tertentu.",
+    "trap": "Slide penuh kode kecil atau tabel tanpa identitas stage menyulitkan audiens memeriksa argumen.",
+    "quiz": {
+      "question": "Apa yang paling perlu terlihat di slide hasil?",
+      "options": [
+        "Semua log training",
+        "Kandidat, stage, metrik, unit dan pembanding",
+        "Angka terbaik saja"
+      ],
+      "answer": 1,
+      "explanation": "Identitas angka menentukan apakah perbandingannya sah. Detail lengkap dapat dipindahkan ke lampiran bukti."
+    }
+  },
+  {
+    "title": "Dari literatur ke keputusan metode",
+    "definition": "Tinjauan pustaka menyintesis apa yang diketahui, bagaimana buktinya diperoleh, dan bagian yang masih perlu diuji pada konteks penelitian.",
+    "concepts": [
+      {
+        "term": "Teori",
+        "meaning": "Kerangka untuk menjelaskan konsep dan hubungan; tidak sama dengan daftar teknologi."
+      },
+      {
+        "term": "Studi terdahulu",
+        "meaning": "Penelitian beserta data, metode, protokol, hasil dan batasnya."
+      },
+      {
+        "term": "Provenance",
+        "meaning": "Jejak asal angka, metode dan keputusan lokal sehingga pembaca dapat memeriksanya."
+      }
+    ],
+    "steps": [
+      {
+        "title": "Temukan sumber",
+        "explanation": "Baca Excel acuan, lalu sumber primer yang relevan. Standar penulis: 5 tahun, Q1–Q3 atau SINTA 1–2 dan relevansi topik."
+      },
+      {
+        "title": "Bandingkan konteks",
+        "explanation": "Bahasa, trait, skala rubrik, cross-prompt dan validation/test dapat berbeda. Jangan membandingkan angka tanpa batas itu."
+      },
+      {
+        "title": "Turunkan rancangan",
+        "explanation": "Nyatakan bagian yang ditiru dan bagian adaptasi lokal. Dimensi 256 atau λ 0,10 tidak boleh disebut optimum paper tanpa bukti."
+      },
+      {
+        "title": "Tulis dan sitasi",
+        "explanation": "Pastikan semua sumber yang dipakai disitasi, metadata benar dan klaim sesuai yang dibaca. Ikuti panduan kampus untuk struktur dan format."
+      }
+    ],
+    "example": "ProTACT/TRATES relevan untuk multi-trait, tetapi kuartil prosiding belum terverifikasi sesuai filter penulis. Fondasi lama seperti attention/AdamW dapat dijelaskan sebagai asal metode, bukan dipalsukan menjadi paper baru lima tahun.",
+    "trap": "README penulis, abstrak, kode, dan full paper memberikan kedalaman bukti berbeda; jangan mengaku membaca full paper bila hanya membuka README.",
+    "quiz": {
+      "question": "Dari mana koefisien loss baru yang belum dikutip harus disebut berasal?",
+      "options": [
+        "Angka optimum paper",
+        "Pilot/adaptasi lokal beserta alasan dan pengujian",
+        "Dosen pasti menyetujuinya"
+      ],
+      "answer": 1,
+      "explanation": "Pisahkan gagasan sumber dari keputusan numerik proyek dan hasil empirisnya."
+    }
+  },
+  {
+    "title": "Telusuri satu jawaban dari awal ke akhir",
+    "definition": "Penguasaan terpadu berarti dapat menjelaskan data, perhitungan, kode dan hasil pada satu contoh tanpa mencampur target dengan input.",
+    "concepts": [
+      {
+        "term": "Audit data",
+        "meaning": "Periksa kunci siswa-soal, teks, rubrik dan kelompok sebelum memeriksa model."
+      },
+      {
+        "term": "Audit kode",
+        "meaning": "Telusuri fungsi yang benar-benar dijalankan; definisi diwarisi belum tentu aktif."
+      },
+      {
+        "term": "Audit klaim",
+        "meaning": "Cocokkan angka presentasi ke kandidat, split, stage dan artefak aslinya."
+      }
+    ],
+    "steps": [
+      {
+        "title": "Satu baris",
+        "explanation": "Tunjukkan tiga teks sebagai X dan empat label sebagai y. Jelaskan ID untuk kelompok, bukan nilai input."
+      },
+      {
+        "title": "Satu forward",
+        "explanation": "Token/window→encoder→pool/projection→fusion→head. Saat inferensi tidak ada label, loss, atau backward."
+      },
+      {
+        "title": "Satu evaluasi",
+        "explanation": "Simpan mentah untuk RMSE/Pearson, buat kategori pada salinan terpisah untuk QWK/AC2/accuracy; jelaskan tie ke bawah."
+      },
+      {
+        "title": "Satu argumen",
+        "explanation": "Sebut hasil dan batasnya dengan bukti. Pastikan naskah, dataset 2690/2688 dan tabel hasil sudah selaras."
+      }
+    ],
+    "example": "Latihan 10 menit: jelaskan alur kepada orang lain; 5 menit jeda. Setelah tiga blok, ambil jeda 20–30 menit sesuai preferensi penulis. Ini pengaturan belajar pribadi, bukan klaim ilmiah tentang persentase retensi.",
+    "trap": "Kecepatan menyebut istilah bukan pengganti kemampuan memberi contoh, menghitung, dan menunjukkan bukti.",
+    "quiz": {
+      "question": "Saat memprediksi jawaban baru, apakah nilai guru diperlukan?",
+      "options": [
+        "Ya, sebagai input utama",
+        "Tidak, guru diperlukan untuk evaluasi jika label tersedia",
+        "Ya, agar gate bisa memilih"
+      ],
+      "answer": 1,
+      "explanation": "Inferensi hanya membutuhkan input yang ditetapkan. Target dipakai saat training atau penilaian hasil jika tersedia."
+    }
+  }
+]

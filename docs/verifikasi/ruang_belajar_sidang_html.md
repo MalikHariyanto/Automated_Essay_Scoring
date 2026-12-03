@@ -76,3 +76,46 @@ Markdown dependencydipasangterpisahdi/tmp. Browsercheck:
 ZIPparity,14bab/64Q&A/84blok,search/filter,diagrams,timer,themes,mobile/keyboard,
 notes/progress/importexport/storagefallback,tanpaJSerror.
 PaketMD6filejugadibangunulangdanZIPintegritydicek. TidakmengubahtrainingE50.
+
+## Materi Inti visual · 4 Desember 2026 · Asia/Bangkok
+
+Permintaan penulis: penjelasan lengkap dari fundamental ke teori spesifik,
+namun efektif, visual, interaktif dan nyaman; gunakan gambar pertanyaan sidang
+sebagai acuan susunan topik. Bukan sekadar memindahkan narasi panjang ke HTML.
+
+Implementasi:
+
+- 14 pelajaran terkurasi dari dasar penelitian sampai audit kode/sidang.
+- 42 kartu definisi dalam peta konsep yang bisa dipilih; 56 langkah proses
+  dengan penjelasan, tombol sebelumnya/berikutnya dan status langkah.
+- 14 contoh serta peringatan konsep yang sering tertukar;14 latihan pilihan
+  dengan feedback untuk jawaban kosong/salah/benar dan alasan substantif.
+- Rincian teori dari MD tetap disajikan lengkap dalam accordion per topik;
+  pencarian tetap mengindeks teks lengkap serta konsep baru.
+- ERD ilustratif siswa/soal/jawaban, peta AI/ML/DL/NLP, arsitektur RoBERTa+BGE,
+  dua simulasi lima fold, lab konversi RMSE dan roadmap presentasi sidang.
+- Rumus jumlah subtotal normalized mengikuti rentang3/1/1/1; contoh sintetis
+  dibedakan dari angka agregatE50. Tidak mengklaim hasil eksperimen baru.
+- Materi visual terpusat `templates/aes_study/visual-lessons.json`;
+  interaksi `lessons.js`, style dan build tetap standalone tanpa CDN.
+
+Pemeriksaan aktual:
+
+`python scripts/check_visual_lessons.py`: PASS14bab,112interaksi konsep/alur/
+quiz/teori,70pemeriksaanresponsif(1440/1024/768/390/320),keyboard,simulatorfold,
+labRMSE,offline,modegelap,tanpaJSerror. Overflow judul rumus pada390/320 ditemukan
+lalu diperbaiki dengan pembungkusan teks sebelumkelulusan. Pemeriksaan visual
+screenshot desktop dilakukan. Teks label kemudian dirapikan untuk keterbacaan.
+
+`python scripts/check_aes_study_site.py`: PASS50route/viewportchecks lama,
+ZIPparity,14bab/64Q&A/84blok,notes/progress/backup/safeimport/search/timer/themes/
+mobilekeyboard/storagefallback/offline,tanpaJSerror.
+
+Build `PYTHONPATH=/tmp/aes-html-deps python scripts/build_aes_study_site.py`.
+KeduaZIPdibacaulangdanintegritasdicek. HalamanHTML334KB,beroperasitanpanetwork.
+
+Sumber eksternal: YouTube @buiramiraofficial dan Instagram @darmalaksana
+sudah dicoba lagi,keduanyaCONNECT403. Tidak ada postingan/video tertentu yang
+berhasil dibaca pada taskini;tidakmengatribusikan materi sebagai kutipan akun.
+Roadmapabstrak/pustaka/metode/hasil/diskusi/simpulan/referensi/lampiran berasal
+struktur gambar pengguna,bukanverifikasi asal gambar atau ketentuan kampus.

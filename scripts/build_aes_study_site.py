@@ -20,10 +20,19 @@ def render(source):
 def build():
     texts={p.name:p.read_text() for p in SOURCE.glob('*.md')}
     matches=list(re.finditer(r'^## Bab\s*(\d+)\s*[—–-]\s*(.+)$',texts['02-Materi-Inti.md'],re.M))
+    visual=json.loads((TEMPLATE/'visual-lessons.json').read_text())
     chapters=[]
     for i,m in enumerate(matches):
         body=texts['02-Materi-Inti.md'][m.end():matches[i+1].start() if i+1<len(matches) else None].strip()
-        chapters.append({'id':int(m[1]),'title':m[2],'html':render(body),'text':body})
+        units=[]
+        for paragraph in re.split(r'\n\s*\n',body):
+            if not paragraph.strip():continue
+            plain=re.sub(r'[#*`|]','',paragraph).strip()
+            title=re.split(r'(?<=[.!?])\s|\n',plain)[0]
+            if len(title)>100:title=title[:97].rsplit(' ',1)[0]+'…'
+            units.append({'title':title,'html':render(paragraph)})
+        lesson=visual[int(m[1])-1]
+        chapters.append({'id':int(m[1]),'title':m[2],'html':render(body),'text':body+' '+json.dumps(lesson,ensure_ascii=False),'lesson':lesson,'units':units})
     schedule=texts['01-Jadwal-dan-Cara-Belajar.md'];matches=list(re.finditer(r'^## Hari (\d+)\s*[—–-]\s*(.+)$',schedule,re.M))
     days=[]
     for i,m in enumerate(matches):
@@ -47,7 +56,7 @@ def build():
              'afterweek':render(schedule[schedule.index('## 11–13 Desember'):]),
              'files':{name:hashlib.sha256(text.encode()).hexdigest() for name,text in texts.items()}}
     data=json.dumps(payload,ensure_ascii=False).replace('<','\\u003c').replace('\u2028','\\u2028').replace('\u2029','\\u2029')
-    output=(TEMPLATE/'index.html').read_text().replace('__CSS__',(TEMPLATE/'style.css').read_text()).replace('__JS__',(TEMPLATE/'app.js').read_text()).replace('__DATA__',data)
+    output=(TEMPLATE/'index.html').read_text().replace('__CSS__',(TEMPLATE/'style.css').read_text()).replace('__JS__',(TEMPLATE/'lessons.js').read_text()+'\n'+(TEMPLATE/'app.js').read_text()).replace('__DATA__',data)
     (SOURCE/'index.html').write_text(output)
     readme='Ruang Belajar AES — offline\n\nEkstrak ZIP, lalu buka index.html di browser. Tidak perlu server atau internet untuk materi/diagram.\nProgres dan catatan tersimpan di browser/perangkat bila penyimpanan tersedia. Gunakan Ekspor catatan untuk backup.\nInstagram/YouTube yang diminta belum dapat diakses (403); atribusi sumber dijelaskan di halaman Sumber.\nIni bahan belajar, bukan model penskoran atau jaminan kelulusan.\n'
     (SOURCE/'Buka-Dulu.txt').write_text(readme)

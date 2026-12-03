@@ -35,3 +35,15 @@ Materi akademik dan contoh jawaban tidak menggantikan panduan resmi kampus, arah
 ## Update hasil final dan batas kandidat
 
 Sumber hasil final E50:`docs/skripsi/bukti/e50/ANALISIS_HASIL.md` dan checkpointE50.json. HasilOOFdipakai seleksi;testlama sudahdilihat. E51weighted/gated danE52consistency adalah adaptasi lokal yangdiminta penulis,belumhasilGPU. Filterliteraturmetodebaru belumterverifikasi; janganmenyebut koefisien/rumusini resepoptimalpaper.
+
+
+## Pemeriksaan akun dan ilustrasi · 4 Desember 2026
+
+Akses langsung https://www.youtube.com/@buiramiraofficial dan
+https://www.instagram.com/darmalaksana/ dicoba kembali; keduanya ditolak
+CONNECT403 oleh jaringan lingkungan. Belum ada postingan/video tertentu yang
+berhasil dibaca pada pembaruan ini. Materi tidak diatribusikan sebagai ajaran
+atau kutipan kedua akun. Tautan disediakan agar penulis dapat mengunjunginya.
+Roadmap abstrak sampai referensi/lampiran disusun dari gambar pertanyaan sidang
+yang dikirim penulis; bukan klaim asal akun atau aturan resmi kampus.
+Contoh numerik sintetis diberi penanda; faktaE50 tetap berasal dari arsip hasil.
