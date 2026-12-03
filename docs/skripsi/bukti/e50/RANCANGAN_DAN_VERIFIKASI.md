@@ -4,6 +4,10 @@ Diotorisasi penulis 3 Desember 2026 setelah E49. E49 hanya mengubah ambang:
 recall1 naik tetapi macro QWK test turun0,434555→0,421495. E50 menguji training
 dengan pembobotan kelas. Belum ada hasil penelitian GPU E50 saat kode dibuat.
 
+Pembaruan setelah publikasi: log GPU dan tabel OOF2148 sudah ditempel penulis,
+tetapi kandidat tabel belum dinyatakan dan ZIP hasil lengkap/test akhir belum
+diterima. Lihat [rekap chat](UPDATE_CHAT_2026-12-03.md).
+
 ## Unit evaluasi utama
 
 Empat pasangan skor guru/prediksi per jawaban: Isi1–4; Organisasi, Kebahasaan,

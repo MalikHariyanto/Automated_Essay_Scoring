@@ -1,5 +1,7 @@
 # Konteks penelitian AES multi-trait — pegangan pindah chat
 
+**Pembaruan chat 3 Desember 2026:** [Rekap keputusan, hasil OOF E50 yang ditempel, evaluasi dan resume](bukti/e50/UPDATE_CHAT_2026-12-03.md). E50 sudah menghasilkan log GPU dan tabel OOF2148; kandidat tabel belum diketahui, ZIP lengkap dan hasil test E50 belum diterima. Evaluasi utama empat trait per jawaban; total siswa tambahan.
+
 ## E49 diotorisasi: kalibrasi kategori CPU
 
 3 Desember2026: penulis meminta kodekalibrasiambang;dataset/rubrik tetapGitHub.

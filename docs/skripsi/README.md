@@ -1,5 +1,7 @@
 # Konteks penelitian AES multi-trait
 
+**Pembaruan chat 3 Desember 2026:** [Rekap keputusan, hasil OOF E50 yang ditempel, evaluasi dan resume](bukti/e50/UPDATE_CHAT_2026-12-03.md). E50 sudah menghasilkan log GPU dan tabel OOF2148; kandidat tabel belum diketahui, ZIP lengkap dan hasil test E50 belum diterima. Evaluasi utama empat trait per jawaban; total siswa tambahan.
+
 **Preplan fusion, 3 Desember 2026:** [Peta kandidat dan protokol eksperimen](bukti/PREPLAN_FUSION_AES.md).
 Concat saat ini sebagai kontrol; prioritas sum, weighted sum dan gated fusion,
 kemudian Hadamard/low-rank/FiLM. Alignment dimensi memerlukan kontrol tersendiri.

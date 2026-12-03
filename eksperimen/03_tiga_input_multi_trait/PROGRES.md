@@ -1,5 +1,11 @@
 # Progres eksperimen multi-trait
 
+## 3 Desember 2026 · Pembaruan log dan OOF E50 dari chat
+
+Tabel OOF2148 yang ditempel: macroQWK4 **0,531715**, NRMSE4 **0,246202**, accuracy **7191/8592=83,6941%**, joint1120/2148. Identitas kandidat tidak tercantum; belum ZIP E50 lengkap dan belum hasil test/refit akhir yang diaudit. Log sebelumnya berhenti dengan KeyboardInterrupt pada fold4 kontrol setelah fold1–3 selesai; tabel berikutnya menunjukkan progres lebih lanjut.
+
+Evaluasi utama pertrait/perjawaban, bukan total100. RMSEmentah dibedakan dari NRMSE rentang3/1/1/1 dan kategori pembulatan. [Rekap seluruh pembaruan chat](../../docs/skripsi/bukti/e50/UPDATE_CHAT_2026-12-03.md) · [Preplan fusion, belum implementasi](../../docs/skripsi/bukti/PREPLAN_FUSION_AES.md).
+
 ## 3 Desember 2026 · E50 kode tersedia, hasil E49 diaudit
 
 E49 kalibrasiCPU: macroQWKtest0,434555→0,421495, accuracy84,44%→82,87%.
