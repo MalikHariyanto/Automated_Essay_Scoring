@@ -1,5 +1,19 @@
 # Progres eksperimen multi-trait
 
+## 3 Desember 2026 · E50 kode tersedia, hasil E49 diaudit
+
+E49 kalibrasiCPU: macroQWKtest0,434555→0,421495, accuracy84,44%→82,87%.
+Recall1naik +12benar, tetapi +46salah skor2; bukan pengganti menyeluruh E48.
+[Analisis](../../docs/skripsi/bukti/e49/ANALISIS_HASIL.md).
+
+[E50 weightedMSE](notebooks/AES_Reset_E50_S3_WeightedMSE_QWK_PerTrait_GPU.ipynb)
+menguji rasio kelas1:2 pada tiga traitbinary: kontrol[1,2;1;1], kandidat1,5dan2.
+Semua model kini memilih epoch/kandidat dengan macroQWK empat trait perjawaban,
+tieNRMSE4; kontrol dilatih ulang,15fitCV+1refit/test. Dataset/rubrik GitHub,
+tanpaZIP lama. Bobot dihitungtrainfold saja; subtotalλ0,50 tetapditraining,
+total100tambahan tidakmasukseleksi. Belumhasil penelitianGPU E50.
+[Rancangan/batas](../../docs/skripsi/bukti/e50/RANCANGAN_DAN_VERIFIKASI.md).
+
 ## 3 Desember 2026 · E48 hasil aktual
 
 Delapan konfigurasi/40fitCV,411epoch padaTeslaT4; satu refit4epoch/test540.

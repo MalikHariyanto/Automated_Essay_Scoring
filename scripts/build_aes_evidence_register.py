@@ -22,6 +22,7 @@ COMMON = (
     'SEED WORG WISI CHECK ENS CUES MET TPE GATE'
 ).split()
 CONFIG_GROUPS = {
+    'WEIGHT50': 'class_loss_ratios selection_criterion',
     'CAL49': 'thresholds threshold_grid_min threshold_grid_max threshold_grid_step threshold_selection',
     'JOINT47': 'total_loss_weight fusion_layer_norm simple_hidden simple_dropout',
     'HPO48': 'total_head_lr optuna_version',
@@ -202,15 +203,19 @@ JOINT_METRICS = ('candidate stage output n RMSE MAE Pearson QWK QWK_undefined AC
                  'correct_category_count correct_tolerance_05_count accuracy_category accuracy_tolerance_05 '
                  'balanced_accuracy_present_classes majority_baseline_accuracy').split()
 TABS.update({name: JOINT_METRICS for name in ('Metrik OOF dan Test', 'Metrik Total100')})
+TABS.update({name: JOINT_METRICS for name in ('Metrik Utama per Trait', 'Metrik Subtotal Tambahan', 'Metrik Total100 Tambahan')})
+E50_QUALITY = 'candidate stage macro_QWK_4traits normalized_RMSE_4traits n_answers n_trait_scores correct_trait_scores accuracy_mean_traits joint_correct_answers macro_balanced_accuracy refit_epochs'.split()
+TABS.update({name: E50_QUALITY for name in ('Ringkasan Utama', 'Kandidat OOF')})
+TABS['Bobot per Fold'] = 'candidate fold stage trait label n_training ratio_1_to_2 weight'.split()
 TABS['Recall per Skor'] = 'candidate stage output variant trait label support recall'.split()
 TABS['Metrik Per Trait'] = 'stage variant trait n RMSE_raw Pearson_raw QWK AC2 accuracy_category correct_count balanced_accuracy recall_1 recall_2'.split()
 TABS['Ringkasan'] = 'stage variant scope n_answers n_trait_scores correct_trait_scores accuracy_mean_traits joint_correct_answers macro_QWK macro_balanced_accuracy'.split()
-TABS['Confusion Biner'] = 'stage variant trait guru_1_pred_1 guru_1_pred_2 guru_2_pred_1 guru_2_pred_2'.split()
+TABS['Confusion Biner'] = 'candidate stage variant trait guru_1_pred_1 guru_1_pred_2 guru_2_pred_1 guru_2_pred_2'.split()
 TABS.update({name: 'trait threshold QWK AC2 accuracy_category correct_count balanced_accuracy recall_1 recall_2'.split()
              for name in ('Ambang Terpilih', 'Grid OOF Fit')})
 TABS['HPO Trials'] = list(dict.fromkeys(TABS['HPO Trials'] + 'candidate origin normalized_RMSE_5outputs macro_QWK_4traits joint_correct_4traits n_answers refit_epochs s3_encoder_lr s3_mlp_lr total_head_lr s3_mlp_dropout'.split()))
-TABS['Seleksi'] = 'candidate objective refit_epochs'.split()
-TABS['Riwayat CV'] = 'candidate fold epoch loss trait_loss subtotal_loss ema_updates validation_normalized_RMSE_5outputs'.split()
+TABS['Seleksi'] = list(dict.fromkeys('candidate objective refit_epochs'.split() + E50_QUALITY))
+TABS['Riwayat CV'] = 'candidate fold epoch loss trait_loss subtotal_loss ema_updates validation_normalized_RMSE_5outputs validation_macro_QWK_4traits validation_normalized_RMSE_4traits validation_QWK_undefined_fallback'.split()
 RUN_FIELDS = (
     'rows connected_groups development_rows test_rows split_sha256 notebook_code_sha256 notebook_code_id '
     'source_sha256 fold_selesai selection_scope cv_is_post_selection test_previously_inspected_in_research '
@@ -301,16 +306,18 @@ def ingest(run_id, path):
             raise ValueError(f'Arsip {run_id} sudah ada dengan isi berbeda.')
         target.write_text(content, encoding='utf-8')
         return
-    joint = info.get('experiment') in ('E47_S1S2S3_JointTraitTotal', 'E48_S3_Bayesian_JointTraitTotal')
+    joint = info.get('experiment') in ('E47_S1S2S3_JointTraitTotal', 'E48_S3_Bayesian_JointTraitTotal', 'E50_S3_WeightedMSE_FourTraitQWK')
     if len(checksums) != 2 or (not joint and 'Ringkasan CV' not in tables):
         raise ValueError('Arsip membutuhkan workbook 04–05 yang lengkap.')
     if joint:
-        expected_configs = 6 if info['experiment'].startswith('E47_') else 8
+        expected_configs = 6 if info['experiment'].startswith('E47_') else 3 if info['experiment'].startswith('E50_') else 8
         expected_selections = 6 if expected_configs == 6 else 1
         if len(joint_configs) != expected_configs or len(tables.get('Seleksi', [])) != expected_selections:
             raise ValueError('Jumlah konfigurasi/seleksi joint tidak lengkap.')
         def safe(config):
             result = {k: v for k, v in config.items() if k in CONFIG and v is not None}
+            if isinstance(result.get('class_loss_ratios'), str):
+                result['class_loss_ratios'] = json.loads(result['class_loss_ratios'])
             for encoder in ('roberta', 'bge'):
                 if encoder in result:
                     spec = json.loads(result[encoder]) if isinstance(result[encoder], str) else result[encoder]
@@ -324,10 +331,17 @@ def ingest(run_id, path):
         for candidate in candidates:
             fits = [r for r in tables.get('Riwayat CV', []) if r['candidate'] == candidate['candidate']]
             if {r['fold'] for r in fits} != set(range(1, 6)):
-                raise ValueError('Lima fold E47 belum lengkap.')
+                raise ValueError('Lima fold eksperimen belum lengkap.')
         payload = {'run': run_id, 'experiment': info['experiment'],
             'source': {'name': path.name, 'sha256': sha(raw), 'workbook_sha256': checksums},
-            'metadata': {**{k: info[k] for k in RUN_FIELDS if k in info}, 'notebook_code_sha256': info.get('notebook_code_sha256', info['code']),
+            'metadata': {**{k: info[k] for k in RUN_FIELDS if k in info},
+                         **({k: info[k] for k in ('primary_evaluation_unit','subtotal_total100_are_auxiliary',
+                             'primary_metric_is_not_total100','selection_criterion','test_claim_scope',
+                             'test_evaluated','test_used_for_selection','OOF_used_for_model_selection',
+                             'independent_multiseed_confirmation','parent_E48_training_code',
+                             'parent_E48_checkpoint_sha256','selection_sha256','rubric_descriptors_sha256',
+                             'dataset_sha256') if k in info} if expected_configs == 3 else {}),
+                         'notebook_code_sha256': info.get('notebook_code_sha256', info['code']),
                          'training_code_sha256': info.get('training_code_sha256', info['code'])},
             'config': common, 'candidate_configurations': candidates, 'tables': tables}
         target = ARCHIVE / f'{run_id}.json'
@@ -484,6 +498,7 @@ def build_workbook():
             if run == 'E47': link=project_url(path,'codex/e47-joint-trait-total')
             if run == 'E48': link=project_url(path,'codex/e48-s3-bayesian')
             if run == 'E49': link=project_url(path,'codex/e49-s3-threshold')
+            if run == 'E50': link=project_url(path,'codex/e50-s3-weighted-mse')
             if run == 'E41-Final': link=project_url(path,'codex/aes-finalisasi')
             if run == 'E45':
                 branch = 'codex/e45-trait-moe' if 'Trait_MoE' in path else 'codex/e45-teacher-audit'
@@ -530,7 +545,8 @@ def build_workbook():
         meta = archive['metadata']
         result_branch = ('codex/e45-trait-moe' if run in ('E45', 'E46') else
                          'codex/e48-s3-bayesian' if run in ('E47', 'E48') else
-                         'codex/e49-s3-threshold' if run == 'E49' else 'codex/aes-referensi-checkpoint')
+                         'codex/e49-s3-threshold' if run == 'E49' else
+                         'codex/e50-s3-weighted-mse' if run == 'E50' else 'codex/aes-referensi-checkpoint')
         result_link = project_url((ARCHIVE / f'{run}.json').relative_to(ROOT).as_posix(), result_branch)
         run_code = meta.get('notebook_code_sha256')
         if run == 'E14' and run_code == 'bbf4d90cd070913fd39fa2b86abc3ac2873443929d40e04390d28dd324a756a4':
@@ -547,6 +563,12 @@ def build_workbook():
         for key, value in archive['config'].items():
             actual.append((run, key, value, CONFIG[key], result_link))
         tables = archive['tables']
+        for row in tables.get('Metrik Utama per Trait', []):
+            metrics.append((run, row['stage'], None, row['candidate'], row['output'], row['n'],
+                            row['RMSE'], row['Pearson'], row['QWK'], row['AC2'], result_link))
+        for row in tables.get('Ringkasan Utama', []):
+            overview.append((run, row['stage'] + ' / FOUR_TRAITS', row['candidate'],
+                             row['normalized_RMSE_4traits'], row['macro_QWK_4traits'], row['n_answers'], result_link))
         for row in tables.get('Metrik Per Trait', []):
             metrics.append((run, row['stage'], row['variant'], None, row['trait'], row['n'],
                             row['RMSE_raw'], row['Pearson_raw'], row['QWK'], row['AC2'], result_link))
@@ -629,6 +651,13 @@ def build_workbook():
                        for r in json.loads(e47_summary.read_text()) for key, value in r.items()]
         sheet(book, 'Resep E47 per kandidat', ['Kandidat', 'Parameter', 'Nilai', 'Provenance dan batas'],
               recipe_rows, [44, 33, 60, 80])
+    e50_summary = DOCS / 'bukti/e50/recipe_summary.json'
+    if e50_summary.exists():
+        declared = json.loads(e50_summary.read_text())
+        recipe_rows = [(r['candidate'], r['class_loss_ratios'], declared['selection_criterion'],
+                        declared['ratios_provenance'], declared['status']) for r in declared['candidates']]
+        sheet(book, 'Resep E50 deklarasi', ['Kandidat', 'Rasio Org Lang Mech', 'Kriteria seleksi', 'Provenance', 'Status'],
+              recipe_rows, [34, 27, 66, 75, 65])
     book.save(BOOK)
 
 

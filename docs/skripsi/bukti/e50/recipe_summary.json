@@ -1,0 +1,103 @@
+{
+  "status": "code available; no pretrained GPU E50 research results",
+  "code_sha256": "198d0155f7ba17cafc7b971286060e4002b263ad05577bb903f26dfe69b04a5e",
+  "parent_E48_checkpoint_sha256": "fdeb11ed2c0d70b9a323cdf4612f447c29f2a514766ac872a221025dc0d923b3",
+  "baseline_config": {
+    "test_fraction": 0.2,
+    "folds": 5,
+    "seed": 44,
+    "split_seed": 2026,
+    "split_candidates": 128,
+    "epochs": 25,
+    "early_stopping_patience": 5,
+    "effective_batch": 8,
+    "micro_batch": 1,
+    "encoder_lr": 5e-06,
+    "s3_encoder_lr": 5e-06,
+    "projection_lr": 0.0001,
+    "head_lr": 0.0001,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "gradient_clip": 1,
+    "dropout": 0.1,
+    "s3_mlp_dropout": 0.2,
+    "roberta_max_length": 512,
+    "roberta_overlap": 128,
+    "bge_max_length": 1024,
+    "bge_overlap": 128,
+    "bge_batch": 4,
+    "roberta": {
+      "checkpoint": "flax-community/indonesian-roberta-base",
+      "revision": "cc5ecee7de8532880ad08d802292a6f42865bc83"
+    },
+    "bge": {
+      "checkpoint": "BAAI/bge-m3",
+      "revision": "5617a9f61b028005a4858fdac845db406aefb181"
+    },
+    "context_max_tokens": 192,
+    "question_max_tokens": 64,
+    "s3_mlp_lr": 0.0001,
+    "s3_layers_lr": 0.0001,
+    "s3_fusion": "concat",
+    "dataset_version": "semi-final",
+    "traits": "[[\"isi\", \"Skor_Isi\", 1, 4], [\"organisasi\", \"Skor_Organisasi\", 1, 2], [\"kebahasaan\", \"Skor_Tata_Bahasa\", 1, 2], [\"mekanik\", \"Skor_Mekanik\", 1, 2]]",
+    "fusion_variant": "e25_scalar_mix_per_trait",
+    "head_type": "independent_trait_heads",
+    "trait_hidden": 64,
+    "ema_maximum_decay": 0.99,
+    "ema_offset": 10,
+    "inference_weights": "ema",
+    "output_parameterization": "categorical_expected_score",
+    "distribution_ce_weight": 0,
+    "rubric_lr": 3e-05,
+    "rubric_attention": true,
+    "rubric_query_dim": 64,
+    "rubric_heads": 1,
+    "rubric_dropout": 0.1,
+    "rubric_descriptors_sha256": "712676c7696e1c9a4f771e98c9197b9a78ad1b8634959d51ca75dc9853789595",
+    "scalar_mix_layers": 4,
+    "scalar_mix_gamma_initial": 1,
+    "scalar_mix_per_trait": true,
+    "trait_corr_threshold": 0.7,
+    "trait_relation_weight": 0,
+    "organization_loss_ratio": 1.2,
+    "isi_loss_ratio": 1,
+    "checkpoint_rmse_margin": 0.01,
+    "total_loss_weight": 0.5,
+    "fusion_layer_norm": true,
+    "lora": false,
+    "simple_hidden": 256,
+    "total_head_lr": 0.0001
+  },
+  "selection_criterion": "maximum macro QWK4; tie minimum normalized RMSE4",
+  "ratios_provenance": "local controlled pilot, not values claimed optimal by a paper",
+  "candidates": [
+    {
+      "candidate": "E50_00_control",
+      "class_loss_ratios": [
+        1.2,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "candidate": "E50_01_ratio_150",
+      "class_loss_ratios": [
+        1.5,
+        1.5,
+        1.5
+      ]
+    },
+    {
+      "candidate": "E50_02_ratio_200",
+      "class_loss_ratios": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "new_CV_fits": 15,
+  "selected_model_refits": 1,
+  "test_scope": "exploratory reused holdout"
+}

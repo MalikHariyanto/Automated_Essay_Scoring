@@ -1,5 +1,11 @@
 # Konteks penelitian AES multi-trait
 
+**E50, 3 Desember 2026:** [Notebook S3 weighted MSE](../../eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E50_S3_WeightedMSE_QWK_PerTrait_GPU.ipynb).
+Tiga resep rasio kelas,15fitCVbaru dan1refit. Early stopping/seleksi maksimum
+QWK empat trait per jawaban; subtotal/total100 hanya tambahan. Dataset/rubrik
+GitHub otomatis, tanpa ZIP lama. [Rancangan dan verifikasi](bukti/e50/RANCANGAN_DAN_VERIFIKASI.md).
+Belum hasil GPU E50; OOF dipakai seleksi dan holdout lama eksploratif.
+
 **Hasil E49, 3 Desember 2026:** [Analisis hasil kalibrasi](bukti/e49/ANALISIS_HASIL.md).
 Macro QWK test turun 0,434555 → 0,421495; accuracy 84,44% → 82,87%.
 Recall skor 1 naik, tetapi tambahan kesalahan skor 2 lebih besar. RMSE/Pearson

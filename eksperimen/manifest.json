@@ -712,7 +712,7 @@
   {
     "group": "03_tiga_input_multi_trait",
     "path": "eksperimen/03_tiga_input_multi_trait/PROGRES.md",
-    "sha256": "65b2926135c6881c20a6fe538696f0532665b140a3ad02e501cc31596fdda6c3"
+    "sha256": "d6b998bfd69c2b5ccfbcd65ab0ca7738fdf104f95f03e37ba8064631637a3642"
   },
   {
     "group": "03_tiga_input_multi_trait",
@@ -1008,6 +1008,11 @@
     "group": "03_tiga_input_multi_trait",
     "path": "eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E4_S3_MultiTrait_InterTraitAttention.ipynb",
     "sha256": "a00edc809e293bbacce7427da3400b46fa65db622aab3110fa3311033cec777e"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E50_S3_WeightedMSE_QWK_PerTrait_GPU.ipynb",
+    "sha256": "e20932c2685b39ca8049df5bc6e9971acedbde52adbeda5783e55fb1d8793181"
   },
   {
     "group": "03_tiga_input_multi_trait",
@@ -1406,6 +1411,11 @@
   },
   {
     "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/output/checkpoints/E49.json",
+    "sha256": "b82c1244e059672624f29ce8ef3c0e6c4c7612148e0361b0b6cbf883ef200cc3"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
     "path": "eksperimen/03_tiga_input_multi_trait/output/checkpoints/E5.json",
     "sha256": "cc5a69b5167818844f96e92faf55a03e56eb2b8e2a5133d9950b48b87433fe1a"
   },
@@ -1666,6 +1676,11 @@
   },
   {
     "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/src/build_multitrait_reset_e50_notebook.py",
+    "sha256": "a05d26907b9faa5ffd51c53d759b0a53dbe3f4cecd9f0b13af0a26db28d3f81a"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
     "path": "eksperimen/03_tiga_input_multi_trait/src/build_multitrait_reset_e5_notebook.py",
     "sha256": "e106d813920d9a27387d9cf4f345190ec2b88c5117149efc9030303d2e6ad48e"
   },
@@ -1763,6 +1778,11 @@
     "group": "03_tiga_input_multi_trait",
     "path": "eksperimen/03_tiga_input_multi_trait/src/reset_e4_intertrait_model.py",
     "sha256": "0160f69886156d93186a866f2b71353bd786c3a4eb6ff7865555d285f60bd7bc"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/src/reset_e50_weighted.py",
+    "sha256": "d73363594567fde08e12fbe778cd9a8ed6cf6f991acb4257e49322986c936fa7"
   },
   {
     "group": "03_tiga_input_multi_trait",
