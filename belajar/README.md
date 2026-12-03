@@ -1,5 +1,11 @@
 # Belajar penelitian dan persiapan sidang
 
+## Paket belajar tujuh hari terbaru
+
+[Paket materi sidang 4–13 Desember](sidang-7-hari/README.md):jadwal84blok,14bab materi,64pertanyaan/jawaban dan peta65fungsi/class+22metodeE50. Naskahlama/data baru dipisahkan, serta aksesIG/YouTube yangditolak403 dicatat. [Unduh ZIP](Paket-Belajar-Sidang-7-Hari.zip), lalu ekstrakMD untukdibaca/diunggah ke aplikasi belajar.
+
+Materi lama di bawah adalah arsip; paket terbaru tidak mengaktifkan ulang HTML lama yang tidak dipilih penulis.
+
 ## Aplikasi peta pikiran interaktif
 
 **Unduhan yang disarankan:** [ZIP aplikasi](Aplikasi-Peta-Pikiran-AES.zip). Ekstrak lalu buka HTML di browser. Tautan HTML mentah GitHub dapat menampilkan kode.

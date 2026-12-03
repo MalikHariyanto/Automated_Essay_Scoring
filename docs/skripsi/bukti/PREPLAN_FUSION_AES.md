@@ -1,5 +1,7 @@
 # Preplan eksperimen fusion untuk S3 AES
 
+**Pembaruan keputusan penulis:** pelaksanaan berikutnya satu perubahan/satu konfigurasi baru per eksperimen, berurutan. Daftar F0–F14 merupakan inventaris opsi; tidak dijalankan sebagai satu notebook berisi seluruh kandidat. Bagian screening beberapa kandidat di bawah adalah rancangan awal sebelum keputusan ini. Pembanding kontrol harus tetap setara, dan kebutuhan mengulang kontrol dijelaskan terpisah.
+
 Disusun 3 Desember 2026 dari daftar metode yang diberikan penulis dan inspeksi
 kode E50. Status: **rencana awal, belum implementasi, belum hasil penelitian**.
 E50 tetap berjalan sesuai resepnya; dokumen ini tidak mengubah notebook E50.

@@ -1,5 +1,9 @@
 # Konteks lintas chat terbaru
 
+**Belajar sidang 3Des2026:** paket belajar/sidang-7-hari/README.md berisi materi14bab,bukanjadwal saja;84blok,64Q&A,peta65definisi+22metodeE50. Sidangdiasumsikan13Des;inti4–10,11–12pemantapan. Pilihanpenulis10fokus/5jeda,pause20–30setelah3blok;12blok=2jamfokus≈3j40–4j10berjalan. IGdarmalaksana/YTbuiramiraofficial ditolak403, janganatribusi kontenbelumdibaca. Sumberresmi sklearn/PyTorchGitHubdibaca. PDFnaskah1340masihbertentangan data2690baru;wajibselaraskanpembimbing,bukanotomatisfinalE50.
+
+**Keputusan eksperimen berikutnya:** penulis menghendaki satu perubahan/satu konfigurasi baru per eksperimen, bertahap improve; jangan default membundel kontrol+beberapa kandidat sepertiE50. LimaCVfold bukanlimaskenario. E50yangsudahjalan tidakdiubah.
+
 **Update chat 3 Desember2026:** baca docs/skripsi/bukti/e50/UPDATE_CHAT_2026-12-03.md. E50 logGPU dan tabelOOF2148 telah ditempel:macroQWK0,531715/NRMSE4 0,246202,7191/8592benar(83,6941%),1120joint. Kandidat tidaktercantum;belumZIP lengkap/refit-testfinal. Janganlabelsebagaikontrol/pemenang atauhasiltest. LoglamaKeyboardInterruptfold4 menyisakanfold1–3lengkap, tetapi tabelOOFbaru menunjukkanprogreslebihlanjut. Evaluasiutama4traitperjawaban,total100tambahan. RMSEasli vsnormalisasi rentang3/1/1/1 vs pembulatan wajibdibedakan.
 
 **Preplan fusion 3 Desember2026:** penulis meminta daftar fusion dosen dijadikanrencana, belumkode. Lihat docs/skripsi/bukti/PREPLAN_FUSION_AES.md. Dua representasiteks, bukanvisionmultimodal; kontrol concatE50 dan alignedconcat perlu dipisah. Prioritas sum/weighted/gate, Hadamard menyusul; d256lokal, outputadapter1024 untukheadlama, laporkanparameter/adapternya. AttentionBGE1keysoftmax1 tidakcukup;token/windowcachekontrolsetara untuktahaplanjut. F0–F14 labelrencana bukanrun;nomorEberikut saatimplementasi. E50tidakdiubah. Literaturfilterbelumdianggaplolos.

@@ -1,0 +1,53 @@
+{
+  "created_date": "2026-12-03",
+  "assumed_defense_date": "2026-12-13",
+  "core_study_dates": [
+    "2026-12-04",
+    "2026-12-10"
+  ],
+  "focus_minutes": 10,
+  "short_break_minutes": 5,
+  "long_break_minutes": [
+    20,
+    30
+  ],
+  "blocks_per_round": 3,
+  "core_rounds_per_day": 4,
+  "core_blocks_total": 84,
+  "core_focus_hours_total": 14,
+  "source_notebook_fingerprint": "198d0155f7ba17cafc7b971286060e4002b263ad05577bb903f26dfe69b04a5e",
+  "instagram_youtube_access": "403; no posts or videos claimed read",
+  "individual_student_data_included": false,
+  "files": [
+    {
+      "file": "01-Jadwal-dan-Cara-Belajar.md",
+      "bytes": 9887,
+      "sha256": "714a87123d5787217e27286b7dae297dbd1dda70e428d6e8b3f1bf1c3112b808"
+    },
+    {
+      "file": "02-Materi-Inti.md",
+      "bytes": 35285,
+      "sha256": "8707994f0046b3361cbc9f398145fddb0e447b90143d641ad167e0507d3b99f6"
+    },
+    {
+      "file": "03-Bank-Pertanyaan.md",
+      "bytes": 16135,
+      "sha256": "14f9329b13313f4e006ab516e5852df71b9022d1711cb4101a1ca1a5476bbb0c"
+    },
+    {
+      "file": "04-Peta-Kode-E50.md",
+      "bytes": 13746,
+      "sha256": "10f762f39b51e5eafa3f614236347d90b26b65cfaa82c241d962c12c95700b72"
+    },
+    {
+      "file": "05-Sumber-dan-Batas.md",
+      "bytes": 3544,
+      "sha256": "d722e4f44d67eb1befb45c07ad922b2028fcf60b2c56099536e3592326c57f1a"
+    },
+    {
+      "file": "README.md",
+      "bytes": 2282,
+      "sha256": "d90e4b61d550691b0c6c4552736e9b14a5fb0318aff3b9a6f0b0b2148e2a13b7"
+    }
+  ]
+}
