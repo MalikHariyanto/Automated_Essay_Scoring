@@ -1,5 +1,10 @@
 # Konteks penelitian AES multi-trait
 
+**Preplan fusion, 3 Desember 2026:** [Peta kandidat dan protokol eksperimen](bukti/PREPLAN_FUSION_AES.md).
+Concat saat ini sebagai kontrol; prioritas sum, weighted sum dan gated fusion,
+kemudian Hadamard/low-rank/FiLM. Alignment dimensi memerlukan kontrol tersendiri.
+Ini rencana awal, belum implementasi atau perubahan pada E50.
+
 **E50, 3 Desember 2026:** [Notebook S3 weighted MSE](../../eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E50_S3_WeightedMSE_QWK_PerTrait_GPU.ipynb).
 Tiga resep rasio kelas,15fitCVbaru dan1refit. Early stopping/seleksi maksimum
 QWK empat trait per jawaban; subtotal/total100 hanya tambahan. Dataset/rubrik
