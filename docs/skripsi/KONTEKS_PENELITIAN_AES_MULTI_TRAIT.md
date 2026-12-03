@@ -1,3 +1,11 @@
+# Pintu masuk lintas chat · 4 Desember 2026
+
+Baca [SERAH_TERIMA_AI.md](../../SERAH_TERIMA_AI.md) untuk ringkasan status dan
+peta branch. Salinan pintu masuk juga dipublikasikan pada branch default
+`codex/aes-learning`, sehingga halaman awal repo mengarahkan ke konteks terbaru.
+Ini pembaruan dokumentasi, bukan hasil GPU baru. Fakta penelitian terakhir tetap
+E50; E51/E52 baru kode; modul belajar terakhir versi visual14bab.
+
 # Update modul belajar · 4 Desember 2026
 
 Pengguna menolak MateriInti yangberupa narasipanjang,memintaUIvisualnyaman

@@ -1,5 +1,12 @@
 # Automated Essay Scoring
 
+## Baca dahulu: status lintas chat
+
+[**SERAH_TERIMA_AI.md — konteks AI terbaru, 4 Desember 2026**](SERAH_TERIMA_AI.md)
+memuat hasil E50, kode E51/E52, modul belajar visual, aturan pengguna, dan tautan
+ke branch yang tepat. Status “terbaru” pada catatan lama di bawah merupakan
+riwayat. Baca serah terima sebelum memilih kode atau melanjutkan penelitian.
+
 **E49 — kalibrasi kategori CPU:** [Buka Colab](https://colab.research.google.com/github/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e49-s3-threshold/eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E49_S3_Kalibrasi_Ambang_CPU.ipynb). Dataset/rubrik GitHub otomatis, ZIP E48 dari Drive/uploadsekali. Tanpa training ulang; hanya ambang tiga trait biner. Rawscore/RMSE/Pearson tetap. [Rancangan dan batas](docs/skripsi/bukti/e49/RANCANGAN_DAN_VERIFIKASI.md).
 
 **Kode eksperimen terbaru:** [E48 · tuning Bayesian S3, empat trait + subtotal](eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E48_S3_Bayesian_MultiTrait_Total_GPU.ipynb). [Rancangan dan verifikasi](docs/skripsi/bukti/e48/RANCANGAN_DAN_VERIFIKASI.md). Dataset/rubrik otomatis dari GitHub, ZIP E47 memakai Drive; hasil E48 sudah diaudit: kontrol tetap menang, tujuh kandidat baru belum mengalahkan objective OOF. [Agregat E48](eksperimen/03_tiga_input_multi_trait/output/checkpoints/E48.json).

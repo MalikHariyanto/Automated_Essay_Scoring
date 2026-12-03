@@ -1,3 +1,10 @@
+# Wajib mulai dari konteks lintas chat
+
+Baca [SERAH_TERIMA_AI.md](SERAH_TERIMA_AI.md) terlebih dahulu. Ikuti tautan
+branch/MD terbaru di sana; status historis di bawah bukan progres terkini.
+Setiap pembaruan hasil/keputusan harus memperbarui serah terima dan tautan
+pintu masuk branch default, tanpa menimpa pekerjaan chat lain atau forcepush.
+
 # Modul belajar visual · 4 Desember 2026
 
 MateriInti kini14pelajaranvisualbertingkat,teorilengkapaccordion,42konsep,
