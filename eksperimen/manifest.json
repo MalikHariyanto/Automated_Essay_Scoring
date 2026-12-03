@@ -1017,12 +1017,12 @@
   {
     "group": "03_tiga_input_multi_trait",
     "path": "eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E51_S3_Weighted_Gated_Concat_GPU.ipynb",
-    "sha256": "2dc0fd84e647ba409f47d89c3637278d3c1de718b8d645ff2d57ae3622334f44"
+    "sha256": "94680932da5370ca8a12d114029ae253e0944a17b418012815b9096ce6c54f4f"
   },
   {
     "group": "03_tiga_input_multi_trait",
     "path": "eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E52_S3_Subtotal_Consistency_GPU.ipynb",
-    "sha256": "d815c7c8bfe78a38fbabb5b65cba39b5ac37c6fc93f9430f1ffe9d168ea8a20b"
+    "sha256": "8fb9702fcad838c6f40e96038de74931e0f1ddb0ccafa104901b392d1984565c"
   },
   {
     "group": "03_tiga_input_multi_trait",
@@ -1697,7 +1697,7 @@
   {
     "group": "03_tiga_input_multi_trait",
     "path": "eksperimen/03_tiga_input_multi_trait/src/build_multitrait_reset_e51_e52_notebooks.py",
-    "sha256": "de61b09220ebafe8ec1b2aec3714e67919228f320df840a674cff079a9cc15ba"
+    "sha256": "afe5c7d1c33ebfe255fe769ba091e8a055888e097ac63380c13fe76f389b91d5"
   },
   {
     "group": "03_tiga_input_multi_trait",

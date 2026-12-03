@@ -157,7 +157,7 @@ E48 kontrol menang objective OOF minimal RMSE 5 output 0,228224754; tujuh kandid
 
 E49 kalibrasi skor 1/2 dari OOF meningkatkan recall 1 tetapi menambah 12 benar 1 dan 46 salah 2. Macro QWK test turun 0,434555→0,421495; accuracy 84,44%→82,87%. Raw score/RMSE/Pearson tetap. Ini contoh hasil negatif yang membatasi hipotesis 'cukup ubah ambang'. Jangan memilih hybrid per trait berdasarkan test lalu mengklaim test independen.
 
-E50 tabel chat 2148 OOF: macro QWK 0,531715/NRMSE 4 0,246202;7191/8592 kategori benar=83,6941%;joint 1120 jawaban. Kandidat tabel tidak tercantum;belum ZIP lengkap/refit/test final yang diterima. Maka belum boleh disebut pemenang/test hasil akhir. Siapkan kartu angka dengan kolom dataset,kandidat,stage,metrik,unit,sumber; jangan menghafalkan angka tanpa identitas.
+ZIP final E50 telah mengidentifikasi tabel chat2148 sebagai kontrol: macroQWK4=0,531715,7191/8592benar. Kandidat rasio1,5 terpilih OOFmacroQWK4=0,541953. Test540jawaban setelahrefit6epoch:macroQWK4=0,418662,NRMSE4=0,255335,1823/2160benar=84,3981%,joint313. E48 testmacroQWK4=0,434555/NRMSE4=0,249730/1824benar. E50 belum menggantikanE48; testlama eksploratif danOOFpostselection. Siapkan kartu angka dengan kolom dataset,kandidat,stage,metrik,unit,sumber; jangan menghafalkan angka tanpa identitas.
 
 Jika S3 tidak unggul: sampaikan pertanyaan, rancangan adil, hasil per trait dan batas. Hipotesis boleh tidak didukung. Nilai ilmiah terletak pada bukti dan analisis yang dapat diperiksa, bukan memaksa angka besar. Kelulusan tetap diputuskan penguji menurut ketentuan akademik; hasil negatif bukan jaminan lulus atau otomatis gagal.
 
@@ -221,3 +221,20 @@ Query tersebut menemukan pasangan yang berulang pada tabel yang diasumsikan memi
 Pertanyaan lanjutan: apakah primary key mencegah leakage? Tidak. Primary key menjaga keunikan identitas baris, sedangkan leakage ditentukan aliran informasi dan pembagian kelompok. Dua ID berbeda dapat membawa teks identik. Sebaliknya, menjaga satu siswa dalam satu kelompok tidak membuktikan sampel representatif semua sekolah.
 
 Latihan kode: tulis masukan sintetis satu soal, satu kunci dan satu jawaban; gambarkan apa yang tersedia pada saat inferensi. Lalu tambahkan empat label guru hanya pada jalur evaluasi. Ubah label di gambar menjadi tidak tersedia; sistem masih boleh menghasilkan prediksi, tetapi tidak boleh mengklaim RMSE/QWK untuk jawaban itu tanpa acuan. Ini menjelaskan perbedaan aplikasi penskoran dengan evaluasi penelitian.
+
+
+### Pembaruan 3 Desember: hipotesis eksperimen berikutnya
+
+E51 mempertahankan dua cabang berukuran768dan256. Weighted concat belajar dua
+bobot global; gated concat membuat dua bobot dari fitur setiap jawaban/trait.
+Keduanya mempertahankan keluaran1024. Gate bukan memilih skenarioS1/S2,
+dan bobotnya bukan penjelasan kausal. Satu mode dipilih sebelum running;
+mode berbeda memakai identitas folder berbeda, bukan hybrid hasil test.
+
+E52 mempertahankan MSE skor guru dan head subtotal. Loss konsistensi tambahan
+mendorong subtotal prediksi mendekati jumlah empat prediksi trait. Pada skala0–1,
+jumlah itu `(3*pIsi+pOrganisasi+pKebahasaan+pMekanik)/6`, bukan meanempatp
+karena lebar rentang berbeda. Koefisien0,10 adalah pilotlokal, bukan optimum paper.
+Head subtotal tetap punya targetguru yang merupakan jumlah labeltrait.
+Konsistensi bisa membantu atau malah memaksa kompromi; wajib diuji.
+Belumada hasilGPUE51/E52, bukan temuan penelitian. Evaluasiutama tetapempattrait.

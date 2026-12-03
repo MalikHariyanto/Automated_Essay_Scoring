@@ -59,3 +59,20 @@ E50 dipakai untuk peta kode terbaru; angka OOF dari chat tidak diklaim hasil tes
   }
 }
 ```
+
+## Pembaruan 3 Desember 2026 · hasil final dan kandidat baru
+
+PaketMDunggahan pengguna dicocokkan: keenamMD identik denganbaseGitHubsebelum
+edit. Jadwal10/5,84blok,14bab,64Q&A,peta kodeE50 danfiturcatatan tetap.
+MaterihasilsekarangmenggunakanZIPfinalE50:kontrolOOF0,531715,rasio1,5
+pemenangOOF0,541953,testmacroQWK4=0,418662/NRMSE4=0,255335/1823benar.
+E48tetaplebihbaiktestglobal;tidakmembawailustrasimenjadihasilpenelitian.
+Tambahkanpenjelasanweighted/gatedconcatenation danconsistencysubtotal sebagai
+hipotesisE51/E52yangbelumhasilGPU,termasukbataspaper/lokalitasangka.
+
+Build:`PYTHONPATH=/tmp/aes-html-deps python scripts/build_aes_study_site.py`.
+Markdown dependencydipasangterpisahdi/tmp. Browsercheck:
+`python scripts/check_aes_study_site.py` PASS:50route/viewportofflinechecks,
+ZIPparity,14bab/64Q&A/84blok,search/filter,diagrams,timer,themes,mobile/keyboard,
+notes/progress/importexport/storagefallback,tanpaJSerror.
+PaketMD6filejugadibangunulangdanZIPintegritydicek. TidakmengubahtrainingE50.

@@ -3,6 +3,7 @@
 Pengguna mengotorisasi dua kode danHTML. E51weightedconcat(default)/gatedconcat
 pilihsatumodeperrun,inputdataset/rubrikotomatisGithub. E52tetapheadsubtotalλ0,50
 +tambahconsistencyλ0,10normalizedsumtrait;usulanmematikanλsubtotalditolak.
+Kode sudahdipush,HTMLoffline diperbarui danlulus50pemeriksaanbrowser. PaketMDunggahanidentikbaseGithubsebelumperubahan;MD/HTMLZIPdibangunulang.
 Keduakode memakaiarsitekturE48/resepKONTROLE50,seleksi4traitQWKtieNRMSE4,
 5CV+1refit/test,satukonfigurasibaru perrun. BelumhasilGPU,pilotlokal/metodebaru
 belumverifikasifilterpaper. Branchcodex/fusion-next-candidates. Jangan default

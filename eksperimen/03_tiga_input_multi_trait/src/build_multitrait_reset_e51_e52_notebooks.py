@@ -121,6 +121,7 @@ Jangan mengklaim angka baruhasilBayesian atau perbaikanmetriksebelumrunGPU.
 E50weightedratio1,5 tidakdiadopsi;rasioOrg1,2/Lang1/Mech1 tetapkontrol.
 HasilTESTlama eksploratif;tetaplaporkansemuatrait,minorityrecall dan4metrik.
 '''
+        if c['cell_type']=='markdown' and s.strip()==f'### {run}_00_control':s=f'### {run} · satu konfigurasi baru'
         # Remove stale candidate-count claims throughout markdown, preserving code definitions.
         if c['cell_type']=='markdown' and c is not n['cells'][0]:
             s=s.replace('15 fit','5 fit').replace('ketiga kandidat','konfigurasi ini').replace('Tiga resep','Satu resep')

@@ -31,3 +31,7 @@ Halaman web developers.google.com, docs.pytorch.org dan scikit-learn.org juga di
 Contoh hitungan yang diberi label sintetis adalah latihan, bukan hasil penelitian. Sebagian angka E50 berasal dari tabel chat tanpa kandidat dan ZIP lengkap; status itu dipertahankan. Tidak ada data individual siswa atau pemetaan identitas dalam paket ini.
 
 Materi akademik dan contoh jawaban tidak menggantikan panduan resmi kampus, arahan pembimbing, atau keputusan penguji. Tidak ada jaminan kelulusan. Novelty, integritas penilaian, generalisasi dan manfaat praktis harus dibuktikan dengan lingkup penelitian yang benar.
+
+## Update hasil final dan batas kandidat
+
+Sumber hasil final E50:`docs/skripsi/bukti/e50/ANALISIS_HASIL.md` dan checkpointE50.json. HasilOOFdipakai seleksi;testlama sudahdilihat. E51weighted/gated danE52consistency adalah adaptasi lokal yangdiminta penulis,belumhasilGPU. Filterliteraturmetodebaru belumterverifikasi; janganmenyebut koefisien/rumusini resepoptimalpaper.
