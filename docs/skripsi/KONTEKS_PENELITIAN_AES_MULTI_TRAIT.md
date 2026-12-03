@@ -1,3 +1,14 @@
+# Status terbaru · E51/E52 · 3 Desember 2026
+
+Pengguna mengotorisasi dua kode danHTML. E51weightedconcat(default)/gatedconcat
+pilihsatumodeperrun,inputdataset/rubrikotomatisGithub. E52tetapheadsubtotalλ0,50
++tambahconsistencyλ0,10normalizedsumtrait;usulanmematikanλsubtotalditolak.
+Keduakode memakaiarsitekturE48/resepKONTROLE50,seleksi4traitQWKtieNRMSE4,
+5CV+1refit/test,satukonfigurasibaru perrun. BelumhasilGPU,pilotlokal/metodebaru
+belumverifikasifilterpaper. Branchcodex/fusion-next-candidates. Jangan default
+screening2fold atau multi-kandidatloop. HasilterakhirE50final:belummenggantikanE48.
+Dokumenriwayatdibawahtetapdenganstatuswaktunyamasingmasing.
+
 # Konteks penelitian AES multi-trait — pegangan pindah chat
 
 **Hasil ZIP E50 sudah diaudit (3 Desember 2026):** rasio1,5 terpilih OOF macroQWK4 0,541953; refit6epoch, test540jawaban. Test macroQWK4 **0,418662**, NRMSE4 **0,255335**, benar **1823/2160=84,3981%**. Dibanding E48, skor1 binary benar tetap72 dan skor2 salahjadi1 naik73→80; belum peningkatan menyeluruh. [Analisis lengkap](bukti/e50/ANALISIS_HASIL.md). Tabelchat0,531715/7191benar kini teridentifikasi sebagai kontrolE50, bukan pemenang. OOF post-selection dan testlama eksploratif. Tidakmengubah training/ambang/skor guru.

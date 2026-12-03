@@ -712,7 +712,7 @@
   {
     "group": "03_tiga_input_multi_trait",
     "path": "eksperimen/03_tiga_input_multi_trait/PROGRES.md",
-    "sha256": "c327bbf076a6a6c3351394596f0c2fffeebc3040b0021361b52615c9309e906b"
+    "sha256": "7857cc17da9c4d5ca1297247ea360a5ae44a7949d3fe90325a37efc594ef7600"
   },
   {
     "group": "03_tiga_input_multi_trait",
@@ -1013,6 +1013,16 @@
     "group": "03_tiga_input_multi_trait",
     "path": "eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E50_S3_WeightedMSE_QWK_PerTrait_GPU.ipynb",
     "sha256": "e20932c2685b39ca8049df5bc6e9971acedbde52adbeda5783e55fb1d8793181"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E51_S3_Weighted_Gated_Concat_GPU.ipynb",
+    "sha256": "2dc0fd84e647ba409f47d89c3637278d3c1de718b8d645ff2d57ae3622334f44"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E52_S3_Subtotal_Consistency_GPU.ipynb",
+    "sha256": "d815c7c8bfe78a38fbabb5b65cba39b5ac37c6fc93f9430f1ffe9d168ea8a20b"
   },
   {
     "group": "03_tiga_input_multi_trait",
@@ -1421,6 +1431,11 @@
   },
   {
     "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/output/checkpoints/E50.json",
+    "sha256": "5cb0f1b940d385da0a335d33a344fc364370c12121e4979d931c6e52e41ab354"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
     "path": "eksperimen/03_tiga_input_multi_trait/output/checkpoints/README.md",
     "sha256": "098b5377db912f1685c37b52910059c52d11a6d713980cac4771042b1fcbf2cd"
   },
@@ -1678,6 +1693,11 @@
     "group": "03_tiga_input_multi_trait",
     "path": "eksperimen/03_tiga_input_multi_trait/src/build_multitrait_reset_e50_notebook.py",
     "sha256": "a05d26907b9faa5ffd51c53d759b0a53dbe3f4cecd9f0b13af0a26db28d3f81a"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/src/build_multitrait_reset_e51_e52_notebooks.py",
+    "sha256": "de61b09220ebafe8ec1b2aec3714e67919228f320df840a674cff079a9cc15ba"
   },
   {
     "group": "03_tiga_input_multi_trait",

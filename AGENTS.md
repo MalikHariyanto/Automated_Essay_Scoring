@@ -1,3 +1,11 @@
+# Update E51/E52 · 3 Desember 2026
+
+Pengguna sudahmengotorisasi kodefusion danconsistency sertaHTML. Baca status
+terbaru KONTEKS_PENELITIAN_AES_MULTI_TRAIT.md dan bukti/e51,e52. E51satumode
+weighted/gatedperrun,E52keepheadsubtotal+tambahconsistency0,10. Usulanλsubtotal0
+ditolak. InputGithubotomatis. BelumhasilGPU. Kode tidaklagi ditahanuntukdebat;
+riwayatserahterima dibawah tidakmenggantikaninstruksiterbaru.
+
 # Konteks lintas chat terbaru
 
 **Serah-terima terakhir:** baca `docs/skripsi/bukti/e50/UPDATE_CHAT_2026-12-03.md` bagian terbaru. Dua notebook fusion/improveE48 diminta tetapi belum dibuat. Kodefusion ditahan eksplisit untuk debat; usul screening2fold→5fold belum dikonfirmasi. Tujuanfusion QWKterbaik vsconcat, bukan perbandinganutama skripsi. Pengguna menyebut HTML tertunda di chatlain; detailchatlain tidaktersedia. HTMLrepo sudahselesai; sumberbelajar/HTMLbelumdiselaraskanZIPfinalE50. Janganmengarang progreschatlain.

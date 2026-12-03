@@ -22,6 +22,8 @@ COMMON = (
     'SEED WORG WISI CHECK ENS CUES MET TPE GATE'
 ).split()
 CONFIG_GROUPS = {
+    'FUS51':'fusion_mode',
+    'CONS52':'consistency_weight',
     'WEIGHT50': 'class_loss_ratios selection_criterion',
     'CAL49': 'thresholds threshold_grid_min threshold_grid_max threshold_grid_step threshold_selection',
     'JOINT47': 'total_loss_weight fusion_layer_norm simple_hidden simple_dropout',
@@ -498,6 +500,7 @@ def build_workbook():
             if run == 'E47': link=project_url(path,'codex/e47-joint-trait-total')
             if run == 'E48': link=project_url(path,'codex/e48-s3-bayesian')
             if run == 'E49': link=project_url(path,'codex/e49-s3-threshold')
+            if run in ('E51','E52'):link=project_url(path,'codex/fusion-next-candidates')
             if run == 'E50': link=project_url(path,'codex/e50-s3-weighted-mse')
             if run == 'E41-Final': link=project_url(path,'codex/aes-finalisasi')
             if run == 'E45':
