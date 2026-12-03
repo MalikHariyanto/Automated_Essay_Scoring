@@ -1,3 +1,10 @@
+# Wajib mulai dari konteks lintas chat
+
+Baca [SERAH_TERIMA_AI.md](SERAH_TERIMA_AI.md) terlebih dahulu. Ikuti tautan
+branch/MD terbaru di sana; status historis di bawah bukan progres terkini.
+Setiap pembaruan hasil/keputusan harus memperbarui serah terima dan tautan
+pintu masuk branch default, tanpa menimpa pekerjaan chat lain atau forcepush.
+
 # Naskah skripsi dan konteks penelitian
 
 Untuk resep eksperimen, ikuti notebook Colab seri reset yang terbaru. E14 mewarisi resep dan format ZIP E13. Naskah skripsi yang masih berkembang menjadi acuan konteks penelitian.

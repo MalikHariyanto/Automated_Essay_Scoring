@@ -1,5 +1,12 @@
 # Automated Essay Scoring
 
+## Baca dahulu: status lintas chat
+
+[**SERAH_TERIMA_AI.md — konteks AI terbaru, 4 Desember 2026**](SERAH_TERIMA_AI.md)
+memuat hasil E50, kode E51/E52, modul belajar visual, aturan pengguna, dan tautan
+ke branch yang tepat. Status “terbaru” pada catatan lama di bawah merupakan
+riwayat. Baca serah terima sebelum memilih kode atau melanjutkan penelitian.
+
 [Konteks penelitian dan naskah skripsi terbaru](docs/skripsi/README.md)
 
 Eksperimen dipisahkan menjadi tiga kelompok. Buka folder kelompok untuk notebook Colab, source code, dan hasilnya.
