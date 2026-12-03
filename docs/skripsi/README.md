@@ -1,5 +1,11 @@
 # Konteks penelitian AES multi-trait
 
+**Hasil E49, 3 Desember 2026:** [Analisis hasil kalibrasi](bukti/e49/ANALISIS_HASIL.md).
+Macro QWK test turun 0,434555 → 0,421495; accuracy 84,44% → 82,87%.
+Recall skor 1 naik, tetapi tambahan kesalahan skor 2 lebih besar. RMSE/Pearson
+dan total100 tetap. E49 bukan pengganti menyeluruh E48; OOF dipakai fitting
+kalibrator dan holdout lama bersifat eksploratif. [Agregat aman E49](../../eksperimen/03_tiga_input_multi_trait/output/checkpoints/E49.json).
+
 **E49, 3 Desember 2026:** [Notebook kalibrasiambangCPU](../../eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E49_S3_Kalibrasi_Ambang_CPU.ipynb), tanpa trainingbaru. Dataset/rubrik GitHub,ZIPE48Drive. Tiga ambang dariOOF dikunci sebelumtest; RMSE/Pearson/Isi/subtotal tetap. OOF adalahfitkalibrator, testlama eksploratif. [Rancangan/verifikasi](bukti/e49/RANCANGAN_DAN_VERIFIKASI.md).
 
 **2 Desember 2026 — E48:** [Notebook tuning Bayesian S3](../../eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E48_S3_Bayesian_MultiTrait_Total_GPU.ipynb),

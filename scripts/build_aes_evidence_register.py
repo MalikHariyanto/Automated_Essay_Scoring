@@ -22,6 +22,7 @@ COMMON = (
     'SEED WORG WISI CHECK ENS CUES MET TPE GATE'
 ).split()
 CONFIG_GROUPS = {
+    'CAL49': 'thresholds threshold_grid_min threshold_grid_max threshold_grid_step threshold_selection',
     'JOINT47': 'total_loss_weight fusion_layer_norm simple_hidden simple_dropout',
     'HPO48': 'total_head_lr optuna_version',
     'LORA47': 'lora lora_r lora_alpha lora_dropout lora_lr',
@@ -201,7 +202,12 @@ JOINT_METRICS = ('candidate stage output n RMSE MAE Pearson QWK QWK_undefined AC
                  'correct_category_count correct_tolerance_05_count accuracy_category accuracy_tolerance_05 '
                  'balanced_accuracy_present_classes majority_baseline_accuracy').split()
 TABS.update({name: JOINT_METRICS for name in ('Metrik OOF dan Test', 'Metrik Total100')})
-TABS['Recall per Skor'] = 'candidate stage output label support recall'.split()
+TABS['Recall per Skor'] = 'candidate stage output variant trait label support recall'.split()
+TABS['Metrik Per Trait'] = 'stage variant trait n RMSE_raw Pearson_raw QWK AC2 accuracy_category correct_count balanced_accuracy recall_1 recall_2'.split()
+TABS['Ringkasan'] = 'stage variant scope n_answers n_trait_scores correct_trait_scores accuracy_mean_traits joint_correct_answers macro_QWK macro_balanced_accuracy'.split()
+TABS['Confusion Biner'] = 'stage variant trait guru_1_pred_1 guru_1_pred_2 guru_2_pred_1 guru_2_pred_2'.split()
+TABS.update({name: 'trait threshold QWK AC2 accuracy_category correct_count balanced_accuracy recall_1 recall_2'.split()
+             for name in ('Ambang Terpilih', 'Grid OOF Fit')})
 TABS['HPO Trials'] = list(dict.fromkeys(TABS['HPO Trials'] + 'candidate origin normalized_RMSE_5outputs macro_QWK_4traits joint_correct_4traits n_answers refit_epochs s3_encoder_lr s3_mlp_lr total_head_lr s3_mlp_dropout'.split()))
 TABS['Seleksi'] = 'candidate objective refit_epochs'.split()
 TABS['Riwayat CV'] = 'candidate fold epoch loss trait_loss subtotal_loss ema_updates validation_normalized_RMSE_5outputs'.split()
@@ -240,7 +246,7 @@ def ingest(run_id, path):
         tables, info, checksums, joint_configs = {}, {}, {}, []
         for item in manifest['workbooks']:
             name = item['file']
-            if name not in ('04_Prediksi_dan_Evaluasi.xlsx', '05_Riwayat_Pelatihan.xlsx'):
+            if name not in ('04_Prediksi_dan_Evaluasi.xlsx', '05_Riwayat_Pelatihan.xlsx', '05_Kalibrasi_Ambang.xlsx'):
                 continue
             path_in_zip, = [n for n in archive.namelist() if Path(n).name == name]
             content = archive.read(path_in_zip)
@@ -258,6 +264,43 @@ def ingest(run_id, path):
                 tables.update(aggregate_tables(book))
             finally:
                 book.close()
+    calibration = info.get('experiment') == 'E49_S3_ThresholdCalibration'
+    if calibration:
+        if set(checksums) != {'04_Prediksi_dan_Evaluasi.xlsx', '05_Kalibrasi_Ambang.xlsx'}:
+            raise ValueError('Kalibrasi E49 membutuhkan kedua workbook 04/05.')
+        expected = {'Metrik Per Trait': 16, 'Ringkasan': 8, 'Recall per Skor': 40,
+                    'Confusion Biner': 12, 'Ambang Terpilih': 3, 'Grid OOF Fit': 297}
+        if any(len(tables.get(name, [])) != count for name, count in expected.items()) or info.get('test_evaluated') is not True:
+            raise ValueError('Arsip E49 harus memuat fit kalibrator dan test lengkap.')
+        thresholds = json.loads(info['thresholds'])
+        if set(thresholds) != {'organisasi', 'kebahasaan', 'mekanik'}:
+            raise ValueError('E49 harus memuat tiga ambang binary.')
+        if thresholds != {row['trait']: row['threshold'] for row in tables['Ambang Terpilih']}:
+            raise ValueError('Ambang Info dan tabel E49 berbeda.')
+        counts = {row['stage']: row['n_answers'] for row in tables['Ringkasan']
+                  if row['scope'] == 'FOUR_TRAITS' and row['variant'] == 'KALIBRASI'}
+        if set(counts) != {'OOF_CALIBRATOR_FIT', 'TEST_EXPLORATORY'}:
+            raise ValueError('Tahap fit/test E49 tidak lengkap.')
+        safe_fields = ('code parent_E48_training_code parent_model dataset_sha256 rubric_sha256 split_sha256 '
+                       'source_archive_sha256 selection_sha256 encoder_training_performed raw_scores_changed '
+                       'RMSE_Pearson_unchanged Isi_subtotal_total100_unchanged OOF_is_calibrator_fit_data '
+                       'independent_calibration_validation test_previously_inspected_in_research '
+                       'test_used_for_threshold_selection claim_scope test_evaluated').split()
+        payload = {'run': run_id, 'experiment': info['experiment'],
+            'source': {'name': path.name, 'sha256': sha(raw), 'workbook_sha256': checksums},
+            'metadata': {**{key: info[key] for key in safe_fields if key in info},
+                         'notebook_code_sha256': info['code'],
+                         'development_rows': counts['OOF_CALIBRATOR_FIT'], 'test_rows': counts['TEST_EXPLORATORY']},
+            'config': {'thresholds': thresholds, 'threshold_grid_min': 1.01, 'threshold_grid_max': 1.99,
+                       'threshold_grid_step': 0.01,
+                       'threshold_selection': 'maximum per-trait OOF QWK; ties closest to1.50 then lower threshold'},
+            'tables': tables}
+        target = ARCHIVE / f'{run_id}.json'
+        content = json.dumps(payload, ensure_ascii=False, indent=2, allow_nan=False) + '\n'
+        if target.exists() and target.read_text() != content:
+            raise ValueError(f'Arsip {run_id} sudah ada dengan isi berbeda.')
+        target.write_text(content, encoding='utf-8')
+        return
     joint = info.get('experiment') in ('E47_S1S2S3_JointTraitTotal', 'E48_S3_Bayesian_JointTraitTotal')
     if len(checksums) != 2 or (not joint and 'Ringkasan CV' not in tables):
         raise ValueError('Arsip membutuhkan workbook 04–05 yang lengkap.')
@@ -486,7 +529,8 @@ def build_workbook():
         source = archive['source']
         meta = archive['metadata']
         result_branch = ('codex/e45-trait-moe' if run in ('E45', 'E46') else
-                         'codex/e48-s3-bayesian' if run in ('E47', 'E48') else 'codex/aes-referensi-checkpoint')
+                         'codex/e48-s3-bayesian' if run in ('E47', 'E48') else
+                         'codex/e49-s3-threshold' if run == 'E49' else 'codex/aes-referensi-checkpoint')
         result_link = project_url((ARCHIVE / f'{run}.json').relative_to(ROOT).as_posix(), result_branch)
         run_code = meta.get('notebook_code_sha256')
         if run == 'E14' and run_code == 'bbf4d90cd070913fd39fa2b86abc3ac2873443929d40e04390d28dd324a756a4':
@@ -503,6 +547,16 @@ def build_workbook():
         for key, value in archive['config'].items():
             actual.append((run, key, value, CONFIG[key], result_link))
         tables = archive['tables']
+        for row in tables.get('Metrik Per Trait', []):
+            metrics.append((run, row['stage'], row['variant'], None, row['trait'], row['n'],
+                            row['RMSE_raw'], row['Pearson_raw'], row['QWK'], row['AC2'], result_link))
+        for row in tables.get('Ringkasan', []):
+            overview.append((run, row['stage'] + ' / ' + row['scope'], row['variant'], None,
+                             row['macro_QWK'], row['n_answers'], result_link))
+        for row in tables.get('Confusion Biner', []):
+            low_scores.append((run, 'Confusion Biner', row['variant'], None, None, row['stage'], row['trait'],
+                               row['guru_1_pred_1'] + row['guru_1_pred_2'], row['guru_1_pred_1'],
+                               row['guru_2_pred_1'], row['guru_2_pred_1'], result_link))
         for row in tables.get('Metrik OOF dan Test', []):
             metrics.append((run, row['stage'], None, row['candidate'], row['output'], row['n'],
                             row['RMSE'], row['Pearson'], row['QWK'], row['AC2'], result_link))
@@ -561,6 +615,12 @@ def build_workbook():
     if joint_rows:
         sheet(book, 'Joint per kandidat aktual', ['Run', 'Kandidat', 'Parameter', 'Nilai efektif'],
               joint_rows, [18, 44, 33, 65])
+    calibration_rows = [(run, row['trait'], row['threshold'], row['QWK'], row['recall_1'], row['recall_2'],
+                         'OOF dipakai fitting kalibrator, bukan validasi independen; test lama eksploratif')
+                        for run, record in records.items() for row in record['tables'].get('Ambang Terpilih', [])]
+    if calibration_rows:
+        sheet(book, 'Kalibrasi kategori E49', ['Run', 'Trait', 'Ambang', 'QWK OOF fit', 'Recall 1 fit', 'Recall 2 fit', 'Batas'],
+              calibration_rows, [18, 24, 16, 20, 20, 20, 85])
     e47_summary = DOCS / 'bukti/e47/recipe_summary.json'
     if e47_summary.exists():
         recipe_rows = [(r['candidate'], key, value,
