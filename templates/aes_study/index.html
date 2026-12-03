@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f7f3"><title>Ruang Belajar · Skripsi AES</title><style>__CSS__</style></head>
+<body><a class="skip" href="#main">Lewati navigasi</a>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="sidebar" id="sidebar" aria-label="Navigasi belajar">
+<a class="brand" href="#home"><span class="brand-icon">a<span>e</span>s</span><span>Ruang Belajar<small>SKRIPSI · MALIK</small></span></a>
+<div class="nav-label">PERJALANAN BELAJAR</div>
+<nav id="navigation"></nav>
+<div class="sidebar-bottom"><div class="small-note"><span class="status-dot"></span>Belajar sesuai ritmemu<small>10 menit fokus. Satu hal dipahami.</small></div><button class="subtle" id="theme" aria-label="Ganti tema">◐ <span>Ganti suasana</span></button></div>
+</aside>
+<div class="app"><header class="topbar"><button id="menu" class="icon-btn mobile-only" aria-label="Buka menu" aria-expanded="false">☰</button><span class="breadcrumb" id="breadcrumb">Beranda</span><div class="top-actions"><button id="search-open" class="search-trigger"><span>⌕</span><span>Cari materi atau pertanyaan</span><kbd>/</kbd></button><button class="icon-btn" id="focus" aria-label="Aktifkan mode baca">⊡</button></div></header>
+<div class="workspace"><main id="main" tabindex="-1"></main>
+<aside class="companion" aria-label="Pendamping belajar"><section class="timer card"><div class="eyebrow">WAKTU UNTUK MEMAHAMI</div><div class="timer-top"><h3 id="phase-title">Sesi fokus</h3><span class="pill">10 / 5</span></div><div class="clock-wrap"><svg viewBox="0 0 180 180" aria-hidden="true"><circle class="track" cx="90" cy="90" r="76"/><circle class="ring" id="timer-ring" cx="90" cy="90" r="76"/></svg><div class="clock-content"><strong id="clock" role="timer" aria-label="Waktu tersisa">10:00</strong><span id="phase-subtitle">Satu topik, pelan-pelan.</span></div></div><div class="timer-actions"><button class="primary" id="timer-toggle">Mulai fokus</button><button class="icon-btn" id="timer-reset" aria-label="Reset timer">↺</button></div><div class="round-dots" id="round-dots" aria-label="Blok fokus dalam putaran"></div><label class="break-label">Jeda panjang <select id="long-break" aria-label="Durasi jeda panjang"><option value="20">20 menit</option><option value="25">25 menit</option><option value="30">30 menit</option></select></label><p class="micro">Setelah 3 blok fokus, ambil jeda panjang. Mulai sesi berikutnya saat siap.</p><p id="timer-status" class="sr-only" aria-live="polite"></p></section>
+<section class="note-card card"><div class="eyebrow">TANGKAP SATU PEMAHAMAN</div><h3>Catatan kecil</h3><label class="sr-only" for="quick-note">Catatan untuk materi ini</label><textarea id="quick-note" placeholder="Dengan kata-kataku sendiri…"></textarea><div class="note-footer"><span id="note-status">Tersimpan di perangkat ini</span><a href="#notes">Lihat semua →</a></div></section>
+<div class="gentle-tip"><span>✦</span><p>Targetnya bisa menjelaskan,<br>bukan cepat menghabiskan.</p></div></aside></div>
+<footer>RUANG BELAJAR AES <span>Materi offline · Target sidang diasumsikan 13 Desember 2026</span></footer></div>
+<dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-head"><h2 id="search-title">Temukan yang ingin dipahami</h2><button class="icon-btn" id="search-close" aria-label="Tutup pencarian">×</button></div><label class="sr-only" for="global-search">Cari seluruh materi</label><input id="global-search" type="search" placeholder="Coba “projection”, “novelty”, atau “QWK”…"><div id="search-results" class="search-results"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script id="study-data" type="application/json">__DATA__</script><script>__JS__</script></body></html>

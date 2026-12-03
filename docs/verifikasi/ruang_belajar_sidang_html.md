@@ -1,0 +1,61 @@
+# Ruang Belajar AES — verifikasi HTML, 3 Desember 2026
+
+Permintaan: jadikan paket belajar sidang sebuah HTML sederhana dengan warna lembut, pemetaan mudah diikuti, serta visual yang membantu pemahaman. Materi tetap mengikuti enam dokumen Markdown `belajar/sidang-7-hari`, bukan mengganti isi penelitian atau mengaktifkan ulang aplikasi lama.
+
+## Hasil
+
+Satu HTML mandiri dengan CSS/JS/data materi inline. ZIP hanya berisi `ruang-belajar-aes/index.html` dan `Buka-Dulu.txt`. Ekstrak lalu buka HTML di browser; tidak perlu server atau internet untuk membaca. Link keluar ke referensi memerlukan internet bila diklik. Progres dan catatan disimpan lokal jika browser mengizinkan; fallback memori dan ekspor/impor JSON tersedia.
+
+Navigasi: beranda, roadmap tujuh hari, 14 bab, peta pemahaman, 64 tanya jawab, peta kode E50, catatan, sumber. Diagram: piramida kerangka belajar tanpa klaim retensi, peta enam cabang dan alur AES. Timer 10/5, jeda panjang 20/25/30 menit setelah tiga fokus. Timer menunggu pengguna memulai fase berikutnya.
+
+## Pemeriksaan yang dilakukan
+
+`python scripts/check_aes_study_site.py` lulus:
+
+- Kesamaan byte HTML di ZIP dan hasil builder; 14 bab, 64 pertanyaan, 12 blok/hari.
+- Penanda blok/bab, catatan dan tema bertahan setelah reload.
+- Teks catatan mirip HTML tetap teks; ekspor/impor backup, penolakan format salah dan penyaringan kunci/rentang yang tidak sah.
+- Pencarian global, filter pertanyaan/fungsi, tautan diagram dan navigasi bab.
+- Timer mulai/jeda/reset, transisi fokus→jeda singkat, fokus ketiga→jeda panjang, pengaturan durasi, kembali fokus. Pengujian deadline disimulasikan agar tidak menunggu tiga sesi nyata.
+- Pintasan pencarian, menu ponsel/Escape, navigasi tersembunyi tidak dapat difokuskan, mode baca.
+- Sepuluh rute pada lima lebar 1440/1024/768/390/320 piksel, tanpa halaman melebar keluar viewport; tabel/diagram dapat digeser di dalam panel.
+- Navigasi materi saat jaringan browser dinonaktifkan: tidak ada permintaan jaringan baru. Penyimpanan ditolak tetap dapat membaca/menulis catatan sementara dengan pemberitahuan.
+- Tidak ada error JavaScript. Screenshot desktop, ponsel dan peta konsep diperiksa secara visual; screenshot teknis tetap di `outputs/` yang diabaikan Git.
+
+`node --check templates/aes_study/app.js` juga lulus. Browser dikelola memblokir `file://`; pemeriksaan browser memakai server HTTP lokal untuk menjalankan file identik. Tidak mengklaim telah menguji pembukaan `file://` pada semua perangkat. HTML tidak memuat fetch, import, CDN, font, atau aset jaringan. Tidak ada training/GPU baru.
+
+## Bangun ulang
+
+```bash
+python -m pip install 'Markdown>=3.7,<4'
+python scripts/build_aes_study_site.py
+# Pemeriksaan opsional: paket playwright dan Chromium lokal dibutuhkan.
+python scripts/check_aes_study_site.py
+```
+
+Pembaca tidak perlu menginstal dependensi di atas. Dependensi hanya untuk membangun/menguji. `CHROMIUM_PATH` dapat menunjuk binary Chromium selain `/usr/bin/chromium`.
+
+## Batas materi
+
+E50 dipakai untuk peta kode terbaru; angka OOF dari chat tidak diklaim hasil test final/pemenang. Naskah lama 1.340 jawaban dan eksperimen baru 2.690/2.688 dibedakan. Evaluasi empat trait per jawaban tetap utama. Instagram/YouTube gagal diakses (403), sehingga tidak ada atribusi isi postingan/video. Tidak menyertakan teks, identitas atau skor individual siswa. Enam sumber Markdown tidak diubah pada revisi antarmuka ini.
+
+## Versi alat dan artefak
+
+```json
+{
+  "tools": {
+    "chromium": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+    "playwright": "1.62.0"
+  },
+  "artifacts": {
+    "belajar/sidang-7-hari/index.html": {
+      "bytes": 207327,
+      "sha256": "912ae398f98a5fe7d12f2a0fe8b7e1f9a45d1f1465c45e1b76edcd1974d3bbfa"
+    },
+    "belajar/Paket-Belajar-Sidang-HTML.zip": {
+      "bytes": 49523,
+      "sha256": "f1dd5d2f73eef6905f5ef8ef75118591c805cc0d9f3178f5eb5472a65a61873c"
+    }
+  }
+}
+```

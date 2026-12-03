@@ -1,5 +1,7 @@
 # Konteks lintas chat terbaru
 
+**HTML belajar 3 Desember 2026:** `belajar/Paket-Belajar-Sidang-HTML.zip` adalah aplikasi offline baru dari materi sidang tujuh hari, bukan HTML peta pikiran lama. Ekstrak lalu buka index.html. Builder `scripts/build_aes_study_site.py`, template `templates/aes_study/`, cek browser `scripts/check_aes_study_site.py`. Materi14bab/64Q&A/84blok, timer10/5/jedapanjang20–30, catatan lokal+backupJSON, pencarian dan diagram. Jangan memasukkan data siswa atau mengubah training untuk menyesuaikan ilustrasi. Materi MD sumber dipertahankan.
+
 **Belajar sidang 3Des2026:** paket belajar/sidang-7-hari/README.md berisi materi14bab,bukanjadwal saja;84blok,64Q&A,peta65definisi+22metodeE50. Sidangdiasumsikan13Des;inti4–10,11–12pemantapan. Pilihanpenulis10fokus/5jeda,pause20–30setelah3blok;12blok=2jamfokus≈3j40–4j10berjalan. IGdarmalaksana/YTbuiramiraofficial ditolak403, janganatribusi kontenbelumdibaca. Sumberresmi sklearn/PyTorchGitHubdibaca. PDFnaskah1340masihbertentangan data2690baru;wajibselaraskanpembimbing,bukanotomatisfinalE50.
 
 **Keputusan eksperimen berikutnya:** penulis menghendaki satu perubahan/satu konfigurasi baru per eksperimen, bertahap improve; jangan default membundel kontrol+beberapa kandidat sepertiE50. LimaCVfold bukanlimaskenario. E50yangsudahjalan tidakdiubah.

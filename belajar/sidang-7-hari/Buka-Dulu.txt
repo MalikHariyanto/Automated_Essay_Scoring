@@ -1,0 +1,6 @@
+Ruang Belajar AES — offline
+
+Ekstrak ZIP, lalu buka index.html di browser. Tidak perlu server atau internet untuk materi/diagram.
+Progres dan catatan tersimpan di browser/perangkat bila penyimpanan tersedia. Gunakan Ekspor catatan untuk backup.
+Instagram/YouTube yang diminta belum dapat diakses (403); atribusi sumber dijelaskan di halaman Sumber.
+Ini bahan belajar, bukan model penskoran atau jaminan kelulusan.

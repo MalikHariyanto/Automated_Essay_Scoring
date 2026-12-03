@@ -1,10 +1,29 @@
 # Belajar penelitian dan persiapan sidang
 
-## Paket belajar tujuh hari terbaru
+## Ruang belajar HTML terbaru
+
+**[Unduh aplikasi belajar HTML (ZIP)](Paket-Belajar-Sidang-HTML.zip)** → ekstrak → buka `index.html`.
+Jangan membuka tampilan kode HTML di GitHub sebagai aplikasi. Buka file hasil ekstraksi di browser.
+
+Satu file HTML, tanpa instalasi, library eksternal, atau koneksi internet untuk membaca materi:
+
+- Roadmap tujuh hari dengan 84 blok yang bisa ditandai.
+- Materi lengkap 14 bab, 64 pertanyaan/contoh jawaban, dan peta fungsi kode E50.
+- Piramida pemahaman, peta enam cabang, serta alur satu jawaban AES; bagian diagram dapat diklik.
+- Timer fokus 10 menit, jeda 5 menit, jeda panjang 20–30 menit setelah tiga blok.
+- Pencarian, mode baca, tema terang/gelap, dan tampilan ponsel.
+- Catatan per halaman dan ekspor/impor backup JSON. Catatan disimpan di browser/perangkat, bukan GitHub.
+
+Jika penyimpanan browser dibatasi, catatan hanya bertahan di tab tersebut. Ekspor catatan sebelum menutup atau pindah perangkat.
+Materi memisahkan hasil aktual, rencana, contoh, dan batas akses sumber. Aplikasi ini tidak menjalankan model/training.
+
+[Sumber HTML](sidang-7-hari/index.html) · [Catatan pembangunan dan pemeriksaan](../docs/verifikasi/ruang_belajar_sidang_html.md)
+
+## Paket belajar tujuh hari dalam Markdown
 
 [Paket materi sidang 4–13 Desember](sidang-7-hari/README.md):jadwal84blok,14bab materi,64pertanyaan/jawaban dan peta65fungsi/class+22metodeE50. Naskahlama/data baru dipisahkan, serta aksesIG/YouTube yangditolak403 dicatat. [Unduh ZIP](Paket-Belajar-Sidang-7-Hari.zip), lalu ekstrakMD untukdibaca/diunggah ke aplikasi belajar.
 
-Materi lama di bawah adalah arsip; paket terbaru tidak mengaktifkan ulang HTML lama yang tidak dipilih penulis.
+Materi lama di bawah adalah arsip. Ruang belajar HTML terbaru di atas dibangun dari paket materi tujuh hari; tidak mengaktifkan kembali aplikasi peta pikiran lama.
 
 ## Aplikasi peta pikiran interaktif
 
