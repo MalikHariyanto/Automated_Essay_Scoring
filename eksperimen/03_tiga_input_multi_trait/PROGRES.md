@@ -1,5 +1,18 @@
 # Progres eksperimen multi-trait
 
+## 3 Desember 2026 · E48 hasil aktual
+
+Delapan konfigurasi/40fitCV,411epoch padaTeslaT4; satu refit4epoch/test540.
+Kontrol OOFnormalized5RMSE0,228224754 tetapmenang; tujuhtrialbaru tidak
+mengalahkanobjective. Trial6 QWK0,528104 lebihbaik kontrol0,521772, tetapi
+RMSE0,229478478 lebihburuk; belumditest. Tidakmenggantiobjective sesudahhasil.
+Testkontrol normalized5RMSE≈0,235277627,macroQWK0,434555; correct1824/2160
+=84,44%,hanya+1skor dariE47. Joint315vs317. HardwareT4vsL4 dan epochrefit4vs6
+berbeda, sehingga gain testtidakdiklaim efekBayesianoptimization. Bootstrap
+clusterpaired95%deltaNRMSEtest[-0,007335;0,000011] melintasi0.
+Subtotal sumtraitRMSE0,923108 vshead0,991679; total100sum4,971356 vshead5,794581.
+[Agregat aman E48](output/checkpoints/E48.json). Workbook/ID/prediksi tetapprivat.
+
 ## 2 Desember 2026 · E47 selesai, E48 kode tersedia
 
 E47:2688jawaban empat sekolah;2148development/540test, lima fold bersama.

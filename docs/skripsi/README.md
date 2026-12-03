@@ -4,7 +4,10 @@
 delapan konfigurasi termasuk kontrol E47 lambda0,50; lima fold sama, empat
 hyperparameter training. Dataset/rubrik otomatis dari GitHub; ZIP E47 dicari di Drive. S1/S2 tidak dilatih
 ulang; satu refit/test setelah seleksi. [Rancangan dan batas](bukti/e48/RANCANGAN_DAN_VERIFIKASI.md).
-Belum hasil penelitian E48. Hasil GPU E47 sudah diterima dan diperiksa:
+Hasil E48 sudah diaudit 3 Desember: kontrol tetap menang objective OOF,
+accuracytest84,44% hanya+1skor vsE47; belum bukti gain akibatHPO.
+[Agregat E48](../../eksperimen/03_tiga_input_multi_trait/output/checkpoints/E48.json).
+Hasil GPU E47 sudah diterima dan diperiksa:
 S3 lambda0,50 terpilih OOF0,227205485; subtotal penjumlahan lebih baik daripada
 head langsung. [Agregat aman E47](../../eksperimen/03_tiga_input_multi_trait/output/checkpoints/E47.json).
 Test E47 sudah ditinjau; perbandingan holdout berikutnya bersifat eksploratif.

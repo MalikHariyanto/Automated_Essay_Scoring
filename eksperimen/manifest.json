@@ -712,12 +712,12 @@
   {
     "group": "03_tiga_input_multi_trait",
     "path": "eksperimen/03_tiga_input_multi_trait/PROGRES.md",
-    "sha256": "927fd6db17afc74e56f35fd41bcc41197339f46cd6f583c27128a0353b412759"
+    "sha256": "65b2926135c6881c20a6fe538696f0532665b140a3ad02e501cc31596fdda6c3"
   },
   {
     "group": "03_tiga_input_multi_trait",
     "path": "eksperimen/03_tiga_input_multi_trait/README.md",
-    "sha256": "bf805ade6555542f7d778efa87d8fb57fd9a65665af8d6ba95937fda0cbc0c2f"
+    "sha256": "e3938b3601b24e74e6a4d3ad4652ef0bad667c3cbf7898694b77c581f4c4864d"
   },
   {
     "group": "03_tiga_input_multi_trait",
@@ -1393,6 +1393,11 @@
     "group": "03_tiga_input_multi_trait",
     "path": "eksperimen/03_tiga_input_multi_trait/output/checkpoints/E47.json",
     "sha256": "168d8a10660d6e3af4a0b6e4c0b6ad6d8d7bacfab466147e4bc2c9b718ba90ab"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/output/checkpoints/E48.json",
+    "sha256": "fdeb11ed2c0d70b9a323cdf4612f447c29f2a514766ac872a221025dc0d923b3"
   },
   {
     "group": "03_tiga_input_multi_trait",

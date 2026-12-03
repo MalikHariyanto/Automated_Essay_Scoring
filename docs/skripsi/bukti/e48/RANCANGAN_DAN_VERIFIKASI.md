@@ -86,3 +86,19 @@ input dan metadata laporan berubah. Cache masih memeriksa data, rubrik, split,
 seluruh konfigurasi dan runtime; bukan menerima cache dari metode berbeda.
 Path dataset Drive yang bytes-nya cocok dipertahankan agar cache lama bisa
 dipakai. Perubahan path/config/runtime tetap dapat menghasilkan runID baru.
+
+## Hasil aktual, 3 Desember 2026
+
+Hasil unggahan terverifikasi:40CVfit,411epoch,8konfigurasi padaTeslaT4.
+Kontrol minimumOOF0,228224754 tetap terpilih;7kandidat TPE belum mengalahkan.
+Trial6macroQWK0,528104 lebihbaik kontrol0,521772 tetapiRMSE0,229478478
+lebihburuk, belumtest. Refittest kontrol4epoch;test540jawaban accuracy
+1824/2160=84,44%,macroQWK0,434555,normalized5RMSE≈0,235277627.
+DibandingE47lambda0,50refit6/L4,correct hanya+1; joint315vs317.
+Bootstrappaired10000resampleconnectedgroups(test53group),seed20261203,
+deltaNRMSEtest95%[-0,007335;0,000011] melintasi0; prediksitetap dikondisikan,
+bukan konfirmasi seed/nestedCV. Tidak mengatribusikan gain keHPO.
+Checksum,identitasdata/split/labels,486scalar metrik,recall/40minimumfold/
+patience/medianrefit/total100 dihitungulang dan cocok. Script audit privat
+memakaipandas/numpy/sklearn,exit0; data asli/prediksi perjawaban tetapprivat.
+Pesan inferensi kosong merupakan instruksi inputbaru, bukanerror evaluasi.

@@ -12,7 +12,9 @@ RoBERTa/headtrait/headsubtotal/dropout; komponen model/WD/warmup/EMA tetap.
 Dataset/rubrik GitHub otomatis; ZIPE47 dariDrive/uploadsekali.35fitCV baru, atau40jika kontrol perlu fresh
 karena runtimebeda. S1/S2 tidak diulang. Satu refit/test setelahseleksi,
 hasil fit lengkap direuse. TestE47 telahditinjau, sehingga perbandinganlanjut
-eksploratif; OOF HPO postselection. BelumhasilGPU E48, belumE49consistencyloss.
+eksploratif; OOF HPO postselection. E48 sudah selesai: kontrolOOF0,228224754 terpilih;7trialbaru belum menang,
+testaccuracy84,44%(1824/2160),macroQWK0,434555. Refit4epoch/T4 berbeda dari
+E47refit6/L4;gain testtidakdiatribusikan keHPO. BelumE49consistencyloss.
 Lihat [rancangan E48](bukti/e48/RANCANGAN_DAN_VERIFIKASI.md).
 
 ## Eksperimen berikutnya: E47

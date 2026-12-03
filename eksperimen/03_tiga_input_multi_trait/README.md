@@ -4,7 +4,7 @@
 Dataset dan rubrik otomatis dari GitHub (revisi/checksum terkunci). ZIP hasil E47 dicari di Drive; upload hanya jika belum ada atau ambigu.
 Delapan konfigurasi termasuk kontrol;35fitCV baru, atau40jika runtime kontrol
 berbeda. Setelah seleksi: satu refit/test dan prediksi baru. S1/S2 tidak diulang.
-Belum hasil penelitian GPU E48. [Rancangan/provenance](../../docs/skripsi/bukti/e48/RANCANGAN_DAN_VERIFIKASI.md).
+Hasil E48 sudah diaudit: kontrol tetap menang objective OOF; akurasi test84,44% hanya+1skor dariE47. [Agregat E48](output/checkpoints/E48.json). [Rancangan/provenance](../../docs/skripsi/bukti/e48/RANCANGAN_DAN_VERIFIKASI.md).
 
 
 **E47 — hasil sudah tersedia:** [S1/S2/S3 · empat trait + subtotal](notebooks/AES_Reset_E47_S1S2S3_MultiTrait_Total_GPU.ipynb). Dataset dibersihkan menjadi2.688jawaban, sharedsplit2.148/540,30CVfits+3refit. [Rancangan dan batas bukti](../../docs/skripsi/bukti/e47/RANCANGAN_DAN_VERIFIKASI.md). Hasil CV/refit/test E47 sudah diaudit 2 Desember; lihat [agregat aman](output/checkpoints/E47.json).

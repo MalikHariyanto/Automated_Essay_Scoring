@@ -202,6 +202,7 @@ JOINT_METRICS = ('candidate stage output n RMSE MAE Pearson QWK QWK_undefined AC
                  'balanced_accuracy_present_classes majority_baseline_accuracy').split()
 TABS.update({name: JOINT_METRICS for name in ('Metrik OOF dan Test', 'Metrik Total100')})
 TABS['Recall per Skor'] = 'candidate stage output label support recall'.split()
+TABS['HPO Trials'] = list(dict.fromkeys(TABS['HPO Trials'] + 'candidate origin normalized_RMSE_5outputs macro_QWK_4traits joint_correct_4traits n_answers refit_epochs s3_encoder_lr s3_mlp_lr total_head_lr s3_mlp_dropout'.split()))
 TABS['Seleksi'] = 'candidate objective refit_epochs'.split()
 TABS['Riwayat CV'] = 'candidate fold epoch loss trait_loss subtotal_loss ema_updates validation_normalized_RMSE_5outputs'.split()
 RUN_FIELDS = (
@@ -257,12 +258,14 @@ def ingest(run_id, path):
                 tables.update(aggregate_tables(book))
             finally:
                 book.close()
-    joint = info.get('experiment') == 'E47_S1S2S3_JointTraitTotal'
+    joint = info.get('experiment') in ('E47_S1S2S3_JointTraitTotal', 'E48_S3_Bayesian_JointTraitTotal')
     if len(checksums) != 2 or (not joint and 'Ringkasan CV' not in tables):
         raise ValueError('Arsip membutuhkan workbook 04–05 yang lengkap.')
     if joint:
-        if not joint_configs or len(tables.get('Seleksi', [])) != 6:
-            raise ValueError('E47 membutuhkan enam konfigurasi/hasil seleksi.')
+        expected_configs = 6 if info['experiment'].startswith('E47_') else 8
+        expected_selections = 6 if expected_configs == 6 else 1
+        if len(joint_configs) != expected_configs or len(tables.get('Seleksi', [])) != expected_selections:
+            raise ValueError('Jumlah konfigurasi/seleksi joint tidak lengkap.')
         def safe(config):
             result = {k: v for k, v in config.items() if k in CONFIG and v is not None}
             for encoder in ('roberta', 'bge'):
@@ -281,7 +284,8 @@ def ingest(run_id, path):
                 raise ValueError('Lima fold E47 belum lengkap.')
         payload = {'run': run_id, 'experiment': info['experiment'],
             'source': {'name': path.name, 'sha256': sha(raw), 'workbook_sha256': checksums},
-            'metadata': {**{k: info[k] for k in RUN_FIELDS if k in info}, 'notebook_code_sha256': info['code']},
+            'metadata': {**{k: info[k] for k in RUN_FIELDS if k in info}, 'notebook_code_sha256': info.get('notebook_code_sha256', info['code']),
+                         'training_code_sha256': info.get('training_code_sha256', info['code'])},
             'config': common, 'candidate_configurations': candidates, 'tables': tables}
         target = ARCHIVE / f'{run_id}.json'
         content = json.dumps(payload, ensure_ascii=False, indent=2, allow_nan=False) + '\n'
@@ -481,7 +485,7 @@ def build_workbook():
         source = archive['source']
         meta = archive['metadata']
         result_branch = ('codex/e45-trait-moe' if run in ('E45', 'E46') else
-                         'codex/e48-s3-bayesian' if run == 'E47' else 'codex/aes-referensi-checkpoint')
+                         'codex/e48-s3-bayesian' if run in ('E47', 'E48') else 'codex/aes-referensi-checkpoint')
         result_link = project_url((ARCHIVE / f'{run}.json').relative_to(ROOT).as_posix(), result_branch)
         run_code = meta.get('notebook_code_sha256')
         if run == 'E14' and run_code == 'bbf4d90cd070913fd39fa2b86abc3ac2873443929d40e04390d28dd324a756a4':
