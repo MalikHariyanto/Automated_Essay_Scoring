@@ -1,5 +1,7 @@
 # Automated Essay Scoring
 
+**E49 — kalibrasi kategori CPU:** [Buka Colab](https://colab.research.google.com/github/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e49-s3-threshold/eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E49_S3_Kalibrasi_Ambang_CPU.ipynb). Dataset/rubrik GitHub otomatis, ZIP E48 dari Drive/uploadsekali. Tanpa training ulang; hanya ambang tiga trait biner. Rawscore/RMSE/Pearson tetap. [Rancangan dan batas](docs/skripsi/bukti/e49/RANCANGAN_DAN_VERIFIKASI.md).
+
 **Kode eksperimen terbaru:** [E48 · tuning Bayesian S3, empat trait + subtotal](eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E48_S3_Bayesian_MultiTrait_Total_GPU.ipynb). [Rancangan dan verifikasi](docs/skripsi/bukti/e48/RANCANGAN_DAN_VERIFIKASI.md). Dataset/rubrik otomatis dari GitHub, ZIP E47 memakai Drive; hasil E48 sudah diaudit: kontrol tetap menang, tujuh kandidat baru belum mengalahkan objective OOF. [Agregat E48](eksperimen/03_tiga_input_multi_trait/output/checkpoints/E48.json).
 
 **Dataset acuan terbaru, 1 Desember 2026:** [Download Excel gabungan empat sekolah](datasets/penelitian/Dataset_AES_4Sekolah.xlsx) — **269 siswa, 2.690 jawaban**. [Sumber, verifikasi, dan status skor 0](datasets/penelitian/README.md). Dataset ini menjadi acuan penelitian berikutnya; hasil eksperimen lama tetap terikat versi datanya masing-masing.

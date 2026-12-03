@@ -1,5 +1,7 @@
 # Konteks penelitian AES multi-trait
 
+**E49, 3 Desember 2026:** [Notebook kalibrasiambangCPU](../../eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E49_S3_Kalibrasi_Ambang_CPU.ipynb), tanpa trainingbaru. Dataset/rubrik GitHub,ZIPE48Drive. Tiga ambang dariOOF dikunci sebelumtest; RMSE/Pearson/Isi/subtotal tetap. OOF adalahfitkalibrator, testlama eksploratif. [Rancangan/verifikasi](bukti/e49/RANCANGAN_DAN_VERIFIKASI.md).
+
 **2 Desember 2026 — E48:** [Notebook tuning Bayesian S3](../../eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E48_S3_Bayesian_MultiTrait_Total_GPU.ipynb),
 delapan konfigurasi termasuk kontrol E47 lambda0,50; lima fold sama, empat
 hyperparameter training. Dataset/rubrik otomatis dari GitHub; ZIP E47 dicari di Drive. S1/S2 tidak dilatih

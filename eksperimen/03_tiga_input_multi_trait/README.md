@@ -1,3 +1,12 @@
+# E49 · kalibrasi ambang kategori tanpa GPU
+
+[Buka Colab E49](https://colab.research.google.com/github/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e49-s3-threshold/eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E49_S3_Kalibrasi_Ambang_CPU.ipynb).
+Dataset/rubrik GitHub otomatis; ZIP E48 privat memakai Drive/uploadsekali.
+Tiga ambang dipilih dari OOF dan dikunci sebelum test; tidak training encoder,
+CV model atau refit. Skor mentah, Isi, subtotal, total100, RMSE/Pearson tetap.
+OOF adalah data fittingkalibrator, holdoutlama eksploratif. [Provenance dan
+verifikasi](../../docs/skripsi/bukti/e49/RANCANGAN_DAN_VERIFIKASI.md).
+
 # E48 · tuning S3 setelah hasil E47
 
 [Buka notebook E48 di Colab](https://colab.research.google.com/github/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E48_S3_Bayesian_MultiTrait_Total_GPU.ipynb).

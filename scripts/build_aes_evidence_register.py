@@ -440,6 +440,7 @@ def build_workbook():
             if run == 'E46': link=project_url(path,'codex/e46-no-pairwise-control')
             if run == 'E47': link=project_url(path,'codex/e47-joint-trait-total')
             if run == 'E48': link=project_url(path,'codex/e48-s3-bayesian')
+            if run == 'E49': link=project_url(path,'codex/e49-s3-threshold')
             if run == 'E41-Final': link=project_url(path,'codex/aes-finalisasi')
             if run == 'E45':
                 branch = 'codex/e45-trait-moe' if 'Trait_MoE' in path else 'codex/e45-teacher-audit'

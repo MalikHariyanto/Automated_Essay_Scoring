@@ -1,5 +1,14 @@
 # Konteks penelitian AES multi-trait — pegangan pindah chat
 
+## E49 diotorisasi: kalibrasi kategori CPU
+
+3 Desember2026: penulis meminta kodekalibrasiambang;dataset/rubrik tetapGitHub.
+Sumberprediksi adalahmodelterpilihE48, bukantraining baru. Tigaambangbinary
+1,01–1,99step0,01 dipilihQWKOOFpertrait;tieclosest1,50laluambanglebihkecil.
+JSONterkunci sebelumbacaTEST. Skormentah/Isi/subtotal/total100/RMSE/Pearson
+tetap. OOF=fitkalibrator,testlamaeksploratif;belumvalidasiindependen.
+[Notebook](../../notebooks/multitrait_reset/AES_Reset_E49_S3_Kalibrasi_Ambang_CPU.ipynb).
+
 ## Keputusan terbaru: E48, 2 Desember 2026
 
 Hasil E47 aktual sudah diaudit:30CV+3refit pada L4,2688jawaban,
