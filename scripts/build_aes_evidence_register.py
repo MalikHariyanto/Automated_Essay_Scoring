@@ -567,7 +567,7 @@ def build_workbook():
             metrics.append((run, row['stage'], None, row['candidate'], row['output'], row['n'],
                             row['RMSE'], row['Pearson'], row['QWK'], row['AC2'], result_link))
         for row in tables.get('Ringkasan Utama', []):
-            overview.append((run, row['stage'] + ' / FOUR_TRAITS', row['candidate'],
+            overview.append((run, row['stage'] + ' / FOUR_TRAITS / normalized RMSE4', row['candidate'],
                              row['normalized_RMSE_4traits'], row['macro_QWK_4traits'], row['n_answers'], result_link))
         for row in tables.get('Metrik Per Trait', []):
             metrics.append((run, row['stage'], row['variant'], None, row['trait'], row['n'],
@@ -576,7 +576,7 @@ def build_workbook():
             overview.append((run, row['stage'] + ' / ' + row['scope'], row['variant'], None,
                              row['macro_QWK'], row['n_answers'], result_link))
         for row in tables.get('Confusion Biner', []):
-            low_scores.append((run, 'Confusion Biner', row['variant'], None, None, row['stage'], row['trait'],
+            low_scores.append((run, 'Confusion Biner', row.get('variant'), row.get('candidate'), None, row['stage'], row['trait'],
                                row['guru_1_pred_1'] + row['guru_1_pred_2'], row['guru_1_pred_1'],
                                row['guru_2_pred_1'], row['guru_2_pred_1'], result_link))
         for row in tables.get('Metrik OOF dan Test', []):

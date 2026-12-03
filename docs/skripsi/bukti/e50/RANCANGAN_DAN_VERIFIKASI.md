@@ -4,9 +4,10 @@ Diotorisasi penulis 3 Desember 2026 setelah E49. E49 hanya mengubah ambang:
 recall1 naik tetapi macro QWK test turun0,434555→0,421495. E50 menguji training
 dengan pembobotan kelas. Belum ada hasil penelitian GPU E50 saat kode dibuat.
 
-Pembaruan setelah publikasi: log GPU dan tabel OOF2148 sudah ditempel penulis,
-tetapi kandidat tabel belum dinyatakan dan ZIP hasil lengkap/test akhir belum
-diterima. Lihat [rekap chat](UPDATE_CHAT_2026-12-03.md).
+Pembaruan setelah publikasi: ZIP final E50 diterima dan diaudit. Rasio1,5
+terpilihOOF0,541953, refit6/test540: macroQWK4 0,418662,1823/2160benar.
+Belum mengungguliE48 secara keseluruhan. Lihat [analisis hasil](ANALISIS_HASIL.md).
+[Rekap chat](UPDATE_CHAT_2026-12-03.md) menyimpan diskusi sebelum ZIP diterima.
 
 ## Unit evaluasi utama
 

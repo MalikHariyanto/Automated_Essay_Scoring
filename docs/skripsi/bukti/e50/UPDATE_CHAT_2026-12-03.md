@@ -1,5 +1,7 @@
 # Pembaruan penelitian dan keputusan chat — 3 Desember 2026
 
+**Pembaruan sesudah rekap ini:** ZIP final E50 telah diterima dan seluruh metrik utamanya diaudit. Tabelchat0,531715/7191benar adalah kontrolE50; rasio1,5 terpilihOOF0,541953 dantest0,418662/1823dari2160benar. Lihat [analisis hasil](ANALISIS_HASIL.md). Isi di bawah menyimpan status diskusi sebelum ZIP final, bukan status terbaru.
+
 Dokumen ini menyatukan perkembangan diskusi setelah E49 sampai keluaran OOF E50 yang ditempel penulis. Angka dari ZIP terverifikasi, tabel chat, dan rencana dibedakan. Tidak ada perubahan kode training atau skor guru pada pembaruan dokumentasi ini.
 
 ## Status terbaru

@@ -1,5 +1,13 @@
 # Progres eksperimen multi-trait
 
+## 3 Desember 2026 · Hasil final E50 dari ZIP
+
+Rasio kelas1:2 **1,5** terpilih dari OOF: macroQWK4 **0,541953** (kontrol0,531715). Selesai15CV/172epoch, refit6epoch, test540jawaban. TestmacroQWK4 **0,418662**, NRMSE4 **0,255335**, accuracy **1823/2160=84,3981%**, joint313/540. Evaluasi utama tetap empat trait per jawaban.
+
+E48testmacroQWK4 0,434555/NRMSE4 0,249730/1824benar; E50 belum mengungguli secara menyeluruh. Skor1binary benar tetap72, skor2salahjadi1 naik73→80. Tabelchat7191/8592 dan0,531715 ternyata kontrolE50. Seluruh metrik utama dihitung ulang dari prediksi dan cocok. OOFpostselection/testlamaeksploratif; tidak memilih ulang dari test.
+
+[Analisis](../../docs/skripsi/bukti/e50/ANALISIS_HASIL.md) · [Agregat aman](output/checkpoints/E50.json). ZIP/workbook/prediksi individu/bobot tetap privat. Keputusan eksperimen berikut: satu perubahan per langkah. Preplanfusion belum implementasi.
+
 ## 3 Desember 2026 · Pembaruan log dan OOF E50 dari chat
 
 Tabel OOF2148 yang ditempel: macroQWK4 **0,531715**, NRMSE4 **0,246202**, accuracy **7191/8592=83,6941%**, joint1120/2148. Identitas kandidat tidak tercantum; belum ZIP E50 lengkap dan belum hasil test/refit akhir yang diaudit. Log sebelumnya berhenti dengan KeyboardInterrupt pada fold4 kontrol setelah fold1–3 selesai; tabel berikutnya menunjukkan progres lebih lanjut.

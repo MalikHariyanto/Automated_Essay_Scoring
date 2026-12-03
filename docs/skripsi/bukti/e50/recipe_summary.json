@@ -1,5 +1,5 @@
 {
-  "status": "code available; no pretrained GPU E50 research results",
+  "status": "GPU results audited: 15 CV fits/172 epochs; ratio1.5 selected OOF; refit6/test540 complete; no overall gain over E48 on reused holdout",
   "code_sha256": "198d0155f7ba17cafc7b971286060e4002b263ad05577bb903f26dfe69b04a5e",
   "parent_E48_checkpoint_sha256": "fdeb11ed2c0d70b9a323cdf4612f447c29f2a514766ac872a221025dc0d923b3",
   "baseline_config": {
@@ -99,5 +99,7 @@
   ],
   "new_CV_fits": 15,
   "selected_model_refits": 1,
-  "test_scope": "exploratory reused holdout"
+  "test_scope": "exploratory reused holdout",
+  "result_archive_sha256": "91b7e7722f87e5b1637c0af927a72c1935aa39c5eae113769a95776d485ed500",
+  "selected_candidate": "E50_01_ratio_150"
 }
