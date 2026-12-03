@@ -1,5 +1,26 @@
 # Mulai di sini — konteks AI penelitian AES
 
+## Pembaruan terbaru: E51/E52 sudah ada hasil; E53 kode baru
+
+Branch penelitian terbaru: **codex/e53-trait-gated-concat**. Baca
+[rancangan E53](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e53-trait-gated-concat/docs/skripsi/bukti/e53/RANCANGAN_DAN_VERIFIKASI.md).
+Bagian historis di bawah yang menyebut E51/E52 belum ada hasil sudah digantikan.
+
+- ZIP E51 hanya weighted, terbukti konfigurasi fusion_mode=weighted dan seluruh
+  Audit Fusion fold1–5. Test QWK4 0,412399; NRMSE4 0,253349; 1823/2160 benar.
+- E52 adalah concat biasa + consistency0,10, bukan gated. Notebook eksekusi
+  pengguna juga diperiksa. Test QWK4 0,399734; NRMSE4 0,253397; 1819/2160 benar.
+- E48 masih baseline; belum ada hasil gated yang diterima. Judul E51 menyediakan
+  dua mode tetapi satu run hanya menjalankan satu pilihan, tidak otomatis keduanya.
+- Pengguna kini meminta E53 dua perubahan sekaligus: gated concat dan router
+  independen tiap trait dalam satu konfigurasi gabungan, 5CV+1refit/test.
+  Input GitHub otomatis, output ZIP Excel04/05+manifest. Uji CPU lulus;
+  pretrained GPU belum dijalankan. Jangan mengatribusi efek masing-masing.
+- Paper WAN Wang & Yu2025 ada pada dua Excel: konsep routing per trait,
+  metadata/abstrak, bukan full-paper terverifikasi. Kuartil Q1–Q3 belum terbukti;
+  sumber penerbit dicoba403. E53 adaptasi eksploratif, belum lolos filter indeks.
+- Jangan mengubah modul HTML/dashboard untuk hasil ini.
+
 **Diperbarui: 4 Desember 2026 (Asia/Bangkok).** Dokumen ini adalah pintu masuk
 lintas chat dan branch. Ringkasan ini harus dibaca sebelum catatan historis.
 Tidak ada sinkronisasi otomatis dengan percakapan yang belum disimpan ke repo.
@@ -8,8 +29,8 @@ Instruksi pengguna yang lebih baru tetap mengikat; verifikasi metadata hasil.
 ## Urutan baca
 
 1. Baca dokumen ini, lalu AGENTS.md pada branch yang akan dipakai.
-2. Baca [MD konteks lengkap terbaru](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/study-visual-lessons/docs/skripsi/KONTEKS_PENELITIAN_AES_MULTI_TRAIT.md).
-3. Untuk eksperimen, gunakan kode dan bukti pada branch **codex/fusion-next-candidates**.
+2. Baca [MD konteks lengkap terbaru](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e53-trait-gated-concat/docs/skripsi/KONTEKS_PENELITIAN_AES_MULTI_TRAIT.md).
+3. Untuk eksperimen, gunakan kode dan bukti pada branch **codex/e53-trait-gated-concat**.
    Untuk modul belajar, gunakan **codex/study-visual-lessons** (memuat kode tersebut juga).
 4. Cocokkan tanggal/commit/status hasil. Pernyataan lama “belum dibuat”, “ditahan
    untuk debat”, atau “E50 belum ada ZIP” tidak menggantikan snapshot ini.
