@@ -1,5 +1,47 @@
 # Mulai di sini — konteks AI penelitian AES
 
+## E54 selesai diaudit + serah terima seluruh chat · 4 Desember 2026
+
+ZIP final E54 sudah diterima dan diverifikasi. Status lama “E54–E56 belum
+ada hasil” digantikan untuk E54; E55/E56 belum ada ZIP hasil pada chat ini.
+Kandidat CE Organisasi/Kebahasaan kalah macro QWK OOF **0,526158 vs kontrol
+0,528981**. Kontrol `E54_00_control` dipilih, refit enam epoch, test macro
+QWK4 **0,407270**, NRMSE4 **0,253557**, kategori tepat **1821/2160**,
+joint **309/540**. **Test ini kontrol weighted MSE, bukan kandidat CE.**
+Test CE tidak tersedia. E48 tetap acuan (QWK4 0,434555 / NRMSE4 0,249730).
+Target 0,60 belum tercapai. Fold 10fit/112epoch CV +1refit/6epoch pada T4.
+Data 2688 valid/269 siswa/264 grup; development2148/215siswa/211grup dan
+test540/54siswa/53grup. Seluruh metrik dihitung ulang, selisih maks≈5,3e-8.
+
+[Analisis E54](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e54-multitrait-weighted-ce/docs/skripsi/bukti/e54/ANALISIS_HASIL.md) ·
+[Serah terima seluruh riwayat chat](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e54-multitrait-weighted-ce/docs/skripsi/bukti/e54/REKAP_SELURUH_CHAT_2026-12-04.md) ·
+[Agregat aman](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e54-multitrait-weighted-ce/eksperimen/03_tiga_input_multi_trait/output/checkpoints/E54.json).
+
+Preferensi pengguna yang tetap mengikat: improvement berikutnya satu resep
+S3 terbaik+treatment hipotesis pilihan, 5CV+1refit/test; jangan dua S3 dalam
+satu notebook tanpa instruksi khusus. E54 dua resep sudah telanjur dijalankan
+dan dibiarkan selesai. Perangkat otomatis tanpa pilihan/inisialisasi manual
+GPU/CPU dalam kode; input dataset/rubrik otomatis GitHub pin+checksum.
+Audit hipotesis seluruh seri tiga input multi-trait sebelum mengusulkan baru;
+variasi bobot/ambang/seed bukan otomatis hipotesis baru. E56 OOF harus
+mengacu kandidat CE E54 **0,526158**, bukan kontrol. Tidak menambah test CE
+setelah melihat holdout. OOF post-selection, holdout berulang eksploratif.
+
+ZIP E54 unggahan masih format error mentah; tabel raw+NRMSE/NMAE hasil audit
+tersedia pada bukti/e54. Isi dibagi rentang3, tiga trait lain1. Jangan
+menganggap angka persen error paper “17–28%” membuktikan sepadan/lebih baik
+tanpa definisi, data, unit, protokol, indeks dan tabel primer yang sesuai.
+
+Materi belajar tetap **E48_00_control** saja. Masalah manual/potensi
+subjektivitas → gap literatur → solusi S1/S2/S3 → pertanyaan → metode →
+hasil/simpulan. Tiap konsep harus diterapkan pada penelitian pengguna.
+Research gap punya tiga daftar paper (gap, hyperparameter, metrik multi-trait),
+metadata/status indeks dan tampilan bertahap. Buku kode terpisah memakai
+template single-trait, source E48 utuh+121catatan, All code18proses dengan
+penanda cell/baris. [ZIP langsung dua HTML, versi18proses](https://raw.githubusercontent.com/MalikHariyanto/Automated_Essay_Scoring/86450878517f3a3bb418915094bfa60b19133830/downloads/Paket_Belajar_E48_Dua_HTML.zip).
+Jangan ganti acuan HTML menjadi E54 atau semua seri. “Update MD” berarti
+SERAH_TERIMA_AI.md default juga; pertahankan history/pekerjaan chat lain.
+
 ## All code E48 dibagi per proses · 4 Desember 2026
 
 Permintaan terbaru: All code layar penuh harus dibagi berdasarkan proses
@@ -138,8 +180,8 @@ tetap keluaran tambahan.
 **Rencana aktif** ialah menjalankan E54 dan E56 di runtime GPU terpisah.
 Gunakan notebook pada branch masing-masing. Input dataset dan rubrik
 diunduh otomatis dari GitHub dengan pin dan checksum. Setiap eksperimen
-memakai folder Drive tersendiri. Hasil final GPU E54–E56 belum diterima
-untuk audit.
+memakai folder Drive tersendiri. Hasil final GPU E54 sudah diterima dan diaudit pada pembaruan terbaru di atas;
+hasil E55/E56 belum diterima pada chat ini.
 
 | Eksperimen | Mekanisme dan status | Notebook |
 |---|---|---|
