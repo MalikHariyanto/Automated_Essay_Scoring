@@ -1,3 +1,11 @@
+# Audit riwayat hipotesis multi-trait E1–E56
+
+[Hasil dan arah berikutnya](bukti/audit_hipotesis/HASIL_AUDIT_DAN_ARAH_BERIKUTNYA.md) ·
+[Register64 kasus dengan sumber](bukti/audit_hipotesis/REGISTER_HIPOTESIS_E1_E56.md).
+Sebelum menamai metode baru, cocokkan mekanisme dengan riwayat ini. Audit
+sumber tidak berarti semua kode mempunyai hasil run. E56 belum ada hasil,
+acuan belajar tetap E48. Status terbaru di SERAH_TERIMA_AI.md default.
+
 # Status terbaru E54 dan serah terima · 4 Desember 2026
 
 E54 sudah selesai, kandidat CE kalah OOF (0,526158 vs kontrol0,528981).

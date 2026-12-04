@@ -1,3 +1,14 @@
+# Audit hipotesis lengkap E1–E56 · 4 Desember 2026
+
+Sebelum usul eksperimen multi-trait baru, baca register dan hasil audit pada
+`docs/skripsi/bukti/audit_hipotesis/`. Cakupan75 notebook/64 kasus; jangan ulang
+keluarga gate, bobot, ordinal/CE, rubrik, fitur grammar/mekanik, MoE atau
+kalibrasi seolah baru. Pisahkan E45-MoE dari E45-LLM dan dataset 1.340 dari 2.688.
+Arah audit berikutnya adalah pengukuran gradien TRAIN tanpa langkah optimizer;
+belum menjadi treatment E57, belum ada bukti konflik aktual/paper yang lolos
+standar. E56 masih menunggu hasil. Jangan mengubah training atau HTML belajar.
+SERAH_TERIMA_AI.md default tetap pintu masuk status terbaru.
+
 # Status terbaru: audit final E54 dan seluruh chat
 
 Baca SERAH_TERIMA_AI.md pada branch default terlebih dahulu. Hasil final E54
