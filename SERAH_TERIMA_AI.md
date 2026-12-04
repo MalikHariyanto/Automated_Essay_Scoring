@@ -1,5 +1,17 @@
 # Mulai di sini — konteks AI penelitian AES
 
+## Tautan unduh langsung dua HTML · 4 Desember 2026
+
+Pengguna melaporkan tautan sebelumnya terbuka seperti Markdown/teks.
+Paket unduh gabungan baru adalah `downloads/Paket_Belajar_E48_Dua_HTML.zip`:
+berisi `01_Ruang_Belajar_AES.html`, `02_Penjelasan_Kode_E48.html` dan
+`BUKA_DULU.txt`, tanpa file MD. HTML identik dengan dua artefak yang sudah
+dipublikasikan; tidak mengubah isi, training atau hasil. Ekstrak sebelum
+membuka HTML di browser. Builder `scripts/build_e48_learning_download.py`
+memeriksa keutuhan ZIP dan kesamaan byte kedua HTML.
+
+[Unduh ZIP dua HTML](https://raw.githubusercontent.com/MalikHariyanto/Automated_Essay_Scoring/codex/study-visual-lessons/downloads/Paket_Belajar_E48_Dua_HTML.zip)
+
 ## Dua HTML belajar · research gap dan kode E48 · 4 Desember 2026
 
 Permintaan terbaru memperluas modul belajar tanpa mengubah training. Research
