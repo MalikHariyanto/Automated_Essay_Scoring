@@ -465,7 +465,7 @@ def build_workbook():
     decision_headers, decisions = references('keputusan.tsv')
     ids = {row[0] for row in papers}
     for row in decisions:
-        if set(row[4].split('; ')) - ids:
+        if row[4] and set(row[4].split('; ')) - ids:
             raise ValueError(f'ID rujukan tidak dikenal: {row[0]}')
     sheet(book, 'Mulai', ['Bagian', 'Cara membaca'], [
         ('Cakupan', 'Seri reset multi-trait di katalog repo. Nilai run diambil dari workbook yang tersedia. Konfigurasi historis tanpa ZIP dicatat sebagai deklarasi notebook.'),
@@ -504,6 +504,7 @@ def build_workbook():
             if run == 'E49': link=project_url(path,'codex/e49-s3-threshold')
             if run in ('E51','E52'):link=project_url(path,'codex/fusion-next-candidates')
             if run == 'E53':link=project_url(path,'codex/e53-trait-gated-concat')
+            if run == 'E54':link=project_url(path,'codex/e54-multitrait-weighted-ce')
             if run == 'E50': link=project_url(path,'codex/e50-s3-weighted-mse')
             if run == 'E41-Final': link=project_url(path,'codex/aes-finalisasi')
             if run == 'E45':
