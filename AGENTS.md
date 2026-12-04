@@ -5,6 +5,15 @@ branch/MD terbaru di sana; status historis di bawah bukan progres terkini.
 Setiap pembaruan hasil/keputusan harus memperbarui serah terima dan tautan
 pintu masuk branch default, tanpa menimpa pekerjaan chat lain atau forcepush.
 
+# Koreksi konsep materi belajar · 4 Desember 2026
+
+Masalah awal penelitian adalah penilaian esai manual dan potensi subjektivitas.
+Research gap diperoleh dari sintesis literatur. S1/S2/S3 adalah rancangan solusi,
+lalu diturunkan pertanyaan untuk menguji kinerjanya. Urutan materi mengikuti
+masalah → gap → solusi → pertanyaan → metode → hasil → simpulan.
+Gunakan E48_00_control sebagai acuan tunggal model/hyperparameter/hasil
+di modul belajar. Audit rinci ada pada docs/verifikasi/audit_konsep_belajar_e48.md.
+
 # Modul belajar visual · 4 Desember 2026
 
 MateriInti kini14pelajaranvisualbertingkat,teorilengkapaccordion,42konsep,

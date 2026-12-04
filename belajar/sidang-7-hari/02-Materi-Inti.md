@@ -6,9 +6,9 @@ Materi ini memakai S3 E48_00_control sebagai acuan tunggal model dan hyperparame
 
 Penelitian adalah proses menjawab pertanyaan secara sistematis dengan bukti dan metode yang dapat diperiksa. Skripsi adalah karya ilmiah akademik untuk memenuhi persyaratan program sarjana sesuai aturan kampus, biasanya disusun melalui penelitian atau bentuk tugas akhir yang diizinkan. Tidak semua kegiatan penelitian otomatis menjadi skripsi: perlu kesesuaian lingkup, pembimbingan, prosedur, etika, penulisan dan penilaian akademik. Sebaliknya, skripsi sarjana tidak selalu diwajibkan menciptakan algoritma yang belum pernah ada; ketentuan program studi menentukan tingkat kontribusinya.
 
-Masalah praktis ialah kebutuhan dalam kegiatan nyata, misalnya meninjau jawaban esai secara konsisten. Masalah penelitian ialah pertanyaan yang perlu diuji, misalnya apakah kombinasi dua representasi teks menghasilkan kesesuaian per trait yang lebih baik daripada masing-masing sistem. Tujuan adalah pekerjaan untuk menjawabnya: membandingkan dan menganalisis pola kesalahan. Manfaat adalah kegunaan yang diharapkan. Jangan mengubah manfaat yang belum diukur menjadi hasil: penelitian ini belum mengukur penghematan waktu guru atau peningkatan kemampuan menulis siswa.
+Masalah yang melatarbelakangi penelitianmu adalah penilaian esai yang masih dilakukan manual dan berpotensi subjektif. Guru perlu menafsirkan kriteria rubrik pada jawaban yang bervariasi. Research gap berasal dari tinjauan keterbatasan dan konteks studi terdahulu. Solusi yang ditawarkan adalah AES dengan S1 RoBERTa, S2 BGE-M3 dan S3 gabungan. Pertanyaan penelitian merumuskan hal yang diuji tentang kinerja solusi tersebut, misalnya perbandingan prediksi empat skor terhadap acuan guru. Tujuan adalah pekerjaan untuk menjawabnya: membandingkan dan menganalisis pola kesalahan. Manfaat adalah kegunaan yang diharapkan. Jangan mengubah manfaat yang belum diukur menjadi hasil: penelitian ini belum mengukur penghematan waktu guru atau peningkatan kemampuan menulis siswa.
 
-Identitas proyek: AES Bahasa Indonesia dengan masukan pertanyaan, jawaban referensi dan jawaban siswa; target skor guru untuk Isi, Organisasi, Kebahasaan, Mekanik. S1 RoBERTa fine-tuned, S2 BGE frozen dengan head terlatih, S3 gabungan. Eksperimen terbaru menambah head subtotal yang targetnya jumlah empat trait, bukan penilaian holistik guru yang independen. Pertanyaan ilmiah utamanya perbandingan sistem dan pola kesalahan per dimensi, bukan kewajiban S3 menang.
+Identitas proyek: AES Bahasa Indonesia dengan masukan pertanyaan, jawaban referensi dan jawaban siswa; target skor guru untuk Isi, Organisasi, Kebahasaan, Mekanik. S1 RoBERTa fine-tuned, S2 BGE frozen dengan head terlatih, S3 gabungan. Eksperimen terbaru menambah head subtotal yang targetnya jumlah empat trait, bukan penilaian holistik guru yang independen. Rancangan ini diuji lewat perbandingan sistem dan pola kesalahan per dimensi.
 
 Gap bukan sekadar kalimat 'belum ada yang meneliti'. Susun bukti: apa yang sudah dilakukan paper, dalam bahasa/dataset/rubrik/protokol apa, apa yang belum dijawab dalam lingkup penelitian ini, dan mengapa pengujiannya bernilai. Contoh klaim kontribusi yang masih harus diselaraskan ke literatur: 'evaluasi empiris representasi gabungan untuk penskoran analitik jawaban Bahasa Indonesia dan analisis kesalahan kelas rendah pada data yang digunakan'. Jangan mengklaim pencipta BGE, RoBERTa, ScalarMix, attention atau gabungan dua encoder sebagai novelty global tanpa tinjauan pembanding.
 
@@ -22,22 +22,27 @@ Kerangka latar belakang umum, bukan atribusi ke akun yang belum dapat diakses:
 
 Latihan: tulis satu kalimat untuk setiap langkah, lalu tandai mana yang membutuhkan sitasi dan mana yang berasal dari data proyek. Draft ini belum otomatis menjadi paragraf final skripsi.
 
-
 ### Dalam penelitianmu dengan E48
 
 #### Masalah
 
-Masalah penelitianmu adalah apakah gabungan representasi RoBERTa dan BGE-M3 membantu memprediksi empat aspek jawaban esai Bahasa Indonesia. Guru memberi skor Isi, Organisasi, Kebahasaan, dan Mekanik sehingga satu jawaban perlu dinilai dari beberapa sisi.
+Masalah yang melatarbelakangi penelitianmu adalah penilaian esai Bahasa Indonesia yang masih dilakukan secara manual. Guru membaca jawaban dan menafsirkan rubrik untuk menilai Isi, Organisasi, Kebahasaan, dan Mekanik. Proses tersebut berpotensi subjektif, misalnya interpretasi kualitas jawaban dapat berbeda antarpenilai atau antarwaktu.
 
-Pertanyaan pembanding skripsi mencakup S1 RoBERTa, S2 BGE-M3, dan S3 gabungan. Pada modul ini kamu mempelajari implementasi S3 E48 yang dipilih sebagai acuan. Bukti bahwa S3 unggul atas S1/S2 memerlukan hasil ketiganya pada data dan protokol yang sepadan.
+Masalah itu mendorong kebutuhan alat bantu penilaian yang mengacu pada kriteria per dimensi. Rubrik guru tetap menjadi dasar penilaian dan skor guru menjadi acuan untuk melatih serta menguji model. Potensi subjektivitas adalah alasan penelitian; besar subjektivitas pada guru dalam data ini perlu pengukuran tersendiri jika hendak dinyatakan sebagai hasil.
+
+Research gap menjelaskan bagian yang belum terjawab oleh penelitian terdahulu. Gap yang diajukan naskahmu ialah evaluasi gabungan RoBERTa Indonesia dan BGE-M3 untuk memprediksi empat skor analitik jawaban Bahasa Indonesia dengan konteks soal dan referensi. Dasarnya perlu dijelaskan lewat perbandingan tugas, data, metode dan hasil paper yang ditinjau.
+
+Solusi yang kamu tawarkan adalah AES dengan tiga rancangan pembanding. S1 memakai RoBERTa yang di-fine-tuning, S2 memakai embedding BGE-M3 frozen dengan head terlatih, dan S3 menggabungkan keduanya. Struktur S3 dalam bahan belajar ini mengacu pada E48_00_control.
+
+Pertanyaan pengujiannya adalah bagaimana kinerja S1, S2 dan S3 dalam mengikuti skor guru pada empat dimensi, serta bagaimana pola kesalahan tiap dimensi. Jawabannya diperoleh lewat pelatihan dan evaluasi pada data yang sepadan.
 
 #### Metode
 
-Jenis penelitianmu adalah eksperimen kuantitatif supervised learning. Naskah menjelaskan alur CRISP-DM sampai evaluasi, yaitu memahami kebutuhan penilaian, memahami data, menyiapkan data, membangun model, dan mengevaluasi prediksi.
+Metode penelitianmu adalah eksperimen kuantitatif dengan supervised learning. Alur kerja CRISP-DM sampai evaluasi dimulai dari kebutuhan membantu penilaian manual, dilanjutkan pemahaman data skor guru, persiapan data, pemodelan solusi S1/S2/S3, dan evaluasi. E48 menjadi acuan implementasi model gabungan S3 di modul ini.
 
 Data dan cara memperoleh data. Menurut keterangan penulis dan naskah, jawaban dikumpulkan melalui Google Form berisi soal dan kolom jawaban, kemudian guru Bahasa Indonesia memberi empat skor berdasarkan rubrik. Setiap siswa mengerjakan sepuluh soal. Versi E48 memakai workbook gabungan empat sekolah berisi 2.690 jawaban dari 269 siswa. Dokumentasi penggabungan mencatat 259 siswa dari sumber baru dan sepuluh siswa SMKN 55 Jakarta dari workbook sebelumnya. Rincian tanggal pengambilan dan jumlah penilai setiap sekolah perlu mengikuti dokumentasi lapangan.
 
-Rancangan pembanding. Pertanyaan skripsimu membandingkan S1, S2 dan S3. E48 menjalankan pengembangan S3 dengan satu kontrol dan tujuh kandidat hyperparameter TPE. Kandidat dinilai pada lima fold development yang sama. Resep terpilih adalah E48_00_control. Tabel hasil E48 menunjukkan hasil S3 pada data empat sekolah.
+Rancangan pembanding. S1, S2 dan S3 menguji pilihan representasi untuk solusi AES yang ditawarkan. Perbandingan sistem memerlukan rubrik, pembagian data, dan pelaporan metrik yang sepadan. Di dalam pengembangan S3, E48 membandingkan satu kontrol dengan tujuh kandidat hyperparameter TPE pada development. Pencarian hyperparameter dan perbandingan ketiga sistem mempunyai tujuan berbeda. Resep E48_00_control terpilih sebagai acuan belajar.
 
 Pelatihan. Dari 2.688 jawaban valid, 2.148 masuk development dan 540 masuk test menurut grup siswa serta duplikasi teks. Tiap fit CV melatih empat bagian dan memvalidasi satu bagian. Encoder RoBERTa dilatih, encoder BGE dibekukan, sedangkan proyeksi dan head dilatih. AdamW memakai LR RoBERTa 0,000005 dan LR proyeksi serta head 0,0001. Refit resep terpilih berlangsung empat epoch pada seluruh development.
 
@@ -45,11 +50,14 @@ Evaluasi. Prediksi kontinu dibandingkan dengan skor guru untuk RMSE, NRMSE, MAE 
 
 #### Kontribusi
 
-Kontribusi yang dapat kamu tunjukkan adalah implementasi penskoran empat aspek pada jawaban Bahasa Indonesia, evaluasi model gabungan dalam lingkup data empat sekolah, dan analisis kesalahan per trait.
+Kontribusi yang kamu tunjukkan adalah rancangan serta evaluasi solusi AES multi-trait untuk membantu penilaian esai Bahasa Indonesia. Empat skor mempertahankan informasi tentang aspek Isi, Organisasi, Kebahasaan, dan Mekanik yang dinilai guru.
 
-Contoh temuan E48 ialah QWK test Isi 0,5223 dan Organisasi 0,3098. Selisih ini menunjukkan aspek yang lebih sulit pada data penelitianmu. Klaim penghematan waktu guru atau peningkatan kemampuan menulis memerlukan pengukuran tersendiri.
+Bukti yang tersedia dari E48 mencakup konfigurasi model, prediksi terhadap skor guru dan analisis kesalahan per dimensi. Contohnya QWK test Isi 0,5223 dan Organisasi 0,3098. Distribusi kelas dan recall juga dibaca untuk memahami perbedaan kesepakatan tersebut.
+
+Manfaat yang diharapkan ialah membantu konsistensi penilaian dan mengurangi beban pemeriksaan manual. Untuk menyatakan besarnya manfaat itu sebagai hasil, diperlukan pengukuran konsistensi, waktu kerja, atau penggunaan oleh guru. Evaluasi E48 saat ini mengukur kinerja prediksi terhadap skor guru.
 
 [Konfigurasi dan hasil E48](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/eksperimen/03_tiga_input_multi_trait/output/checkpoints/E48.json)
+
 ## Bab 2 — Memahami dataset penelitian
 
 Unit observasi adalah satu jawaban siswa untuk satu soal. Workbook acuan mempunyai 2690 baris jawaban,269 siswa, masing-masing 10 soal. Setelah mengecualikan dua jawaban yang semua traitnya 0, ada 2688 jawaban dari 269 siswa. Dua siswa memiliki 9 jawaban. Jangan menyebut 2690 siswa atau menganggap 2690 jawaban sepenuhnya independen.
@@ -64,7 +72,6 @@ Distribusi adalah banyaknya setiap kategori. Bila skor 2 jauh lebih banyak, mode
 
 Latihan kamus data: untuk tiap kolom tulis arti, tipe, contoh sintetis, rentang, boleh kosong atau tidak, peranfitur/target/ID/turunan, sumber dan validasi. Hitung jumlah baris/siswa/soal dan kategori melalui workbook lokal. Jangan mengunggah identitas pribadi untuk latihan.
 
-
 ### Dalam penelitianmu dengan E48
 
 #### Input X
@@ -75,11 +82,14 @@ Pada satu baris E48, X berisi Pertanyaan, Kunci_Jawaban, dan Jawaban. Pertanyaan
 
 y adalah empat skor guru. Isi memiliki kategori 1–4, sedangkan Organisasi, Kebahasaan dan Mekanik 1–2. Subtotal adalah jumlah empat skor. Saat training E48, label diubah ke 0–1 memakai batas tetap rubrik agar error antartarget mempunyai skala sebanding.
 
+Skor guru berperan sebagai skor acuan dalam eksperimen. Kesepakatan model dengan skor acuan mengukur kemampuan mengikuti penilaian tersebut. Reliabilitas penilai manusia membutuhkan dokumentasi atau pengujian antarpenilai.
+
 #### Kelompok
 
 E48 menyatukan jawaban siswa yang sama dalam grup. Teks identik yang menghubungkan siswa berbeda juga disatukan. Data valid berisi 264 grup, dengan 211 grup development dan 53 grup test. Pengelompokan ini membantu mencegah informasi jawaban terkait melintasi partisi.
 
 [Konfigurasi dan hasil E48](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/eksperimen/03_tiga_input_multi_trait/output/checkpoints/E48.json)
+
 ## Bab 3 — Database untuk penguji yang ahli data
 
 Dataset adalah kumpulan data. DataFrame adalah struktur tabel dalam memori program. Excel adalah format workbook. Database terkelola biasanya menyediakan skema, query, integritas, transaksi dan pengelolaan akses. E48 tidak mengimpor atau menggunakan SQL/DBMS; penyimpanannya Excel, DataFrame, JSON, NPZ dan bobotPT. SQLite pernah terkait penyimpanan studyOptuna E48, bukan database relasional siswa E48.
@@ -103,7 +113,6 @@ Empat arti yang sering tertukar: normalisasi database menata relasi; normalisasi
 
 Latihan: gambar empat tabel ilustratif, jelaskan satu join dan satu aturan unik. Bila diminta SQL, jelaskan ini rancangan konseptual, bukan bagian yang telah dijalankan notebook.
 
-
 ### Dalam penelitianmu dengan E48
 
 #### Primary key
@@ -112,13 +121,14 @@ Satu ID_Siswa muncul berulang karena seorang siswa mengerjakan sepuluh soal. Ide
 
 #### Foreign key
 
-Dalam rancangan tabel belajar, Jawaban merujuk Siswa dan Soal. Pada implementasi E48, hubungan itu disimpan di baris workbook. Saat membentuk split, program membaca ID siswa untuk mempertahankan hubungan antarjawaban.
+Dalam skema relasional untuk belajar, tabel Jawaban mempunyai kolom yang merujuk ID pada tabel Siswa dan Soal. Itulah peran foreign key. E48 membaca workbook datar dan memvalidasi hubungan melalui Python. Jika nomor soal dapat berbeda redaksi antarversi, rancangan tabel perlu menyimpan identitas atau versi soal agar rujukannya jelas.
 
 #### Constraint
 
 read_joint_data memeriksa label integer, batas rubrik, teks yang tersedia, keunikan pasangan siswa-soal, dan kesesuaian subtotal. Ini penerapan aturan integritas di Python. E48 memakai workbook dan cache berkas untuk eksperimen; SQLite Optuna menyimpan studi pencarian hyperparameter.
 
 [Konfigurasi dan hasil E48](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/eksperimen/03_tiga_input_multi_trait/output/checkpoints/E48.json)
+
 ## Bab 4 — Fondasi data science dan statistik yang dipakai
 
 Data science mencakup merumuskan masalah, memperoleh/memahami data, membangun analisis/model, mengevaluasi dan mengomunikasikan batas bukti. Machinelearning mempelajari pemetaan dari data; deeplearning memakai jaringan neural bertingkat. Supervised learning memakai pasangan masukan-target; penelitian ini memakai skor guru. MLP adalah salah satu jaringan neural, bukan sinonim seluruhAI.
@@ -130,7 +140,6 @@ Mean adalah rata-rata; varians/sebaran menunjukkan variasi nilai. Korelasi menun
 Underfitting: model belum menangkap pola yang diperlukan. Overfitting: membaik pada training tetapi memburuk pada data di luar training. Loss training turun bukan bukti generalisasi membaik. Bias dapat berarti galat sistematis/ketimpangan perilaku, bukan semata memakai LLM. Menghapus LLM tidak otomatis membuat model bebas bias.
 
 Baseline adalah pembanding sederhana atau metode acuan, bukan nilai minimum kelulusan. Selalu menebak skor mayoritas adalah baseline kategori; skor mean/median training merupakan baseline regresi yang berbeda. Pilih pembanding sebelum melihat test. Tidak ada ambangQWK 0,9 atau RMSE 0,1 yang berlaku universal bagi semua dataset.
-
 
 ### Dalam penelitianmu dengan E48
 
@@ -146,7 +155,10 @@ Resep terpilih E48 memakai seed 44, lima fold, maksimal 25 epoch, patience 5, ba
 
 Test berisi 540 jawaban dari 54 siswa, di luar 2.148 jawaban development. Setelah hasil holdout dibaca berulang dalam pengembangan, klaimnya bersifat eksploratif. Untuk menyatakan kinerja pada siswa baru secara independen, perlu evaluasi yang belum memengaruhi pemilihan model.
 
+Pemisahan berdasarkan siswa/duplikat menguji jawaban dari grup yang berbeda. Generalisasi ke soal baru atau sekolah baru memerlukan rancangan pemisahan khusus untuk pertanyaan tersebut.
+
 [Konfigurasi dan hasil E48](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/eksperimen/03_tiga_input_multi_trait/output/checkpoints/E48.json)
+
 ## Bab 5 — Membaca Python, tensor dan MLP
 
 Variabel menyimpan referensi nilai; list menyimpan urutan; dict memetakan nama ke nilai. Fungsi menerima argumen lalu menjalankan langkah dan dapat mengembalikan hasil dengan return. Class mendefinisikan objek beserta atribut/metodenya. `model.forward` adalah metode komputasi; `model(...)` pada PyTorch memanggil mekanisme modul yang menjalankan forward. `cfg['epochs']` membaca isi dictionary; `self.roberta` atribut objek. `for` mengulang, `if` memilih kondisi, `with` mengelola konteks, `import` memuat modul. Tanda `=` adalah assignment; `==` membandingkan kesamaan.
@@ -159,12 +171,13 @@ Parameter adalah nilai yang dipelajari, misalnya bobot Linear/bias, bobot attent
 
 Forward menghasilkan prediksi; loss mengukur kesalahan; `loss.backward()` menghitung gradien melalui autograd; optimizer step memperbarui parameter. Gradien mengukur perubahan lokal loss terhadap parameter, bukan skor guru. Pada pembaruan sederhana w_new=w_old−LR×gradien; AdamW menggunakan statistik adaptif dan weight decay sehingga lebih kompleks. `zero_grad()` membersihkan gradien lama agar akumulasi terjadi sesuai rancangan.
 
-
 ### Dalam penelitianmu dengan E48
 
 #### Shape
 
 Pada satu microbatch E48, fitur RoBERTa per trait berukuran [1,768], proyeksi BGE [1,256], dan concat [1,1024]. Setelah empat head menghasilkan skor dan head tambahan menghasilkan subtotal, target training memiliki lima kolom.
+
+Batch efektif 8 dibentuk dari akumulasi gradien microbatch berukuran 1. Karena itu jumlah jawaban pada satu forward penelitian ini biasanya 1, sementara angka 8 pada diagram tensor adalah contoh bentuk batch.
 
 #### Linear
 
@@ -175,6 +188,7 @@ Proyeksi Linear1024→256 mengubah fitur BGE. Head trait memakai hidden 64, lalu
 GELU pada MLP memberi transformasi nonlinear. Softmax pada classifier mengubah logit menjadi peluang kelas. E48 menghitung expected score dari peluang tersebut sehingga prediksi bisa kontinu, misalnya 1,7 pada trait berskala 1–2.
 
 [Konfigurasi dan hasil E48](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/eksperimen/03_tiga_input_multi_trait/output/checkpoints/E48.json)
+
 ## Bab 6 — Input, Transformer dan dua encoder
 
 Tiga teks: soal, jawaban referensi dan jawaban siswa. Soal+kunci disusun menjadi satu konteks lalu jawaban siswa. Skorguru tidak menjadi teks/fitur masukan. RoBERTa bidirectional: urutan penyusunan ini bukan training tiga tahap kronologis 'belajar soal dulu, baru jawaban, baru nilai'. Semua bagian teks yang tersedia diproses sesuai attention mask; target hanya masuk loss/evaluasi.
@@ -187,7 +201,6 @@ BGE-M3 adalah encoder embedding pretrained. DalamS 3 sekarang bobotBGE dibekukan
 
 Batas window 512 RoBERTa dan 1024 BGE pada resep ini adalah panjang token input konfigurasi, bukan dimensi vector. Overlap 128 adalah pengulangan token antar window untuk cakupan; kemampuan ini dibangun pipeline, bukan fitur otomatis yang pasti diterapkan RoBERTa saat diberi teks panjang. Konteks diulang per window jawaban. Pooling menggabungkan token/window ke vektor jawaban; CLS/window mean pada cabang tertentu berbeda dari mean seluruh token.
 
-
 ### Dalam penelitianmu dengan E48
 
 #### Token
@@ -196,13 +209,14 @@ Tokenizer E48 mengubah tiga teks ke ID token yang cocok dengan checkpoint. RoBER
 
 #### Attention mask
 
-Mask menandai token yang tersedia, padding, serta bagian konteks dan jawaban. Pada E48, attention berbasis soal dan rubrik perlu mengetahui token jawaban mana yang boleh dibaca. Padding tidak boleh ikut dianggap bukti kualitas tulisan.
+Attention mask tokenizer E48 membedakan token nyata dari padding. Kode juga membentuk question_mask dan answer_mask untuk menandai posisi konteks soal dan jawaban. Mask khusus itu mengatur bagian teks yang dibaca modul perhatian. Ketiga mask ini memiliki peran yang berbeda.
 
 #### Encoder
 
 E48 memakai flax-community/indonesian-roberta-base dan BAAI/bge-m3. RoBERTa menyesuaikan representasi selama training. BGE menghasilkan embedding frozen yang dipakai ulang, lalu proyeksi 1.024→256 tetap dilatih. Kedua jalur menerima informasi tiga teks sesuai penyusunan input kode.
 
 [Konfigurasi dan hasil E48](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/eksperimen/03_tiga_input_multi_trait/output/checkpoints/E48.json)
+
 ## Bab 7 — Arsitektur aktual S3
 
 Satu encoderRoBERTa menghasilkan hidden states beberapa layer. Empat ScalarMix per trait mempelajari kombinasi layer dan faktor skala. ScalarMix adalah agregasi representasi trainable, bukan optimizer atau normalisasi database. Jumlah layer campuran 4 merupakan hyperparameter resep, bukan empat encoder.
@@ -216,7 +230,6 @@ Contoh probabilitas binary sintetis P(1)=0,3 danP(2)=0,7 memberi expectedscore 1
 Head subtotal memakai rerata fitur fusion empat trait 1024→64→1 sigmoid, lalu dikembalikan ke skala 4–10. Ini keluaran terlatih tambahan. Subtotal jumlah trait menjumlahkan empat prediksi mentah tanpa head tambahan. Total 100 menjumlahkan 10 subtotal siswa lengkap; itu analisis agregat, bukan trait kelima yang dinilai guru secara independen.
 
 Flow satu jawaban: teks → validasi → token/window/mask → RoBERTa/ScalarMix dan BGE frozen → projection/LayerNorm → concat → jalur trait/attention → distribusi/expectedscore 4 trait + head subtotal → skor mentah dan kategori. Saat training tambahkan target guru→loss→backward→optimizer/EMA. Saat prediksi tidak memakai label guru.
-
 
 ### Dalam penelitianmu dengan E48
 
@@ -232,7 +245,10 @@ Fusion E48 adalah concat biasa. Vektor RoBERTa 768 disambungkan dengan proyeksi 
 
 E48 membentuk hidden 64 per trait melalui perhatian berbasis soal dan rubrik. Hubungan antardimensi bekerja pada hidden trait, kemudian classifier menghasilkan distribusi kategori. Expected score memberi empat nilai kontinu. Head subtotal terpisah membaca rata-rata fitur concat empat trait.
 
+Bobot perhatian merupakan pembobotan komputasi internal. Untuk menjadikannya penjelasan skor yang berguna bagi guru, diperlukan evaluasi penjelasan atau feedback yang terpisah dari evaluasi prediksi nilai.
+
 [Konfigurasi dan hasil E48](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/eksperimen/03_tiga_input_multi_trait/output/checkpoints/E48.json)
+
 ## Bab 8 — Training, normalisasi, optimisasi dan eksperimen
 
 Target normalisasi Isi=(skor−1)/3, trait binary=skor−1, subtotal=(skor−4)/6. Ini transformasi rentang rubric yang sudah ditentukan, bukan belajar statistik test. Transformasi yang memerlukan statistik (misalnya mean/std fitur) harus dipelajari dari train fold, bukan seluruh data. LayerNorm menormalkan aktivasi per contoh/layer; L2 membuat panjang vektor tertentu terkontrol. Keduanya bukan penyeimbang jumlah kelas.
@@ -251,7 +267,6 @@ Lima-foldCV melatih pada empat bagian dan memvalidasi satu bagian, diulang supay
 
 Cache menyimpan fit lengkap dengan kontrak/hash dan checksum. KeyboardInterrupt berarti eksekusi terinterupsi, bukan bukti perhitungan rusak. Fold selesai direuse; foldditerhenti diulang, bukan resume epoch. Drive/versi kode/runtime/parameter/folderrun harus sesuai. Perubahan GPU/library dapat membuat identitas run baru. Jangan menjanjikan jumlah jam tanpa durasifolds aktual.
 
-
 ### Dalam penelitianmu dengan E48
 
 #### Loss
@@ -267,11 +282,12 @@ AdamW memperbarui RoBERTa dengan LR 5e-6, proyeksi dan head dengan 1e-4, dan jal
 E48 menyimpan salinan EMA yang dipakai untuk evaluasi dan inferensi. Update pertama menyalin bobot online, berikutnya memakai decay min(0,99,(1+t)/(10+t)). Refit empat epoch mempelajari development dengan resep terpilih dan menghasilkan bobot EMA untuk test.
 
 [Konfigurasi dan hasil E48](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/eksperimen/03_tiga_input_multi_trait/output/checkpoints/E48.json)
+
 ## Bab 9 — Metrik dan contoh hitungan
 
 Gunakan pasangan prediksi dan skor guru padaunit yangsama. MAE=mean(|y−p|); MSE=mean((y−p)²); RMSE=sqrt(MSE). MAE bersatuan poin; RMSE juga poin dan lebih menekankan error besar melalui kuadrat. Dengan error 0,2 dan−0,4: MAE 0,3, MSE 0,10, RMSE≈0,3162. Ini angka sintetis.
 
-NRMSEper trait=RMSE/(maks−min). Dari tabelchatE 50: Isi 0,566315/3=0,188772; Org 0,236189/1; Lang 0,267313/1; Mech 0,282110/1. NRMSE 4=sqrt(mean(empat NRMSE²))≈0,246202 karena jumlah pasangan per trait sama. Ini bukan rata-rataaritmetikaRMSE dan bukan error poin 0,2462 atau accuracy 75,38%. Pembaginya rentang, bukan skor guru setiap baris. RMSE mentah tetap dilaporkan.
+NRMSE per trait dihitung sebagai RMSE/(maksimum−minimum). Pada test E48, Isi 0,532147/3=0,177382; Organisasi 0,247414; Kebahasaan 0,276681; Mekanik 0,283248. Karena jumlah pasangan pada empat trait sama, NRMSE empat trait adalah akar rata-rata kuadrat keempat NRMSE tersebut, sekitar 0,249730. Nilai ini mengukur besar error relatif terhadap rentang rubrik. Persentase kategori tepat dihitung tersendiri dari jumlah kategori benar.
 
 Pearson mengukur hubungan linear. Nilai umumnya−1..1; undefined bila salah satu vektor konstan atau data tidak cukup. Prediksi yang selalu 2 poin lebih besar dapat berkorelasi 1 meskipun errorada. Korelasi tinggi bukan exactagreement atau bukti kausalitas.
 
@@ -287,12 +303,13 @@ Macro QWK 4=mean(QWKIsi,QWKOrg,QWKLang,QWKMech). Accuracy mean traits adalah ben
 
 QWK total siswa dihitung ulang dari pasangan total guru/model, tidak diturunkan dari empat QWK. Contoh sintetis guru[1,2,3,4,5,6],model[2,2,3,4,5,5] memberi RMSE 0,57735 dan QWK 0,92593. Kesepakatan relatif bisa tinggi tanpa semua prediksi persis. Penjumlahan skor juga dapat menutupi error antartrait/soal, sehingga total 100 hanya tambahan.
 
-
 ### Dalam penelitianmu dengan E48
 
 #### RMSE / NRMSE
 
 RMSE test Isi E48 adalah 0,5321 pada rentang 3 sehingga NRMSE 0,1774. Organisasi 0,2474, Kebahasaan 0,2767 dan Mekanik 0,2832 memakai rentang 1 sehingga NRMSE-nya sama dengan RMSE mentah. Untuk membandingkan besar error antartrait, lihat angka relatif ini.
+
+Normalisasi rentang membantu membaca error antartrait dalam dataset yang sama. Perbandingan antarpenelitian tetap perlu memperhatikan perbedaan bahasa, data, rubrik dan protokol meskipun skala error sudah dinormalisasi.
 
 #### Pearson
 
@@ -303,6 +320,7 @@ Pearson test E48 adalah sekitar 0,5552 untuk Isi, 0,3370 untuk Organisasi, 0,439
 QWK test E48 adalah 0,5223 untuk Isi, 0,3098 untuk Organisasi, 0,3776 untuk Kebahasaan dan 0,5285 untuk Mekanik. Rata-ratanya 0,4346. AC2 juga dihitung dari kategori rubrik dengan koreksi peluang yang berbeda. Keduanya dibaca bersama support dan recall setiap kelas.
 
 [Konfigurasi dan hasil E48](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/eksperimen/03_tiga_input_multi_trait/output/checkpoints/E48.json)
+
 ## Bab 10 — Membaca hasil penelitian sendiri
 
 
@@ -310,7 +328,6 @@ QWK test E48 adalah 0,5223 untuk Isi, 0,3098 untuk Organisasi, 0,3776 untuk Keba
 
 
 Jika S3 tidak unggul: sampaikan pertanyaan, rancangan adil, hasil per trait dan batas. Hipotesis boleh tidak didukung. Nilai ilmiah terletak pada bukti dan analisis yang dapat diperiksa, bukan memaksa angka besar. Kelulusan tetap diputuskan penguji menurut ketentuan akademik; hasil negatif bukan jaminan lulus atau otomatis gagal.
-
 
 ### Dalam penelitianmu dengan E48
 
@@ -327,6 +344,7 @@ Karena OOF juga dipakai memilih resep E48, nilai pemenang OOF mengandung pengaru
 Pada test E48, 1.824 dari 2.160 skor trait tepat, sekitar 84,44%. Kelas mayoritas dapat mendominasi akurasi. Karena itu penilaian Organisasi perlu dibaca lewat QWK 0,3098, recall skor 1 dan confusion kelas 1/2 sebelum menyimpulkan kualitas model.
 
 [Konfigurasi dan hasil E48](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/eksperimen/03_tiga_input_multi_trait/output/checkpoints/E48.json)
+
 ## Bab 11 — Menjawab sidang secara terstruktur
 
 Pola jawaban: kesimpulan langsung → alasan → bukti kode/data/hasil → batas. Mulai 20–40 detik; tambah detail saat diminta. Jangan membuka dengan pendahuluan panjang. Bila ada kesalahan dalam pertanyaan, luruskan istilah dengan sopan dan buktikan; jangan berdebat otoritas.
@@ -343,7 +361,6 @@ Contoh 'tidak tahu': 'Bagian itu belum saya evaluasi. Yang dapat saya tunjukkan 
 
 Jika dibantuAI: jelaskan penggunaan sesuai kebijakan kampus dan praktik sebenarnya. Bantuan menulis/koding tidakmengalihkan tanggung jawab verifikasi. Janganmengaku menyusun komponen yang tidak dipahami atau menyebut labelAI sebagai label guru. Siapkan contoh keputusan yang di ambil/diperiksa sendiri danjejakversikode.
 
-
 ### Dalam penelitianmu dengan E48
 
 #### Klaim
@@ -352,13 +369,16 @@ Contoh klaim yang bisa kamu pertanggungjawabkan adalah 'model gabungan E48 menca
 
 #### Alasan
 
-Alasan memilih dua encoder adalah menguji manfaat gabungan dua representasi teks untuk empat target rubrik. RoBERTa dapat beradaptasi pada data skor guru dan BGE menyediakan representasi frozen. Pengaruh masing-masing perlu diperiksa melalui rancangan pembanding yang sesuai.
+Alasan mengembangkan solusi AES adalah membantu penilaian manual yang berpotensi subjektif. Gap dari kajian penelitian terdahulu memberi alasan memilih representasi RoBERTa, BGE-M3 dan gabungannya untuk empat dimensi.
+
+RoBERTa yang dilatih pada tugas skor guru dan embedding BGE frozen adalah pilihan desain solusi. Hipotesis bahwa gabungannya saling melengkapi diuji dengan pembanding. Manfaat praktis untuk guru dinilai lewat indikator penggunaan yang sesuai.
 
 #### Bukti & batas
 
 Tunjukkan kandidat E48_00_control, konfigurasi terpilih, prediksi test dan perhitungan metrik sebagai bukti. Batasnya mencakup data empat sekolah, satu seed dan holdout yang sudah ditinjau. Jumlah penilai serta reliabilitas antarpenilai mengikuti bukti lapangan yang tersedia.
 
 [Konfigurasi dan hasil E48](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/eksperimen/03_tiga_input_multi_trait/output/checkpoints/E48.json)
+
 ## Bab 12 — Presentasi, flow sistem, dan kesiapan bukti
 
 Rancangan presentasi 8–10 menit jika aturan sidang mengizinkan: masalah/pertanyaan 1,5 menit;data/rubrik/split 1,5 menit;alur metode 2 menit;hasil per trait 2 menit;interpretasi/batas/kesimpulan 1,5 menit;sisanya transisi. Durasi ini latihan, bukan aturan kampus. Slides harus memakai versi angka/naskah yangsama.
@@ -366,7 +386,6 @@ Rancangan presentasi 8–10 menit jika aturan sidang mengizinkan: masalah/pertan
 Tunjukkan diagram teks→dua encoder→fusion→empat head dan head subtotal dengan label yang jelas; bedakan alur training dan inferensi. Siapkan satu contoh privat yangdiizinkan untukdemonstrasi dan hasil prediksi tersimpan; jelaskan jika demo offline, bukan berpura-pura inferensirealtime. Jangan menjalankan training berjam-jam saat presentasi.
 
 Checklist materi: naskah terbaru,panduan resmi kampus,slidePDF,kartu identitas,kamus data,rubrik,manifest versi data,notebook tanpa output privat untuk publik,hasil ZIP privat,kartu metrik,daftar referensi,backup file lokal. Tidak membuka informasi pribadi siswa saat presentasi. Pastikan klaim generalisasi,etika penggunaan dan batas operasional tidakmelebihibukti.
-
 
 ### Dalam penelitianmu dengan E48
 
@@ -383,6 +402,7 @@ Pada slide hasil, tampilkan empat baris trait E48 dengan NRMSE, Pearson, QWK dan
 Siapkan konfigurasi kandidat E48 terpilih, checksum dataset/rubrik, indeks split, riwayat CV/refit dan metrik agregat sebagai lampiran. Paket hasil Excel 04/05 menyediakan jejak pemeriksaan. Contoh individual untuk belajar sebaiknya memakai ilustrasi agar data siswa tetap privat.
 
 [Konfigurasi dan hasil E48](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/eksperimen/03_tiga_input_multi_trait/output/checkpoints/E48.json)
+
 ## Bab 13 — Metodologi, tinjauan pustaka dan penulisan ilmiah
 
 Desain penelitian terbaru bersifat eksperimen komputasional kuantitatif: sistem dilatih dan diukur pada data berlabel dengan pembanding. Data observasional sekolah tidak menjadi eksperimen acak pada siswa hanya karena modelnya diuji. Bedakan eksperimen algoritma dengan klaim efek pendidikan pada siswa. Variabel bebas dapat berupa konfigurasi metode/loss/fusion, variabel terikat berupa metrik prediksi, dan variabel yang dikendalikan meliputi data, split, resep training serta aturan seleksi. Jika beberapa variabel berubah, hasil tidak boleh diatribusikan ke satu komponen saja.
@@ -400,22 +420,26 @@ Penulisan paragraf: mulai satu gagasan, beri bukti/sitasi, jelaskan implikasinya
 
 Contoh narasi hasil yang aman: 'Pada pengujian ini, perubahan meningkatkan QWK Kebahasaan tetapi menurunkan Organisasi dan Mekanik. Oleh sebab itu, hasil belum mendukung peningkatan menyeluruh. Ke simpulan dibatasi pada data, seed dan protokol yang digunakan.' Tuliskan angka dan sumber yang cocok sesudah kalimat itu; jangan mengambil angka kandidat lain untuk menutupi dimensi yang turun.
 
-
 ### Dalam penelitianmu dengan E48
 
 #### Teori
 
-Teori yang kamu jelaskan mencakup supervised learning, encoder Transformer, ScalarMix, attention, MSE, AdamW dan EMA. Hubungkan setiap istilah dengan letaknya pada alur E48. Contohnya, normalisasi target dipakai sebelum loss dan concat bekerja pada fitur encoder.
+Landasan teori menjelaskan konsep AES, penilaian analitik dan rubrik, supervised learning serta representasi teks. Konsep Transformer, ScalarMix, attention, MSE, AdamW dan EMA kemudian menerangkan implementasi solusi E48. Teori membantu menjelaskan mekanisme dan asumsi rancangan.
 
 #### Studi terdahulu
 
-Studi terdahulu dipakai untuk menilai apakah penskoran analitik beberapa trait dan perpaduan representasi sudah diteliti. Catat bahasa, dataset, rentang rubrik serta protokol. Filter penulis mencakup rentang lima tahun dan Scopus Q1–Q3 atau SINTA 1–2, dengan relevansi langsung pada multi-trait.
+Studi terdahulu menjelaskan apa yang sudah diuji untuk mengatasi masalah penilaian esai. Bandingkan tujuan penilaian, bahasa, skor holistik atau analitik, konteks soal, data, model, metode evaluasi dan keterbatasannya.
+
+Naskah mengajukan gap tentang evaluasi gabungan RoBERTa Indonesia dan BGE-M3 untuk empat skor analitik dengan konteks soal dan referensi. Ringkasan literatur harus menunjukkan sumber pendukung gap ini. Dari gap tersebut kamu menurunkan alasan solusi S1/S2/S3, kemudian pertanyaan dan hipotesis pengujiannya.
+
+Filter penulis mencakup rentang lima tahun dan Scopus Q1–Q3 atau SINTA 1–2, dengan relevansi langsung pada multi-trait. Rekam bagian paper yang benar-benar diperiksa agar gap bisa dipertanggungjawabkan.
 
 #### Provenance
 
 Untuk E48, bedakan komponen yang merujuk paper dengan setelan lokal. ScalarMix empat layer, hidden 64, LR, seed 44 dan bobot subtotal 0,50 adalah resep implementasi yang perlu ditopang bukti run. Arsip kandidat terpilih menjadi rujukan nilai yang benar-benar dijalankan.
 
 [Konfigurasi dan hasil E48](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/eksperimen/03_tiga_input_multi_trait/output/checkpoints/E48.json)
+
 ## Bab 14 — Latihan terintegrasi untuk penguji database dan kode
 
 Pertanyaan latihan: bagaimana memastikan setiap jawaban punya identitas unik dan skor yang konsisten? Pada tabel datar, hitung duplikasi pasangan ID_Siswa/No_Soal, cek teks wajib, jenis skor dan kesamaan Skor_Total dengan jumlah empat trait. Verifikasi ini dilakukan Python pada pipeline aktual. Dalam DBMS, sebagian aturan dapat diterjemahkan ke primary/unique/foreign-key/check constraint dan transaksi.
@@ -437,6 +461,7 @@ Latihan kode: tulis masukan sintetis satu soal, satu kunci dan satu jawaban; gam
 
 
 #
+
 ### Dalam penelitianmu dengan E48
 
 #### Audit data
@@ -450,5 +475,7 @@ Ikuti read_joint_data→make_joint_split→run_joint_cv→train_joint→e48_seal
 #### Audit klaim
 
 Saat menyimpulkan, cocokkan angka dengan kandidat, tahap dan unit. Macro QWK 0,4346 mengacu empat trait pada 540 jawaban test E48. Jumlah benar kategori 1.824/2.160 mengacu skor trait, sedangkan Total100 menggunakan siswa yang memiliki sepuluh jawaban lengkap.
+
+Audit juga memeriksa hubungan antarbagian. Masalah awal penilaian manual mengantar pada gap, solusi dan pertanyaan pengujian. Metrik E48 mendukung kesimpulan tentang prediksi skor. Klaim perbaikan konsistensi penilai manusia atau efisiensi perlu indikator yang diukur secara langsung.
 
 [Konfigurasi dan hasil E48](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/eksperimen/03_tiga_input_multi_trait/output/checkpoints/E48.json)

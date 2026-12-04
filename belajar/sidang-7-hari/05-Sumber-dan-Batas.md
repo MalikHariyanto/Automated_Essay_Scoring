@@ -29,10 +29,6 @@ Halaman web developers.google.com, docs.pytorch.org dan scikit-learn.org juga di
 
 Materi akademik dan contoh jawaban tidak menggantikan panduan resmi kampus, arahan pembimbing, atau keputusan penguji. Tidak ada jaminan kelulusan. Novelty, integritas penilaian, generalisasi dan manfaat praktis harus dibuktikan dengan lingkup penelitian yang benar.
 
-## Update hasil final dan batas kandidat
-
-
-
 ## Pemeriksaan akun dan ilustrasi · 4 Desember 2026
 
 Akses langsung https://www.youtube.com/@buiramiraofficial dan
@@ -52,3 +48,20 @@ yang dikirim penulis; bukan klaim asal akun atau aturan resmi kampus.
 [Asal data empat sekolah](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/datasets/penelitian/README.md)
 
 Pengumpulan Google Form dan pemberian skor guru mengikuti naskah serta keterangan penulis. Identitas sekolah dan jumlah data memakai manifest gabungan empat sekolah. Rincian tanggal pengumpulan, jumlah penilai dan reliabilitas lintas sekolah perlu dicocokkan dengan bukti lapangan. Naskah historis 1.340 jawaban perlu diselaraskan untuk pembahasan data E48 sebanyak 2.690 sumber dan 2.688 jawaban valid.
+
+## Dasar penjelasan masalah dan research gap
+
+Koreksi penulis pada 4 Desember 2026 menetapkan masalah awal penelitian
+sebagai penilaian esai yang masih manual dan berpotensi subjektif.
+S1/S2/S3 ditempatkan sebagai rancangan solusi. Pertanyaan pengujian
+diturunkan setelah kajian gap dan penentuan solusi.
+
+Naskah pada bagian latar belakang membahas pengujian gabungan RoBERTa
+Indonesia dan BGE-M3 untuk empat skor analitik dengan konteks soal dan
+referensi. Modul menjelaskan ini sebagai gap yang diajukan dalam naskah.
+Kekuatan klaim gap mengikuti sintesis dan cakupan sumber yang benar-benar
+ditinjau. E48 menjadi acuan implementasi dan hasil S3 di bahan belajar.
+
+Evaluasi skor prediksi terhadap skor guru menjawab kinerja model pada
+acuan tersebut. Pengukuran pengurangan subjektivitas, waktu pemeriksaan
+dan manfaat penggunaan memerlukan indikator serta pengujian penggunaan.

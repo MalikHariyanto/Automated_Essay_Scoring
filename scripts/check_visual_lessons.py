@@ -14,6 +14,10 @@ def check():
   for chapter in range(1,15):
    page.evaluate('(n)=>location.hash="chapter/"+n',chapter)
    page.wait_for_function('(n)=>current==="chapter/"+n',arg=chapter)
+   if chapter==1:
+    expect(page.locator('.research-argument li')).to_have_count(6)
+    expect(page.locator('.research-argument li').first).to_contain_text('manual')
+    expect(page.locator('.research-argument li').nth(2)).to_contain_text('S1 RoBERTa')
    expect(page.locator('.concept-leaf')).to_have_count(3)
    expect(page.locator('.process-node')).to_have_count(4)
    expect(page.locator('.answer-option')).to_have_count(3)

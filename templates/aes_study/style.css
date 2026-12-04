@@ -18,3 +18,9 @@ body.dark{--bg:#182725;--paper:#20312e;--ink:#e0e8dc;--muted:#a8b8ad;--line:#3c5
 .research-context h3{font-size:1.05rem;margin:0 0 .7rem}
 .research-context p{margin:.65rem 0;line-height:1.8;overflow-wrap:anywhere}
 .research-sources{margin-top:1.1rem;font-size:.85rem;line-height:1.8;overflow-wrap:anywhere}
+
+.research-argument ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 2rem;padding-left:1.5rem}
+.research-argument li{padding:.35rem}
+.research-argument li::marker{color:var(--accent);font-weight:700}
+.research-argument p{margin:.4rem 0;line-height:1.7}
+@media(max-width:640px){.research-argument ol{grid-template-columns:1fr}}

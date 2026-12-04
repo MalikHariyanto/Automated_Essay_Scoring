@@ -18,12 +18,12 @@ Materi: Bab1 dan Bab13 pada 02-Materi-Inti; kelompokA pada bank pertanyaan.
 
 | Putaran | Blok 1 | Blok 2 | Blok 3 dan keluaran |
 |---|---|---|---|
-| 1 | Skripsi, penelitian, masalah praktis | Masalah ilmiah, rumusan, tujuan | Jelaskan penelitian dalam 60 detik |
+| 1 | Skripsi, penelitian, masalah praktis | Research gap, solusi, rumusan dan tujuan | Jelaskan penelitian dalam 60 detik |
 | 2 | Latar belakang runtut | Gap dan bukti literatur | Tulis enam kerangka paragraf latar belakang |
 | 3 | Kontribusi vs novelty | Batas klaim manfaat | Susun kartu identitas penelitian satu halaman |
 | 4 | Cocokkan naskah dengan dataset | Cocokkan metode dengan hasil aktual | Buat daftar kontradiksi yang harus diselesaikan |
 
-Kartu identitas: judul resmi; masalah; pertanyaan; tujuan; objek/unit analisis; masukan/target; tiga sistem; data/split; metrik utama; kontribusi yang dapat dibuktikan; batas generalisasi. Judul lama tetap sesuai keputusan penulis, kecuali ada persetujuan resmi perubahan.
+Kartu identitas: judul resmi; masalah penilaian manual dan potensi subjektivitas; research gap dari literatur; solusi yang diusulkan; pertanyaan pengujian; tujuan; objek/unit analisis; masukan/target; tiga sistem; data/split; metrik utama; kontribusi yang dapat dibuktikan; batas generalisasi. Judul lama tetap sesuai keputusan penulis, kecuali ada persetujuan resmi perubahan.
 
 Penting: PDF naskah repo yang dibaca masih memuat 1340 jawaban/134 siswa dan SMA1Bangkalan. Data eksperimen terkini 2690 jawaban/269 siswa/empat sekolah. Jangan menghafalkan dua versi sebagai satu penelitian. Tentukan dengan pembimbing versi data/metode/hasil yang masuk naskah sidang. Paket ini mengajarkan kode E48 terkini; tidak menetapkannya otomatis sebagai metode final skripsi.
 

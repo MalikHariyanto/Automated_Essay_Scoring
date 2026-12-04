@@ -1,65 +1,69 @@
 [
   {
     "title": "Dari masalah ke bukti",
-    "definition": "Penelitian menjawab pertanyaan dengan prosedur dan bukti yang dapat diperiksa. Skripsi menyajikan penelitian itu sesuai ketentuan akademik.",
+    "definition": "Penelitian berangkat dari masalah nyata, memakai tinjauan pustaka untuk merumuskan gap, lalu menguji solusi melalui metode yang jelas. Kesimpulan menjawab pertanyaan berdasarkan hasil pengujian.",
     "concepts": [
       {
         "term": "Masalah",
-        "meaning": "Kondisi atau pertanyaan yang perlu dijawab; harus ditunjang bukti, bukan hanya dugaan.",
+        "meaning": "Kondisi yang memerlukan perbaikan dan menjadi alasan penelitian dilakukan. Dari masalah dan gap, peneliti merumuskan pertanyaan yang bisa diuji.",
         "research": [
-          "Masalah penelitianmu adalah apakah gabungan representasi RoBERTa dan BGE-M3 membantu memprediksi empat aspek jawaban esai Bahasa Indonesia. Guru memberi skor Isi, Organisasi, Kebahasaan, dan Mekanik sehingga satu jawaban perlu dinilai dari beberapa sisi.",
-          "Pertanyaan pembanding skripsi mencakup S1 RoBERTa, S2 BGE-M3, dan S3 gabungan. Pada modul ini kamu mempelajari implementasi S3 E48 yang dipilih sebagai acuan. Bukti bahwa S3 unggul atas S1/S2 memerlukan hasil ketiganya pada data dan protokol yang sepadan."
+          "Masalah yang melatarbelakangi penelitianmu adalah penilaian esai Bahasa Indonesia yang masih dilakukan secara manual. Guru membaca jawaban dan menafsirkan rubrik untuk menilai Isi, Organisasi, Kebahasaan, dan Mekanik. Proses tersebut berpotensi subjektif, misalnya interpretasi kualitas jawaban dapat berbeda antarpenilai atau antarwaktu.",
+          "Masalah itu mendorong kebutuhan alat bantu penilaian yang mengacu pada kriteria per dimensi. Rubrik guru tetap menjadi dasar penilaian dan skor guru menjadi acuan untuk melatih serta menguji model. Potensi subjektivitas adalah alasan penelitian; besar subjektivitas pada guru dalam data ini perlu pengukuran tersendiri jika hendak dinyatakan sebagai hasil.",
+          "Research gap menjelaskan bagian yang belum terjawab oleh penelitian terdahulu. Gap yang diajukan naskahmu ialah evaluasi gabungan RoBERTa Indonesia dan BGE-M3 untuk memprediksi empat skor analitik jawaban Bahasa Indonesia dengan konteks soal dan referensi. Dasarnya perlu dijelaskan lewat perbandingan tugas, data, metode dan hasil paper yang ditinjau.",
+          "Solusi yang kamu tawarkan adalah AES dengan tiga rancangan pembanding. S1 memakai RoBERTa yang di-fine-tuning, S2 memakai embedding BGE-M3 frozen dengan head terlatih, dan S3 menggabungkan keduanya. Struktur S3 dalam bahan belajar ini mengacu pada E48_00_control.",
+          "Pertanyaan pengujiannya adalah bagaimana kinerja S1, S2 dan S3 dalam mengikuti skor guru pada empat dimensi, serta bagaimana pola kesalahan tiap dimensi. Jawabannya diperoleh lewat pelatihan dan evaluasi pada data yang sepadan."
         ]
       },
       {
         "term": "Metode",
         "meaning": "Cara memperoleh jawaban: data, rancangan pembanding, pelatihan, dan evaluasi.",
         "research": [
-          "Jenis penelitianmu adalah eksperimen kuantitatif supervised learning. Naskah menjelaskan alur CRISP-DM sampai evaluasi, yaitu memahami kebutuhan penilaian, memahami data, menyiapkan data, membangun model, dan mengevaluasi prediksi.",
+          "Metode penelitianmu adalah eksperimen kuantitatif dengan supervised learning. Alur kerja CRISP-DM sampai evaluasi dimulai dari kebutuhan membantu penilaian manual, dilanjutkan pemahaman data skor guru, persiapan data, pemodelan solusi S1/S2/S3, dan evaluasi. E48 menjadi acuan implementasi model gabungan S3 di modul ini.",
           "Data dan cara memperoleh data. Menurut keterangan penulis dan naskah, jawaban dikumpulkan melalui Google Form berisi soal dan kolom jawaban, kemudian guru Bahasa Indonesia memberi empat skor berdasarkan rubrik. Setiap siswa mengerjakan sepuluh soal. Versi E48 memakai workbook gabungan empat sekolah berisi 2.690 jawaban dari 269 siswa. Dokumentasi penggabungan mencatat 259 siswa dari sumber baru dan sepuluh siswa SMKN 55 Jakarta dari workbook sebelumnya. Rincian tanggal pengambilan dan jumlah penilai setiap sekolah perlu mengikuti dokumentasi lapangan.",
-          "Rancangan pembanding. Pertanyaan skripsimu membandingkan S1, S2 dan S3. E48 menjalankan pengembangan S3 dengan satu kontrol dan tujuh kandidat hyperparameter TPE. Kandidat dinilai pada lima fold development yang sama. Resep terpilih adalah E48_00_control. Tabel hasil E48 menunjukkan hasil S3 pada data empat sekolah.",
+          "Rancangan pembanding. S1, S2 dan S3 menguji pilihan representasi untuk solusi AES yang ditawarkan. Perbandingan sistem memerlukan rubrik, pembagian data, dan pelaporan metrik yang sepadan. Di dalam pengembangan S3, E48 membandingkan satu kontrol dengan tujuh kandidat hyperparameter TPE pada development. Pencarian hyperparameter dan perbandingan ketiga sistem mempunyai tujuan berbeda. Resep E48_00_control terpilih sebagai acuan belajar.",
           "Pelatihan. Dari 2.688 jawaban valid, 2.148 masuk development dan 540 masuk test menurut grup siswa serta duplikasi teks. Tiap fit CV melatih empat bagian dan memvalidasi satu bagian. Encoder RoBERTa dilatih, encoder BGE dibekukan, sedangkan proyeksi dan head dilatih. AdamW memakai LR RoBERTa 0,000005 dan LR proyeksi serta head 0,0001. Refit resep terpilih berlangsung empat epoch pada seluruh development.",
           "Evaluasi. Prediksi kontinu dibandingkan dengan skor guru untuk RMSE, NRMSE, MAE dan Pearson. Kategori terdekat dipakai untuk QWK dan AC2. E48 memilih resep melalui minimum RMSE ternormalisasi lima output OOF. Saat menjelaskan hasil utama skripsi, tampilkan empat trait per jawaban dan pisahkan subtotal tambahan. Test E48 menghasilkan macro QWK 0,434555 dan NRMSE empat trait 0,249730."
         ]
       },
       {
         "term": "Kontribusi",
-        "meaning": "Pengetahuan atau manfaat yang didukung hasil; bukan kewajiban menciptakan algoritma baru.",
+        "meaning": "Pengetahuan atau artefak yang dihasilkan penelitian dan dapat ditunjukkan buktinya. Manfaat yang diharapkan perlu dibedakan dari manfaat yang sudah diukur.",
         "research": [
-          "Kontribusi yang dapat kamu tunjukkan adalah implementasi penskoran empat aspek pada jawaban Bahasa Indonesia, evaluasi model gabungan dalam lingkup data empat sekolah, dan analisis kesalahan per trait.",
-          "Contoh temuan E48 ialah QWK test Isi 0,5223 dan Organisasi 0,3098. Selisih ini menunjukkan aspek yang lebih sulit pada data penelitianmu. Klaim penghematan waktu guru atau peningkatan kemampuan menulis memerlukan pengukuran tersendiri."
+          "Kontribusi yang kamu tunjukkan adalah rancangan serta evaluasi solusi AES multi-trait untuk membantu penilaian esai Bahasa Indonesia. Empat skor mempertahankan informasi tentang aspek Isi, Organisasi, Kebahasaan, dan Mekanik yang dinilai guru.",
+          "Bukti yang tersedia dari E48 mencakup konfigurasi model, prediksi terhadap skor guru dan analisis kesalahan per dimensi. Contohnya QWK test Isi 0,5223 dan Organisasi 0,3098. Distribusi kelas dan recall juga dibaca untuk memahami perbedaan kesepakatan tersebut.",
+          "Manfaat yang diharapkan ialah membantu konsistensi penilaian dan mengurangi beban pemeriksaan manual. Untuk menyatakan besarnya manfaat itu sebagai hasil, diperlukan pengukuran konsistensi, waktu kerja, atau penggunaan oleh guru. Evaluasi E48 saat ini mengukur kinerja prediksi terhadap skor guru."
         ]
       }
     ],
     "steps": [
       {
-        "title": "Kebutuhan",
-        "explanation": "Mulai dari kebutuhan penilaian esai per aspek. Jangan mengklaim waktu kerja guru atau ketidakadilan sudah diukur bila belum."
+        "title": "Masalah & gap",
+        "explanation": "Penilaian esai masih manual dan berpotensi subjektif. Tinjauan pustaka memetakan keterbatasan pendekatan sebelumnya dan memberi alasan menguji solusi AES empat dimensi pada konteks penelitianmu."
       },
       {
-        "title": "Pertanyaan",
-        "explanation": "Tanyakan apakah representasi gabungan membantu penilaian empat trait dibanding S1 dan S2."
+        "title": "Solusi & pertanyaan",
+        "explanation": "Usulkan S1 RoBERTa, S2 BGE-M3 dan S3 gabungan. Rumuskan pertanyaan tentang kinerja masing-masing sistem dan pola kesalahan per dimensi. Struktur S3 yang dipelajari mengacu E48."
       },
       {
-        "title": "Pengujian",
-        "explanation": "Gunakan rubrik, data, split dan metrik yang jelas; catat perbedaan resep yang membuat pembanding tidak setara."
+        "title": "Metode pengujian",
+        "explanation": "Gunakan jawaban siswa dan skor rubrik guru, split grup, pelatihan, validasi, serta evaluasi. Perbandingan sistem memakai data dan protokol yang sepadan. Pencarian hyperparameter E48 memilih resep S3 di development."
       },
       {
-        "title": "Kesimpulan",
-        "explanation": "Jawab sesuai hasil. S3 yang tidak menang tetap memberi temuan tentang batas metode pada data ini."
+        "title": "Hasil & simpulan",
+        "explanation": "Baca prediksi terhadap skor guru dengan error, korelasi dan kesepakatan per trait. Gunakan hasil untuk menjawab pertanyaan pengujian. Pengaruh solusi terhadap subjektivitas atau waktu kerja guru perlu bukti penggunaan tersendiri."
       }
     ],
-    "example": "Contoh tujuan: membandingkan RMSE, QWK, Pearson dan AC2 pada setiap trait. Contoh manfaat yang belum diukur: guru menghemat waktu. Tujuan yang dievaluasi dan manfaat yang diharapkan adalah dua klaim berbeda.",
-    "trap": "Menulis “S3 pasti sempurna” sebelum eksperimen mengubah hipotesis menjadi kesimpulan tanpa bukti.",
+    "example": "Masalah: penilaian esai manual berpotensi subjektif. Gap: tinjauan pustaka menyisakan pertanyaan tentang solusi AES empat dimensi dalam konteks data dan bahasa penelitianmu. Solusi: S1, S2 dan S3. Pertanyaan: bagaimana kinerja ketiga sistem? Metode: eksperimen dengan data serta skor guru. Hasil: metrik dan pola kesalahan dari pengujian.",
+    "trap": "Kesalahan penalaran terjadi saat rancangan S1/S2/S3 disebut sebagai masalah awal, atau saat kenaikan metrik dianggap sudah membuktikan subjektivitas guru berkurang.",
     "quiz": {
-      "question": "Jika S3 kalah dari S1, apakah penelitian otomatis gagal?",
+      "question": "Dalam penelitianmu, apa peran S1, S2 dan S3?",
       "options": [
-        "Ya, S3 wajib menang",
-        "Tidak; pertanyaan dan bukti tetap dapat dianalisis",
-        "Hapus S1 dari pembahasan"
+        "Masalah awal berupa penilaian manual",
+        "Rancangan solusi yang dibandingkan melalui eksperimen",
+        "Hasil pengukuran subjektivitas guru"
       ],
       "answer": 1,
-      "explanation": "Hasil yang tidak mendukung hipotesis tetap perlu dilaporkan; kualitas penelitian ditentukan juga oleh ketepatan rancangan dan keterlacakan bukti."
+      "explanation": "Masalah awalnya penilaian esai manual yang berpotensi subjektif. Tinjauan gap memberi alasan menawarkan solusi AES. S1/S2/S3 adalah rancangan untuk menguji solusi itu."
     },
     "sources": [
       {
@@ -73,6 +77,36 @@
       {
         "label": "Asal data empat sekolah",
         "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/datasets/penelitian/README.md"
+      },
+      {
+        "label": "Naskah untuk konteks gap dan pengumpulan data",
+        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/study-visual-lessons/docs/skripsi/Skripsi-Malik-Revisi.docx"
+      }
+    ],
+    "research_chain": [
+      {
+        "term": "Masalah",
+        "explanation": "Penilaian esai masih manual dan berpotensi subjektif dalam penerapan rubrik."
+      },
+      {
+        "term": "Research gap",
+        "explanation": "Tinjauan studi terdahulu memberi dasar perlunya pengujian solusi AES empat dimensi pada konteks Bahasa Indonesia, soal dan referensi penelitianmu."
+      },
+      {
+        "term": "Solusi",
+        "explanation": "S1 RoBERTa, S2 BGE-M3 dan S3 gabungan menjadi rancangan yang ditawarkan."
+      },
+      {
+        "term": "Pertanyaan pengujian",
+        "explanation": "Bagaimana kinerja ketiga sistem dan bagaimana pola kesalahan tiap dimensi?"
+      },
+      {
+        "term": "Metode",
+        "explanation": "Kumpulkan jawaban dan skor guru, siapkan data, latih model lalu evaluasi pada partisi yang ditentukan."
+      },
+      {
+        "term": "Hasil dan simpulan",
+        "explanation": "Gunakan metrik dan analisis per trait untuk menjawab pertanyaan pengujian. Nilai manfaat terhadap penilaian manual melalui indikator penggunaan yang sesuai."
       }
     ]
   },
@@ -91,7 +125,8 @@
         "term": "Target y",
         "meaning": "Skor guru untuk Isi, Organisasi, Kebahasaan dan Mekanik; digunakan saat training dan evaluasi.",
         "research": [
-          "y adalah empat skor guru. Isi memiliki kategori 1–4, sedangkan Organisasi, Kebahasaan dan Mekanik 1–2. Subtotal adalah jumlah empat skor. Saat training E48, label diubah ke 0–1 memakai batas tetap rubrik agar error antartarget mempunyai skala sebanding."
+          "y adalah empat skor guru. Isi memiliki kategori 1–4, sedangkan Organisasi, Kebahasaan dan Mekanik 1–2. Subtotal adalah jumlah empat skor. Saat training E48, label diubah ke 0–1 memakai batas tetap rubrik agar error antartarget mempunyai skala sebanding.",
+          "Skor guru berperan sebagai skor acuan dalam eksperimen. Kesepakatan model dengan skor acuan mengukur kemampuan mengikuti penilaian tersebut. Reliabilitas penilai manusia membutuhkan dokumentasi atau pengujian antarpenilai."
         ]
       },
       {
@@ -162,7 +197,7 @@
         "term": "Foreign key",
         "meaning": "Kolom yang merujuk kunci pada tabel lain untuk menjaga hubungan.",
         "research": [
-          "Dalam rancangan tabel belajar, Jawaban merujuk Siswa dan Soal. Pada implementasi E48, hubungan itu disimpan di baris workbook. Saat membentuk split, program membaca ID siswa untuk mempertahankan hubungan antarjawaban."
+          "Dalam skema relasional untuk belajar, tabel Jawaban mempunyai kolom yang merujuk ID pada tabel Siswa dan Soal. Itulah peran foreign key. E48 membaca workbook datar dan memvalidasi hubungan melalui Python. Jika nomor soal dapat berbeda redaksi antarversi, rancangan tabel perlu menyimpan identitas atau versi soal agar rujukannya jelas."
         ]
       },
       {
@@ -236,7 +271,8 @@
         "term": "Generalisasi",
         "meaning": "Kinerja pada kondisi yang belum dipakai mengoptimalkan model; harus dijelaskan sesuai protokol.",
         "research": [
-          "Test berisi 540 jawaban dari 54 siswa, di luar 2.148 jawaban development. Setelah hasil holdout dibaca berulang dalam pengembangan, klaimnya bersifat eksploratif. Untuk menyatakan kinerja pada siswa baru secara independen, perlu evaluasi yang belum memengaruhi pemilihan model."
+          "Test berisi 540 jawaban dari 54 siswa, di luar 2.148 jawaban development. Setelah hasil holdout dibaca berulang dalam pengembangan, klaimnya bersifat eksploratif. Untuk menyatakan kinerja pada siswa baru secara independen, perlu evaluasi yang belum memengaruhi pemilihan model.",
+          "Pemisahan berdasarkan siswa/duplikat menguji jawaban dari grup yang berbeda. Generalisasi ke soal baru atau sekolah baru memerlukan rancangan pemisahan khusus untuk pertanyaan tersebut."
         ]
       }
     ],
@@ -289,7 +325,8 @@
         "term": "Shape",
         "meaning": "Ukuran setiap sumbu; [B,4] berarti B jawaban dengan empat keluaran.",
         "research": [
-          "Pada satu microbatch E48, fitur RoBERTa per trait berukuran [1,768], proyeksi BGE [1,256], dan concat [1,1024]. Setelah empat head menghasilkan skor dan head tambahan menghasilkan subtotal, target training memiliki lima kolom."
+          "Pada satu microbatch E48, fitur RoBERTa per trait berukuran [1,768], proyeksi BGE [1,256], dan concat [1,1024]. Setelah empat head menghasilkan skor dan head tambahan menghasilkan subtotal, target training memiliki lima kolom.",
+          "Batch efektif 8 dibentuk dari akumulasi gradien microbatch berukuran 1. Karena itu jumlah jawaban pada satu forward penelitian ini biasanya 1, sementara angka 8 pada diagram tensor adalah contoh bentuk batch."
         ]
       },
       {
@@ -363,7 +400,7 @@
         "term": "Attention mask",
         "meaning": "Penanda token yang boleh diperhatikan, termasuk pembedaan padding dan isi untuk operasi terkait.",
         "research": [
-          "Mask menandai token yang tersedia, padding, serta bagian konteks dan jawaban. Pada E48, attention berbasis soal dan rubrik perlu mengetahui token jawaban mana yang boleh dibaca. Padding tidak boleh ikut dianggap bukti kualitas tulisan."
+          "Attention mask tokenizer E48 membedakan token nyata dari padding. Kode juga membentuk question_mask dan answer_mask untuk menandai posisi konteks soal dan jawaban. Mask khusus itu mengatur bagian teks yang dibaca modul perhatian. Ketiga mask ini memiliki peran yang berbeda."
         ]
       },
       {
@@ -437,7 +474,8 @@
         "term": "Head trait",
         "meaning": "Lapisan penilai per aspek. Head subtotal tambahan memprediksi target yang diturunkan dari jumlah empat label.",
         "research": [
-          "E48 membentuk hidden 64 per trait melalui perhatian berbasis soal dan rubrik. Hubungan antardimensi bekerja pada hidden trait, kemudian classifier menghasilkan distribusi kategori. Expected score memberi empat nilai kontinu. Head subtotal terpisah membaca rata-rata fitur concat empat trait."
+          "E48 membentuk hidden 64 per trait melalui perhatian berbasis soal dan rubrik. Hubungan antardimensi bekerja pada hidden trait, kemudian classifier menghasilkan distribusi kategori. Expected score memberi empat nilai kontinu. Head subtotal terpisah membaca rata-rata fitur concat empat trait.",
+          "Bobot perhatian merupakan pembobotan komputasi internal. Untuk menjadikannya penjelasan skor yang berguna bagi guru, diperlukan evaluasi penjelasan atau feedback yang terpisah dari evaluasi prediksi nilai."
         ]
       }
     ],
@@ -557,7 +595,8 @@
         "term": "RMSE / NRMSE",
         "meaning": "RMSE dalam poin rubrik; NRMSE = RMSE / (maks−min). Nilai kecil lebih baik.",
         "research": [
-          "RMSE test Isi E48 adalah 0,5321 pada rentang 3 sehingga NRMSE 0,1774. Organisasi 0,2474, Kebahasaan 0,2767 dan Mekanik 0,2832 memakai rentang 1 sehingga NRMSE-nya sama dengan RMSE mentah. Untuk membandingkan besar error antartrait, lihat angka relatif ini."
+          "RMSE test Isi E48 adalah 0,5321 pada rentang 3 sehingga NRMSE 0,1774. Organisasi 0,2474, Kebahasaan 0,2767 dan Mekanik 0,2832 memakai rentang 1 sehingga NRMSE-nya sama dengan RMSE mentah. Untuk membandingkan besar error antartrait, lihat angka relatif ini.",
+          "Normalisasi rentang membantu membaca error antartrait dalam dataset yang sama. Perbandingan antarpenelitian tetap perlu memperhatikan perbedaan bahasa, data, rubrik dan protokol meskipun skala error sudah dinormalisasi."
         ]
       },
       {
@@ -663,14 +702,14 @@
     "example": "Hasil test E48_00_control mencakup 540 jawaban. Macro QWK empat trait 0,434555, NRMSE empat trait 0,249730, dan kategori tepat 1.824 dari 2.160. Refit berlangsung empat epoch pada 2.148 jawaban development.",
     "trap": "Memilih trait dari beberapa eksperimen setelah melihat test lalu menamainya satu model terbaik berisiko bias seleksi.",
     "quiz": {
-      "question": "Rasio 1,5 menang OOF, tetapi kalah pada test. Klaim mana tepat?",
+      "question": "Apa arti kontrol E48 memperoleh objective OOF terendah dalam pencarian?",
       "options": [
-        "Pasti model terbaik",
-        "Dipilih dari development, belum unggul menyeluruh pada test",
-        "Buang hasil test"
+        "Model sudah menghilangkan subjektivitas guru",
+        "Resep itu terpilih dari delapan konfigurasi berdasarkan kriteria development",
+        "Seluruh pendekatan AES lain pasti lebih buruk"
       ],
       "answer": 1,
-      "explanation": "Laporkan proses seleksi dan hasil test apa adanya. Jangan mengubah resep berdasarkan test lalu mengklaim evaluasi independen."
+      "explanation": "Pemilihan resep menjawab hasil pencarian pada development E48. Hasil test dan evaluasi per trait diperlukan untuk membaca kinerjanya. Pengukuran subjektivitas guru memerlukan rancangan tersendiri."
     },
     "sources": [
       {
@@ -698,7 +737,8 @@
         "term": "Alasan",
         "meaning": "Penjelasan mengapa keputusan metode sesuai tujuan dan batas data.",
         "research": [
-          "Alasan memilih dua encoder adalah menguji manfaat gabungan dua representasi teks untuk empat target rubrik. RoBERTa dapat beradaptasi pada data skor guru dan BGE menyediakan representasi frozen. Pengaruh masing-masing perlu diperiksa melalui rancangan pembanding yang sesuai."
+          "Alasan mengembangkan solusi AES adalah membantu penilaian manual yang berpotensi subjektif. Gap dari kajian penelitian terdahulu memberi alasan memilih representasi RoBERTa, BGE-M3 dan gabungannya untuk empat dimensi.",
+          "RoBERTa yang dilatih pada tugas skor guru dan embedding BGE frozen adalah pilihan desain solusi. Hipotesis bahwa gabungannya saling melengkapi diuji dengan pembanding. Manfaat praktis untuk guru dinilai lewat indikator penggunaan yang sesuai."
         ]
       },
       {
@@ -727,7 +767,7 @@
         "explanation": "Bila belum menguji, katakan belum diuji. Catat saran tanpa mengarang hasil atau menyetujui kesimpulan yang keliru."
       }
     ],
-    "example": "Penguji: “Mengapa gabungkan dua encoder?” Jawaban: “Saya menguji apakah dua representasi membantu penilaian per trait. Pembandingnya S1/S2/S3. Hasil yang tersedia menunjukkan trade-off, sehingga saya tidak menyimpulkan gabungan selalu unggul.”",
+    "example": "Penguji bertanya “apa masalah penelitianmu?” Jawaban: “Penilaian esai masih dilakukan manual dan berpotensi subjektif karena guru menafsirkan rubrik pada jawaban yang bervariasi. Berdasarkan kajian gap, saya menawarkan AES empat dimensi dengan S1 RoBERTa, S2 BGE-M3 dan S3 gabungan. Saya menguji kinerja prediksinya terhadap skor guru.”",
     "trap": "Menghafal paragraf tanpa tahu artefak pendukung membuat jawaban sulit dipertahankan saat pertanyaan diperdalam.",
     "quiz": {
       "question": "Jika belum punya bukti untuk satu klaim, apa tindakan tepat?",
@@ -752,7 +792,7 @@
   },
   {
     "title": "Bangun cerita presentasi",
-    "definition": "Presentasi penelitian adalah alur masalah → metode → hasil → makna. Slide membantu menunjuk bukti, bukan menggantikan penjelasan.",
+    "definition": "Presentasi menghubungkan masalah nyata, research gap, solusi yang diusulkan, pertanyaan pengujian, metode, hasil dan simpulan. Setiap bagian mempunyai fungsi dalam argumen penelitian.",
     "concepts": [
       {
         "term": "Alur sistem",
@@ -779,7 +819,7 @@
     "steps": [
       {
         "title": "Pembuka",
-        "explanation": "Nyatakan masalah, tujuan dan keluaran empat trait. Ringkasan abstrak mencakup metode, hasil dan kesimpulan tanpa klaim baru."
+        "explanation": "Buka dengan masalah penilaian manual dan potensi subjektivitas, lalu jelaskan gap berdasarkan literatur. Perkenalkan solusi S1/S2/S3, pertanyaan pengujian serta empat dimensi yang akan diprediksi."
       },
       {
         "title": "Metode",
@@ -825,14 +865,16 @@
         "term": "Teori",
         "meaning": "Kerangka untuk menjelaskan konsep dan hubungan; tidak sama dengan daftar teknologi.",
         "research": [
-          "Teori yang kamu jelaskan mencakup supervised learning, encoder Transformer, ScalarMix, attention, MSE, AdamW dan EMA. Hubungkan setiap istilah dengan letaknya pada alur E48. Contohnya, normalisasi target dipakai sebelum loss dan concat bekerja pada fitur encoder."
+          "Landasan teori menjelaskan konsep AES, penilaian analitik dan rubrik, supervised learning serta representasi teks. Konsep Transformer, ScalarMix, attention, MSE, AdamW dan EMA kemudian menerangkan implementasi solusi E48. Teori membantu menjelaskan mekanisme dan asumsi rancangan."
         ]
       },
       {
         "term": "Studi terdahulu",
         "meaning": "Penelitian beserta data, metode, protokol, hasil dan batasnya.",
         "research": [
-          "Studi terdahulu dipakai untuk menilai apakah penskoran analitik beberapa trait dan perpaduan representasi sudah diteliti. Catat bahasa, dataset, rentang rubrik serta protokol. Filter penulis mencakup rentang lima tahun dan Scopus Q1–Q3 atau SINTA 1–2, dengan relevansi langsung pada multi-trait."
+          "Studi terdahulu menjelaskan apa yang sudah diuji untuk mengatasi masalah penilaian esai. Bandingkan tujuan penilaian, bahasa, skor holistik atau analitik, konteks soal, data, model, metode evaluasi dan keterbatasannya.",
+          "Naskah mengajukan gap tentang evaluasi gabungan RoBERTa Indonesia dan BGE-M3 untuk empat skor analitik dengan konteks soal dan referensi. Ringkasan literatur harus menunjukkan sumber pendukung gap ini. Dari gap tersebut kamu menurunkan alasan solusi S1/S2/S3, kemudian pertanyaan dan hipotesis pengujiannya.",
+          "Filter penulis mencakup rentang lima tahun dan Scopus Q1–Q3 atau SINTA 1–2, dengan relevansi langsung pada multi-trait. Rekam bagian paper yang benar-benar diperiksa agar gap bisa dipertanggungjawabkan."
         ]
       },
       {
@@ -854,7 +896,7 @@
       },
       {
         "title": "Turunkan rancangan",
-        "explanation": "Nyatakan bagian yang ditiru dan bagian adaptasi lokal. Dimensi 256 atau λ 0,10 tidak boleh disebut optimum paper tanpa bukti."
+        "explanation": "Sintesis keterbatasan dan perbedaan konteks studi menjadi research gap yang didukung sumber. Jelaskan bagaimana S1/S2/S3 menjawab gap, kemudian tetapkan hipotesis dan pilihan implementasi E48."
       },
       {
         "title": "Tulis dan sitasi",
@@ -906,7 +948,8 @@
         "term": "Audit klaim",
         "meaning": "Cocokkan angka presentasi ke kandidat, split, stage dan artefak aslinya.",
         "research": [
-          "Saat menyimpulkan, cocokkan angka dengan kandidat, tahap dan unit. Macro QWK 0,4346 mengacu empat trait pada 540 jawaban test E48. Jumlah benar kategori 1.824/2.160 mengacu skor trait, sedangkan Total100 menggunakan siswa yang memiliki sepuluh jawaban lengkap."
+          "Saat menyimpulkan, cocokkan angka dengan kandidat, tahap dan unit. Macro QWK 0,4346 mengacu empat trait pada 540 jawaban test E48. Jumlah benar kategori 1.824/2.160 mengacu skor trait, sedangkan Total100 menggunakan siswa yang memiliki sepuluh jawaban lengkap.",
+          "Audit juga memeriksa hubungan antarbagian. Masalah awal penilaian manual mengantar pada gap, solusi dan pertanyaan pengujian. Metrik E48 mendukung kesimpulan tentang prediksi skor. Klaim perbaikan konsistensi penilai manusia atau efisiensi perlu indikator yang diukur secara langsung."
         ]
       }
     ],
