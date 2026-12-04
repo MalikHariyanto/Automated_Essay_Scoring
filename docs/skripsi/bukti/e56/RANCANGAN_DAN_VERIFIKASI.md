@@ -23,3 +23,19 @@ test karena refit E54 dilakukan untuk pemenang OOF saja.
 Skema notebook dan kompilasi sel diperiksa. Kontrak kontrol CE, hash kode,
 mirror, pemisahan RNG, dan penjagaan mode evaluasi diperiksa sebelum publikasi.
 Training GPU belum dijalankan.
+
+## Laporan berbasis rentang rubrik
+
+Di Excel 04, buka tab **Metrik Utama per Trait** untuk melihat NRMSE dan
+NMAE per trait pada OOF dan test. Pembagi untuk Isi adalah 3 (rubrik 1–4).
+Pembagi untuk Organisasi, Kebahasaan dan Mekanik adalah 1 (rubrik 1–2).
+Nilai yang lebih rendah menunjukkan error yang lebih kecil relatif terhadap
+rentang rubrik. QWK tetap dipakai untuk evaluasi kesepakatan kategori.
+
+Ekspor revisi ini memakai akhiran `_Normalisasi_Rentang`. Checkpoint
+fold dan refit yang sudah selesai bisa digunakan kembali melalui notebook
+revisi terbaru. Verifikasi laporan memakai ulang prediksi E53 untuk
+menguji perhitungan dan ekspor Excel. Hasil uji laporan ini tidak
+menetapkan metrik training eksperimen ini.
+
+[Panduan metrik dan contoh verifikasi](../METRIK_RENTANG.md)
