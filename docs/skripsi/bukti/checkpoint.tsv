@@ -49,3 +49,4 @@ E51	Kodefusiontersedia;belumhasilGPU	Weighteddefault/gatedopsional,satumodeperru
 E52	Kodeconsistencytersedia;belumhasilGPU	Keepλsubtotal0,50+tambahλconsistency0,10,5CV+refit/inputGithub	Pilotlokal,bukanrekomendasipaper;pengguna menolakmematikansubtotal
 E54	Notebook terverifikasi statis, belum hasil GPU	Kontrol weighted MSE dan kandidat CE organisasi/kebahasaan, masing-masing lima fold	Satu seed dan holdout lama eksploratif. Lihat bukti/e54/RANCANGAN_DAN_VERIFIKASI.md.
 E55	Notebook terverifikasi statis, belum hasil GPU	CE organisasi dan kebahasaan dengan rasio minoritas 1,5; lima fold dan satu refit	Bandingkan OOF dengan kandidat CE E54; satu seed dan holdout lama eksploratif.
+E56	Notebook tersedia, belum hasil GPU	Masking seluruh cabang BGE saat training, p=0,10, dibandingkan CE E54	Pilot lokal, satu seed dan holdout lama eksploratif.
