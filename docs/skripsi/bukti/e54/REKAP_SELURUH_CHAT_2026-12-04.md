@@ -289,3 +289,16 @@ ZIP E54 yang masuk setelahnya sudah diaudit lengkap pada pembaruan ini.
   hasil E54 tanpa permintaan khusus.
 - Perubahan publikasi hanya agregat dan dokumentasi. ZIP asli, identitas,
   teks serta pasangan skor individual tetap privat.
+
+
+## 11. Upload hasil diagnostik OOF sesudah kode diberikan
+
+Pengguna mengirim ZIP Diagnostik_OOF_E54_Per_Soal. CRC dan seluruh9sheet
+sesuai hasil perhitungan ulang dari ZIP E54 asal. Baca
+[analisis diagnostik per soal](ANALISIS_DIAGNOSTIK_OOF_PER_SOAL.md).
+Organisasi paling lemah soal2/3; soal7/10 jauh lebih baik. CE memperbaiki
+16error Org tetapi membuat13baru; Lang17diperbaiki/19errorbaru. Recall
+label1 Lang tetap125/248. Isi +16kategori tepat terutama label4, bukan
+kelas rendah. E56 masih status terakhir berjalan; belum ada ZIP hasil.
+Tidak menetapkan hipotesis baru dari temuan ini. Kalibrasi E49 dan lineage
+prompt perhatian Org E13/E29 harus dihitung sebagai sejarah mekanisme.
