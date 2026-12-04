@@ -505,6 +505,7 @@ def build_workbook():
             if run in ('E51','E52'):link=project_url(path,'codex/fusion-next-candidates')
             if run == 'E53':link=project_url(path,'codex/e53-trait-gated-concat')
             if run == 'E54':link=project_url(path,'codex/e54-multitrait-weighted-ce')
+            if run == 'E55':link=project_url(path,'codex/e55-multitrait-minority-ce')
             if run == 'E50': link=project_url(path,'codex/e50-s3-weighted-mse')
             if run == 'E41-Final': link=project_url(path,'codex/aes-finalisasi')
             if run == 'E45':
