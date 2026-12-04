@@ -1,5 +1,37 @@
 # Mulai di sini — konteks AI penelitian AES
 
+## Dua HTML belajar · research gap dan kode E48 · 4 Desember 2026
+
+Permintaan terbaru memperluas modul belajar tanpa mengubah training. Research
+gap menjadi ruang tersendiri pada `#literature`: daftar paper untuk gap,
+mekanisme/pemilihan hyperparameter dan evaluasi AES multi-trait, serta tab
+standar dan sumber. Ada 21 sumber, 39 nilai konfigurasi E48_00_control dan
+12 baris metrik termasuk empat trait test E48. Metadata memuat penulis,
+tahun, venue, kategori kuartil, tahun bukti indeks, DOI/link, temuan,
+hubungan dengan penelitian, serta batas penerapannya. Kartu dapat dibuka,
+dicari dan disaring; tabel metrik dibatasi area gulir dengan header tetap.
+
+Standar penulis tetap lima tahun, Scopus Q1–Q3 atau SINTA 1–2. SJR berasal
+dari snapshot yang dipin, bukan pemeriksaan langsung rekam artikel Scopus.
+Status venue, artikel, relevansi multi-trait, serta fondasi lama dipisahkan.
+Paper ACL multi-trait yang relevan belum diklaim lolos kuartil. RMSE yang
+belum tersedia tidak diisi angka atau dijadikan rerata lintas paper.
+Data primer penerbit yang ditolak akses tidak dianggap telah dibaca ulang.
+
+HTML kode tersendiri memakai template buku tiga input single-trait yang
+sama, hanya berisi source notebook reset E48: 22 blok/2.210 baris,
+121 catatan ber-anchor. Catatan menjelaskan fungsi, argumen, keluaran,
+aliran tensor, contoh sintetis, rentang skor, loss dan objective seleksi.
+Model/hyperparameter/hasil acuan tetap E48_00_control. Definisi warisan
+S1/S2 atau nama peran historis dalam source tidak berarti buku membandingkan
+semua eksperimen. Proses kontrol+tujuh trial adalah source historis E48,
+bukan aturan notebook improvement berikutnya. Tidak mengubah E54 yang berjalan.
+
+- [Unduh HTML Ruang Belajar](https://github.com/MalikHariyanto/Automated_Essay_Scoring/raw/refs/heads/codex/study-visual-lessons/belajar/sidang-7-hari/index.html)
+- [Unduh HTML kode E48](https://github.com/MalikHariyanto/Automated_Essay_Scoring/raw/refs/heads/codex/study-visual-lessons/downloads/Belajar_Kode_E48_MultiTrait.html)
+- [Paket ZIP Ruang Belajar](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/study-visual-lessons/belajar/Paket-Belajar-Sidang-HTML.zip)
+- [Audit pembaruan](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/study-visual-lessons/docs/verifikasi/pustaka_dan_kode_e48.md)
+
 ## Aturan eksperimen berikutnya · satu resep S3
 
 Pengguna sudah menjalankan E54 versi dua resep dan memilih melanjutkan run
