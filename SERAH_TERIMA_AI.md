@@ -1,5 +1,30 @@
 # Mulai di sini — konteks AI penelitian AES
 
+## Materi belajar dengan penerapan penelitian E48
+
+Pengguna meminta setiap definisi diikuti penerapan langsung pada
+penelitiannya. Acuan tunggal model, hyperparameter, training dan contoh
+hasil pada modul belajar adalah E48_00_control. Keputusan ini berlaku
+untuk materi belajar. Status pengembangan eksperimen mengikuti bagian
+eksperimen aktif di bawah.
+
+Paket visual sudah memuat 42 penjelasan Dalam penelitianmu pada 14 bab.
+Kartu Metode menjelaskan eksperimen kuantitatif dan CRISP-DM, pengumpulan
+Google Form menurut naskah dan keterangan penulis, skor guru, sumber gabungan
+empat sekolah, rancangan S1/S2/S3, pengembangan S3 E48, split 2.148/540,
+training dan refit empat epoch, serta evaluasi. Data E48 berisi 2.690 sumber
+dan 2.688 valid. Rincian tanggal dan jumlah penilai per sekolah perlu bukti
+lapangan. Naskah lama 1.340 jawaban harus dibaca sesuai versi datanya.
+
+Peta kode dan Q&A diselaraskan dengan E48, termasuk minimum RMSE
+ternormalisasi lima output untuk seleksi resep. Konsep bisa diklik,
+teori lengkap tersedia bertahap, dan sumber setiap kartu dapat ditelusuri.
+Uji browser memeriksa 42 konteks, keyboard, offline, catatan, timer dan
+tampilan mobile. ZIP dihasilkan dari builder dan dibaca ulang.
+
+[Unduh paket belajar](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/study-visual-lessons/belajar/Paket-Belajar-Sidang-HTML.zip)
+
+
 ## Pembaruan terbaru · E54–E56 dan normalisasi metrik
 
 **Diperbarui 4 Desember 2026 (Asia/Bangkok).** Dokumen ini adalah pintu
