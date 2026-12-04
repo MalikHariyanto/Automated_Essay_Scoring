@@ -1,3 +1,34 @@
+## Hasil final E57 diaudit: target dua trait belum tercapai, E48 tetap acuan · 5 Desember 2026
+
+Pengguna mengunggah `Hasil_AES_Reset_E57_SIL_Org_Lang.zip` dan meminta penilaian/analisis (pesan “Nlia”). ZIP SHA256 `2c97c737360d662ce1e7035730c86c08716ead53f24ffdb842523f35f1ff6688`, 1.967.022 byte. File ZIP dan prediksi individual tetap privat. Tidak membuat dokumen analisis terpisah, JSON hasil publik, perubahan AGENTS/README, notebook atau treatment baru; pembaruan otomatis hanya MD serah terima sesuai instruksi pengguna. Pengingat perangkat otomatis tetap berlaku.
+
+**Kesimpulan:** resep SIL E57 belum meningkatkan Organisasi dan Kebahasaan bersama atau mengalahkan E48 pada macro QWK4. TEST Organisasi0,316013/Kebahasaan0,360433, keduanya <0,50. Macro QWK4 TEST0,430288 vs E48 0,434555 (delta−0,004266). Ini hasil satu run/resep; tidak menyimpulkan SIL selalu gagal atau beda kecil ini signifikan. E48_00_control tetap acuan, termasuk HTML belajar.
+
+**Validasi bukti:** CRC ZIP,7checksum anggota,2checksum workbook dan seluruh inventory sheet cocok. Kode `81f4eb71f74f429cc7c39160abe4d610e7a92d4ddee7f33708774520a6dc53c9` cocok notebook yang diterbitkan. Config/seal/hash OOF dan urutan indeks diverifikasi. Dataset/rubrik/split E48 sama; ID dan label guru dicocokkan ke dataset sumber serta ZIP E48. Sebanyak2.405 pemeriksaan scalar mencakup metrik asli/normalisasi, recall/precision/confusion, per-soal, Total100, hitungan benar dan bobot TRAIN. Tidak menemukan ketidaksesuaian ekspor atau normalisasi.
+
+**Run aktual:** TeslaT4, Torch2.14.1+cu130, Transformers4.48.3, Python3.13.16. Satu resep5CV+1refit+1TEST. CV45epoch (11/9/9/8/8), bestepoch6/4/4/3/3; ceil median=4, refit4epoch, satu record TEST540jawaban. Minimum NRMSE5/checkpoint dan early stopping sesuai aturan E48, bukan epoch dengan QWK kedua target tertinggi. Hanya1/5 checkpoint fold terpilih memenuhi Org/Lang≥0,50 bersama (fold4). Waktu CV tercatat21.541,90detik≈5jam59menit, belum termasuk cache/refit; TEST14,83detik.
+
+| TEST trait | QWK E48 | QWK E57 | NRMSE E48 | NRMSE E57 | Benar E48→E57 |
+|---|---:|---:|---:|---:|---:|
+| Isi |0,522346|0,527213|0,177382|0,177509|358→359/540|
+| Organisasi |0,309824|0,316013|0,247414|0,237577|496→497/540|
+| Kebahasaan |0,377567|0,360433|0,276681|0,276082|485→484/540|
+| Mekanik |0,528482|0,517494|0,283248|0,286095|485→483/540|
+
+RMSE/MAE laporan E57 sudah dibagi rentang3/1/1/1; subtotal6 dan Total10060. QWK/Pearson/AC2 tidak dibagi lagi. TEST pooled NRMSE4 membaik0,249730→0,248004 (24,97%→24,80%), tetapi macro NMAE4 memburuk0,135121→0,135897 dan QWK kategori turun. Penurunan error kontinu tidak menjamin kenaikan kesepakatan kategori.
+
+**Jumlah prediksi TEST:** skor trait benar1823/2160=84,3981% vs E48 1824/2160=84,4444% (−1). Jawaban empat trait benar307/540=56,8519% vs315/540=58,3333% (−8). Ada233jawaban dengan minimal satu trait salah. Org skor1 tetap12/31, Lang21→20/53, Mekanik tetap39/69. Org memperbaiki2error tetapi membuat1baru; Lang memperbaiki2 tetapi membuat3baru; Mekanik3diperbaiki/5baru; Isi16diperbaiki/15baru. Kenaikan kecil Org tidak menambah deteksi total skor1.
+
+**OOF:** macro0,519235 vs E48 0,521772; pooled NRMSE4 0,242601 vs0,242608 (hampir sama), NRMSE5 0,228358 vs0,228225 (lebih buruk). QWK Isi0,461840 vs0,481300; Org0,472611 vs0,486437; Lang0,532749 vs0,520858; Mekanik0,609741 vs0,598492. Benar7136/8592 vs7159 (−23); joint1066/2148 vs1094 (−28). Kenaikan Lang OOF tidak bertahan pada TEST. Recall skor1 OOF Org79/180 vs85, Lang125/248 vs123, Mekanik210/338 vs199. Jangan menyebut kemunculan QWK≥0,50 pada epoch/fold tertentu sebagai target akhir tercapai.
+
+**Tambahan Total100:** TEST penjumlahan trait QWK0,802345 vs E48 0,789962, RMSE asli4,773786 vs4,971356; total bulat benar7/54 vs8/54. Head total QWK0,718214 vs0,739868, benar4/54 vs8/54. Total100 tambahan tidak menggantikan target empat trait atau menyelamatkan klaim primary improvement.
+
+**Diagnostik SIL/training:** semua epoch mempunyai batch std valid, loss SIL finite/positif0,010285–0,065033; rata-rata std view aware0,105381–0,149927 dan agnostic0,098431–0,140720, tidak nol. Rumus lossgabungan=base+0,05SIL serta dekomposisi alignment/std cocok; tidak ada AMP skipped update. Ini mendukung bahwa perlakuan tercatat berjalan, bukan membuktikan kausalitas atau meniadakan semua bentuk keruntuhan representasi. Training online tidak disamakan evaluasi satu snapshot model.
+
+**Ketidakpastian perbandingan:** paired cluster bootstrap10.000 resample atas53connected groups TEST, seed20261205, fixed predictions. CI95% delta macro QWK E57−E48 [−0,023422;+0,015391]; Org [−0,014563;+0,028882]; Lang [−0,081757;+0,045913]. Melintasi nol; tidak ada bukti keunggulan yang meyakinkan. Ini mengevaluasi ketidakpastian sampel pada prediksi tetap, bukan variasi training/seed; holdout lama tetap eksploratif. Tidak menafsirkan CI melintasi nol sebagai bukti ekuivalensi.
+
+**Keputusan untuk konteks berikutnya:** E57 sudah mempunyai hasil, bukan lagi “belum GPU”. Hipotesis adaptasi SIL0,05 Org/Lang belum didukung untuk peningkatan bersama pada resep ini. Jangan mengulang dengan bobot/epoch/threshold/checkpoint baru lalu mengklaim hipotesis baru; jangan memilihnya dari TEST yang sudah dilihat. Tidak mengubah notebook yang telah dijalankan atau membuat E58 tanpa permintaan. Register historis di dokumen lama masih berhenti E56; statusE57 mutakhir berada di serah terima ini, bukan mengubah dokumen lain otomatis.
+
 ## E57 SIL satu S3 siap di GitHub; aturan dokumen diperbaiki · 4 Desember 2026
 
 **Instruksi pengguna terbaru:** jangan membuat dokumen penjelasan/report terpisah jika tidak diminta. Pembaruan otomatis hanya berlaku untuk **MD serah terima** sebagai konteks pindah chat; jangan otomatis memperbarui AGENTS/README atau membuat MD breakdown baru. Dokumen lama tidak dihapus. Pengguna memilih E48 + adaptasi SIL Organisasi/Kebahasaan dan secara eksplisit meminta kode: input GitHub, section berdasarkan proses, satu resep S3, seluruh history/metrik/hitungan benar dalam satu ZIP otomatis diunduh.
