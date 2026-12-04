@@ -1,0 +1,231 @@
+{
+  "date": "2026-12-04",
+  "source_kind": "user_uploaded_full_pdfs",
+  "training_performed": false,
+  "wang_yu": {
+    "title": "Improving Prompt Generalization for Cross-prompt Essay Trait Scoring from the Scoring-invariance Perspective",
+    "year": 2025,
+    "model_name": "SICTS",
+    "venue": "Findings of EMNLP 2025",
+    "pages": "2633-2646",
+    "pdf_pages": 14,
+    "pdf_sha256": "1672c33def0bce302d7091b12d9bf168e78425002cf57c5b7c1b567ae65087ca",
+    "doi": "10.18653/v1/2025.findings-emnlp.142",
+    "table2": {
+      "traits": [
+        "Overall",
+        "Content",
+        "Org",
+        "WC",
+        "SF",
+        "Conv",
+        "PA",
+        "Lang",
+        "Nar"
+      ],
+      "ProTACT": [
+        0.674,
+        0.596,
+        0.518,
+        0.599,
+        0.585,
+        0.45,
+        0.619,
+        0.596,
+        0.639
+      ],
+      "SICTS": [
+        0.677,
+        0.606,
+        0.548,
+        0.612,
+        0.604,
+        0.485,
+        0.612,
+        0.587,
+        0.639
+      ],
+      "reported_trait_average": {
+        "ProTACT": 0.586,
+        "SICTS": 0.597
+      },
+      "printed_page": 2639
+    },
+    "table1_reported_prompt_average": {
+      "ProTACT": 0.592,
+      "SICTS": 0.602
+    },
+    "table4": {
+      "rows": [
+        {
+          "method": "MSE+TSL baseline",
+          "Org": 0.534,
+          "Lang": 0.577,
+          "trait_avg": 0.583
+        },
+        {
+          "method": "+TCL",
+          "Org": 0.52,
+          "Lang": 0.554,
+          "trait_avg": 0.573
+        },
+        {
+          "method": "+SIL",
+          "Org": 0.54,
+          "Lang": 0.587,
+          "trait_avg": 0.59
+        },
+        {
+          "method": "+SIL+TCL",
+          "Org": 0.548,
+          "Lang": 0.587,
+          "trait_avg": 0.597
+        }
+      ],
+      "printed_page": 2640
+    },
+    "table3_reported_prompt_average": {
+      "baseline": 0.583,
+      "TCL": 0.578,
+      "SIL": 0.595,
+      "SIL_TCL": 0.602
+    },
+    "hyperparameters": {
+      "optimizer": "RMSprop",
+      "lr": 0.001,
+      "dropout": 0.5,
+      "batch_size": 10,
+      "epochs": 50,
+      "cnn_filters": 100,
+      "cnn_kernel": 5,
+      "lstm_units": 100,
+      "pos_embedding_dim": 50,
+      "attention_heads": 2,
+      "attention_embedding_dim": 100,
+      "lambda": 0.7,
+      "alpha_candidates": [
+        0.5,
+        1.0
+      ],
+      "beta_candidates": [
+        0.5,
+        1.0
+      ],
+      "delta": 0.7,
+      "tau": 0.1,
+      "seeds": [
+        12,
+        22,
+        32,
+        42,
+        52
+      ],
+      "prompt_folds": 8,
+      "parameter_count": 1859084
+    },
+    "formula_flags": [
+      "Eq11 gives a feature-distance objective with a standard-deviation matching constraint, without fully specifying a scalar implementation/axis/constraint coefficient.",
+      "Printed Eq13-Eq15 add positive log-mean-exp cosine loss under minimization although prose describes alignment; potential sign/convention inconsistency requires author code/clarification, not silent correction.",
+      "Eq14 cosine indices i,j differ from j,k pair notation."
+    ],
+    "rmse_reported": false,
+    "code_author_verified": false,
+    "novelty_scan_bounded": [
+      {
+        "query": "named_scoring_invariance",
+        "pattern": "(?i)scoring[-_ ]?invar|\\bSICTS\\b|\\bL_?SIL\\b|\\bL_?TCL\\b",
+        "sources_scanned": 75,
+        "hits": []
+      },
+      {
+        "query": "prompt_agnostic_view",
+        "pattern": "(?i)prompt[-_ ]?agnostic|z_?agnostic|z_?aware",
+        "sources_scanned": 75,
+        "hits": []
+      }
+    ]
+  },
+  "doi_etal": {
+    "title": "Automated Essay Scoring Using Grammatical Variety and Errors with Multi-Task Learning and Item Response Theory",
+    "year": 2024,
+    "venue": "BEA 2024",
+    "pages": "316-329",
+    "pdf_pages": 14,
+    "pdf_sha256": "f381bb4ad69bd8d1b87d9a62a418f4e0d3ab684bd68caf9e50510d01762b6905",
+    "url": "https://aclanthology.org/2024.bea-1.26/",
+    "code_url": "https://github.com/ahclab/aes-grammar-mtl-irt",
+    "table4_holistic_average": {
+      "BERT_baseline": 0.76,
+      "dual_hum_type256": 0.775,
+      "dual_hum_err54": 0.774,
+      "dual_hum_type256_err54": 0.775,
+      "dual_hum_multiply_b": 0.779
+    },
+    "table7_aux_grammar_average": {
+      "type256": 0.016,
+      "err54": 0.008,
+      "type256_err54": 0.039,
+      "multiply_b": -0.001,
+      "prob": 0.008,
+      "multiply_prob": 0.018,
+      "add_prob": 0.011
+    },
+    "table7_printed_page": 327,
+    "table6_holistic_average": {
+      "multi_irt": 0.778,
+      "dual_irt": 0.772
+    },
+    "hyperparameters": {
+      "backbone": "bert-base-uncased",
+      "max_length": 512,
+      "target_range": [
+        -1,
+        1
+      ],
+      "optimizer": "Adam",
+      "lr": 1e-05,
+      "dropout": 0.2,
+      "epochs": 10,
+      "batch_candidates": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "top_hidden_units": 512,
+      "grammar_hidden_layers": 3,
+      "main_loss_candidates": [
+        0.8,
+        0.6
+      ],
+      "main_loss_selected": 0.8,
+      "aux_loss_selected": 0.2,
+      "seeds_count": 3,
+      "cv_folds": 5,
+      "split": [
+        0.6,
+        0.2,
+        0.2
+      ],
+      "irt_model": "2PL",
+      "irt_D": 1.0
+    },
+    "features": {
+      "positive_items": 256,
+      "negative_error_types": 54,
+      "raw_patterns": 501,
+      "negative_frequency_denominator_words": 100
+    },
+    "limitations": [
+      "Holistic target, not four equal-priority trait heads.",
+      "Grammar auxiliary QWK near zero; increasing auxiliary weight to0.4 worsened main task per Appendix A.",
+      "English CEFR-J, GECToR-large and ERRANT require validated Indonesian equivalents.",
+      "Best holistic average0.779 below comparison models0.794/0.791."
+    ]
+  },
+  "literature_index_status": {
+    "Findings_EMNLP_Q1_Q3_verified": false,
+    "BEA_Q1_Q3_verified": false
+  },
+  "proposed_local_direction": "SIL-inspired dual-view regularization as candidate to investigate; not approved/implemented E57, not original paper replication or guaranteed QWK>=0.50."
+}

@@ -1,3 +1,5 @@
+> **Update 4 Desember2026:** kedua PDF Wang & Yu dan Doi kini telah dibaca lengkap. [Hasil baru dan perbandingan](PERBANDINGAN_DUA_PAPER_DAN_ARAH_TREATMENT.md) menggantikan batas pembacaan abstrak di catatan historis berikut. Doi meningkatkan holistik, tetapi grammar auxiliary hampir nol; TCL Wang & Yu sendirian juga menurunkan kedua trait sasaran.
+
 # Referensi lanjutan untuk Organisasi dan Kebahasaan
 
 4 Desember 2026. Pengguna meminta referensi lain yang lebih relevan; kode langsung dibuat hanya bila GroupDRO merupakan satu-satunya acuan. Ditemukan sumber AES yang lebih dekat secara domain, sehingga hasil pemeriksaan disampaikan dahulu. Tidak membuat notebook E57 atau menganggap pengguna telah memilih metode lain. Ada paper relevan tidak sama dengan ada treatment baru yang sudah memenuhi seluruh filter dan belum pernah diuji.

@@ -1,3 +1,9 @@
+# Dua paper lengkap: Wang & Yu dan Doi dkk.
+
+[Perbandingan untuk target Organisasi/Kebahasaan ≥0,50](bukti/e48/PERBANDINGAN_DUA_PAPER_DAN_ARAH_TREATMENT.md).
+Full-PDF telah dibaca. Temuan penting: TCLsendiri menurunkanOrg/Lang;
+Doi meningkatkanholistik tetapigrammarauxiliary hampirnol. BelumtrainingE57.
+
 # E48 dan rencana setelah melewati E56
 
 [Seluruh metrik E48, jumlah prediksi benar dan hipotesis kandidat GroupDRO](bukti/e48/EVALUASI_ULANG_DAN_RENCANA_SETELAH_SKIP_E56.md).

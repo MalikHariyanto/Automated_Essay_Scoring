@@ -1,3 +1,14 @@
+# Dua full-PDF sudah diaudit: baca temuan terbaru sebelum memilih treatment
+
+Baca SERAH_TERIMA_AI.md teratas dan
+`docs/skripsi/bukti/e48/PERBANDINGAN_DUA_PAPER_DAN_ARAH_TREATMENT.md`.
+Wang/Yu SICTS: SIL dua perspektif satu esai; bukan MSE RoBERTa vsBGE.
+TCLsendiri menurunkanOrg/Lang; hasilLanguagefull tidakmengalahkanProTACT.
+Doi grammar/MTL/IRT:holistik0,779 tetapigrammarauxiliary mendekatinol.
+Janganmengutip skorholistik sebagaiKebahasaan. PDFtelahdibaca, kodepenulis
+belumdiaudit. SILsaja calonprioritastelaah, belumkode/runE57; standarketentuan
+satuS3, E48fondasi, perangkat/inputotomatis danE56skip tetapberlaku.
+
 # Target terbaru: Organisasi dan Kebahasaan masing-masing QWK ≥ 0,50
 
 Baca bagian teratas SERAH_TERIMA_AI.md dan
