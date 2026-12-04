@@ -1,3 +1,12 @@
+# Aturan notebook improvement terbaru
+
+Gunakan satu resep S3 terbaik sebelumnya dengan treatment hipotesis yang
+dipilih pengguna. Satu notebook berisi lima fold resep tersebut, satu
+refit dan satu test. Tambahkan kontrol atau resep lain hanya jika diminta
+eksplisit. Pilih perangkat otomatis dari runtime dan catat perangkat
+aktual pada metadata. Pengguna memilih melanjutkan E54 versi dua resep
+yang sudah dijalankan; aturan satu resep berlaku untuk notebook berikutnya.
+
 # Wajib mulai dari konteks lintas chat
 
 Baca [SERAH_TERIMA_AI.md](SERAH_TERIMA_AI.md) terlebih dahulu. Ikuti tautan
