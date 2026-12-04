@@ -202,7 +202,8 @@ TABS.update({name: ['fold', 'skor', 'n_training', 'bobot_loss']
 TABS.update({name: HPO_COLUMNS for name in ('HPO Trials', 'HPO Konfirmasi', 'HPO Stabilitas')})
 TABS.update({f'CM_{split}_{trait}': ['aktual', 'prediksi_1', 'prediksi_2', 'prediksi_3', 'prediksi_4']
              for split in ('OOF', 'Test') for trait in ('isi', 'organisasi', 'kebahasaan', 'mekanik')})
-JOINT_METRICS = ('candidate stage output n RMSE MAE Pearson QWK QWK_undefined AC2 '
+JOINT_METRICS = ('candidate stage output n rubric_min rubric_max rubric_range NRMSE NMAE '
+                 'accuracy_tolerance_half_range RMSE MAE Pearson QWK QWK_undefined AC2 '
                  'correct_category_count correct_tolerance_05_count accuracy_category accuracy_tolerance_05 '
                  'balanced_accuracy_present_classes majority_baseline_accuracy').split()
 TABS.update({name: JOINT_METRICS for name in ('Metrik OOF dan Test', 'Metrik Total100')})
@@ -220,7 +221,8 @@ TABS['HPO Trials'] = list(dict.fromkeys(TABS['HPO Trials'] + 'candidate origin n
 TABS['Seleksi'] = list(dict.fromkeys('candidate objective refit_epochs'.split() + E50_QUALITY))
 TABS['Riwayat CV'] = 'candidate fold epoch loss trait_loss subtotal_loss ema_updates validation_normalized_RMSE_5outputs validation_macro_QWK_4traits validation_normalized_RMSE_4traits validation_QWK_undefined_fallback'.split()
 RUN_FIELDS = (
-    'rows connected_groups development_rows test_rows split_sha256 notebook_code_sha256 notebook_code_id '
+    'rows connected_groups development_rows test_rows split_sha256 notebook_code_sha256 training_code_sha256 notebook_code_id '
+    'error_metric_scale comparable_tolerance_fraction '
     'source_sha256 fold_selesai selection_scope cv_is_post_selection test_previously_inspected_in_research '
     'test_dipakai_untuk_seleksi_epoch test_dievaluasi test_ensemble kriteria_early_stopping e23_seed44_source_sha256 e25_seed44_source_sha256 e28_source_sha256 e29_source_sha256 e31_source_sha256 inference_weights'
 ).split()
