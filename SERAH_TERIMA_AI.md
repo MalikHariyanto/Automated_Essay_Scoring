@@ -1,5 +1,36 @@
 # Mulai di sini — konteks AI penelitian AES
 
+## Hasil diagnostik OOF E54 diterima dan dianalisis · 4 Desember 2026
+
+ZIP `Diagnostik_OOF_E54_Per_Soal.zip` SHA256
+`d82802a3ccf4f978f3cd312f2517d49655820a7db18e6610f896902bacbbdf06`
+CRC valid; seluruh9sheet cocok dengan perhitungan dari ZIP E54 asli.
+[Rekap chat mutakhir](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e54-oof-per-question/docs/skripsi/bukti/e54/REKAP_SELURUH_CHAT_2026-12-04.md).
+Ini hasil diagnostik OOF, bukan training baru; global tetap kontrol0,528981
+vs CE0,526158. [Analisis lengkap](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e54-oof-per-question/docs/skripsi/bukti/e54/ANALISIS_DIAGNOSTIK_OOF_PER_SOAL.md).
+
+Kelemahan tidak merata: Organisasi soal2 QWK0,225800/recall1=3/16;
+soal3 QWK0,204836/recall1=2/10 dengan AUROC0,938049. Soal7/10 QWK
+0,724430/0,730139 jauh lebih tinggi. Ranking baik+recall kecil memberi
+petunjuk kalibrasi/titik operasi, bukan bukti mengganti ambang pasti berhasil;
+support10 kecil dan kalibrasi sudah pernah E49. Jangan otomatis mengulang.
+
+CE Org memperbaiki16error tetapi membuat13baru (net+3); Lang memperbaiki17
+membuat19baru (net−2). Deteksi label1 Lang tetap125/248; Org87→89/180;
+Mekanik205→199/338. Tambahan kategori tepat Isi terutama label4 +18,
+sedangkan label2/3 masing-masing−1 dan label1 tetap0/19. QWK Isi turun8/10
+soal, NRMSE memburuk9/10. Soal2 Lang QWK0,421760→0,316626; soal10
+membaik0,398356→0,478473, tetapi belum memberi peningkatan global.
+
+Soal10 versi konteks207/7jawaban; skor sempurna pada versi7 tidak cukup
+untuk inferensi populasi/kausal. Prompt perhatian Organisasi sudah punya
+lineage E13 ablation dariE10 dan diwarisiE29; menambahkannya bukan otomatis
+hipotesis baru. Audit ini hanya sebagian lineage relevan, bukan seluruhseri.
+Tunggu audit E56 ketika hasilnya datang; baseline OOF CE0,526158 dan kontrol
+0,528981 tetap. Tidak membuat E57, tuning ambang, test baru, perubahan label,
+atau mengganti acuan belajar E48. Seluruh ketentuan satu resep S3, perangkat
+otomatis, GitHub input dan larangan pengulangan hipotesis tetap berlaku.
+
 ## Diagnostik OOF E54 per soal; E56 masih berjalan · 4 Desember 2026
 
 Pengguna menyatakan kode sebelumnya masih run; konteksnya E56, tidak ada
