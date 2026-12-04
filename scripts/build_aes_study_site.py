@@ -54,9 +54,10 @@ def build():
     payload={'chapters':chapters,'days':days,'questions':questions,
              'code':render(texts['04-Peta-Kode-E50.md']), 'sources':render(texts['05-Sumber-dan-Batas.md']),
              'afterweek':render(schedule[schedule.index('## 11–13 Desember'):]),
+             'literature':json.loads((TEMPLATE/'literature.json').read_text()),
              'files':{name:hashlib.sha256(text.encode()).hexdigest() for name,text in texts.items()}}
     data=json.dumps(payload,ensure_ascii=False).replace('<','\\u003c').replace('\u2028','\\u2028').replace('\u2029','\\u2029')
-    output=(TEMPLATE/'index.html').read_text().replace('__CSS__',(TEMPLATE/'style.css').read_text()).replace('__JS__',(TEMPLATE/'lessons.js').read_text()+'\n'+(TEMPLATE/'app.js').read_text()).replace('__DATA__',data)
+    output=(TEMPLATE/'index.html').read_text().replace('__CSS__',(TEMPLATE/'style.css').read_text()).replace('__JS__',(TEMPLATE/'literature.js').read_text()+'\n'+(TEMPLATE/'lessons.js').read_text()+'\n'+(TEMPLATE/'app.js').read_text()).replace('__DATA__',data)
     (SOURCE/'index.html').write_text(output)
     readme='Ruang Belajar AES — offline\n\nEkstrak ZIP, lalu buka index.html di browser. Tidak perlu server atau internet untuk materi/diagram.\nProgres dan catatan tersimpan di browser/perangkat bila penyimpanan tersedia. Gunakan Ekspor catatan untuk backup.\nInstagram/YouTube yang diminta belum dapat diakses (403); atribusi sumber dijelaskan di halaman Sumber.\nIni bahan belajar, bukan model penskoran atau jaminan kelulusan.\n'
     (SOURCE/'Buka-Dulu.txt').write_text(readme)

@@ -24,3 +24,20 @@ body.dark{--bg:#182725;--paper:#20312e;--ink:#e0e8dc;--muted:#a8b8ad;--line:#3c5
 .research-argument li::marker{color:var(--accent);font-weight:700}
 .research-argument p{margin:.4rem 0;line-height:1.7}
 @media(max-width:640px){.research-argument ol{grid-template-columns:1fr}}
+.lit-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0 1.5rem}.lit-tabs button{padding:.75rem 1rem}
+.lit-intro{padding:1.5rem;margin:1rem 0 1.5rem;line-height:1.8}.lit-intro h2{font-size:1.35rem}.lit-chain{padding-left:1.3rem}
+.lit-filters{display:grid;grid-template-columns:2fr 1fr;gap:1rem;margin:1.4rem 0}
+.lit-filters label,.lit-group{display:grid;gap:.4rem;font-size:.9rem}
+.lit-filters input,.lit-filters select,.lit-group select{width:100%;padding:.8rem;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.lit-paper,.lit-parameter{background:var(--paper);border:1px solid var(--line);border-radius:15px;margin:.8rem 0;overflow:hidden}
+.lit-paper>summary{display:grid;gap:.45rem;padding:1.15rem 1.3rem;cursor:pointer}
+.lit-paper-id,.lit-status{font-size:.8rem;color:var(--muted)}.lit-status{font-weight:650}
+.lit-detail{padding:.2rem 1.3rem 1.4rem;line-height:1.85;overflow-wrap:anywhere}.lit-detail h3{font-size:1rem;margin:1.3rem 0 .4rem}
+.lit-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.lit-fields dt{font-size:.8rem;font-weight:700;color:var(--muted)}.lit-fields dd{margin:.3rem 0;overflow-wrap:anywhere}
+.lit-pagination{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:1.5rem 0}.lit-pagination button{padding:.6rem}
+.lit-parameter>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem;padding:1rem;cursor:pointer}.lit-parameter>summary code{overflow-wrap:anywhere}.lit-parameter>summary span{grid-column:1/-1;font-size:.8rem;color:var(--muted)}
+.lit-table-scroll{overflow:auto;max-height:65vh;border:1px solid var(--line);border-radius:12px;margin:1rem 0 2rem}
+.lit-table-scroll table{border-collapse:collapse;min-width:660px;width:100%;font-size:.88rem}
+.lit-table-scroll th,.lit-table-scroll td{text-align:left;padding:.85rem;border-bottom:1px solid var(--line);vertical-align:top;min-width:90px}
+.lit-table-scroll thead th{position:sticky;top:0;background:var(--paper);z-index:2}.lit-table-scroll tbody th{position:sticky;left:0;background:var(--paper);max-width:180px}.lit-table-scroll td details{max-width:250px}
+@media(max-width:600px){.lit-filters,.lit-fields{grid-template-columns:1fr}.lit-intro{padding:1.1rem}.lit-tabs button{flex:1 1 40%}.lit-paper>summary{padding:1rem}}

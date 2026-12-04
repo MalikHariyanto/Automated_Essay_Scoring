@@ -1,0 +1,1007 @@
+{
+  "checked_on": "2026-12-04",
+  "window": "4 Desember 2021–4 Desember 2026",
+  "standard": "Lima tahun; Scopus Q1–Q3 atau SINTA 1–2; relevansi AES multi-trait diperiksa terpisah dari indeks venue.",
+  "index_source": {
+    "url": "https://github.com/ikashnitsky/sjrdata/blob/f7ed8273edd350cfd36db0a4832a5ce1542cf77f/data-raw/sjr-journal/sjr_journals-2026.parquet",
+    "commit": "f7ed8273edd350cfd36db0a4832a5ce1542cf77f",
+    "note": "Mirror SJR. Tahun terakhir isi 2025. Status indeks artikel di Scopus dan SINTA belum diverifikasi langsung."
+  },
+  "papers": [
+    {
+      "id": "ELL",
+      "title": "Measuring second language proficiency using the English Language Learner Insight, Proficiency and Skills Evaluation (ELLIPSE) Corpus",
+      "authors": "S. A. Crossley; Y. Tian; P. Baffour; A. Franklin; Y. Kim; W. Morris; B. Benner; A. Picou; U. Boser",
+      "year": "2023",
+      "venue": "International Journal of Learner Corpus Research 9(2), 248–269",
+      "url": "https://doi.org/10.1075/ijlcr.22026.cro",
+      "roles": [
+        "gap",
+        "evaluation"
+      ],
+      "use": "Enam trait analitik menunjukkan bahwa kebutuhan penilaian tiap aspek sudah memiliki benchmark. Gap penelitianmu perlu menunjukkan konteks jawaban Bahasa Indonesia, tiga teks dan rubrik guru yang berbeda.",
+      "limit": "Korpus dan rubrik; angka scorer yang cocok dengan empat metrik proyek belum diekstrak.",
+      "evidence": "Lolos syarat venue dan topik analitik; sumber corpus/rubrik",
+      "finding": "Menyediakan sekitar 6.500 esai L2 dengan enam trait analitik dan satu skor holistik.",
+      "index": {
+        "year": 2023,
+        "source_id": 21101048850,
+        "venue": "International Journal of Learner Corpus Research",
+        "quartile": "Q1",
+        "categories": "Linguistics and Language (Q1); Education (Q2)",
+        "issn": "22151486, 22151478"
+      },
+      "index_evidence": "https://www.scimagojr.com/journalsearch.php?q=21101048850&tip=sid",
+      "status": "venue_verified"
+    },
+    {
+      "id": "GARC",
+      "title": "ChatGPT as a Stable and Fair Tool for Automated Essay Scoring",
+      "authors": "Francisco García-Varela; Miguel Nussbaum; Marcelo Mendoza; Carolina Martínez-Troncoso; Zvi Bekerman",
+      "year": "2025",
+      "venue": "Education Sciences 15(8), 946",
+      "url": "https://doi.org/10.3390/educsci15080946",
+      "roles": [
+        "gap"
+      ],
+      "use": "Stabilitas penilaian otomatis bergantung pada pedoman dan konteks. Rujukan ini membantu menjelaskan kebutuhan konsistensi di balik masalah penilaian manual.",
+      "limit": "Pengulangan penilaian LLM; stabilitas sesi dan kesesuaian dengan skor manusia adalah pengukuran berbeda.",
+      "evidence": "Venue lolos; relevansi metodologi rubrik per kriteria",
+      "finding": "Tabel keputusan dan definisi kriteria menstabilkan skor satu jawaban pada 10 sesi; stabilitas bervariasi pada cakupan lebih luas.",
+      "index": {
+        "year": 2025,
+        "source_id": 21100897500,
+        "venue": "Education Sciences",
+        "quartile": "Q1",
+        "categories": "Computer Science (miscellaneous) (Q1); Education (Q1); Physical Therapy, Sports Therapy and Rehabilitation (Q1); Public Administration (Q1); Computer Science Applications (Q2); Developmental and Educational Psychology (Q2)",
+        "issn": "22277102"
+      },
+      "index_evidence": "https://www.scimagojr.com/journalsearch.php?q=21100897500&tip=sid",
+      "status": "venue_verified"
+    },
+    {
+      "id": "PACK",
+      "title": "Large language models and automated essay scoring of English language learner writing: Insights into validity and reliability",
+      "authors": "Austin Pack; Alex Barrett; Juan Escalante",
+      "year": "2024",
+      "venue": "Computers and Education: Artificial Intelligence, 6, 100234",
+      "url": "https://doi.org/10.1016/j.caeai.2024.100234",
+      "roles": [
+        "gap"
+      ],
+      "use": "Membedakan konsistensi penilai otomatis dari kesepakatannya dengan penilai manusia. Ini memberi dasar menyusun indikator manfaat dan menghindari menyimpulkan objektivitas hanya dari error model.",
+      "limit": "Skor holistik 119 esai skala 1–6; konteks validitas/reliabilitas, bukan tabel empat trait E48.",
+      "evidence": "Catatan pembacaan PDF p12 dalam koleksi repo; bagian metode/hasil diparafrase.",
+      "finding": "GPT-4 memiliki konsistensi pengulangan tertinggi di antara empat LLM yang diuji. Konsistensi pengulangan yang meningkat tidak otomatis berarti kesepakatan dengan manusia meningkat.",
+      "index": {
+        "year": 2024,
+        "source_id": 21101074919,
+        "venue": "Computers and Education: Artificial Intelligence",
+        "quartile": "Q1",
+        "categories": "Artificial Intelligence (Q1); Computer Science Applications (Q1); Education (Q1)",
+        "issn": "2666920X"
+      },
+      "index_evidence": "",
+      "status": "venue_verified"
+    },
+    {
+      "id": "CHAM",
+      "title": "Evaluating the Impact of Sentence Tokenization on Indonesian Automated Essay Scoring Using Pretrained Sentence Embeddings",
+      "authors": "Nurul Chamidah; Evi Yulianti; Indra Budi",
+      "year": "2023",
+      "venue": "Revue d’Intelligence Artificielle, 37(5), 1101–1108",
+      "url": "https://doi.org/10.18280/ria.370502",
+      "roles": [
+        "gap"
+      ],
+      "use": "AES Bahasa Indonesia sudah menilai kedekatan jawaban dengan referensi. Penelitianmu menambahkan kebutuhan keluaran empat skor rubrik dan konteks pertanyaan.",
+      "limit": "Satu skor jawaban 0–100; metode dan metriknya tidak menetapkan performa multi-trait.",
+      "evidence": "Catatan pembacaan PDF p08 dalam koleksi repo; bagian metode/hasil diparafrase.",
+      "finding": "Model terbaik menggunakan embedding teks utuh, bukan averaging kalimat. Korelasi terbaik juga sedikit lebih tinggi pada teks utuh.",
+      "index": null,
+      "index_evidence": "",
+      "status": "pending_index"
+    },
+    {
+      "id": "FASEEH",
+      "title": "Hybrid Approach to Automated Essay Scoring: Integrating Deep Learning Embeddings with Handcrafted Linguistic Features for Improved Accuracy",
+      "authors": "Muhammad Faseeh; Abdul Jaleel; Naeem Iqbal; Anwar Ghani; Akmalbek Abdusalomov; Asif Mehmood; Young-Im Cho",
+      "year": "2024",
+      "venue": "Mathematics, 12(21), artikel 3416",
+      "url": "https://doi.org/10.3390/math12213416",
+      "roles": [
+        "gap"
+      ],
+      "use": "Gabungan embedding dengan fitur lain sudah diteliti. Gap perlu bertumpu pada target empat trait dan konteks Indonesia, bukan semata klaim baru menggabungkan representasi.",
+      "limit": "Satu skor ASAP. Catatan pembacaan menemukan MSE dan RMSE yang tidak konsisten pada tabel, sehingga error tersebut tidak digunakan sebagai benchmark.",
+      "evidence": "Catatan pembacaan PDF p10 dalam koleksi repo; bagian metode/hasil diparafrase.",
+      "finding": "LwXGBoost dengan fitur gabungan melaporkan QWK tertinggi di tabel utama. Ablation mendukung manfaat kombinasi dua kelompok fitur.",
+      "index": {
+        "year": 2024,
+        "source_id": 21100830702,
+        "venue": "Mathematics",
+        "quartile": "Q2",
+        "categories": "Computer Science (miscellaneous) (Q2); Engineering (miscellaneous) (Q2); Mathematics (miscellaneous) (Q2)",
+        "issn": "22277390"
+      },
+      "index_evidence": "",
+      "status": "venue_verified"
+    },
+    {
+      "id": "PRO",
+      "title": "Prompt- and Trait Relation-aware Cross-prompt Essay Trait Scoring",
+      "authors": "Heejin Do; Yunsu Kim; Gary Geunbae Lee",
+      "year": "2023",
+      "venue": "Findings of ACL 2023, 1538–1551",
+      "url": "https://aclanthology.org/2023.findings-acl.98/",
+      "roles": [
+        "gap",
+        "hyper",
+        "evaluation"
+      ],
+      "use": "Attention pada prompt dan hubungan antartrait mendukung alasan mempertimbangkan konteks soal serta target terkait pada E48.",
+      "limit": "ASAP/ASAP++ cross-prompt. Protokol berbeda dari split kelompok siswa proyek.",
+      "evidence": "Sangat relevan dengan AES multi-trait; bukti venue sesuai syarat belum ada",
+      "finding": "Menggabungkan informasi soal, relasi antarskor, dan objective kemiripan trait. Workbook literatur mencatat macro QWK 0,575 pada protokol penulis.",
+      "index": null,
+      "index_evidence": "https://aclanthology.org/2023.findings-acl.98/",
+      "status": "pending_index"
+    },
+    {
+      "id": "TRA",
+      "title": "TRATES: Trait-Specific Rubric-Assisted Cross-Prompt Essay Scoring",
+      "authors": "Sohaila Eltanbouly; Salam Albatarni; Tamer Elsayed",
+      "year": "2025",
+      "venue": "Findings of ACL 2025, 20528–20543",
+      "url": "https://aclanthology.org/2025.findings-acl.1054/",
+      "roles": [
+        "gap",
+        "hyper",
+        "evaluation"
+      ],
+      "use": "Rubrik diubah menjadi pertanyaan sub-trait dan fitur untuk scorer. Ini membantu menjelaskan peran rubrik; implementasi E48 memakai embedding rubrik dan attention dengan mekanisme yang berbeda.",
+      "limit": "Tabel 1 dan 3 pada catatan PDF p20; baris rata-rata tidak menggantikan hasil masing-masing trait.",
+      "evidence": "AES multi-trait langsung; kandidat teknologi lanjutan",
+      "finding": "Model bahasa menjawab subkriteria rubrik; fitur masuk ke scorer tiap trait. Workbook mencatat QWK rata-rata 0,595 pada ASAP/ASAP++ untuk konfigurasi Starling.",
+      "index": null,
+      "index_evidence": "https://aclanthology.org/2025.findings-acl.1054/",
+      "status": "pending_index"
+    },
+    {
+      "id": "WAN",
+      "title": "Improving Prompt Generalization for Cross-prompt Essay Trait Scoring from the Scoring-invariance Perspective",
+      "authors": "Jiong Wang; Shengquan Yu",
+      "year": "2025",
+      "venue": "Findings of EMNLP 2025",
+      "url": "https://aclanthology.org/2025.findings-emnlp.142/",
+      "roles": [
+        "gap",
+        "evaluation"
+      ],
+      "use": "Routing spesifik trait dan invariansi skor adalah arah studi multi-trait. Jadikan pembanding mekanisme ketika menyusun gap, dengan status bukti yang tersedia.",
+      "limit": "Bukti sampai abstrak; besar hasil tabel belum diverifikasi.",
+      "evidence": "AES multi-trait langsung; status venue belum memenuhi filter",
+      "finding": "Abstrak mendeskripsikan ekstraksi fitur dengan routing per trait dan konsistensi penskoran.",
+      "index": null,
+      "index_evidence": "https://aclanthology.org/2025.findings-emnlp.142/",
+      "status": "pending_index"
+    },
+    {
+      "id": "ART24",
+      "title": "Autoregressive Score Generation for Multi-trait Essay Scoring",
+      "authors": "Heejin Do; Yunsu Kim; Gary Lee",
+      "year": "2024",
+      "venue": "Findings of EACL2024,1659–1666",
+      "url": "https://aclanthology.org/2024.findings-eacl.115/",
+      "roles": [
+        "gap",
+        "hyper",
+        "evaluation"
+      ],
+      "use": "ArTS memodelkan keterkaitan skor sebagai urutan token. Ini pembanding alternatif terhadap empat classifier expected-score E48.",
+      "limit": "Parameter dari launch script; tabel hasil lengkap belum ditelaah pada koleksi ini.",
+      "evidence": "KodeT5/Seq2SeqTrainer dibacaulang;CEtoken menurut Transformersv4.31.0",
+      "finding": "AESmulti-trait sebagai generasideretskor",
+      "index": null,
+      "index_evidence": "READMEpenulis dan launchscript",
+      "status": "pending_index"
+    },
+    {
+      "id": "TMES25",
+      "title": "T-MES: Trait-Aware Mix-of-Experts Representation Learning for Multi-trait Essay Scoring",
+      "authors": "Jiong Wang;Jie Liu",
+      "year": "2025",
+      "venue": "COLING 2025,1224–1236",
+      "url": "https://aclanthology.org/2025.coling-main.81/",
+      "roles": [
+        "gap",
+        "evaluation"
+      ],
+      "use": "Mixture of experts mempelajari representasi khusus trait. Studi ini memperkuat perlunya gap yang spesifik terhadap konteks data dan rancanganmu.",
+      "limit": "Metadata dan abstrak; metrik per trait belum diverifikasi.",
+      "evidence": "Metadata+abstrak penerbit dibaca; langsung multi-trait tetapi tidak lolos syaratkuartil",
+      "finding": "Representasi trait-specific melalui Mixture of Experts,diversifikasi ekspert dan belajar relasi trait",
+      "index": null,
+      "index_evidence": "https://github.com/acl-org/acl-anthology/blob/cbf1d983e2da83d2d5c01cca16a92f329a789aef/data/xml/2025.coling.xml",
+      "status": "pending_index"
+    },
+    {
+      "id": "GRAM24",
+      "title": "Automated Essay Scoring Using Grammatical Variety and Errors with Multi-Task Learning and Item Response Theory",
+      "authors": "Kosuke Doi;Katsuhito Sudoh;Satoshi Nakamura",
+      "year": "2024",
+      "venue": "BEA 2024,316–329",
+      "url": "https://aclanthology.org/2024.bea-1.26/",
+      "roles": [
+        "gap"
+      ],
+      "use": "Grammar score membantu tugas holistik. Relevansinya pada fitur kebahasaan perlu dijelaskan sesuai tugas penulis.",
+      "limit": "Holistik dan grammar sebagai auxiliary; cakupan trait berbeda.",
+      "evidence": "Metadata+abstrak penerbit dibaca; grammar+holistik,kuartil belum terbukti",
+      "finding": "Abstrak melaporkan manfaat fiturgrammaticalitems/errors dan multitaskholistic+grammar serta IRT",
+      "index": null,
+      "index_evidence": "https://github.com/acl-org/acl-anthology/blob/cbf1d983e2da83d2d5c01cca16a92f329a789aef/data/xml/2024.bea.xml",
+      "status": "pending_index"
+    },
+    {
+      "id": "BGE",
+      "title": "M3-Embedding: Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation",
+      "authors": "Jianlv Chen; Shitao Xiao; Peitian Zhang; Kun Luo; Defu Lian; Zheng Liu",
+      "year": "2024",
+      "venue": "Findings of ACL 2024, 2318–2335",
+      "url": "https://aclanthology.org/2024.findings-acl.137/",
+      "roles": [
+        "hyper"
+      ],
+      "use": "Landasan fitur dense BGE-M3 1.024 dimensi dan checkpoint pretrained. Proyeksi 256 adalah pilihan implementasi lokal.",
+      "limit": "Model embedding untuk retrieval; bukan resep optimum scorer AES.",
+      "evidence": "Sumber primer model; retrieval multibahasa",
+      "finding": "Melaporkan embedding dense, sparse, dan multi-vector serta evaluasi retrieval multibahasa.",
+      "index": null,
+      "index_evidence": "https://aclanthology.org/2024.findings-acl.137/",
+      "status": "pending_index"
+    },
+    {
+      "id": "ROB",
+      "title": "RoBERTa: A Robustly Optimized BERT Pretraining Approach",
+      "authors": "Yinhan Liu dkk.",
+      "year": "2019",
+      "venue": "arXiv:1907.11692",
+      "url": "https://arxiv.org/abs/1907.11692",
+      "roles": [
+        "hyper"
+      ],
+      "use": "Asal encoder RoBERTa. Nama checkpoint Indonesia dan revision berasal dari konfigurasi E48.",
+      "limit": "2019 di luar jendela lima tahun, dicatat sebagai fondasi backbone.",
+      "evidence": "Asal backbone dan kartu checkpoint Indonesia",
+      "finding": "Membandingkan resep pretraining BERT yang dioptimalkan. Kartu model menyediakan checkpoint bahasa Indonesia.",
+      "index": null,
+      "index_evidence": "https://huggingface.co/flax-community/indonesian-roberta-base",
+      "status": "foundation_old"
+    },
+    {
+      "id": "ELMO",
+      "title": "Deep Contextualized Word Representations",
+      "authors": "Matthew E. Peters; Mark Neumann; Mohit Iyyer; Matt Gardner; Christopher Clark; Kenton Lee; Luke Zettlemoyer",
+      "year": "2018",
+      "venue": "NAACL-HLT 2018, 2227–2237",
+      "url": "https://aclanthology.org/N18-1202/",
+      "roles": [
+        "hyper"
+      ],
+      "use": "Landasan gagasan campuran representasi layer. Empat layer dan gamma pada E48 adalah adaptasi implementasi.",
+      "limit": "2018 di luar lima tahun; source E48 menentukan ukuran dan bentuk campuran.",
+      "evidence": "Asal gagasan campuran layer terlatih dan faktor skala",
+      "finding": "Memakai campuran representasi kontekstual yang ditimbang untuk tugas hilir.",
+      "index": null,
+      "index_evidence": "Sumber penerbit ACL Anthology",
+      "status": "foundation_old"
+    },
+    {
+      "id": "ATT",
+      "title": "Attention Is All You Need",
+      "authors": "Ashish Vaswani dkk.",
+      "year": "2017",
+      "venue": "NeurIPS 2017, 5998–6008",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "roles": [
+        "hyper"
+      ],
+      "use": "Landasan attention. Query dimensi 64, satu head rubrik dan jalur antartrait E48 adalah keputusan implementasi.",
+      "limit": "2017 di luar lima tahun; teori attention tidak menetapkan hyperparameter optimum E48.",
+      "evidence": "Sumber primer attention umum",
+      "finding": "Mendefinisikan scaled dot-product attention.",
+      "index": null,
+      "index_evidence": "https://arxiv.org/abs/1706.03762",
+      "status": "foundation_old"
+    },
+    {
+      "id": "ADW",
+      "title": "Decoupled Weight Decay Regularization",
+      "authors": "Ilya Loshchilov; Frank Hutter",
+      "year": "2019",
+      "venue": "ICLR 2019",
+      "url": "https://openreview.net/forum?id=Bkg6RiCqY7",
+      "roles": [
+        "hyper"
+      ],
+      "use": "Asal AdamW untuk pembaruan bobot. LR per kelompok, weight decay 0,01 dan warmup 10% mengikuti resep E48 terpilih.",
+      "limit": "2019 di luar lima tahun; angka lokal tidak diklaim rekomendasi paper.",
+      "evidence": "Sumber primer optimizer umum",
+      "finding": "Memisahkan weight decay dari update gradien pada optimizer adaptif.",
+      "index": null,
+      "index_evidence": "https://openreview.net/forum?id=Bkg6RiCqY7",
+      "status": "foundation_old"
+    },
+    {
+      "id": "EMA",
+      "title": "Exponential Moving Average of Weights in Deep Learning: Dynamics and Benefits",
+      "authors": "Daniel Morales-Brotons; Thijs Vogels; Hadrien Hendrikx",
+      "year": "2024",
+      "venue": "Transactions on Machine Learning Research",
+      "url": "https://openreview.net/forum?id=2M9CUnYnBA",
+      "roles": [
+        "hyper"
+      ],
+      "use": "Landasan exponential moving average bobot. Cap 0,99 dan offset 10 pada proyek ditetapkan dalam kode.",
+      "limit": "Metodologi umum; kaitan manfaat pada data AES harus dibuktikan secara empiris.",
+      "evidence": "Metodologi EMA umum; di luar topik langsung AES multi-trait",
+      "finding": "Mengkaji dinamika EMA dan manfaat rata-rata bobot selama pembelajaran.",
+      "index": null,
+      "index_evidence": "https://arxiv.org/abs/2411.18704",
+      "status": "pending_index"
+    },
+    {
+      "id": "HPO",
+      "title": "Hyperparameter Optimization: Foundations, Algorithms, Best Practices",
+      "authors": "Bernd Bischl dkk.",
+      "year": "2023",
+      "venue": "WIREs Data Mining and Knowledge Discovery 13(2), e1484",
+      "url": "https://doi.org/10.1002/widm.1484",
+      "roles": [
+        "hyper"
+      ],
+      "use": "Landasan prosedur pemilihan ruang hyperparameter dan evaluasi kandidat di development. Delapan konfigurasi dan nilai pemenang E48 adalah hasil run lokal.",
+      "limit": "Jurnal Q1 dan metodologi ML umum; tidak menetapkan LR atau hidden terbaik untuk AES ini.",
+      "evidence": "Venue lolos; metodologi ML umum",
+      "finding": "Membahas definisi ruang pencarian, proses evaluasi, optimasi, dan cara menghindari bias evaluasi HPO.",
+      "index": {
+        "year": 2023,
+        "source_id": 21100228068,
+        "venue": "Wiley Interdisciplinary Reviews: Data Mining and Knowledge Discovery",
+        "quartile": "Q1",
+        "categories": "Computer Science (miscellaneous) (Q1)",
+        "issn": "19424795, 19424787"
+      },
+      "index_evidence": "https://www.scimagojr.com/journalsearch.php?q=21100228068&tip=sid",
+      "status": "venue_verified"
+    },
+    {
+      "id": "DAM",
+      "title": "Underspecification Presents Challenges for Credibility in Modern Machine Learning",
+      "authors": "Alexander D’Amour dkk.",
+      "year": "2022",
+      "venue": "Journal of Machine Learning Research 23(226), 1–61",
+      "url": "https://jmlr.org/papers/v23/20-1335.html",
+      "roles": [
+        "hyper"
+      ],
+      "use": "Landasan sensitivitas hasil terhadap konfigurasi dan pengacakan. Seed 44 mencatat identitas run E48.",
+      "limit": "Jurnal Q1 dan metodologi umum; satu seed tidak mengukur variansi lintas seed.",
+      "evidence": "Venue lolos; metodologi ML umum",
+      "finding": "Fit yang tampak setara menurut evaluasi standar bisa berperilaku berbeda pada pemeriksaan bermakna, termasuk akibat pengacakan pelatihan.",
+      "index": {
+        "year": 2022,
+        "source_id": 20969,
+        "venue": "Journal of Machine Learning Research",
+        "quartile": "Q1",
+        "categories": "Artificial Intelligence (Q1); Control and Systems Engineering (Q1); Software (Q1); Statistics and Probability (Q1)",
+        "issn": "15337928, 15324435"
+      },
+      "index_evidence": "https://www.scimagojr.com/journalsearch.php?q=20969&tip=sid",
+      "status": "venue_verified"
+    },
+    {
+      "id": "CHOI26",
+      "title": "Exploring Zero-Shot Essay Scoring: From Feature-Based to LLM-Based Approaches",
+      "authors": "Hongseok Choi; Myeong-Cheol Kang; Jin Seong; Jin-Xia Huang",
+      "year": "2026",
+      "venue": "Data Mining and Knowledge Discovery 40(3)",
+      "url": "https://doi.org/10.1007/s10618-026-01193-z",
+      "roles": [
+        "gap",
+        "evaluation"
+      ],
+      "use": "Eksperimen ASAP++ dan ELLIPSE menyediakan konteks multi-trait untuk pendekatan zero-shot dan self-training.",
+      "limit": "Q1 memakai SJR 2025 sebagai tahun venue terbaru. README penulis tersedia; tabel lengkap belum diperiksa.",
+      "evidence": "Venue Q1 terbaru tersedia2025; tahun/DOI/venue menurut README penulis,fulltextpenerbit dan indeksartikel belum diverifikasi",
+      "finding": "README menyebut EASY length/vocabularydiversity/grammarquality dan ASAP++/ELLIPSE;eval_prompt.py memuat traitorganization/grammar/conventions. Sumberpenulis:https://github.com/hongking9/exploring_zero_shot_aes/tree/70b9369ba877cbc24766a20a4b271a34fc1074bb",
+      "index": {
+        "year": 2025,
+        "source_id": 13579,
+        "venue": "Data Mining and Knowledge Discovery",
+        "quartile": "Q1",
+        "categories": "Computer Networks and Communications (Q1); Computer Science Applications (Q1); Information Systems (Q1)",
+        "issn": "13845810, 1573756X"
+      },
+      "index_evidence": "https://github.com/ikashnitsky/sjrdata/blob/f7ed8273edd350cfd36db0a4832a5ce1542cf77f/data-raw/sjr-journal/sjr_journals-2026.parquet",
+      "status": "venue_verified"
+    },
+    {
+      "id": "QAE",
+      "title": "Quadratic Weighted Kappa is Not Enough for Evaluating Automated Essay Scoring Models",
+      "authors": "Salam Albatarni; Tamer Elsayed",
+      "year": "2026",
+      "venue": "LREC 2026",
+      "url": "https://github.com/salbatarni/LREC2026_QWK_for_AES",
+      "roles": [
+        "evaluation"
+      ],
+      "use": "Landasan membaca QWK bersama error, agreement dan kelas. Selisih metrik tidak boleh diterjemahkan menjadi persentase benar.",
+      "limit": "Bukti indeks venue belum terverifikasi.",
+      "evidence": "AES langsung; evaluasi",
+      "finding": "Mendukung pembacaan QWK bersama informasi kesalahan tambahan via analisis evaluasi AES.",
+      "index": null,
+      "index_evidence": "https://github.com/salbatarni/LREC2026_QWK_for_AES",
+      "status": "pending_index"
+    }
+  ],
+  "hyperparameters": [
+    {
+      "key": "seed",
+      "value": 44,
+      "group": "Reproduksi",
+      "meaning": "Seed training identitas run",
+      "paper": "DAM",
+      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
+      "usage": "Dibaca konfigurasi pada pipeline"
+    },
+    {
+      "key": "split_seed",
+      "value": 2026,
+      "group": "Reproduksi",
+      "meaning": "Seed pemisahan grup",
+      "paper": "HPO",
+      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
+      "usage": "Dibaca konfigurasi pada pipeline"
+    },
+    {
+      "key": "folds",
+      "value": 5,
+      "group": "Evaluasi",
+      "meaning": "Bagian development bergantian untuk validasi",
+      "paper": "HPO",
+      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
+      "usage": "Dibaca konfigurasi pada pipeline"
+    },
+    {
+      "key": "epochs",
+      "value": 25,
+      "group": "Training",
+      "meaning": "Batas maksimum setiap fit CV",
+      "paper": "HPO",
+      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
+      "usage": "Dibaca konfigurasi pada pipeline"
+    },
+    {
+      "key": "early_stopping_patience",
+      "value": 5,
+      "group": "Training",
+      "meaning": "Jumlah epoch tanpa perbaikan sebelum berhenti",
+      "paper": "HPO",
+      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
+      "usage": "Dibaca konfigurasi pada pipeline"
+    },
+    {
+      "key": "effective_batch",
+      "value": 8,
+      "group": "Training",
+      "meaning": "Jawaban pada satu pembaruan optimizer",
+      "paper": "ADW",
+      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
+      "usage": "Dibaca konfigurasi pada pipeline"
+    },
+    {
+      "key": "micro_batch",
+      "value": 1,
+      "group": "Training",
+      "meaning": "Jawaban per forward untuk mengatur memori",
+      "paper": "ADW",
+      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
+      "usage": "Dibaca konfigurasi pada pipeline"
+    },
+    {
+      "key": "s3_encoder_lr",
+      "value": 5e-06,
+      "group": "Optimizer",
+      "meaning": "LR encoder RoBERTa yang dilatih",
+      "paper": "ADW",
+      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
+      "usage": "Dibaca konfigurasi pada pipeline"
+    },
+    {
+      "key": "projection_lr",
+      "value": 0.0001,
+      "group": "Optimizer",
+      "meaning": "LR proyeksi BGE trainable",
+      "paper": "ADW",
+      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
+      "usage": "Dibaca konfigurasi pada pipeline"
+    },
+    {
+      "key": "s3_mlp_lr",
+      "value": 0.0001,
+      "group": "Optimizer",
+      "meaning": "LR head MLP S3",
+      "paper": "ADW",
+      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
+      "usage": "Dibaca konfigurasi pada pipeline"
+    },
+    {
+      "key": "s3_layers_lr",
+      "value": 0.0001,
+      "group": "Optimizer",
+      "meaning": "LR komponen representasi S3",
+      "paper": "ADW",
+      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
+      "usage": "Dibaca konfigurasi pada pipeline"
+    },
+    {
+      "key": "total_head_lr",
+      "value": 0.0001,
+      "group": "Optimizer",
+      "meaning": "LR head subtotal",
+      "paper": "ADW",
+      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
+      "usage": "Dibaca konfigurasi pada pipeline"
+    },
+    {
+      "key": "rubric_lr",
+      "value": 3e-05,
+      "group": "Optimizer",
+      "meaning": "LR jalur perhatian rubrik",
+      "paper": "PRO",
+      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
+      "usage": "Dibaca konfigurasi pada pipeline"
+    },
+    {
+      "key": "weight_decay",
+      "value": 0.01,
+      "group": "Optimizer",
+      "meaning": "Regularisasi bobot AdamW",
+      "paper": "ADW",
+      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
+      "usage": "Dibaca konfigurasi pada pipeline"
+    },
+    {
+      "key": "warmup_ratio",
+      "value": 0.1,
+      "group": "Optimizer",
+      "meaning": "Proporsi langkah peningkatan LR awal",
+      "paper": "ADW",
+      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
+      "usage": "Dibaca konfigurasi pada pipeline"
+    },
+    {
+      "key": "gradient_clip",
+      "value": 1,
+      "group": "Optimizer",
+      "meaning": "Batas norma gradien",
+      "paper": "ADW",
+      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
+      "usage": "Dibaca konfigurasi pada pipeline"
+    },
+    {
+      "key": "s3_mlp_dropout",
+      "value": 0.2,
+      "group": "Arsitektur",
+      "meaning": "Dropout MLP S3",
+      "paper": "PRO",
+      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
+      "usage": "Dibaca konfigurasi pada pipeline"
+    },
+    {
+      "key": "rubric_dropout",
+      "value": 0.1,
+      "group": "Arsitektur",
+      "meaning": "Source memakai nn.Dropout(0.1) pada jalur rubrik, bukan cfg[rubric_dropout].",
+      "paper": "PRO",
+      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
+      "usage": "Konstanta literal pada source"
+    },
+    {
+      "key": "dropout",
+      "value": 0.1,
+      "group": "Arsitektur",
+      "meaning": "Divalidasi sebagai pengaturan dasar, tetapi jalur S3 memakai s3_mlp_dropout=0,20 dan dropout rubrik literal 0,10. Nilai ini bukan pengatur dropout aktif S3.",
+      "paper": "PRO",
+      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
+      "usage": "Metadata / tidak mengatur S3 terpilih"
+    },
+    {
+      "key": "roberta_max_length",
+      "value": 512,
+      "group": "Input",
+      "meaning": "Batas token input termasuk konteks/special",
+      "paper": "ROB",
+      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
+      "usage": "Dibaca konfigurasi pada pipeline"
+    },
+    {
+      "key": "roberta_overlap",
+      "value": 128,
+      "group": "Input",
+      "meaning": "Overlap antarwindow jawaban",
+      "paper": "ROB",
+      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
+      "usage": "Dibaca konfigurasi pada pipeline"
+    },
+    {
+      "key": "bge_max_length",
+      "value": 1024,
+      "group": "Input",
+      "meaning": "Batas token BGE pada pipeline",
+      "paper": "BGE",
+      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
+      "usage": "Dibaca konfigurasi pada pipeline"
+    },
+    {
+      "key": "bge_overlap",
+      "value": 128,
+      "group": "Input",
+      "meaning": "Overlap BGE",
+      "paper": "BGE",
+      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
+      "usage": "Dibaca konfigurasi pada pipeline"
+    },
+    {
+      "key": "bge_batch",
+      "value": 4,
+      "group": "Input",
+      "meaning": "Batch ekstraksi BGE frozen",
+      "paper": "BGE",
+      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
+      "usage": "Dibaca konfigurasi pada pipeline"
+    },
+    {
+      "key": "context_max_tokens",
+      "value": 192,
+      "group": "Input",
+      "meaning": "Anggaran token konteks",
+      "paper": "ROB",
+      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
+      "usage": "Dibaca konfigurasi pada pipeline"
+    },
+    {
+      "key": "question_max_tokens",
+      "value": 64,
+      "group": "Input",
+      "meaning": "Anggaran token soal",
+      "paper": "ROB",
+      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
+      "usage": "Dibaca konfigurasi pada pipeline"
+    },
+    {
+      "key": "scalar_mix_layers",
+      "value": 4,
+      "group": "Arsitektur",
+      "meaning": "Empat hidden layer terakhir dicampur per trait",
+      "paper": "ELMO",
+      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
+      "usage": "Dibaca konfigurasi pada pipeline"
+    },
+    {
+      "key": "scalar_mix_gamma_initial",
+      "value": 1,
+      "group": "Arsitektur",
+      "meaning": "Skala awal campuran layer",
+      "paper": "ELMO",
+      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
+      "usage": "Dibaca konfigurasi pada pipeline"
+    },
+    {
+      "key": "trait_hidden",
+      "value": 64,
+      "group": "Arsitektur",
+      "meaning": "Source membentuk head/state dengan dimensi literal 64; key arsip ini tidak dibaca untuk mengubah arsitektur.",
+      "paper": "PRO",
+      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
+      "usage": "Konstanta literal pada source"
+    },
+    {
+      "key": "simple_hidden",
+      "value": 256,
+      "group": "Arsitektur",
+      "meaning": "Dipakai SingleEncoderJoint S1/S2. E48_00_control memakai FusionJoint S3, sehingga nilai ini tidak mengatur head S3.",
+      "paper": "PRO",
+      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
+      "usage": "Metadata / tidak mengatur S3 terpilih"
+    },
+    {
+      "key": "rubric_query_dim",
+      "value": 64,
+      "group": "Arsitektur",
+      "meaning": "Linear proyeksi query dan key memakai dimensi literal 64. Key arsip ini tidak menjadi argumen pengatur dimensi.",
+      "paper": "PRO",
+      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
+      "usage": "Konstanta literal pada source"
+    },
+    {
+      "key": "rubric_heads",
+      "value": 1,
+      "group": "Arsitektur",
+      "meaning": "Metadata arsip bernilai satu. Source membentuk satu attention query-key per trait secara eksplisit, bukan membaca cfg[rubric_heads] atau membuat modul MultiheadAttention.",
+      "paper": "PRO",
+      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
+      "usage": "Metadata / tidak mengatur S3 terpilih"
+    },
+    {
+      "key": "ema_maximum_decay",
+      "value": 0.99,
+      "group": "Training",
+      "meaning": "Batas decay EMA",
+      "paper": "EMA",
+      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
+      "usage": "Dibaca konfigurasi pada pipeline"
+    },
+    {
+      "key": "ema_offset",
+      "value": 10,
+      "group": "Training",
+      "meaning": "Offset warmup decay EMA",
+      "paper": "EMA",
+      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
+      "usage": "Dibaca konfigurasi pada pipeline"
+    },
+    {
+      "key": "organization_loss_ratio",
+      "value": 1.2,
+      "group": "Loss",
+      "meaning": "Rasio kelas skor rendah organisasi",
+      "paper": "HPO",
+      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
+      "usage": "Dibaca konfigurasi pada pipeline"
+    },
+    {
+      "key": "isi_loss_ratio",
+      "value": 1,
+      "group": "Loss",
+      "meaning": "Tercatat satu, tetapi joint_loss tidak membaca key ini. Bobot Isi berasal dari tensor ones_like; hanya Organisasi diberi bobot kelas khusus.",
+      "paper": "HPO",
+      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
+      "usage": "Metadata / tidak mengatur S3 terpilih"
+    },
+    {
+      "key": "total_loss_weight",
+      "value": 0.5,
+      "group": "Loss",
+      "meaning": "Bobot MSE subtotal dalam objective training",
+      "paper": "HPO",
+      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
+      "usage": "Dibaca konfigurasi pada pipeline"
+    },
+    {
+      "key": "distribution_ce_weight",
+      "value": 0,
+      "group": "Loss",
+      "meaning": "Tercatat nol; joint_loss E48 tidak memiliki suku cross-entropy dan tidak membaca key ini. Distribusi kategori tetap dipakai untuk expected score yang dilatih dengan MSE.",
+      "paper": "HPO",
+      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
+      "usage": "Metadata / tidak mengatur S3 terpilih"
+    },
+    {
+      "key": "trait_relation_weight",
+      "value": 0,
+      "group": "Loss",
+      "meaning": "Tercatat nol; joint_loss tidak membaca key ini dan tidak menambahkan loss relasi. Attention antartrait pada PromptAwareHeads.finish tetap aktif; nol ini tidak mematikan attention tersebut.",
+      "paper": "PRO",
+      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
+      "usage": "Metadata / tidak mengatur S3 terpilih"
+    }
+  ],
+  "selected_recipe": {
+    "candidate": "E48_00_control",
+    "refit_epochs": 4,
+    "objective": 0.2282247543334961
+  },
+  "metrics": [
+    {
+      "paper": "E48",
+      "variant": "S3 terpilih",
+      "dataset": "Bahasa Indonesia · empat sekolah",
+      "protocol": "540 jawaban test; split grup siswa/duplikat",
+      "trait": "isi",
+      "scale": "1–4",
+      "RMSE": 0.5321474075317383,
+      "NRMSE": 0.1773824691772461,
+      "Pearson": 0.5552081102665378,
+      "QWK": 0.5223463687150838,
+      "AC2": 0.9101580711661222,
+      "evidence": "Arsip E48, Metrik OOF dan Test",
+      "status": "project"
+    },
+    {
+      "paper": "E48",
+      "variant": "S3 terpilih",
+      "dataset": "Bahasa Indonesia · empat sekolah",
+      "protocol": "540 jawaban test; split grup siswa/duplikat",
+      "trait": "organisasi",
+      "scale": "1–2",
+      "RMSE": 0.2474142014980316,
+      "NRMSE": 0.2474142014980316,
+      "Pearson": 0.3370057749550804,
+      "QWK": 0.3098239702550398,
+      "AC2": 0.9076176552925441,
+      "evidence": "Arsip E48, Metrik OOF dan Test",
+      "status": "project"
+    },
+    {
+      "paper": "E48",
+      "variant": "S3 terpilih",
+      "dataset": "Bahasa Indonesia · empat sekolah",
+      "protocol": "540 jawaban test; split grup siswa/duplikat",
+      "trait": "kebahasaan",
+      "scale": "1–2",
+      "RMSE": 0.2766814827919006,
+      "NRMSE": 0.2766814827919006,
+      "Pearson": 0.4393984327020565,
+      "QWK": 0.3775672730321067,
+      "AC2": 0.8782410131003651,
+      "evidence": "Arsip E48, Metrik OOF dan Test",
+      "status": "project"
+    },
+    {
+      "paper": "E48",
+      "variant": "S3 terpilih",
+      "dataset": "Bahasa Indonesia · empat sekolah",
+      "protocol": "540 jawaban test; split grup siswa/duplikat",
+      "trait": "mekanik",
+      "scale": "1–2",
+      "RMSE": 0.2832479774951935,
+      "NRMSE": 0.2832479774951935,
+      "Pearson": 0.556234128684844,
+      "QWK": 0.5284816155458183,
+      "AC2": 0.8700926628598422,
+      "evidence": "Arsip E48, Metrik OOF dan Test",
+      "status": "project"
+    },
+    {
+      "paper": "PRO",
+      "variant": "ProTACT",
+      "dataset": "ASAP/ASAP++",
+      "protocol": "Cross-prompt",
+      "trait": "Rerata 8 trait",
+      "scale": "Bervariasi menurut prompt",
+      "RMSE": null,
+      "NRMSE": null,
+      "Pearson": null,
+      "QWK": 0.575,
+      "AC2": null,
+      "evidence": "Baseline Tabel 1 TRATES; catatan PDF p20 hlm.7",
+      "status": "pending_index"
+    },
+    {
+      "paper": "TRA",
+      "variant": "TRATES Starling",
+      "dataset": "ASAP/ASAP++",
+      "protocol": "Cross-prompt",
+      "trait": "Rerata 8 trait",
+      "scale": "Bervariasi menurut prompt",
+      "RMSE": null,
+      "NRMSE": null,
+      "Pearson": null,
+      "QWK": 0.595,
+      "AC2": null,
+      "evidence": "Tabel 1 TRATES; catatan PDF p20 hlm.7",
+      "status": "pending_index"
+    },
+    {
+      "paper": "TRA",
+      "variant": "TRATES Gemma",
+      "dataset": "ASAP/ASAP++",
+      "protocol": "Cross-prompt",
+      "trait": "Rerata 8 trait",
+      "scale": "Bervariasi menurut prompt",
+      "RMSE": null,
+      "NRMSE": null,
+      "Pearson": null,
+      "QWK": 0.586,
+      "AC2": null,
+      "evidence": "Tabel 1 TRATES; catatan PDF p20 hlm.7",
+      "status": "pending_index"
+    },
+    {
+      "paper": "TRA",
+      "variant": "TRATES Llama",
+      "dataset": "ASAP/ASAP++",
+      "protocol": "Cross-prompt",
+      "trait": "Rerata 8 trait",
+      "scale": "Bervariasi menurut prompt",
+      "RMSE": null,
+      "NRMSE": null,
+      "Pearson": null,
+      "QWK": 0.566,
+      "AC2": null,
+      "evidence": "Tabel 1 TRATES; catatan PDF p20 hlm.7",
+      "status": "pending_index"
+    },
+    {
+      "paper": "TRA",
+      "variant": "TRATES Gemma",
+      "dataset": "ASAP/ASAP++",
+      "protocol": "Cross-prompt",
+      "trait": "Organisasi",
+      "scale": "Bervariasi menurut prompt",
+      "RMSE": null,
+      "NRMSE": null,
+      "Pearson": null,
+      "QWK": 0.547,
+      "AC2": null,
+      "evidence": "Tabel 1 TRATES; catatan PDF p20 hlm.7",
+      "status": "pending_index"
+    },
+    {
+      "paper": "TRA",
+      "variant": "TRATES Gemma",
+      "dataset": "ASAP/ASAP++",
+      "protocol": "Cross-prompt",
+      "trait": "Word Choice",
+      "scale": "Bervariasi menurut prompt",
+      "RMSE": null,
+      "NRMSE": null,
+      "Pearson": null,
+      "QWK": 0.622,
+      "AC2": null,
+      "evidence": "Tabel 1 TRATES; catatan PDF p20 hlm.7",
+      "status": "pending_index"
+    },
+    {
+      "paper": "TRA",
+      "variant": "TRATES Gemma",
+      "dataset": "ASAP/ASAP++",
+      "protocol": "Cross-prompt",
+      "trait": "Conventions",
+      "scale": "Bervariasi menurut prompt",
+      "RMSE": null,
+      "NRMSE": null,
+      "Pearson": null,
+      "QWK": 0.556,
+      "AC2": null,
+      "evidence": "Tabel 1 TRATES; catatan PDF p20 hlm.7",
+      "status": "pending_index"
+    },
+    {
+      "paper": "TRA",
+      "variant": "TRATES Starling",
+      "dataset": "ELLIPSE · 6.482 esai / 44 prompt",
+      "protocol": "11 fold cross-prompt",
+      "trait": "Rerata 6 trait",
+      "scale": "1–5",
+      "RMSE": null,
+      "NRMSE": null,
+      "Pearson": null,
+      "QWK": 0.53,
+      "AC2": null,
+      "evidence": "Tabel 3 TRATES; catatan PDF p20 hlm.9",
+      "status": "pending_index"
+    }
+  ],
+  "gap_chain": [
+    {
+      "label": "Masalah",
+      "text": "Penilaian esai manual berpotensi subjektif ketika kriteria rubrik diterapkan pada jawaban yang bervariasi."
+    },
+    {
+      "label": "Yang sudah diketahui",
+      "text": "AES dan penilaian analitik sudah diteliti. Kajian rubrik juga membedakan konsistensi penilaian otomatis dari kesesuaiannya dengan penilai manusia."
+    },
+    {
+      "label": "Gap yang diajukan",
+      "text": "Evaluasi gabungan RoBERTa Indonesia dan BGE-M3 untuk empat skor analitik jawaban Bahasa Indonesia dengan konteks soal dan referensi, pada data dan rubrik penelitian ini."
+    },
+    {
+      "label": "Solusi dan pengujian",
+      "text": "Bandingkan S1, S2 dan S3 pada protokol sepadan. E48_00_control menjadi acuan implementasi S3. Ukur error, korelasi dan kesepakatan per trait; manfaat penggunaan guru memerlukan indikator tersendiri."
+    }
+  ]
+}

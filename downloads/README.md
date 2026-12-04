@@ -1,8 +1,17 @@
 # HTML hasil dan buku AES
 
+## Pembaruan belajar multi-trait E48 · 4 Desember 2026
+
+- [Ruang Belajar + research gap dan paper](../belajar/sidang-7-hari/index.html): tiga daftar pustaka, metadata, uraian dan status indeks; [ZIP offline](../belajar/Paket-Belajar-Sidang-HTML.zip).
+- [Buku penjelasan kode E48](Belajar_Kode_E48_MultiTrait.html): 22 blok source asli dan 121 sticky note, memakai tampilan buku tiga input single-trait.
+
+Pilih **Download raw file**, lalu buka HTML di browser. Kedua file ini langsung
+dibuka tanpa kunci. Buku kode mengacu hanya E48_00_control.
+
+
 **[Buka katalog kelompok eksperimen](../eksperimen/README.md)** untuk memilih HTML yang sesuai. Ringkasan multi-trait ada di [hasil E1–E3](../eksperimen/03_tiga_input_multi_trait/html/Hasil_AES_MultiTrait.html).
 
-# Dua buku AES terbaru
+# Buku AES single-trait sebelumnya
 
 | Buku | Isi | Unduh |
 | --- | --- | --- |

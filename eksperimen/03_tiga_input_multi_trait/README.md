@@ -1,3 +1,10 @@
+## Modul belajar E48 · 4 Desember 2026
+
+[Ruang Belajar dan pustaka penelitian](../../belajar/sidang-7-hari/index.html) ·
+[Buku kode E48 + sticky note](../../downloads/Belajar_Kode_E48_MultiTrait.html).
+Acuan pembelajaran hanya E48_00_control; status eksperimen berikutnya
+mengikuti SERAH_TERIMA_AI.md pada branch default.
+
 # E49 · kalibrasi ambang kategori tanpa GPU
 
 [Buka Colab E49](https://colab.research.google.com/github/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e49-s3-threshold/eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E49_S3_Kalibrasi_Ambang_CPU.ipynb).

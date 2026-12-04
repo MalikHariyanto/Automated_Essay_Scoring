@@ -26,3 +26,17 @@ Terdapat juga ERD ilustratif, peta AI/ML/DL/NLP, diagram dua encoder, simulasi
 lima fold, lab RMSE relatif dan roadmap sidang. Diagram bukan run training.
 Sumber visual tambahan terstruktur ada di `templates/aes_study/visual-lessons.json`.
 Catatan/timer/backup serta materi14bab dan64pertanyaan tetap tersedia offline.
+
+
+## Research gap dan buku kode E48 · 4 Desember 2026
+
+HTML Ruang Belajar memiliki menu **Research gap & paper**: daftar gap, dasar
+hyperparameter dan hasil evaluasi multi-trait, dengan metadata dan status bukti.
+Kartu dan filter membatasi kepadatan; tabel lebar digulir dalam kotak.
+Status indeks yang belum terverifikasi ditandai. Sumber fondasi lama dipisahkan
+dari standar paper penelitian lima tahun.
+
+[Buku kode E48 terpisah](../../downloads/Belajar_Kode_E48_MultiTrait.html)
+memakai template buku tiga input single-trait: source E48 utuh, sticky note
+per fungsi/baris, layar penuh, pencarian dan salin kode. Unduh HTML, buka di
+browser; tidak membutuhkan kunci atau file siswa. Acuan hanya E48_00_control.
