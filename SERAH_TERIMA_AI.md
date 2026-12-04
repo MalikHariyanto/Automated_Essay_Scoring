@@ -1,5 +1,24 @@
 # Mulai di sini — konteks AI penelitian AES
 
+## All code E48 dibagi per proses · 4 Desember 2026
+
+Permintaan terbaru: All code layar penuh harus dibagi berdasarkan proses
+agar posisi belajar jelas. Buku kode E48 kini memiliki 18 bagian berurutan,
+termasuk pemecahan blok definisi panjang menjadi teks/window, encoder/BGE,
+rubrik, arsitektur, EMA/optimizer dan utilitas. Label definisi dibedakan dari
+eksekusi input, fitur, seleksi, refit/test, ekspor dan inferensi.
+
+Menu lompat proses, sebelumnya/berikutnya dan breadcrumb proses/blok/cell/baris
+selalu terlihat di layar penuh; status mengikuti scroll dan pencarian.
+Seluruh 22 cell/2.210 baris/121 catatan tetap utuh, urutan asli dan tanpa
+pengulangan baris. Dua mode catatan dan mode per blok tetap tersedia.
+Perubahan khusus buku E48; training, hasil dan buku single-trait tidak diubah.
+Uji `scripts/check_e48_code_processes.py` dan pemeriksaan ekspansi E48 lulus,
+termasuk offline, 320–1.440 px, kedua mode catatan dan keluar/masuk modal.
+ZIP `downloads/Paket_Belajar_E48_Dua_HTML.zip` dikemas ulang. Berikan tautan
+ZIP langsung yang dipin ke commit terbaru, lalu ekstrak dan buka
+`02_Penjelasan_Kode_E48.html` → Kode + sticky note → Layar penuh → Semua blok.
+
 ## Tautan unduh langsung dua HTML · 4 Desember 2026
 
 Pengguna melaporkan tautan sebelumnya terbuka seperti Markdown/teks.

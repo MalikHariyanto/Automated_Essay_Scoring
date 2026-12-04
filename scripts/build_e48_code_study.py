@@ -3,6 +3,7 @@ import ast, base64, hashlib, html, json, re
 from pathlib import Path
 from build_mlp_study import highlighted_lines
 from e48_code_notes import ROLES, PURPOSE, IMPORTANT, DETAILS
+from e48_code_processes import process_sections
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE='notebooks/multitrait_reset/AES_Reset_E48_S3_Bayesian_MultiTrait_Total_GPU.ipynb'
 PIN='bf29723a6da5ab00ee81944a20b1331023599919'
@@ -42,7 +43,7 @@ def build():
         c=dict(index=index,ordinal=len(cells)+1,title=title,role=role,source=src,htmlLines=highlighted_lines(src),notes=notes,sha256=hashlib.sha256(src.encode()).hexdigest())
         cells.append(c);chapters.append(dict(title=title,goal=goal,cells=[index],terms=[],flow=['Baca tujuan blok','Ikuti input → proses → keluaran','Telusuri fungsi/baris dan catatan'],read=[goal,'Source E48 dipertahankan utuh. Resep hasil terpilih adalah E48_00_control; keberadaan kontrol dan tujuh trial TPE menjelaskan proses pencarian E48 asli, bukan rekomendasi menjalankan beberapa S3 pada eksperimen berikutnya.'] if role=='e48_search' else [goal,'Buka Kode + sticky note. Catatan sejajar menjelaskan peran fungsi, argumen dan keluaran; salin anchor untuk menemukannya kembali di Colab.']))
     literature=json.loads((ROOT/'templates/aes_study/literature.json').read_text())
-    data=dict(cells=cells,chapters=chapters,glossary={},markdown=[],learningLayout='margin',screenshotMappings=[],studySnapshot={'native':{},'books':[]},snapshot={},studySource=dict(experiment='E48',commit=PIN,path=SOURCE,notebook_sha256=hashlib.sha256(raw).hexdigest()),coverage=dict(annotations=sum(len(c['notes']) for c in cells),code_lines=sum(len(c['htmlLines']) for c in cells)),hyperparameters=literature['hyperparameters'],metrics=[m for m in literature['metrics'] if m['paper']=='E48'])
+    data=dict(processes=process_sections(cells),cells=cells,chapters=chapters,glossary={},markdown=[],learningLayout='margin',screenshotMappings=[],studySnapshot={'native':{},'books':[]},snapshot={},studySource=dict(experiment='E48',commit=PIN,path=SOURCE,notebook_sha256=hashlib.sha256(raw).hexdigest()),coverage=dict(annotations=sum(len(c['notes']) for c in cells),code_lines=sum(len(c['htmlLines']) for c in cells)),hyperparameters=literature['hyperparameters'],metrics=[m for m in literature['metrics'] if m['paper']=='E48'])
     t=(ROOT/'scripts/templates/mlp_study.html').read_text()
     t=re.sub(r'<nav class="workspace-switch"[\s\S]*?(?=<section id="reader")','',t)
     t=t.replace('E6','E48').replace('EKSPERIMEN 6','EKSPERIMEN 48').replace('eksperimen 6','eksperimen 48').replace('Eksperimen 6','Eksperimen 48')
@@ -77,6 +78,8 @@ const a=node('a','Buka arsip bukti E48 ↗');a.href='https://github.com/MalikHar
     script=script.replace("$('pinCount').textContent", "$('heroDashboard').onclick=()=>{setTab('excel');$('reader').scrollIntoView()};$('startBook').onclick=()=>$('reader').scrollIntoView();$('pinCount').textContent")
     script=script.replace('30 blok','22 blok').replace('/30','/22').replace(' / 30',' / 22')
     script=script.replace("if(n.term)note.append","for(const [heading,body] of n.details||[]){const detail=node('details');detail.append(node('summary',heading),node('p',body));note.append(detail)}if(n.term)note.append")
+    script=script.replace("$('pinCount').textContent=D.coverage.annotations;setMotion();openChapter(0);",(ROOT/'scripts/templates/e48_code_processes.js').read_text()+"\n$('pinCount').textContent=D.coverage.annotations;setMotion();openChapter(0);")
+    css+='\n'+(ROOT/'scripts/templates/e48_code_processes.css').read_text()
     script+='\n'+(ROOT/'scripts/templates/mlp_scroll_boundary.js').read_text()
     out=t.replace('__STYLE__',css).replace('__SYMBOLS__',(ROOT/'scripts/assets/paper_spider_symbols.svg').read_text()).replace('__DATA__',json.dumps(data,ensure_ascii=False).replace('</','<\\/')).replace('__PRIVATE_PAYLOAD__','').replace('__VENDOR__','').replace('__SCRIPT__',script)
     for dest in ['docs/Belajar_Kode_E48_MultiTrait.html','downloads/Belajar_Kode_E48_MultiTrait.html']:(ROOT/dest).write_text(out)

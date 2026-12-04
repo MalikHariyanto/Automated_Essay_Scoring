@@ -90,3 +90,32 @@ Rebuild: `python scripts/build_e48_code_study.py`, lalu
 `python scripts/build_aes_study_site.py` (memerlukan paket Markdown).
 Source pustaka di `templates/aes_study/literature.json`; narasi sticky note
 di `scripts/e48_code_notes.py`. Katalog diperbarui tanpa mengubah training.
+
+## Pembaruan All code layar penuh · 4 Desember 2026
+
+Atas permintaan penulis, mode semua kode dibagi menjadi 18 bagian proses.
+Blok definisi pendukung terpanjang dipecah pada batas fungsi/class untuk
+teks/window, encoder/BGE, rubrik, arsitektur, EMA/optimizer dan utilitas
+metrik/ekspor. Bagian berikutnya mengikuti data/split, model joint,
+training/CV, pembentukan laporan, pencarian/kontrak, lalu pemanggilan input,
+fitur, pencarian/seleksi, refit/test, ekspor dan inferensi opsional.
+Label membedakan definisi helper/model/training dari eksekusinya.
+
+Navigasi proses tetap terlihat di atas area gulir dan memuat pilihan
+bagian, sebelumnya/berikutnya, serta posisi proses/blok/cell/baris.
+Penanda mengikuti scroll manual, pencarian kode, dan perpindahan bagian.
+Urutan source tidak diubah untuk membuat alur buatan. Seluruh 2.210 baris
+muncul tepat sekali, 22 cell dan 121 catatan tetap utuh. Kedua mode
+catatan didukung. Mode per blok tetap tersedia.
+
+Source pembagian: `scripts/e48_code_processes.py`; perilaku/tampilan
+khusus E48 ada di `scripts/templates/e48_code_processes.js` dan `.css`.
+Template buku single-trait bersama tidak diubah.
+
+`python scripts/check_e48_code_processes.py` lulus: 18 bagian, kesamaan
+urutan semua pasangan cell/baris, seluruh catatan, 18 tujuan navigasi,
+batas tombol sebelumnya/berikutnya, scroll manual, pencarian, dua mode
+catatan, perpindahan per-blok/semua, tutup/buka layar penuh, offline,
+lebar 320/390/768/1024/1440 px, tanpa error JavaScript. Screenshot desktop
+serta mobile dibaca. Pemeriksaan ekspansi E48 lama juga lulus.
+ZIP gabungan diperbarui dengan kedua HTML; buku Ruang Belajar tetap sama.

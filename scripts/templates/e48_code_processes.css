@@ -1,0 +1,22 @@
+#codeDialog.e48-process-mode[open]{display:flex;flex-direction:column}
+#codeDialog.e48-process-mode .canvas-controls{position:relative;inset:auto;flex:0 0 auto;justify-content:flex-end;padding:7px 12px;min-height:44px;background:#0b1528;border-bottom:1px solid #304661}
+#codeDialog.e48-process-mode #pane-code{flex:1 1 0;min-height:0;height:auto}
+#codeDialog.e48-process-mode #codeLines{padding-top:0!important}
+.e48-process-nav{flex:0 0 auto;min-width:0;padding:10px 16px;background:#192f50;border-bottom:2px solid #16c5da;color:#eef5ff}
+.e48-process-controls{display:flex;align-items:center;gap:9px;min-width:0}
+.e48-process-controls label{font-size:12px;font-weight:750;white-space:nowrap}
+.e48-process-controls select{min-width:0;flex:1;max-width:650px;background:#f1f7fa;color:#172947;border:1px solid #82a8c6;border-radius:5px;padding:8px;font:600 13px/1.4 system-ui}
+.e48-process-controls button{background:#ffe86b;color:#172947;min-height:36px;min-width:38px;padding:6px 10px}
+.e48-process-controls button:disabled{opacity:.4;cursor:default}
+#e48ProcessLocation{margin:7px 0 0;font:11px/1.5 system-ui;color:#c2d8ee;overflow-wrap:anywhere}
+.e48-process-section{margin:0 0 55px;min-width:0}
+.e48-process-heading{display:flex;gap:16px;padding:24px;border-top:1px solid #4b759a;border-bottom:2px solid #3a6f9b;background:linear-gradient(110deg,#21466b,#172c49);color:#eff7ff;min-width:0}
+.e48-process-heading>div{min-width:0}.e48-process-number{display:grid;place-items:center;flex:0 0 47px;height:47px;border:2px solid #172947;border-radius:9px;background:#ffe86b;color:#172947;font:900 23px system-ui;box-shadow:3px 3px 0 #0b1528}
+.e48-process-heading small{color:#8cebf4;letter-spacing:1px;font:750 10px/1.6 system-ui}.e48-process-heading h3{font:800 25px/1.3 system-ui;margin:5px 0 9px}.e48-process-heading p{font:13px/1.8 system-ui;margin:0;max-width:85ch;color:#d4e3ef}
+.e48-process-section.is-reading>.e48-process-heading{border-bottom-color:#11ccdf}
+body.learning-margin .e48-process-block>.canvas-block-heading,.e48-process-block>.canvas-block-heading{border:0;border-bottom:1px solid #36506c;background:#16243b;border-radius:0;padding:12px 22px;margin:0 0 20px!important}
+.e48-process-block>.canvas-block-heading h4{margin:5px 0 0;font:650 13px/1.5 system-ui;color:#c1d7eb}
+.e48-process-controls :focus-visible{outline:3px solid #23d8e8;outline-offset:3px}
+@media(max-width:600px){.e48-process-nav{padding:9px 10px}.e48-process-controls{gap:6px;flex-wrap:wrap}.e48-process-controls label{width:100%;font-size:10px}.e48-process-controls select{font-size:11px;padding:8px 5px;max-width:none}.e48-process-controls button{min-width:34px;padding:5px}.e48-process-heading{padding:19px 12px;gap:11px}.e48-process-number{flex-basis:33px;height:35px;font-size:17px}.e48-process-heading h3{font-size:20px}.e48-process-heading p{font-size:12px}#e48ProcessLocation{font-size:10px}.e48-process-block>.canvas-block-heading{padding:12px!important}}
+/* Let the final short process align at the top when reached through navigation. */
+.e48-process-section:last-child{padding-bottom:max(200px,calc(100dvh - 230px))}

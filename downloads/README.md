@@ -1,6 +1,6 @@
 # HTML hasil dan buku AES
 
-**[Unduh ZIP kedua HTML belajar E48](https://raw.githubusercontent.com/MalikHariyanto/Automated_Essay_Scoring/codex/study-visual-lessons/downloads/Paket_Belajar_E48_Dua_HTML.zip)** — ekstrak lalu buka HTML, bukan file MD.
+**[Unduh ZIP kedua HTML belajar E48](https://raw.githubusercontent.com/MalikHariyanto/Automated_Essay_Scoring/codex/study-visual-lessons/downloads/Paket_Belajar_E48_Dua_HTML.zip)** — ekstrak lalu buka HTML, bukan file MD. Mode All code layar penuh buku E48 dibagi 18 proses dengan navigasi dan posisi cell/baris.
 
 ## Pembaruan belajar multi-trait E48 · 4 Desember 2026
 

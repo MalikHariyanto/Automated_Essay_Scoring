@@ -12,6 +12,8 @@ README='''PAKET BELAJAR AES E48 — HTML OFFLINE
 2. Buka 01_Ruang_Belajar_AES.html memakai Chrome/Edge/Firefox.
    Pilih menu Research gap & paper untuk tiga daftar pustaka.
 3. Buka 02_Penjelasan_Kode_E48.html untuk kode dan sticky note E48.
+   Pilih Kode + sticky note, lalu Layar penuh. Mode Semua blok dibagi
+   18 proses dengan menu lompat proses dan posisi cell/baris.
 
 Keduanya file HTML utuh, bukan Markdown. Tidak perlu instalasi atau kunci.
 Materi bekerja offline. Tautan sumber paper/GitHub membutuhkan internet.
