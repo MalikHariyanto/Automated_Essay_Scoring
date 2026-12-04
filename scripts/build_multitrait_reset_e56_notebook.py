@@ -1,5 +1,6 @@
 """Build E56 from the published E55 notebook shell and E54 CE recipe."""
 import hashlib
+import re
 from pathlib import Path
 
 import nbformat
@@ -45,7 +46,11 @@ def build():
     parent = notebook.metadata.aes_standalone
     for index, cell in enumerate(notebook.cells):
         role = cell.metadata.get('aes_multitrait_role', '')
-        source = cell.source.replace(parent.code_sha256, MARKER).replace('E55', 'E56').replace('e55', 'e56')
+        source = cell.source.replace(parent.code_sha256, MARKER)
+        # Preserve pinned commits and checksums that contain the experiment name as hex.
+        source = re.sub(r'\b(?:[0-9a-f]{64}|[0-9a-f]{40})\b|E55|e55',
+                        lambda match: {'E55': 'E56', 'e55': 'e56'}.get(match[0], match[0]),
+                        source)
         if index == 0:
             source = INTRO
         elif role == 'e55_runtime':

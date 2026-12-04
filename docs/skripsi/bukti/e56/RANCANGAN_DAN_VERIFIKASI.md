@@ -39,3 +39,16 @@ menguji perhitungan dan ekspor Excel. Hasil uji laporan ini tidak
 menetapkan metrik training eksperimen ini.
 
 [Panduan metrik dan contoh verifikasi](../METRIK_RENTANG.md)
+
+## Perbaikan unduhan dataset
+
+Builder lama mengganti potongan heksadesimal `e55` menjadi `e56` di
+dalam checksum dataset saat mengganti nama eksperimen. Builder kini
+mempertahankan checksum dan commit yang dipin. Dataset dan rubrik
+tetap berasal dari commit GitHub yang sama.
+
+Sel unduhan dan pembacaan kedua workbook dijalankan ulang dengan cache
+kosong. Kedua SHA-256 dan hash deskriptor rubrik cocok. Pembagian
+2.148 development dan 540 test, lima fold, serta hash split sama dengan
+acuan. Cache terverifikasi juga diuji. Pengujian ini selesai sebelum
+tahap GPU.
