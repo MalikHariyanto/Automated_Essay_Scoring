@@ -38,3 +38,6 @@ outputs/runs/
 
 # Hanya workbook hasil publik anonim yang sengaja dipublikasikan.
 !eksperimen/03_tiga_input_multi_trait/hasil/*_Publik.xlsx
+
+# Public learning bundle: only two verified HTML files and a text guide.
+!/downloads/Paket_Belajar_E48_Dua_HTML.zip
