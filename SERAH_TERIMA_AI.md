@@ -1,3 +1,11 @@
+## Target berikutnya: QWK Organisasi dan Kebahasaan masing-masing ≥ 0,50 · 4 Desember 2026
+
+Pengguna meminta kedua trait mencapai 0,5; ditafsirkan sebagai QWK berdasarkan konteks. Baseline E48 OOF Org 0,486437/Lang 0,520858; TEST Org 0,309824/Lang 0,377567. Kebahasaan sudah ≥ 0,50 pada OOF; sasaran perlu menilai generalisasi, bukan sekadar OOF melewati 0,50.
+
+[Rancangan target dua trait](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/audit-hypotheses-e1-e56/docs/skripsi/bukti/e48/RENCANA_TARGET_QWK_ORGANISASI_KEBAHASAAN.md). Kandidat GroupDRO sebelumnya dipertajam ke agregasi risiko antarsoal secara terpisah untuk Org/Lang (sepuluh kelompok soal masing-masing, bobot dari TRAIN saja); Isi/Mekanik/subtotal tetap dilatih seperti E48. Hipotesis: risiko kelompok soal yang tertutup rata-rata loss menghambat kedua trait. Ini belum terbukti; label/rubrik, prevalensi dan variasi kelompok juga dapat berperan. Mekanisme belum ditemukan dalam 75 sumber; bukan klaim kebaruan global. Paper sesuai standar dan detail microbatch belum final. Belum membuat notebook atau menjalankan E57; pengguna belum meminta kode pada giliran ini.
+
+Tetap satu S3+treatment, 5CV+1 refit/test, input/perangkat otomatis, arsitektur/loss dasar/hyperparameter/split/aturan checkpoint E48 tetap. Evaluasi QWK kedua trait terpisah serta kelas minoritas dan efek ke trait lain. Holdout lama eksploratif. Jika Isi/Mekanik tetap E48 dan Org/Lang tepat 0,50, macro QWK4 sekitar 0,512707, belum target besar 0,60. E56 tetap dilewati.
+
 ## Pengguna melewati E56; evaluasi E48 dan kandidat GroupDRO · 4 Desember 2026
 
 Instruksi terbaru: **skip E56**, kirim ulang metrik/jumlah prediksi benar E48, dan jelaskan treatment serta hipotesis berikutnya. Status E56 belum ada hasil; melewatinya tidak membuktikan gagal dan tidak mengotorisasi pembatalan proses Colab.

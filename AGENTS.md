@@ -1,3 +1,11 @@
+# Target terbaru: Organisasi dan Kebahasaan masing-masing QWK ≥ 0,50
+
+Baca bagian teratas SERAH_TERIMA_AI.md dan
+`docs/skripsi/bukti/e48/RENCANA_TARGET_QWK_ORGANISASI_KEBAHASAAN.md`.
+Kandidat GroupDRO dipertajam ke dua trait sasaran; belum kode/run E57.
+Baseline Kebahasaan OOF sudah 0,520858 tetapi TEST 0,377567. Jangan
+menyebut OOF ≥ 0,50 sebagai keberhasilan target TEST. E56 tetap dilewati.
+
 # Instruksi terbaru: lewati E56; kandidat GroupDRO per soal
 
 Pengguna meminta skip E56 dan rencana berikutnya, belum meminta kode training.
