@@ -22,19 +22,15 @@ Halaman web developers.google.com, docs.pytorch.org dan scikit-learn.org juga di
 
 ## Sumber proyek yang dibaca
 
-- Notebook AES_Reset_E50_S3_WeightedMSE_QWK_PerTrait_GPU.ipynb dan scripts/reset_e50_weighted.py. Fingerprint kode198d0155f7ba17cafc7b971286060e4002b263ad05577bb903f26dfe69b04a5e.
 - datasets/penelitian/README.md dan manifest dataset: jumlah siswa/jawaban, sekolah, versi ringkas, nilai nol, dan batas provenance.
 - docs/skripsi/Skripsi-Malik-Revisi.pdf: judul, rumusan, tujuan, manfaat dan data lama. Ditemukan ketidaksesuaian dengan dataset baru; paket belajar tidak menyelesaikan keputusan finalisasi naskah secara sepihak.
-- docs/skripsi/bukti/e49/ANALISIS_HASIL.md dan e50/UPDATE_CHAT_2026-12-03.md: hasil aktual E47–E49 dan status sementara E50.
 - docs/skripsi/bukti/PREPLAN_FUSION_AES.md: rencana, bukan teknologi yang sudah diimplementasikan.
 
-Contoh hitungan yang diberi label sintetis adalah latihan, bukan hasil penelitian. Sebagian angka E50 berasal dari tabel chat tanpa kandidat dan ZIP lengkap; status itu dipertahankan. Tidak ada data individual siswa atau pemetaan identitas dalam paket ini.
 
 Materi akademik dan contoh jawaban tidak menggantikan panduan resmi kampus, arahan pembimbing, atau keputusan penguji. Tidak ada jaminan kelulusan. Novelty, integritas penilaian, generalisasi dan manfaat praktis harus dibuktikan dengan lingkup penelitian yang benar.
 
 ## Update hasil final dan batas kandidat
 
-Sumber hasil final E50:`docs/skripsi/bukti/e50/ANALISIS_HASIL.md` dan checkpointE50.json. HasilOOFdipakai seleksi;testlama sudahdilihat. E51weighted/gated danE52consistency adalah adaptasi lokal yangdiminta penulis,belumhasilGPU. Filterliteraturmetodebaru belumterverifikasi; janganmenyebut koefisien/rumusini resepoptimalpaper.
 
 
 ## Pemeriksaan akun dan ilustrasi · 4 Desember 2026
@@ -46,4 +42,13 @@ berhasil dibaca pada pembaruan ini. Materi tidak diatribusikan sebagai ajaran
 atau kutipan kedua akun. Tautan disediakan agar penulis dapat mengunjunginya.
 Roadmap abstrak sampai referensi/lampiran disusun dari gambar pertanyaan sidang
 yang dikirim penulis; bukan klaim asal akun atau aturan resmi kampus.
-Contoh numerik sintetis diberi penanda; faktaE50 tetap berasal dari arsip hasil.
+
+## Acuan penelitian yang dipakai di materi
+
+[Konfigurasi dan hasil E48](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/eksperimen/03_tiga_input_multi_trait/output/checkpoints/E48.json)
+
+[Notebook E48](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/notebooks/multitrait_reset/AES_Reset_E48_S3_Bayesian_MultiTrait_Total_GPU.ipynb)
+
+[Asal data empat sekolah](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/datasets/penelitian/README.md)
+
+Pengumpulan Google Form dan pemberian skor guru mengikuti naskah serta keterangan penulis. Identitas sekolah dan jumlah data memakai manifest gabungan empat sekolah. Rincian tanggal pengumpulan, jumlah penilai dan reliabilitas lintas sekolah perlu dicocokkan dengan bukti lapangan. Naskah historis 1.340 jawaban perlu diselaraskan untuk pembahasan data E48 sebanyak 2.690 sumber dan 2.688 jawaban valid.

@@ -19,8 +19,13 @@ def check():
    expect(page.locator('.answer-option')).to_have_count(3)
    assert page.locator('.theory-unit').count()>0
    assert page.locator('.theory-unit[open]').count()==0
-   page.locator('[data-lesson-concept="2"]').click()
-   expect(page.locator('[data-lesson-concept="2"]')).to_have_attribute('aria-pressed','true')
+   for concept in range(3):
+    page.locator(f'[data-lesson-concept="{concept}"]').click()
+    expect(page.locator(f'[data-lesson-concept="{concept}"]')).to_have_attribute('aria-pressed','true')
+    expect(page.locator('#concept-explain h3')).to_have_text('Dalam penelitianmu · E48')
+    expected=page.evaluate('([n,i])=>DATA.chapters[n-1].lesson.concepts[i].research',[chapter,concept])
+    assert page.locator('#concept-explain .research-context p').all_text_contents()==expected
+    assert page.locator('#concept-explain .research-sources a').count()>=2
    page.locator('[data-lesson-step="3"]').click()
    expect(page.locator('#step-count')).to_have_text('4')
    expect(page.locator('#step-next')).to_be_disabled()
@@ -34,7 +39,7 @@ def check():
    page.locator('#check-lesson').click();expect(page.locator('#lesson-feedback')).to_contain_text('Tepat.')
    page.locator('.theory-unit summary').first.click()
    expect(page.locator('.theory-unit').first).to_have_attribute('open','')
-   interactions+=8
+   interactions+=10
    for width in (1440,1024,768,390,320):
     page.set_viewport_size({'width':width,'height':1000})
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(chapter,width)

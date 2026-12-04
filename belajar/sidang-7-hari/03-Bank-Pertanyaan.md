@@ -18,7 +18,7 @@ Gunakan sebagai pola berpikir, bukan naskah hafalan. Jawaban harus sesuai versi 
 9. **Berapa siswa dan jawaban?** Dataset acuan baru berisi 269 siswa dan 2.690 jawaban. Dua jawaban berskor nol dikecualikan saat preprocessing eksperimen sehingga menjadi 2.688 jawaban. Ini berbeda dari dataset historis 1.340 jawaban.
 10. **Apa unit analisis?** Prediksi skor satu jawaban pada satu dimensi. Siswa memiliki beberapa jawaban, sehingga jawaban tidak dianggap seluruhnya independen; pembagian data mempertahankan kelompok siswa dan duplikat.
 11. **Mengapa ID siswa bukan primary key?** Karena satu siswa mempunyai beberapa jawaban. Di workbook ringkas, pasangan ID_Siswa dan No_Soal unik dalam versi ini; dalam database usulan dapat memakai ID_Jawaban dan UNIQUE constraint yang sesuai.
-12. **Apakah notebook memakai database?** E50 tidak memakai DBMS/SQL. Data diolah dengan Excel dan DataFrame; JSON/NPZ/PT untuk konfigurasi, cache dan bobot. Konsep database tetap berguna untuk menjelaskan integritas dan rancangan penyimpanan.
+12. **Apakah notebook memakai database?** E48 tidak memakai DBMS/SQL. Data diolah dengan Excel dan DataFrame; JSON/NPZ/PT untuk konfigurasi, cache dan bobot. Konsep database tetap berguna untuk menjelaskan integritas dan rancangan penyimpanan.
 13. **Mengapa nama sekolah/soal berulang?** Dataset datar memudahkan pipeline ML. Dalam database operasional, atribut dapat dipisah dan di-join saat ekspor. Redundansi pada ekspor tidak otomatis berarti database telah dirancang buruk.
 14. **Sudah 3NF?** Saya tidak mengklaim demikian hanya dari bentuk Excel. 3NF memerlukan analisis functional dependency dan rancangan relasi. Diagram yang saya tunjukkan adalah usulan konseptual, bukan DBMS yang telah diimplementasikan.
 15. **Mengapa skor nol dihapus?** Dua jawaban dikecualikan untuk cakupan model yang memakai kategori minimum satu sesuai keputusan eksperimen. Sumber asli tetap dipertahankan. Ini bukan bukti bahwa nilai guru salah atau boleh diganti menjadi satu.
@@ -51,11 +51,11 @@ Gunakan sebagai pola berpikir, bukan naskah hafalan. Jawaban harus sesuai versi 
 33. **Mengapa perlu CV dan test?** CV pada development membantu pemilihan model/epoch; test disimpan untuk evaluasi setelah keputusan terkunci. Mengulang peninjauan test untuk memilih teknologi membuat klaim independensi melemah.
 34. **Mengapa tidak split acak per baris?** Jawaban satu siswa atau teks identik dapat tersebar ke train/validasi lalu membocorkan pola. Group split mengurangi risiko tersebut; ia tidak otomatis menjamin generalisasi ke sekolah atau soal baru.
 35. **Apa OOF?** Prediksi untuk tiap contoh development dari fold model yang tidak melatih contoh tersebut. Jika OOF dipakai memilih kandidat atau kalibrasi, hasil sesudah seleksi bukan estimasi yang sepenuhnya independen.
-36. **Apa refit dan mengapa epoch median?** Refit melatih konfigurasi terpilih pada seluruh development sebelum test. E50 memakai ceil median best epoch lima fold sebagai aturan lokal yang ditetapkan, bukan angka optimum universal dari paper.
+36. **Apa refit dan mengapa epoch median?** Refit melatih konfigurasi terpilih pada seluruh development sebelum test. E48 memakai ceil median best epoch lima fold sebagai aturan lokal yang ditetapkan, bukan angka optimum universal dari paper.
 37. **WD dan warmup hyperparameter atau bukan?** Keduanya hyperparameter pelatihan. WD mengatur regularisasi bobot; warmup mengatur jadwal LR awal. Keduanya berbeda dari hyperparameter arsitektur dan parameter bobot yang dipelajari.
 38. **Apa EMA?** Rata-rata bergerak bobot yang dipakai untuk evaluasi/inferensi sesuai resep. Bobot online tetap menerima gradien. EMA tidak menambah label dan bukan optimizer lain.
-39. **Mengapa E50 memilih QWK, tetapi loss MSE?** Loss menentukan gradien; kriteria validasi menentukan checkpoint. QWK kategori tidak langsung menjadi gradien setelah pembulatan. E50 memilih QWK4 maksimum dan NRMSE4 sebagai pemecah seri.
-40. **Mengapa tiga konfigurasi E50?** Eksperimen yang telah diotorisasi membandingkan kontrol dan dua paket rasio kelas. Untuk eksperimen berikutnya, penulis memutuskan satu perubahan per eksperimen. Jangan mengubah run E50 di tengah hanya untuk menyesuaikan hasil.
+39. **Bagaimana E48 memilih resep?** Dengan minimum RMSE ternormalisasi lima output OOF. Nilai kontrol 0,228224754 lebih baik daripada tujuh kandidat TPE. QWK empat trait tetap dilaporkan sebagai ukuran kesepakatan.
+40. **Apa hasil pencarian E48?** Resep kontrol E48_00_control terpilih. Konfigurasi yang dipelajari memakai LR RoBERTa 5e-6, LR proyeksi/head 1e-4, dropout MLP 0,20 dan bobot subtotal 0,50. Refit berlangsung empat epoch.
 
 ## F. Metrik dan interpretasi
 
@@ -85,10 +85,10 @@ Gunakan sebagai pola berpikir, bukan naskah hafalan. Jawaban harus sesuai versi 
 58. **Kenapa tabel n2148 disebut belum test?** Pada pembagian data baru, 2148 adalah development OOF dan 540 adalah test. Stage, kandidat dan sumber harus dicantumkan; jumlah baris saja juga tidak menggantikan validasi identitas run.
 59. **Bisa dijalankan ulang persis?** Kode, revisi encoder, data/rubrik, seed, split, konfigurasi dan versi pustaka dicatat. Hardware dan operasi nondeterministik dapat menimbulkan perbedaan; jangan menjamin identik lintas lingkungan tanpa pembuktian.
 60. **Apa manfaat checksum?** Memastikan byte artefak cocok dengan versi yang dicatat dan mendeteksi perubahan. Checksum tidak membuktikan skor guru valid secara pendidikan atau metode bebas bias.
-61. **KeyboardInterrupt merusak hasil?** Menandakan interupsi. Fold lengkap dapat dipakai ulang setelah pemeriksaan kontrak/checksum; fold belum lengkap diulang. Tidak ada resume per epoch dalam E50 saat ini.
-62. **Apakah fungsi yang ada semuanya dijalankan?** Tidak. Notebook mewarisi beberapa definisi S1/S2 dan helper lama. Telusuri alur pemanggilan yang aktif pada S3/E50; keberadaan definisi bukan bukti fitur dipakai.
+61. **KeyboardInterrupt merusak hasil?** Menandakan interupsi. Fold lengkap dapat dipakai ulang setelah pemeriksaan kontrak/checksum; fold belum lengkap diulang. Tidak ada resume per epoch dalam E48 saat ini.
+62. **Apakah fungsi yang ada semuanya dijalankan?** Tidak. Notebook mewarisi beberapa definisi S1/S2 dan helper lama. Telusuri alur pemanggilan yang aktif pada S3/E48; keberadaan definisi bukan bukti fitur dipakai.
 63. **Kalau demo internet gagal?** Tampilkan artefak offline yang sudah disiapkan dan jelaskan statusnya dengan jujur. Bedakan hasil tersimpan dari inferensi langsung; jangan menampilkan angka lama seolah baru dihitung.
-64. **Apa tindak lanjut paling masuk akal?** Selesaikan audit E50, periksa kelas rendah dan konsistensi naskah, kemudian uji satu perubahan fusion yang berlandaskan paper dengan protokol tetap. Data baru diperlukan untuk klaim generalisasi yang lebih kuat.
+64. **Apa langkah setelah mempelajari model?** Jelaskan alur E48 dengan data empat sekolah, tunjukkan konfigurasi terpilih, lalu baca hasil per trait bersama recall skor rendah. Selaraskan naskah dengan versi data dan dokumentasi lapangan.
 
 ## Pertanyaan lanjutan untuk latihan menunjuk bukti
 

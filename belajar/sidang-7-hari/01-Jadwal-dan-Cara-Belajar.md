@@ -1,6 +1,6 @@
 # Belajar dan persiapan sidang AES: 4–13 Desember 2026
 
-Sidang diasumsikan 13 Desember sesuai permintaan penulis, bukan jadwal kampus yang dikonfirmasi. Tujuh hari utama:4–10 Desember; 11–12 Desember untuk pemantapan dan simulasi. Materi pendamping ada di 02-Materi-Inti.md, 03-Bank-Pertanyaan.md dan 04-Peta-Kode-E50.md. Baca 05-Sumber-dan-Batas.md untuk akses Instagram/YouTube.
+Sidang diasumsikan 13 Desember sesuai permintaan penulis, bukan jadwal kampus yang dikonfirmasi. Tujuh hari utama:4–10 Desember; 11–12 Desember untuk pemantapan dan simulasi. Materi pendamping ada di 02-Materi-Inti.md, 03-Bank-Pertanyaan.md dan 04-Peta-Kode-E48.md. Baca 05-Sumber-dan-Batas.md untuk akses Instagram/YouTube.
 
 ## Ritme yang dipilih penulis
 
@@ -25,7 +25,7 @@ Materi: Bab1 dan Bab13 pada 02-Materi-Inti; kelompokA pada bank pertanyaan.
 
 Kartu identitas: judul resmi; masalah; pertanyaan; tujuan; objek/unit analisis; masukan/target; tiga sistem; data/split; metrik utama; kontribusi yang dapat dibuktikan; batas generalisasi. Judul lama tetap sesuai keputusan penulis, kecuali ada persetujuan resmi perubahan.
 
-Penting: PDF naskah repo yang dibaca masih memuat 1340 jawaban/134 siswa dan SMA1Bangkalan. Data eksperimen terkini 2690 jawaban/269 siswa/empat sekolah. Jangan menghafalkan dua versi sebagai satu penelitian. Tentukan dengan pembimbing versi data/metode/hasil yang masuk naskah sidang. Paket ini mengajarkan kode E50 terkini; tidak menetapkannya otomatis sebagai metode final skripsi.
+Penting: PDF naskah repo yang dibaca masih memuat 1340 jawaban/134 siswa dan SMA1Bangkalan. Data eksperimen terkini 2690 jawaban/269 siswa/empat sekolah. Jangan menghafalkan dua versi sebagai satu penelitian. Tentukan dengan pembimbing versi data/metode/hasil yang masuk naskah sidang. Paket ini mengajarkan kode E48 terkini; tidak menetapkannya otomatis sebagai metode final skripsi.
 
 Tanda siap: dapat menjawab masalah, tujuan dan kontribusi tanpa menyebut teknologi terlebih dahulu. Bagian yang belum terbukti diberi label, bukan diisi asumsi.
 
@@ -40,7 +40,7 @@ Materi: Bab2–3 dan Bab14; bank kelompokB.
 | 3 | Primary key dan foreign key | Redundansi dan normalisasi database | Gambar skema relasional sebagai ilustrasi |
 | 4 | Group split siswa/duplikat | Sampel, populasi, imbalance, leakage | Jawab pertanyaan penguji database secara lisan |
 
-Keluaran: kamus data 11 kolom ringkas; kunci(ID_Siswa,No_Soal); tabel kategori dan jumlahnya yang dihitung dari workbook sendiri; diagram konseptual sekolah–siswa–jawaban–pertanyaan. Diagram adalah usulan penyimpanan, bukan implementasi SQL E50.
+Keluaran: kamus data 11 kolom ringkas; kunci(ID_Siswa,No_Soal); tabel kategori dan jumlahnya yang dihitung dari workbook sendiri; diagram konseptual sekolah–siswa–jawaban–pertanyaan. Diagram adalah usulan penyimpanan, bukan implementasi SQL E48.
 
 Tanda siap: tahu mengapa ID_Siswa tidak unik di tabel jawaban; dapat menjelaskan perbedaan normalisasi database, fitur, target dan error.
 
@@ -80,14 +80,14 @@ Materi: Bab8; peta kode training/cache; bank kelompokE.
 
 | Putaran | Blok 1 | Blok 2 | Blok 3 dan keluaran |
 |---|---|---|---|
-| 1 | train_joint dan minibatch | Bobot kelas dan loss E50 | Hitung normalisasi bobot sederhana |
+| 1 | train_joint dan minibatch | Bobot kelas dan loss E48 | Hitung normalisasi bobot sederhana |
 | 2 | AdamW, LR dan optimizer groups | Warmup, WD, clipping dan AMP | Jelaskan fungsi tiap mekanisme |
 | 3 | Epoch, early stopping dan EMA | CV, OOF, refit, test | Gambar urutan eksperimen tanpa leakage |
 | 4 | Kontrak, checksum dan cache | KeyboardInterrupt dan resume | Telusuri fungsi dari peta kode memakaiCtrl+F |
 
 Keluaran: kartu fungsi untuk 12 fungsi inti: input, output, yang dikerjakan, pemanggil, alasan keberadaan. Tidak perlu menghafal setiap tanda baca. Daftar seluruh fungsi tersedia sebagai inventaris lanjutan.
 
-Tanda siap: tahu yang benar-benar belajar dan yang hanya menyimpan/menampilkan; dapat menjelaskan 3 konfigurasiE50 dan bahwa eksperimen berikutnya akan satu perubahan per eksperimen sesuai keputusan terbaru penulis.
+Tanda siap: tahu yang benar-benar belajar dan yang hanya menyimpan/menampilkan; dapat menjelaskan 3 konfigurasiE48 dan bahwa eksperimen berikutnya akan satu perubahan per eksperimen sesuai keputusan terbaru penulis.
 
 ## Hari 6 — 9 Desember: metrik, hasil dan interpretasi jujur
 
@@ -98,9 +98,9 @@ Materi: Bab9–10; bank kelompokF.
 | 1 | MAE, MSE dan RMSE | NRMSE dan satuan | Hitung contoh error dua prediksi |
 | 2 | Confusion, accuracy dan recall | QWK dan AC2 | Jelaskan accuracy tinggi/QWK rendah |
 | 3 | Pearson dan bias sistematis | OOF vs test, macro vs total | Susun tabel hasil yang benar-benar tersedia |
-| 4 | E47–E50 dan perbedaan protokol | Klaim gagal/unggul dan keterbatasan | Rekam jawaban saat hasil S3 belum unggul |
+| 4 | E48 dan pembacaan hasil per trait | Klaim gagal/unggul dan keterbatasan | Rekam jawaban saat hasil S3 belum unggul |
 
-Keluaran: satu lembar angka yang boleh dikutip dengan kandidat/stage/data jelas. Jangan menamai tabel E50 yang kandidatnya tidak tercantum sebagai pemenang.
+Keluaran: satu lembar angka yang boleh dikutip dengan kandidat/stage/data jelas. Jangan menamai tabel E48 yang kandidatnya tidak tercantum sebagai pemenang.
 
 Tanda siap: tidak mengubah QWK menjadi persentase benar; tidak menggunakan QWK total siswa sebagai QWK multi-trait utama; tahu mengapa n2148 berarti OOF dan n540 berarti test pada data baru.
 
