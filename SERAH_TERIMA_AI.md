@@ -1,3 +1,11 @@
+## Referensi lain ditemukan; sampaikan paper dahulu sesuai instruksi bersyarat · 4 Desember 2026
+
+Pengguna meminta paper lain yang lebih relevan; kode langsung dibuat hanya bila GroupDRO satu-satunya acuan. Pemeriksaan menemukan beberapa paper AES lebih langsung, sehingga belum membuat kode E57. [Audit referensi lanjutan](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/audit-hypotheses-e1-e56/docs/skripsi/bukti/e48/REFERENSI_LANJUT_ORGANISASI_KEBAHASAAN.md).
+
+Wang & Yu 2025 (scoring-invariance/trait consistency) relevan generalisasi, Doi/Sudoh/Nakamura 2024 (grammar+MTL+IRT) relevan Kebahasaan, ProTACT 2023 langsung multi-trait tetapi sudah fondasi E9–13, Choi dkk. 2026 jurnal DMKD terkait fitur dan self-training/pairwise. ArTS 2024 T5 generatif merupakan alternatif arsitektur, bukan treatment kecil E48. XML metadata/abstrak resmi ACL dan README penulis dibaca ulang; tidak mengklaim semua fullpaper dibaca atau hasil direplikasi.
+
+Batas: kuartil Findings/BEA belum terverifikasi; DMKD Q1 hanya bukti mirror SJR2025, bukan klaim Q1 2026/indeks artikel individual. Belum ada bukti terverifikasi yang langsung mendukung GroupDRO soal–trait AES dan seluruh filter sekaligus. Gate WAN sudah keluarga E6/E15/E16/E53; fitur grammar E43/E44; teacher/pairwise E45. Jangan mengulang keluarga lama. Scoring-invariance objective dan grammar/IRT perlu telaah metode penuh/provenance sebelum dianggap treatment baru. Target QWK Org/Lang masing-masing ≥0,50, satu S3+treatment, E48 fondasi, input/perangkat otomatis dan skip E56 tetap.
+
 ## Target berikutnya: QWK Organisasi dan Kebahasaan masing-masing ≥ 0,50 · 4 Desember 2026
 
 Pengguna meminta kedua trait mencapai 0,5; ditafsirkan sebagai QWK berdasarkan konteks. Baseline E48 OOF Org 0,486437/Lang 0,520858; TEST Org 0,309824/Lang 0,377567. Kebahasaan sudah ≥ 0,50 pada OOF; sasaran perlu menilai generalisasi, bukan sekadar OOF melewati 0,50.
