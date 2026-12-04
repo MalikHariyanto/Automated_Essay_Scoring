@@ -31,6 +31,12 @@ di OOF. Sebelum mengusulkan eksperimen baru, audit mekanisme, trait sasaran,
 dan hipotesis seluruh seri tiga input multi-trait. Pergantian bobot, ambang,
 atau seed hanya dicatat sebagai variasi jika pertanyaan penelitiannya sama.
 
+**Perbaikan E56.** Builder sebelumnya ikut mengganti satu karakter di
+SHA-256 dataset saat mengganti nama eksperimen. Notebook terbaru di branch
+E56 sudah diperbaiki. Unduhan dataset dan rubrik, hash deskriptor rubrik,
+dan split 2.148 development serta 540 test sudah diverifikasi ulang.
+[Commit perbaikan](https://github.com/MalikHariyanto/Automated_Essay_Scoring/commit/c5e6a5a76cbee1a393e372221de471d2eef64005)
+
 ## Format laporan yang berlaku
 
 Excel 04, tab **Metrik Utama per Trait**, menampilkan NRMSE dan NMAE dengan
