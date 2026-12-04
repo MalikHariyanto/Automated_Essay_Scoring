@@ -1,5 +1,33 @@
 # Mulai di sini — konteks AI penelitian AES
 
+## Diagnostik OOF E54 per soal; E56 masih berjalan · 4 Desember 2026
+
+Pengguna menyatakan kode sebelumnya masih run; konteksnya E56, tidak ada
+hasil E56 diterima. Pengguna meminta kode langkah berikutnya. Diberikan
+notebook diagnostik E54 satu cell, **tanpa training/refit/tuning/test baru**,
+di Colab terpisah agar run E56 tetap berjalan. Tidak membuat E57/hipotesis
+baru. Source `scripts/diagnose_e54_oof_per_question.py`; notebook mandiri
+`notebooks/diagnostics/Diagnostik_E54_OOF_Per_Soal.ipynb`.
+
+[Buka Colab diagnostik](https://colab.research.google.com/github/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e54-oof-per-question/notebooks/diagnostics/Diagnostik_E54_OOF_Per_Soal.ipynb) ·
+[Penjelasan dan verifikasi](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e54-oof-per-question/docs/skripsi/bukti/e54/DIAGNOSTIK_OOF_PER_SOAL.md).
+
+ZIP E54 privat dicari otomatis di Drive; file ambigu/tidak ada memakai
+pemilih upload. Dataset acuan diunduh otomatis dari GitHub pin+checksum
+untuk pemetaan versi soal. Model/pretrained/GPU tidak diinisialisasi.
+Output Excel berisi 80 baris metrik per soal, 40 fokus Org/Lang, 560 confusion
+count+persentase baris, delta CE-kontrol, pola pasangan, dan 88 baris konteks.
+Hanya OOF; global tetap kontrol0,528981 dan CE0,526158. Support kecil dan
+metrik tak terdefinisi ditandai. Notebook terbungkus fungsi, input ZIP/cache
+run tidak diubah. Uji pada ZIP asli lulus; workbook publik hanya agregat.
+
+Temuan konteks: prefix nomor menjelaskan variasi redaksi soal1–9, sedangkan
+soal10 juga berbeda instruksi Bahasa Indonesia. OOF soal10 memuat207 dan7
+jawaban pada dua versi; jangan menyimpulkan pola populasi dari versi kecil.
+Normalisasi redaksi hanya untuk pengelompokan diagnostik, bukan perubahan
+input training. Tahap berikutnya tetap audit hasil E56 dan mekanisme seri
+sebelum memilih treatment baru; acuan belajar E48 tidak berubah.
+
 ## E54 selesai diaudit + serah terima seluruh chat · 4 Desember 2026
 
 ZIP final E54 sudah diterima dan diverifikasi. Status lama “E54–E56 belum

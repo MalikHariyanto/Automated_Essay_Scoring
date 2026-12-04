@@ -721,6 +721,11 @@
   },
   {
     "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/hasil/Diagnostik_OOF_E54_Per_Soal_Publik.xlsx",
+    "sha256": "5b92b54f8277ff7c3dcb8ce3562a4909318be24a30e855ff2b32eb412ef3cee6"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
     "path": "eksperimen/03_tiga_input_multi_trait/hasil/Hasil_AES_Reset_E1_S3_MultiTrait_Publik.xlsx",
     "sha256": "b5f73e696167c9f28038bb31616e632d8c799df0e2110f74dc5e0ee2861391d8"
   },
@@ -1058,6 +1063,11 @@
     "group": "03_tiga_input_multi_trait",
     "path": "eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E9_S3_MultiTrait_ProTACTAdaptation.ipynb",
     "sha256": "5c754e10b11b6a27fdd06f81b0051e2301e0c38a10190a094b26109dc9b35b1d"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/notebooks/Diagnostik_E54_OOF_Per_Soal.ipynb",
+    "sha256": "52a9f37497efbeead88289edba2e55b5ebc033f325b2ae092106398bdaec5fa8"
   },
   {
     "group": "03_tiga_input_multi_trait",
