@@ -1,37 +1,56 @@
 # Mulai di sini — konteks AI penelitian AES
 
-## Pembaruan terbaru: E51/E52 sudah ada hasil; E53 kode baru
+## Pembaruan terbaru · E54–E56 dan normalisasi metrik
 
-Branch penelitian terbaru: **codex/e53-trait-gated-concat**. Baca
-[rancangan E53](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e53-trait-gated-concat/docs/skripsi/bukti/e53/RANCANGAN_DAN_VERIFIKASI.md).
-Bagian historis di bawah yang menyebut E51/E52 belum ada hasil sudah digantikan.
+**Diperbarui 4 Desember 2026 (Asia/Bangkok).** Dokumen ini adalah pintu
+masuk lintas chat dan branch. Baca status terbaru sebelum catatan historis.
+Instruksi pengguna yang lebih baru tetap berlaku. Cocokkan klaim hasil
+dengan ZIP dan metadata run.
 
-- ZIP E51 hanya weighted, terbukti konfigurasi fusion_mode=weighted dan seluruh
-  Audit Fusion fold1–5. Test QWK4 0,412399; NRMSE4 0,253349; 1823/2160 benar.
-- E52 adalah concat biasa + consistency0,10, bukan gated. Notebook eksekusi
-  pengguna juga diperiksa. Test QWK4 0,399734; NRMSE4 0,253397; 1819/2160 benar.
-- E48 masih baseline; belum ada hasil gated yang diterima. Judul E51 menyediakan
-  dua mode tetapi satu run hanya menjalankan satu pilihan, tidak otomatis keduanya.
-- Pengguna kini meminta E53 dua perubahan sekaligus: gated concat dan router
-  independen tiap trait dalam satu konfigurasi gabungan, 5CV+1refit/test.
-  Input GitHub otomatis, output ZIP Excel04/05+manifest. Uji CPU lulus;
-  pretrained GPU belum dijalankan. Jangan mengatribusi efek masing-masing.
-- Paper WAN Wang & Yu2025 ada pada dua Excel: konsep routing per trait,
-  metadata/abstrak, bukan full-paper terverifikasi. Kuartil Q1–Q3 belum terbukti;
-  sumber penerbit dicoba403. E53 adaptasi eksploratif, belum lolos filter indeks.
-- Jangan mengubah modul HTML/dashboard untuk hasil ini.
+**Fokus aktif** ialah S3 tiga input multi-trait dengan target macro QWK
+empat trait 0,60 pada evaluasi independen. E48 concat biasa tetap acuan.
+Holdout lama sudah ditinjau dalam beberapa eksperimen, sehingga selisih
+di sana dilaporkan sebagai bukti eksploratif. Subtotal dan Total100
+tetap keluaran tambahan.
 
-**Diperbarui: 4 Desember 2026 (Asia/Bangkok).** Dokumen ini adalah pintu masuk
-lintas chat dan branch. Ringkasan ini harus dibaca sebelum catatan historis.
-Tidak ada sinkronisasi otomatis dengan percakapan yang belum disimpan ke repo.
-Instruksi pengguna yang lebih baru tetap mengikat; verifikasi metadata hasil.
+**Rencana aktif** ialah menjalankan E54 dan E56 di runtime GPU terpisah.
+Gunakan notebook pada branch masing-masing. Input dataset dan rubrik
+diunduh otomatis dari GitHub dengan pin dan checksum. Setiap eksperimen
+memakai folder Drive tersendiri. Hasil final GPU E54–E56 belum diterima
+untuk audit.
+
+| Eksperimen | Mekanisme dan status | Notebook |
+|---|---|---|
+| E54 | Kontrol weighted MSE dibanding CE pada organisasi dan kebahasaan. Lima fold per resep. Hanya pemenang OOF yang direfit dan diuji. | [Colab E54](https://colab.research.google.com/github/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e54-multitrait-weighted-ce/notebooks/multitrait_reset/AES_Reset_E54_S3_Concat_WeightedCE_GPU.ipynb) |
+| E55 | CE dengan rasio bobot skor 1:2 sebesar 1,5 pada organisasi dan kebahasaan. Variasi lanjutan pembobotan kelas dari E50/E54. | [Colab E55](https://colab.research.google.com/github/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e55-multitrait-minority-ce/notebooks/multitrait_reset/AES_Reset_E55_S3_Concat_MinorityCE_GPU.ipynb) |
+| E56 | Resep kandidat CE E54 dengan satu perubahan berupa dropout seluruh proyeksi BGE pada 10% jawaban saat training. Kedua encoder aktif saat evaluasi. Hipotesisnya adalah model lebih memanfaatkan fitur RoBERTa dan macro QWK OOF naik dibanding kandidat CE E54. Lima fold, satu refit, dan satu test. | [Colab E56](https://colab.research.google.com/github/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e56-multitrait-bge-branch-dropout/notebooks/multitrait_reset/AES_Reset_E56_S3_Concat_BGEBranchDropout_GPU.ipynb) |
+
+Untuk membaca E56, pakai **kandidat CE E54** sebagai pembanding OOF.
+Perbandingan test pasangan itu hanya tersedia apabila kandidat CE E54 terpilih
+di OOF. Sebelum mengusulkan eksperimen baru, audit mekanisme, trait sasaran,
+dan hipotesis seluruh seri tiga input multi-trait. Pergantian bobot, ambang,
+atau seed hanya dicatat sebagai variasi jika pertanyaan penelitiannya sama.
+
+## Format laporan yang berlaku
+
+Excel 04, tab **Metrik Utama per Trait**, menampilkan NRMSE dan NMAE dengan
+pembagi rentang rubrik tetap. Isi 1–4 dibagi 3. Organisasi, Kebahasaan, dan
+Mekanik 1–2 dibagi 1. QWK, AC2, Pearson, dan metrik mentah tetap tersedia.
+Pada contoh test E53, RMSE Isi 0,5308 menjadi NRMSE 0,1769 sehingga
+lebih kecil daripada NRMSE Mekanik 0,2913.
+
+Revisi laporan E54–E56 sudah di GitHub. Ekspor memakai akhiran
+`_Normalisasi_Rentang`. Checkpoint fold dan refit yang sudah selesai
+dapat digunakan kembali dengan notebook terbaru. Perhitungan dan ekspor
+Excel diuji menggunakan prediksi E53. Status tersebut adalah verifikasi
+laporan. [Panduan dan tabel verifikasi](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e56-multitrait-bge-branch-dropout/docs/skripsi/bukti/METRIK_RENTANG.md)
 
 ## Urutan baca
 
 1. Baca dokumen ini, lalu AGENTS.md pada branch yang akan dipakai.
-2. Baca [MD konteks lengkap terbaru](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e53-trait-gated-concat/docs/skripsi/KONTEKS_PENELITIAN_AES_MULTI_TRAIT.md).
-3. Untuk eksperimen, gunakan kode dan bukti pada branch **codex/e53-trait-gated-concat**.
-   Untuk modul belajar, gunakan **codex/study-visual-lessons** (memuat kode tersebut juga).
+2. Baca [MD konteks penelitian sampai E53](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e53-trait-gated-concat/docs/skripsi/KONTEKS_PENELITIAN_AES_MULTI_TRAIT.md).
+3. Untuk eksperimen aktif, ikuti tautan E54 dan E56 di atas.
+   Untuk modul belajar, gunakan **codex/study-visual-lessons**.
 4. Cocokkan tanggal/commit/status hasil. Pernyataan lama “belum dibuat”, “ditahan
    untuk debat”, atau “E50 belum ada ZIP” tidak menggantikan snapshot ini.
 
@@ -50,31 +69,26 @@ pembanding yang boleh disatukan angkanya tanpa protokol setara.
 
 ## Hasil terakhir yang sudah diverifikasi
 
-- E48: test macro QWK4 **0,434555**,NRMSE4 **0,249730**,1824/2160skor kategori benar.
-- E50: rasio1,5 dipilih OOF macro QWK4 **0,541953**. TestmacroQWK4 **0,418662**,
-  NRMSE4 **0,255335**,1823/2160benar,joint313/540. Belum menggantikanE48.
-- Tabelchat0,531715/7191benar adalah **kontrol E50 OOF**, bukan test/pemenang.
-- Testlama sudahditinjau; hasil lanjut eksploratif. OOFdipakai seleksi:
-  post-selection, bukan validasi independen. Jangan memilih hybrid dari test.
+| Eksperimen | Macro QWK test | NRMSE test | Pembacaan |
+|---|---:|---:|---|
+| E48 kontrol | 0,434555 | 0,249730 | Acuan concat biasa. |
+| E49 kalibrasi | 0,421495 | 0,249730 | Ambang mengubah kategori; error kontinu diwarisi dari E48. |
+| E50 rasio 1,50 | 0,418662 | 0,255335 | Terpilih dengan macro QWK OOF 0,541953. |
+| E51 weighted concat | 0,412399 | 0,253349 | ZIP yang diverifikasi memakai mode weighted. |
+| E52 consistency | 0,399734 | 0,253397 | Concat dengan loss consistency subtotal 0,10. |
+| E53 gate per trait | 0,410835 | 0,254248 | QWK test turun pada keempat trait dibanding E48. |
 
-[Analisis E50](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/fusion-next-candidates/docs/skripsi/bukti/e50/ANALISIS_HASIL.md).
-
-## Kode terbaru — belum ada hasil penelitian GPU E51/E52
-
-| Kode | Perubahan yang diotorisasi | Status |
-| --- | --- | --- |
-| E51 | Weighted concat default atau gated concat, **satu mode per run**. Pilih `FUSION_MODE` sebelum running. Keluarandimensi1024 dan headlama dipertahankan; awalidentikconcat. | Sudah dipush dan diuji CPU; belum hasil GPU |
-| E52 | **Head subtotal danlossλ0,50tetap**; tambahconsistencyλ0,10 antara prediksisubtotalnormalized dan `(3*pIsi+pOrg+pLang+pMech)/6`. | Sudah dipush dan diuji CPU; belum hasil GPU |
-
-Kedua kode memakai arsitektur/resep kontrolE48 dengan rasioOrg1,2/Lang1/Mech1;
-seleksiQWK4/tieNRMSE4 mengikuti **kontrol E50**. Bukanrasio1,5pemenangE50.
-Default5CVbaru+1refit/test,25epoch/patience5,WD/warmup/EMA tetap. Satu konfigurasi
-baru per eksperimen; tidak default screening2fold atau sweep banyakkandidat.
-Usul mematikan loss subtotal ditolak pengguna dan **tidak menjadi E52**.
-Tanpacosine,LLMteacher,kalibrasiambang atauHPObaru. Angka/mekanismebaru adaptasi
-lokal; tidak boleh diklaim optimumHPO atau resep paperterverifikasi.
-
-[Folder notebook E51/E52](https://github.com/MalikHariyanto/Automated_Essay_Scoring/tree/codex/fusion-next-candidates/eksperimen/03_tiga_input_multi_trait/notebooks).
+- E53 memiliki macro QWK OOF 0,534680 dan 1.827 dari 2.160 kategori tepat
+  pada test. QWK dan RMSE dihitung ulang dari prediksi, dengan 2.148 jawaban OOF
+  dan 540 jawaban test. Aturan pemilihan checkpoint E53 dan E48 berbeda.
+  Rujukan routing WAN (Wang dan Yu, 2025) baru didukung metadata/abstrak dan
+  kuartil belum diverifikasi. [Rancangan E53](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e53-trait-gated-concat/docs/skripsi/bukti/e53/RANCANGAN_DAN_VERIFIKASI.md)
+- E49 memilih ambang dari seluruh OOF. Uji silang tambahan pada ZIP E48/E49
+  memakai lima fold grup siswa dan menaikkan macro QWK OOF dari 0,5218 ke
+  0,5370. Kalibrasi kebahasaan saja menghasilkan 0,5266. Uji ini memakai
+  prediksi checkpoint E48 yang sudah tersedia. [Audit E49](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e49-s3-threshold/docs/skripsi/bukti/e49/ANALISIS_HASIL.md)
+- E50 macro QWK 0,531715 dan 7.191 skor tepat adalah angka **OOF kontrol**.
+  [Analisis E50](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/fusion-next-candidates/docs/skripsi/bukti/e50/ANALISIS_HASIL.md)
 
 ## Modul belajar — versi visual lengkap
 
@@ -121,8 +135,8 @@ perbarui pintumasuk defaultbranch ini agar link tetap menuju konteks terbaru.
 
 ### Prompt untuk chat baru
 
-> Buka SERAH_TERIMA_AI.md di branch default repo saya terlebih dahulu. Ikuti
-> tautan konteks/branch terbaru di sana, lalu baca AGENTS.md. Periksa status
-> aktual sebelum melanjutkan; jangan memakai snapshotE48 atau E45 lama sebagai
-> progres terakhir. Hasil terakhirE50, E51/E52 baru kode sampai ada hasil baru.
-> Pertahankan aturanpaper, inputGithub, tanpa cosine, dan modulbelajarvisual.
+> Buka SERAH_TERIMA_AI.md di branch default repo saya terlebih dahulu.
+> Periksa status E54–E56 dan baca AGENTS.md pada branch yang dipakai.
+> Pertahankan aturan paper, input GitHub otomatis, dan modul belajar visual.
+> Gunakan NRMSE/NMAE untuk membandingkan error antartrait dan cek register
+> sebelum mengusulkan hipotesis baru.
