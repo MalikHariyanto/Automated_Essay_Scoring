@@ -1,5 +1,20 @@
 # Mulai di sini — konteks AI penelitian AES
 
+## Aturan eksperimen berikutnya · satu resep S3
+
+Pengguna sudah menjalankan E54 versi dua resep dan memilih melanjutkan run
+tersebut. Untuk notebook improvement berikutnya, gunakan satu konfigurasi
+S3 dari resep terbaik sebelumnya, lalu terapkan treatment hipotesis yang
+dipilih pengguna. Satu notebook menjalankan lima fold resep tersebut,
+satu refit dan satu evaluasi test. Penambahan kontrol atau kandidat lain
+di dalam notebook memerlukan instruksi eksplisit pengguna.
+
+Perangkat dipilih otomatis berdasarkan runtime yang tersedia. Pengguna
+memilih hardware runtime Colab melalui menu, lalu menjalankan notebook
+tanpa perlu mengisi pilihan GPU/CPU atau memanggil inisialisasi perangkat.
+Status perangkat yang terdeteksi dicatat pada metadata hasil.
+
+
 ## Koreksi konsep masalah penelitian pada materi belajar
 
 Koreksi langsung penulis pada 4 Desember 2026 menetapkan masalah awal
