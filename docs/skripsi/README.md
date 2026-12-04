@@ -1,3 +1,14 @@
+# Status terbaru E54 dan serah terima · 4 Desember 2026
+
+E54 sudah selesai, kandidat CE kalah OOF (0,526158 vs kontrol0,528981).
+Test kontrol QWK4 0,407270/NRMSE4 0,253557; E48 tetap acuan.
+Test kandidat CE tidak tersedia. Bagian lama tentang E54 belum ada hasil
+adalah riwayat sebelum unggahan final. Baca SERAH_TERIMA_AI.md default dan
+[analisis E54](bukti/e54/ANALISIS_HASIL.md) serta
+[rekap seluruh chat](bukti/e54/REKAP_SELURUH_CHAT_2026-12-04.md).
+E55/E56 belum ada hasil pada chat ini. Aturan improvement berikutnya satu
+resep S3; acuan materi belajar tetap E48_00_control.
+
 # Konteks penelitian AES multi-trait
 
 **Hasil ZIP E50 sudah diaudit (3 Desember 2026):** rasio1,5 terpilih OOF macroQWK4 0,541953; refit6epoch, test540jawaban. Test macroQWK4 **0,418662**, NRMSE4 **0,255335**, benar **1823/2160=84,3981%**. Dibanding E48, skor1 binary benar tetap72 dan skor2 salahjadi1 naik73→80; belum peningkatan menyeluruh. [Analisis lengkap](bukti/e50/ANALISIS_HASIL.md). Tabelchat0,531715/7191benar kini teridentifikasi sebagai kontrolE50, bukan pemenang. OOF post-selection dan testlama eksploratif. Tidakmengubah training/ambang/skor guru.

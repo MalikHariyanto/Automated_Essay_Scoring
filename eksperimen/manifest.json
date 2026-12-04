@@ -1026,6 +1026,16 @@
   },
   {
     "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E53_S3_Trait_Specific_Gated_Concat_GPU.ipynb",
+    "sha256": "ac01c2b747a29533a04bd26d947b5775bdeabf9534c1fcda5c696d08eb31fb7a"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E54_S3_Concat_WeightedCE_GPU.ipynb",
+    "sha256": "cb3eb9908d6bd903d91ea5b4d88bfe9e032078130f1e493d9be5ad3091fa851e"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
     "path": "eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E5_S3_MultiTrait_WeightedLoss.ipynb",
     "sha256": "a4ea8f40dc213d611816fa49f035a631117841b629b71b062840808db4935986"
   },
@@ -1436,6 +1446,21 @@
   },
   {
     "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/output/checkpoints/E51.json",
+    "sha256": "9c70e4f6b3de79e0f531bd3e36b7d50869a3442516b47b6253ff8e3913b91779"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/output/checkpoints/E52.json",
+    "sha256": "177e7e808b03e4f35eca005c1c3f82207785ec041b483a1128da15f70f5d311c"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/output/checkpoints/E54.json",
+    "sha256": "7d5ca7c2429e5df8612e38951e993e6f7f1e47e3e0537733e6a1831408872cbe"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
     "path": "eksperimen/03_tiga_input_multi_trait/output/checkpoints/README.md",
     "sha256": "098b5377db912f1685c37b52910059c52d11a6d713980cac4771042b1fcbf2cd"
   },
@@ -1698,6 +1723,16 @@
     "group": "03_tiga_input_multi_trait",
     "path": "eksperimen/03_tiga_input_multi_trait/src/build_multitrait_reset_e51_e52_notebooks.py",
     "sha256": "afe5c7d1c33ebfe255fe769ba091e8a055888e097ac63380c13fe76f389b91d5"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/src/build_multitrait_reset_e53_notebook.py",
+    "sha256": "187bda08a1db03a73c83456fc09aaee8b5ecb3f32c4a054fe777c85d7fb2c342"
+  },
+  {
+    "group": "03_tiga_input_multi_trait",
+    "path": "eksperimen/03_tiga_input_multi_trait/src/build_multitrait_reset_e54_notebook.py",
+    "sha256": "4bb9d24c323ac160b4f249219398289054188acc5b5c341ea64ad83ecc48df48"
   },
   {
     "group": "03_tiga_input_multi_trait",

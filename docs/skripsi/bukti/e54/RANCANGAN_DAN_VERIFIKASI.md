@@ -12,7 +12,9 @@ dan evaluasi eksploratif pada holdout yang sudah ditinjau.
 Sumber dataset dan rubrik dipin ke commit 8f1fd236. Kedua URL dan SHA-256
 diperiksa. Notebook disusun dari source E50 pada commit 35b79a09, divalidasi
 dengan nbformat, dan seluruh sel kode dikompilasi. Setelan loss dan bobot
-merupakan desain lokal. Hasil training GPU belum tersedia.
+merupakan desain lokal. Hasil GPU sudah diterima dan diaudit 4 Desember 2026: kontrol menang OOF
+0,528981 vs CE0,526158, test kontrol0,407270; belum mengalahkan E48.
+Baca [analisis final](ANALISIS_HASIL.md) dan [rekap seluruh chat](REKAP_SELURUH_CHAT_2026-12-04.md).
 
 ## Laporan berbasis rentang rubrik
 
