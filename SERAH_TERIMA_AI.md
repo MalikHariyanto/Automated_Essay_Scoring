@@ -1,3 +1,9 @@
+## Breakdown Wang & Yu: konsep terverifikasi, metode lengkap masih terhalang · 4 Desember 2026
+
+Pengguna meminta breakdown Wang & Yu 2025. [Penjelasan dan pemetaan ke E48/seri lama](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/audit-hypotheses-e1-e56/docs/skripsi/bukti/e48/BREAKDOWN_WANG_YU_2025.md). PDF resmi kembali HTTP403; XML metadata/abstrak resmi tersedia. Pencarian repositori publik belum menemukan kode/fulltext terverifikasi paper ini; jangan mengklaim telah membaca full method.
+
+Terverifikasi: scoring-invariant objective, trait feature extraction via routing gates, dan trait consistency scoring objective; klaim hasil abstrak kualitatif multi-trait/low-resource prompts. Rumus, dataset, backbone, hyperparameter, angka QWK, ablation belum diperiksa. Diagram/contoh dalam breakdown adalah ilustrasi konseptual, bukan resep/diagram asli. Routing dua encoder E6/E15/E16/E53 adaptasi lokal; E53 bukan replikasi paper. Trait consistency perlu dibandingkan persamaan dengan E9/E10/E33/E34 dan E52; jangan mengklaim baru dari nama. Split E48 siswa berkelompok bukan eksperimen cross-prompt. Belum mengimplementasikan E57 atau memilih objective tertentu; QWK ≥0,50 tidak dijamin. Kuartil Findings sesuai standar belum terverifikasi.
+
 ## Referensi lain ditemukan; sampaikan paper dahulu sesuai instruksi bersyarat · 4 Desember 2026
 
 Pengguna meminta paper lain yang lebih relevan; kode langsung dibuat hanya bila GroupDRO satu-satunya acuan. Pemeriksaan menemukan beberapa paper AES lebih langsung, sehingga belum membuat kode E57. [Audit referensi lanjutan](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/audit-hypotheses-e1-e56/docs/skripsi/bukti/e48/REFERENSI_LANJUT_ORGANISASI_KEBAHASAAN.md).
