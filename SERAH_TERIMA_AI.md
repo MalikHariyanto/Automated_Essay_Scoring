@@ -1,5 +1,24 @@
 # Mulai di sini — konteks AI penelitian AES
 
+## Koreksi konsep masalah penelitian pada materi belajar
+
+Koreksi langsung penulis pada 4 Desember 2026 menetapkan masalah awal
+sebagai penilaian esai yang masih manual dan berpotensi subjektif.
+S1/S2/S3 adalah rancangan solusi yang ditawarkan berdasarkan research gap.
+Urutan penjelasan ialah masalah, gap dari literatur, solusi, pertanyaan
+pengujian, metode, hasil, dan simpulan. Pertanyaan tentang kinerja gabungan
+encoder ditempatkan sebagai pertanyaan pengujian solusi.
+
+Materi belajar memakai S3 E48_00_control sebagai acuan model, hyperparameter
+dan hasil. Audit membaca ulang 14 bab, 42 penerapan konsep, 56 langkah dan
+64 jawaban sidang. Contoh kuis, angka RMSE dan penjelasan forward/loss
+diselaraskan. Penilaian subjektivitas, konsistensi penilai manusia atau
+penghematan waktu memerlukan indikator pengujian penggunaan. Metrik E48
+menjelaskan prediksi terhadap skor guru yang tersedia.
+
+[Audit isi materi belajar](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/study-visual-lessons/docs/verifikasi/audit_konsep_belajar_e48.md)
+
+
 ## Materi belajar dengan penerapan penelitian E48
 
 Pengguna meminta setiap definisi diikuti penerapan langsung pada
