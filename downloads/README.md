@@ -1,5 +1,7 @@
 # HTML hasil dan buku AES
 
+**[Unduh ZIP kedua HTML belajar E48](https://raw.githubusercontent.com/MalikHariyanto/Automated_Essay_Scoring/codex/study-visual-lessons/downloads/Paket_Belajar_E48_Dua_HTML.zip)** — ekstrak lalu buka HTML, bukan file MD.
+
 ## Pembaruan belajar multi-trait E48 · 4 Desember 2026
 
 - [Ruang Belajar + research gap dan paper](../belajar/sidang-7-hari/index.html): tiga daftar pustaka, metadata, uraian dan status indeks; [ZIP offline](../belajar/Paket-Belajar-Sidang-HTML.zip).
