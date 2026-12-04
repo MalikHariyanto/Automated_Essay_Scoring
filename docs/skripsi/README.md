@@ -1,3 +1,8 @@
+# E48 dan rencana setelah melewati E56
+
+[Seluruh metrik E48, jumlah prediksi benar dan hipotesis kandidat GroupDRO](bukti/e48/EVALUASI_ULANG_DAN_RENCANA_SETELAH_SKIP_E56.md).
+Pengguna melewati E56; belum ada hasil E56 dan belum ada training E57 baru.
+
 # Audit riwayat hipotesis multi-trait E1–E56
 
 [Hasil dan arah berikutnya](bukti/audit_hipotesis/HASIL_AUDIT_DAN_ARAH_BERIKUTNYA.md) ·

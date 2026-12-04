@@ -1,3 +1,13 @@
+# Instruksi terbaru: lewati E56; kandidat GroupDRO per soal
+
+Pengguna meminta skip E56 dan rencana berikutnya, belum meminta kode training.
+Baca bagian teratas SERAH_TERIMA_AI.md dan laporan E48 di
+`docs/skripsi/bukti/e48/EVALUASI_ULANG_DAN_RENCANA_SETELAH_SKIP_E56.md`.
+Kandidat teknis GroupDRO per soal belum menjadi notebook/run E57; literatur
+AES sesuai standar dan integrasi microbatch belum final. Probe gradien di
+catatan lama bukan prioritas usulan sekarang. Jangan menyatakan E56 gagal.
+Acuan E48, satu S3+treatment dan input/perangkat otomatis tetap berlaku.
+
 # Audit hipotesis lengkap E1–E56 · 4 Desember 2026
 
 Sebelum usul eksperimen multi-trait baru, baca register dan hasil audit pada
