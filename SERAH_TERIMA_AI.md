@@ -1,3 +1,30 @@
+## ZIP audit token E48 selesai: soal/kunci tidak terpotong, seluruh token jawaban tercakup · 5 Desember 2026
+
+Pengguna mengunggah `Audit_E48_Input_Window.zip` tanpa teks dan ditindaklanjuti sebagai analisis audit yang diminta sebelumnya. ZIP307536byte, SHA256 `bc73140feb6194cfa968f459c5de0a7e7d15b7575a4af5f53c2f3942fc06a622`; workbook532078byte SHA256 `69f8a5f49830e8b618c4296c5317189423d92c1e91a3fc26bc177750eafe1f1f`, sesuai summaryJSON. CRC ZIP lolos. Dataset SHA dan dua checkpoint/revisi tokenizer serta konfigurasi192/64/single_sequence cocok E48. File hasil dan materi konteks/baris sumber tetap privat `/workspace/revision-research/e48_token_audit_result`; tidak mengunggah ZIP/workbook atau menyalin teks individual.
+
+**Hasil utama menggantikan dugaan/status lama:** audit nyata memakai tokenizer asli telah berhasil dijalankan di runtime pengguna. Pada2688jawaban ×2encoder: **0soal terpotong,0kunci terpotong,0token jawaban tidaktercakup**. Jadi hipotesis truncation konteks sebagai penjelas rendahnyaQWK **tidak didukung untuk rekonstruksi resep/dataset E48 ini**. Bukan lagi status “belum bisa menghitung token”. Ini rekonstruksi dari source dan tokenizerterpin, bukan replay memori/cache runtimeGPU historis.
+
+| Ukuran | RoBERTa | BGE |
+|---|---:|---:|
+| Jawaban diaudit |2688|2688|
+| Maksimum token soal, termasuk prefix |50|52|
+| Maksimum soal+kunci, termasuk prefix |132|140|
+| Batas soal / konteks |64 /192|64 /192|
+| Soal/kunci terpotong |0 /0|0 /0|
+| Token jawaban tidaktercakup |0|0|
+| Jawaban memakai1window |2683|2686|
+| Jawaban memakai>1window |5|2|
+| Maksimumwindow perjawaban |6|2|
+| Maksimumtoken jawaban |1447|1614|
+| Kapasitasjawaban perwindow, rentang |371–411|875–912|
+| Unknown token soal/kunci/jawaban |0/0/0|0/0/0|
+
+RoBERTa window distribution1:2683,2:3,4:1,6:1; BGE1:2686,2:2. Jadi kebutuhan pooling antarwindow hanya5/2688(0,1860%) diRoBERTa dan2/2688(0,0744%) diBGE. Jangan membesarkan konteks/window sebagai “solusi truncation” pada datasetini yang tidak terpotong. Ini belum meniadakan keterbatasan CLS pada setiapjawaban, compression/projection, atau kualitasrepresentasi; hanya menunjukkan kehilangan token bukan masalah yang ditemukan. Zero unknown juga tidak membuktikan grammar/semantik dipahami.
+
+**Verifikasi independen atas workbook:** Ringkasan2baris, KonteksperSoal40baris (20konteksunik×2encoder), PerJawaban5376, PerWindow5389, BatasAudit7. Semua encoder/row_number unik; perjawaban question_tokens=question_kept, reference_tokens=reference_kept, lost=0. Decoded konteksyanghilang kosong di40baris. Interval start/end semua5389window dibaca ulang, diperiksa batasinput512/1024, panjangpotongan, cakupan union setiapjawaban, overlap/repetitioncounts serta bobotmeanCLS yangjumlahnya1. Seluruhnya cocok dengan tabelringkasan. Tidak mengklaim menjalankan ulang tokenizer asli diCloud atau memeriksa bobot terlatih pada analisisZIPini.
+
+**Implikasi dan next audit:** jangan menetapkan E59 dari dugaan inputterpotong yang kini tidakterbukti. Kejanggalan formatpertanyaan dari auditsebelumnya tetap ada, tetapi bukan truncation dan belum dibuktikan penyebabQWK. Fokus pembuktian selanjutnya adalah apakah representasi/jalur scoring efektif memakai bukti jawaban danrubrik: memerlukan checkpointfold/aktivasi yangsesuai, bukan hanya shape/coverage. Pisahkan jalurCLS, answerattention, rubricresidual, BGEprojection dan head, dengan diagnostikdevelopment yang tidakmengubah label/rubrikexisting. Empatmetrikutama tetapRMSE/Pearson/QWK/AC2; bukan alasanmenambah loss/recall sebagai syarat. Tidak membuat treatmentbaru, menjalankan training/CV atau mengubahnotebook/HTML. E48tetapfondasi; kualitassemantik fitur belum diukur oleh audit token.
+
 ## Perbaikan final jalur audit: hapus ketergantungan converter SentencePiece/Protobuf · 5 Desember 2026
 
 Pengguna mengalami error kedua pada preflight yang ditambahkan assistant: sentencepiece_model.proto gencode7.36.1/runtime6.33.6, lalu menegur kualitas kode. Perbaikan sebelumnya belum cukup karena mengimpor converter SentencePiece yang tidak dibutuhkan. Jangan menyebut masalah ini akibat data/model atau menyatakan audit selesai.
