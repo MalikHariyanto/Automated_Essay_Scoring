@@ -1,3 +1,59 @@
+<!-- BEGIN AES_USER_RULES -->
+# Ketentuan pengguna yang wajib diikuti
+
+Diperbarui **5 Desember 2026**. Blok ini merangkum instruksi dan preferensi pengguna dalam chat untuk penelitian **tiga input/variabel teks, multi-trait**. Instruksi pengguna yang lebih baru tetap mengungguli ringkasan ini. Catatan historis di bawah dapat memuat rencana yang sudah dibatalkan; jangan mengaktifkannya kembali hanya karena masih tertulis.
+
+## Notebook, perangkat, dan pelaksanaan
+
+1. **Tidak perlu inisiasi GPU/CPU secara manual.** Jangan meminta pengguna mengisi `DEVICE='cuda'`, `DEVICE='cpu'`, memilih perangkat melalui prompt, atau menjalankan cell khusus pengaturan perangkat. Notebook mendeteksi perangkat runtime dan menempatkan model/tensor secara otomatis di dalam implementasi. Pengguna cukup memilih hardware GPU melalui menu runtime Colab jika membutuhkan akselerasi. Instruksi ini bukan berarti menghapus pengelolaan perangkat internal yang diperlukan agar GPU benar-benar digunakan.
+
+2. **Satu resep S3 dalam satu notebook improvement.** Implementasikan fondasi terpilih beserta satu treatment dari hipotesis yang disepakati. Jangan menyisipkan kontrol S3 yang dilatih ulang, beberapa kandidat S3, sweep, multi-seed, atau pelatihan S1/S2 tanpa permintaan khusus. Jika diminta eksperimen paralel, buat notebook terpisah sesuai permintaannya.
+
+3. **Fondasi improvement mengikuti E48_00_control.** Struktur, hyperparameter, loss dasar dan protokolnya menjadi acuan sampai pengguna menetapkan acuan baru berdasarkan hasil yang diverifikasi. Jangan otomatis memakai resep eksperimen paling baru atau menumpuk treatment E57/E58 yang belum berhasil.
+
+4. **Protokol default satu resep adalah 5CV + 1 refit + 1 TEST.** Lima fold menguji resep yang sama pada partisi berbeda, bukan lima skenario improvement. Kunci epoch refit/konfigurasi dari development sebelum TEST. Jangan memilih epoch, koefisien atau ambang dari hasil TEST, atau mengubah resep di tengah run. Catat bahwa holdout lama sudah bersifat eksploratif.
+
+5. **Input otomatis dari GitHub.** Dataset dan rubrik diunduh oleh notebook dari versi/commit yang jelas dengan checksum yang benar. Pengguna tidak perlu mengisi path atau mengunggah ulang berkas sebagai langkah default. Jangan menjadikan ZIP eksperimen lama prasyarat tanpa kebutuhan yang jelas dari tugas tersebut.
+
+6. **Kode dibagi per section sesuai proses.** Sediakan peta proses, judul section dan penjelasan singkat agar pengguna tahu sedang berada di tahap mana. Gunakan cell notebook native dan format seperti notebook sebelumnya; jangan menggantinya dengan satu cell raksasa atau worker training tersembunyi.
+
+7. **Output laporan lengkap dalam satu ZIP, lalu auto-download.** Wajib mencakup history training, validation, refit dan testing; metrik evaluasi; prediksi per jawaban; jumlah skor tepat per dimensi; serta jumlah jawaban yang keempat dimensinya tepat sekaligus. Pertahankan rincian confusion/recall/precision dan diagnostik treatment yang membantu audit. Nama hasil harus sesuai eksperimennya. Sediakan cell unduh yang dapat diulang tanpa training ulang jika browser menahan unduhan.
+
+8. **Pisahkan tahap dan bukti hasil.** TRAIN online, VALIDATION/OOF dan TEST harus diberi label yang benar. Jangan menyebut validasi satu fold sebagai hasil akhir, menggabungkan OOF dan TEST menjadi satu klaim performa, atau menyebut uji encoder kecil sintetis sebagai hasil penelitian GPU.
+
+## Hipotesis, paper, dan sasaran
+
+9. **Jangan mengulang hipotesis seri multi-trait sebelumnya.** Periksa register, source dan hasil E1–E58 serta penerusnya sebelum mengusulkan mekanisme. Jangan menamai ulang perubahan bobot, gate, CE, kalibrasi, fitur grammar/struktur, experts, atau regularisasi lama sebagai hipotesis baru. Jangan tertukar dengan seri tiga input satu trait yang dapat mempunyai nomor E sama.
+
+10. **Treatment harus mengikuti pilihan pengguna dan bukti paper yang relevan.** Jelaskan hipotesis, mekanisme, komponen yang berubah, dan perbedaannya dari eksperimen lama. Jangan mengganti arah menjadi GroupDRO, teacher LLM, atau metode lain yang sudah ditolak/dihentikan hanya karena dianggap mungkin membantu. Usulan baru harus memiliki dasar yang sesuai; dukungan lintas domain jangan diklaim sebagai bukti AES langsung.
+
+11. **Jujur tentang sumber dan standar literatur.** Untuk referensi improvement, ikuti standar yang tercatat: paper terkini, sekitar lima tahun terakhir, dan persyaratan indeks Scopus Q1–Q3/SINTA 1–2 sesuai kebutuhan pengguna. Laporkan tahun, venue, indeks/kuartil yang benar-benar diverifikasi, metode, hasil per trait dan batas relevansinya. Venue konferensi tidak otomatis setara kuartil jurnal. Paper fondasi lama boleh dijelaskan saat membahas dasar Transformer/AES, dengan tahun dan perannya dinyatakan jelas. Jangan mengaku membaca full PDF jika hanya membaca abstrak/kode.
+
+12. **Sasaran berikutnya QWK Organisasi dan Kebahasaan masing-masing minimal 0,50.** Target besar macro QWK empat dimensi 0,60 tetap sasaran, bukan hasil yang dijamin. Jangan memakai kenaikan subtotal/Total100, akurasi kelas mayoritas, atau RMSE yang turun sebagai pengganti keberhasilan kedua target QWK.
+
+## Rubrik, skor, data, dan metrik
+
+13. **Gunakan rubrik yang sudah ada.** Jangan membuat rubrik/aturan skor tambahan atau meminta penilai mengikuti tafsir AI sebagai langkah default. Skor guru tetap target penelitian. Ketidaksepakatan AI terhadap skor sumber bukan bukti label salah dan tidak mengotorisasi relabel agar QWK naik. Laporkan ketidakpastian atau bukti sumber yang objektif tanpa mengubah nilai sepihak.
+
+14. **Bedakan fitur rubrik dari target skor guru.** Pada rancangan encoder S3 ini, rubrik menjadi informasi pendukung yang di-encode menjadi fitur/conditioning; skor guru membimbing pembelajaran melalui loss. Jangan memasukkan skor guru jawaban yang sedang diprediksi sebagai fitur inferensi. Angka kategori/deskriptor di rubrik bukan skor gold siswa. Jangan menambah variabel penelitian baru atau mengganti arti tiga input utama secara diam-diam.
+
+15. **Metrik akhir harus setara dan basis normalisasinya jelas.** RMSE/MAE dinormalisasi dengan rentang `maksimum−minimum`, bukan dicampur mentah atau dibagi skor maksimum saja. Rubrik penuh saat ini: Isi0–4, tiga trait lain0–2, sehingga span4/2/2/2; subtotal0–10 span10, Total1000–100 span100. Run E48/E58 memakai skala aktif positif dengan span3/1/1/1/6/60; pertahankan catatan itu dan tampilkan terpisah jika dihitung ulang menurut rubrik penuh. Jangan mengubah target/checkpoint run lama karena mengganti basis laporan. Nilai raw tetap disediakan. QWK, Pearson dan AC2 tidak dibagi rentang lagi.
+
+16. **Jangan mengubah dataset, split, atau skor tanpa instruksi yang sesuai.** Dua respons seluruh skor0 pada sumber masih berstatus perlu konfirmasi dan telah dikecualikan pada E48/E58; sumber tetap utuh, yang dipisahkan jawaban, bukan seluruh siswa. Rubrik asli mengizinkan0, jadi jangan menyebut0 selalu invalid/missing atau mengubahnya menjadi1. Bobot kecil bukan pengganti konfirmasi status label. Jelaskan cakupan model yang belum menguji kelas0.
+
+## Dokumen, bahan belajar, dan publikasi
+
+17. **Pembaruan dokumen otomatis hanya `SERAH_TERIMA_AI.md`.** Perbarui berkas pada branch default `codex/aes-learning`, pertahankan konteks lama dan prioritaskan keputusan terbaru. Jangan otomatis membuat laporan MD/JSON tambahan, mengubah AGENTS/README, atau membuat dokumen breakdown paper tanpa diminta. Analisis dan breakdown cukup dijelaskan di chat kecuali pengguna meminta format berkas.
+
+18. **Materi belajar harus spesifik penelitian dan benar konsepnya.** Acuan model/hyperparameter/kode adalah E48, bukan seluruh seri E. Setelah definisi, jelaskan penerapannya pada data, rancangan pembanding, training dan evaluasi penelitian pengguna. Masalah penelitian adalah penilaian manual dan potensi subjektivitas; S1/S2/S3 adalah rancangan solusi/pembanding, bukan otomatis masalah penelitian. Jangan mencampur hasil eksperimen baru ke HTML belajar tanpa permintaan. HTML penjelasan kode terpisah mengikuti format yang diminta, dengan section proses dan catatan yang rinci.
+
+19. **Jika diminta unggah, kirim tautan artefak yang benar.** Untuk kode Colab, berikan tautan `.ipynb`/Colab dan unduhan langsung; untuk HTML, berikan HTML/paket yang diminta. Jangan hanya mengirim tautan MD ketika pengguna meminta kode atau HTML. Verifikasi berkas/versi yang diterbitkan benar-benar tersedia. Pertahankan batas publikasi: kode dan agregat boleh sesuai tugas; jangan otomatis memublikasikan ZIP privat, teks, identitas atau prediksi individual siswa.
+
+20. **Ikuti lingkup pekerjaan yang sedang disepakati.** Bedakan telaah, audit, rencana, pembuatan kode dan training. “Gas” meneruskan langkah yang sedang dibicarakan, bukan izin mengganti rubrik/label atau memperluas eksperimen. Jangan meminta ulang persetujuan untuk pekerjaan yang sudah jelas diotorisasi. Saat melaporkan, nyatakan apa yang dikerjakan, bukti pemeriksaannya, serta hal yang belum diverifikasi.
+
+**Status saat blok aturan ini ditulis:** E48 tetap acuan; E56 dilewati; E57 dan E58 belum memperbaiki dua target pada TEST; E59 belum dipilih/dibuat. Status ini dapat berubah dengan instruksi dan hasil baru, tanpa mengubah riwayat seolah keputusan lama tidak pernah terjadi.
+<!-- END AES_USER_RULES -->
+
 ## Audit token E48 siap dijalankan CPU; BGE juga window, jumlah truncation nyata belum tersedia · 5 Desember 2026
 
 Pengguna menyoroti dugaan pemotongan konteks dan keterbatasan fitur, menanyakan window BGE, serta meminta audit agar lokasi masalah terbukti. Jawaban faktual: RoBERTa batasinput512 danBGE1024 token pada resepE48, keduanya overlap128 serta meanCLSantarwindow;BGE dilanjutkanL2. Ini panjangurutan token, bukan dimensi vektor. Konteks soal+kunci dipotong lebih dahulu (soal64,total192), lalu diulang pada window jawaban; window jawaban tidak memulihkan konteks yang telah terbuang.
