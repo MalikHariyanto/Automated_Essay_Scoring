@@ -42,7 +42,27 @@ membaca hasil; ini audit resep E48 yang benar-benar digunakan.
 ZIP hasil berisi teks konteks dan baris sumber, bersifat privat. Jangan unggah ke repo publik.
 ''')
     md('## 1 · Dependensi tokenizer, bukan model encoder')
-    code('!pip -q install "transformers==4.48.3" "sentencepiece>=0.2,<0.3" "protobuf>=4,<6" "openpyxl>=3.1,<4"\n')
+    md('Jika versi lama sudah dijalankan: jalankan setup ini, pilih Runtime → Restart session, lalu Run all. Versi modul yang sudah dimuat tidak otomatis berubah setelah pip. Audit tidak membutuhkan TensorFlow/JAX.')
+    code('''import os, sys, subprocess
+# Set BEFORE importing Transformers: the audit uses PyTorch mask tensors only.
+os.environ['USE_TF'] = '0'
+os.environ['USE_FLAX'] = '0'
+os.environ['USE_TORCH'] = '1'
+subprocess.check_call([sys.executable, '-m', 'pip', 'install', '-q',
+    'transformers==4.48.3', 'sentencepiece>=0.2,<0.3',
+    'protobuf>=6.31.1,<7', 'openpyxl>=3.1,<4'])
+from google.protobuf import runtime_version
+try:
+    runtime_version.ValidateProtobufRuntimeVersion(
+        runtime_version.Domain.PUBLIC, 6, 31, 1, '', 'audit_dependency_check')
+except runtime_version.VersionError as error:
+    raise RuntimeError('Protobuf lama masih di memori. Pilih Runtime > Restart session, lalu Run all.') from error
+if 'transformers' in sys.modules:
+    from transformers.utils import is_tf_available
+    if is_tf_available():
+        raise RuntimeError('Transformers lama masih mengaktifkan TensorFlow. Restart session, lalu Run all.')
+print('Setup sesuai; backend TensorFlow/Flax dinonaktifkan untuk audit.')
+''')
     code('''from pathlib import Path
 from urllib.request import urlopen
 import unicodedata, hashlib, json
