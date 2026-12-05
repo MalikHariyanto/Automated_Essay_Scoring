@@ -61,7 +61,12 @@ if 'transformers' in sys.modules:
     from transformers.utils import is_tf_available
     if is_tf_available():
         raise RuntimeError('Transformers lama masih mengaktifkan TensorFlow. Restart session, lalu Run all.')
-print('Setup sesuai; backend TensorFlow/Flax dinonaktifkan untuk audit.')
+# Exercise the converter path now rather than failing after thousands of answers.
+from transformers.convert_slow_tokenizer import import_protobuf
+sentencepiece_proto = import_protobuf('E48 audit preflight')
+probe = sentencepiece_proto.ModelProto()
+probe.ParseFromString(probe.SerializeToString())
+print('Setup sesuai; Protobuf/converter lolos dan backend TensorFlow/Flax dinonaktifkan.')
 ''')
     code('''from pathlib import Path
 from urllib.request import urlopen

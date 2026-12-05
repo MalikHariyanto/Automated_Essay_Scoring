@@ -15,6 +15,7 @@ for s in code:
 setup=next(s for s in code if 'subprocess.check_call' in s)
 assert setup.index("os.environ['USE_TF'] = '0'")<setup.index('subprocess.check_call')
 assert 'protobuf>=6.31.1,<7' in setup and 'ValidateProtobufRuntimeVersion' in setup
+assert 'import_protobuf' in setup and 'SerializeToString' in setup
 original=original_functions();assert original in code
 ns={'torch':torch,'AutoTokenizer':None}
 exec('import unicodedata\n'+original,ns)
