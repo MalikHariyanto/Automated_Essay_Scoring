@@ -1,3 +1,15 @@
+## E58 log GPU parsial: fold1 selesai, fold2 sampai epoch8 · 5 Desember 2026
+
+Pengguna meminta pendapat dari log run E58 yang masih berlangsung. Belum ada ZIP lengkap, OOF5fold, refit atau TEST E58. Tidak mengubah kode, koefisien atau kriteria checkpoint di tengah run.
+
+Fold1 selesai12epoch, early stopping setelah5epoch tanpa perbaikan. Minimum validation NRMSE5 epoch7=0,195784; checkpoint terpilih OrgQWK0,46650124069478915/Lang0,47693867207298524. Belum memenuhi kedua target0,50. Lang sempat0,507715 pada epoch5 tetapi Org0,448806; Org tertinggi yang ditampilkan0,485382 pada epoch10. Tidak ada epoch fold1 yang ditampilkan mencapai kedua target bersamaan. Loss TRAIN turun terus saat validation tidak mengalahkan epoch7, konsisten dengan mulai overfit/plateau, bukan bukti sebab tunggal.
+
+Fold2 log sampai epoch8. Best sementara NRMSE5 epoch6=0,232304; Org0,5311000610660386/Lang0,5421694521520295, keduanya>=0,50 pada validation fold2. Epoch8 Org0,5311000610660386/Lang0,5518286905438696 tetapi NRMSE5=0,232665 lebih tinggi: aturan E48 tetap memilih epoch6 sementara, bukan epoch8 karena Lang lebih tinggi. Fold2 belum selesai; jangan menyebut ini hasil TEST atau E58 sudah unggul.
+
+LRO nonzero dan total_loss≈base+0,1LRO. Fold1epoch7 kontribusi penalti0,0000988/base0,041431≈0,2385%; fold2epoch6 kontribusi0,0000975/base0,042683≈0,2284%. Nilai loss kecil bukan ukuran kekuatan/arah gradien dan bukan bukti treatment tidak aktif. LRO turun tidak membuktikan pemisahan semantik; audit norm/residual dari ZIP nanti. Jangan menaikkan koefisien berdasarkan potongan log atau menamai ulang tuningkoefisien sebagai hipotesis baru.
+
+Penilaian sementara: satu fold validation memenuhi target, satu belum. Lanjutkan resep sampai5fold/refit/TEST dan ZIP lengkap. Audit pooledOOF/test Org/Lang, recall kelas1, hitungan benar dan diagnostik terhadap E48; pooledOOF QWK bukan sekadar rata-rata QWKfold. TargetTESTOrg/Lang>=0,50 belum diketahui. E48 tetap acuan. Hanya MDserahterima diperbarui.
+
 ## E58 diotorisasi dan dibuat: satu E48 S3 + anchored LRO Org/Lang · 5 Desember 2026
 
 Pengguna: “oke gas eksekusi, pakai format code seperti sebelumnya”. Izin membuat notebook lanjutan format E57, publikasi GitHub dan pembaruan konteks otomatis hanya MD serah terima. Tidak membuat laporan MD terpisah/README/AGENTS/HTML baru atau mengubah eksperimen sebelumnya. E56 tetap dilewati; GroupDRO tetap ditarik. E48_00_control tetap fondasi penelitian dan materi belajar. Tidak mengklaim telah menjalankan pretrained GPU atau memperoleh hasil E58.
