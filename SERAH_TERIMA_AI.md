@@ -1,3 +1,13 @@
+## Koreksi pengguna: rubrik existing sudah mengatur skor; batalkan penyusunan aturan tambahan · 5 Desember 2026
+
+Setelah pengguna mengatakan “gas”, asisten mengartikannya sebagai menyusun draf contoh acuan/operasional skor1–2. Pengguna segera mengoreksi: “kan ada rubrik jir buat aturan skornya, kenapa bikin lagi”. **Instruksi aktif: gunakan rubrik yang sudah ada; jangan membuat rubrik atau aturan penilaian tambahan sebagai langkah default.** Asisten mengakui arah tersebut terlalu jauh dan membatalkan draf. Saat koreksi datang baru membaca ulang sheetRubrik; belum membuat/menerapkan rubrik baru, mengganti dataset/skor guru, membuat E59, atau mengubah kode training.
+
+Jangan menganggap “gas” mengotorisasi pelabelan ulang, revisi konstruk/ambang rubric, validasi manusia yang tidak pernah terjadi, atau penulisan dokumen tambahan. Rencana historis di bawah untuk menetapkan anchor baru/aturan tambahan bukan keputusan aktif. Konteks otomatis tetap hanya MDserahterima; tidak membuat dokumen rubrik baru.
+
+Audit seharusnya memakai rubrik existing sebagai referensi dan menelusuri kesalahan model pada Org/Lang terhadapnya. CatatanAI pada40case-trait adalah pembacaan diagnostik yang bisa keliru/terlalu longgar, **bukan bukti skor guru salah atau pembenaran mengganti label**. Pertahankan skor guru sebagai target penelitian; tidak mengubahnya agar sesuai model/AI atau mengejarQWK. Tidak memaksakan penilaian ulang guru sebagai prasyarat setiap langkah berikutnya. Jika ada ketidaksesuaian sumber yang objektif, laporkan bukti dan batasnya tanpa menyimpulkan noise dari ketidaksepakatan AI saja.
+
+Arah berikutnya tetap mencari perbaikan model berbasis E48 dan bukti paperAES, setelah memetakan rubrik yang sama ke kesalahan/representasi model. Jangan menamai ulang komponen E1–E58 sebagai hipotesis baru; jangan menjanjikanQWK0,50. Belum ada resep/kode E59 ditetapkan. E48 tetap fondasi, satuS3+satutreatment, inputGitHub/perangkatotomatis, evaluasi/hitunganZIPautounduh. E58 hasilfinal tetap gagal memperbaiki dua target. Klarifikasi faktual soal dua skor0 dan normalisasi aktif/penuh tetap berlaku; tidak ada perubahan otomatis ke data/run.
+
 ## Audit per dimensi setelah E58: 40 penilaian AI, batas rubrik perlu klarifikasi; tidak relabel · 5 Desember 2026
 
 Pengguna mengotorisasi “gas audit” atas rencana memeriksa kasus OOF berulang beserta kontrol. Audit kini dilakukan pada development/OOF, tanpa memilih treatment dari TEST. Tidak membuat/menjalankan E59, mengubah kode/dataset/skor guru atau menerbitkan laporan lain. Hanya MDserahterima diperbarui. Materi dan catatan kerja privat sementara di /tmp/e58-label-audit; tidak dipublikasikan di GitHub. Tidak menghubungi guru/orang lain.
