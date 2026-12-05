@@ -19,16 +19,16 @@ DIAGNOSTIC_STAGE='DEVELOPMENT_REFIT_IN_SAMPLE_DIAGNOSTIC'
 VARIANTS=['baseline','without_BGE_projection','without_RoBERTa_CLS','without_rubric_residual','without_prompt_residual','without_intertrait_residual']
 
 
-def find_e48_run(root,explicit=''):
+def find_e48_run(root):
     root=Path(root)
-    candidates=[Path(explicit)/'selection_locked.json'] if explicit else sorted((root/'runs').glob('*/selection_locked.json'))
+    candidates=sorted((root/'runs').glob('*/selection_locked.json'))
     matches=[]
     for path in candidates:
         if not path.exists():continue
         seal=json.loads(path.read_text())
         if seal.get('sha256')==EXPECTED_SEAL:matches.append(path.parent)
     if len(matches)!=1:
-        raise ValueError(f'Ditemukan {len(matches)} folder E48 yang cocok. Isi E48_RUN_DIR dengan folder run asli yang berisi selection_locked.json, split.json dan E48_00_control/refit/model_final_ema.pt. ZIP Excel saja tidak memuat bobot. Tidak ada training otomatis.')
+        raise ValueError(f'Ditemukan {len(matches)} run E48 terverifikasi pada cache GitHub lokal; wajib tepat satu. ZIP Excel saja tidak memuat bobot. Tidak ada upload atau training otomatis.')
     return matches[0]
 
 
@@ -85,10 +85,10 @@ def load_frozen_bge(bundle,cfg,root):
               'context_max_tokens':cfg['context_max_tokens'],'question_max_tokens':cfg['question_max_tokens'],
               'policy':'three_inputs_mean_CLS_then_L2_v2','input_format':cfg['input_format']}
     key=hashlib.sha256(json.dumps(contract,sort_keys=True,ensure_ascii=False).encode()).hexdigest()[:20]
-    # Original path plus the normal relocated E48 shared-cache path. Never guess a different feature file.
-    candidates=[Path(cfg['output'])/'cache'/f'bge_three_inputs_{key}.npz',Path(root)/'shared_cache/cache'/f'bge_three_inputs_{key}.npz']
+    # GitHub artifacts are relocated here; never follow old Drive paths in cfg.
+    candidates=[Path(root)/'shared_cache/cache'/f'bge_three_inputs_{key}.npz']
     path=next((p for p in candidates if p.exists() and p.with_suffix('.json').exists()),None)
-    if path is None:raise FileNotFoundError('Cache BGE asli tidak ditemukan. Pertahankan folder E48/shared_cache/cache dari run lama. Audit tidak menghitung encoder BGE/training ulang secara otomatis.')
+    if path is None:raise FileNotFoundError('Cache BGE asli belum terunduh dari GitHub. Audit tidak meminta upload atau menghitung encoder BGE/training ulang secara otomatis.')
     proof=json.loads(path.with_suffix('.json').read_text())
     if proof['file_sha256']!=digest(path):raise ValueError('Checksum cache BGE salah.')
     with np.load(path,allow_pickle=False) as z:values=z['features']

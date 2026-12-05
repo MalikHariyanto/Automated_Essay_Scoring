@@ -1,7 +1,7 @@
 """Actual E48 architecture with random encoder/technical fixtures, not research results."""
 import os
 os.environ.update(USE_TF='0',USE_FLAX='0',USE_TORCH='1',HF_HOME='/tmp/e48-path-audit-tests')
-import ast,hashlib,json,tempfile,subprocess,io
+import ast,hashlib,json,tempfile,subprocess,io,symtable,builtins
 from pathlib import Path
 from dataclasses import dataclass
 from collections import Counter,defaultdict
@@ -20,8 +20,21 @@ from build_e48_trained_audit_notebook import ROOT,MARKER
 def main():
  n=json.loads((ROOT/'notebooks/audits/Audit_E48_Representasi_Checkpoint.ipynb').read_text());nbformat.validate(nbformat.from_dict(n))
  fingerprint=n['metadata']['aes_audit']['code_sha256']
+ assert n['metadata']['aes_audit']['inputs']=='github_only'
+ roles=[c.get('metadata',{}).get('aes_audit_role') for c in n['cells'] if c['cell_type']=='code']
+ assert roles.index('github_preflight')<roles.index('setup')
  code=[''.join(c['source']).replace(fingerprint,MARKER) for c in n['cells'] if c['cell_type']=='code']
  assert hashlib.sha256('\n'.join(code).encode()).hexdigest()==fingerprint
+ combined='\n'.join(code)
+ assert 'drive.mount(' not in combined and 'files.upload(' not in combined and 'E48_RUN_DIR' not in combined and '/content/drive' not in combined
+ symbols=symtable.symtable(combined,'notebook','exec');defined=set(symbols.get_identifiers())|set(dir(builtins));missing=set()
+ def check_globals(table):
+  for symbol in table.get_symbols():
+   if symbol.is_referenced() and symbol.is_global() and symbol.get_name() not in defined:missing.add(symbol.get_name())
+  for child in table.get_children():check_globals(child)
+ check_globals(symbols)
+ # Historical Engine has an unused tokenizer() fallback; notebook always passes tok explicitly.
+ assert missing=={'tokenizer'},missing
  for s in code:
   compile(s,'native cell','exec')
   tree=ast.parse(s)
