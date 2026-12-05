@@ -42,31 +42,19 @@ membaca hasil; ini audit resep E48 yang benar-benar digunakan.
 ZIP hasil berisi teks konteks dan baris sumber, bersifat privat. Jangan unggah ke repo publik.
 ''')
     md('## 1 · Dependensi tokenizer, bukan model encoder')
-    md('Jika versi lama sudah dijalankan: jalankan setup ini, pilih Runtime → Restart session, lalu Run all. Versi modul yang sudah dimuat tidak otomatis berubah setelah pip. Audit tidak membutuhkan TensorFlow/JAX.')
+    md('Jika versi lama sudah dijalankan: jalankan setup ini, pilih Runtime → Restart session, lalu Run all. Versi modul yang sudah dimuat tidak otomatis berubah setelah pip. Audit tidak membutuhkan TensorFlow/JAX. Setup terbaru tidak memasang atau memanggil parser Protobuf/SentencePiece.')
     code('''import os, sys, subprocess
 # Set BEFORE importing Transformers: the audit uses PyTorch mask tensors only.
 os.environ['USE_TF'] = '0'
 os.environ['USE_FLAX'] = '0'
 os.environ['USE_TORCH'] = '1'
 subprocess.check_call([sys.executable, '-m', 'pip', 'install', '-q',
-    'transformers==4.48.3', 'sentencepiece>=0.2,<0.3',
-    'protobuf>=6.31.1,<7', 'openpyxl>=3.1,<4'])
-from google.protobuf import runtime_version
-try:
-    runtime_version.ValidateProtobufRuntimeVersion(
-        runtime_version.Domain.PUBLIC, 6, 31, 1, '', 'audit_dependency_check')
-except runtime_version.VersionError as error:
-    raise RuntimeError('Protobuf lama masih di memori. Pilih Runtime > Restart session, lalu Run all.') from error
-if 'transformers' in sys.modules:
-    from transformers.utils import is_tf_available
-    if is_tf_available():
-        raise RuntimeError('Transformers lama masih mengaktifkan TensorFlow. Restart session, lalu Run all.')
-# Exercise the converter path now rather than failing after thousands of answers.
-from transformers.convert_slow_tokenizer import import_protobuf
-sentencepiece_proto = import_protobuf('E48 audit preflight')
-probe = sentencepiece_proto.ModelProto()
-probe.ParseFromString(probe.SerializeToString())
-print('Setup sesuai; Protobuf/converter lolos dan backend TensorFlow/Flax dinonaktifkan.')
+    'transformers==4.48.3', 'openpyxl>=3.1,<4'])
+import transformers
+from transformers.utils import is_tf_available, is_flax_available
+if transformers.__version__ != '4.48.3' or is_tf_available() or is_flax_available():
+    raise RuntimeError('Modul sesi lama masih aktif. Runtime > Restart session, lalu Run all.')
+print('Setup tokenizer siap. Tidak mengubah Protobuf atau mengonversi SentencePiece.')
 ''')
     code('''from pathlib import Path
 from urllib.request import urlopen
@@ -75,6 +63,7 @@ import numpy as np
 import pandas as pd
 import torch
 from transformers import AutoTokenizer
+from huggingface_hub import hf_hub_download
 from google.colab import files
 ''')
     md('## 2 · Fungsi input/window asli E48\nDisalin byte source fungsi, tanpa mengganti kapasitas atau algoritma. Source commit '+SOURCE_COMMIT+'.')
@@ -92,11 +81,25 @@ if hashlib.sha256(raw).hexdigest()!=DATASET_SHA:
 DATASET.write_bytes(raw)
 print('Dataset sumber cocok checksum.')
 ''')
-    md('## 5 · Tokenizer asli kedua encoder\nHanya file tokenizer diunduh. RoBERTa slow seperti E48; fast tokenizer dipakai fungsi asli untuk memeriksa offset referensi. BGE fast seperti E48.')
+    md('## 5 · Tokenizer asli kedua encoder\nHanya file tokenizer diunduh. RoBERTa slow seperti E48; fast tokenizer dipakai fungsi asli untuk memeriksa offset referensi. BGE fast seperti E48, memakai tokenizer.json dari revisi terpin secara langsung tanpa konversi SentencePiece.')
     code('''tokenizers={}
 for role,spec in ROLE_SPECS.items():
-    tokenizers[role]=AutoTokenizer.from_pretrained(spec['checkpoint'],revision=spec['revision'],use_fast=spec['fast'])
-    print(role,type(tokenizers[role]).__name__,spec['revision'])
+    kwargs={'revision':spec['revision'],'use_fast':spec['fast']}
+    if role=='bge':
+        # Load the published fast JSON directly. Do not invoke a SentencePiece converter.
+        fast_file=hf_hub_download(repo_id=spec['checkpoint'],filename='tokenizer.json',revision=spec['revision'])
+        kwargs.update(tokenizer_file=str(fast_file),from_slow=False)
+        print('BGE tokenizer.json SHA256:',hashlib.sha256(Path(fast_file).read_bytes()).hexdigest())
+    tok=AutoTokenizer.from_pretrained(spec['checkpoint'],**kwargs)
+    if bool(tok.is_fast)!=spec['fast']:
+        raise ValueError('Jenis tokenizer tidak sesuai E48: '+role)
+    tokenizers[role]=tok
+    # Verify real tokenization, decoding and the original window path BEFORE the dataset loop.
+    probe_ids=tok.encode('Jawaban siswa: kalimat uji.',add_special_tokens=False)
+    if not probe_ids or not isinstance(tok.decode(probe_ids),str):
+        raise ValueError('Preflight encode/decode gagal: '+role)
+    audit_one(tok,'Kalimat uji untuk audit.', 'Apa maksudnya?', 'Jawaban singkat untuk pengujian.',role,0)
+    print(role,type(tok).__name__,spec['revision'],'encode/decode/window preflight OK')
 ''')
     md('## 6 · Audit penuh tanpa forward encoder\nPanjang dihitung sebagai token aktual, bukan perkiraan jumlah kata. Jika pemeriksaan konsistensi gagal, audit berhenti dan tidak menulis status selesai.')
     code('''summary,result_zip=audit_dataset(DATASET,tokenizers,OUTPUT)

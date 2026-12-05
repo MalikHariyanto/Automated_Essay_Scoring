@@ -14,8 +14,9 @@ for s in code:
  if not s.startswith('!'):compile(s,'cell','exec')
 setup=next(s for s in code if 'subprocess.check_call' in s)
 assert setup.index("os.environ['USE_TF'] = '0'")<setup.index('subprocess.check_call')
-assert 'protobuf>=6.31.1,<7' in setup and 'ValidateProtobufRuntimeVersion' in setup
-assert 'import_protobuf' in setup and 'SerializeToString' in setup
+assert 'google.protobuf' not in setup and 'protobuf>=' not in setup and 'sentencepiece>=' not in setup
+assert 'import_protobuf' not in '\n'.join(code)
+assert "filename='tokenizer.json'" in '\n'.join(code) and 'from_slow=False' in '\n'.join(code)
 original=original_functions();assert original in code
 ns={'torch':torch,'AutoTokenizer':None}
 exec('import unicodedata\n'+original,ns)
