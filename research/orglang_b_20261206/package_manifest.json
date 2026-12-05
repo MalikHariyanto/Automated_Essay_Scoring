@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-06 Asia/Bangkok",
+  "branch": "codex/research-orglang-b-20261206",
+  "scope": "Public aggregate review and standalone code. No student texts/IDs/individual predictions or trained weights. No pretrained improvement result.",
+  "priority": "Schedule-only pilot first if training a study; graph is independent, never bundled or run as automatic marathon.",
+  "notebooks_standalone": true,
+  "builders_checkers_require_repository_layout": true,
+  "files": [
+    {
+      "name": "AES_Research_B_S3_E48_Schedule_Consistent_Refit.ipynb",
+      "bytes": 157199,
+      "sha256": "c2482248e85a70b4d599b7a3d7648f86086d0e37912e04c0fd4d78136309a54c"
+    },
+    {
+      "name": "AES_Research_B_S3_E48_Trait_GAT_Org_Lang.ipynb",
+      "bytes": 162913,
+      "sha256": "54a109723502989152268e16a314d65e531368623147c0a7a9ec463517e0a2f5"
+    },
+    {
+      "name": "Observasi_Mendalam_Org_Lang_Research_B_2026-12-06.xlsx",
+      "bytes": 188365,
+      "sha256": "f711756b35bb4ef2fbddfcfce4f2186d669a5990764f5346bc24a49c0d86bd7b"
+    },
+    {
+      "name": "audit_schedule.py",
+      "bytes": 3425,
+      "sha256": "3d6690e77be90659836675627d98050e9d5e9ee185ce2e5fdc9145fddc3bbcc8"
+    },
+    {
+      "name": "build_notebook.py",
+      "bytes": 8704,
+      "sha256": "8554d4d77d7d139fb365b7e559ebf586672001f9b3c2a848f950bcee5e10f8e8"
+    },
+    {
+      "name": "build_protocol_notebook.py",
+      "bytes": 6775,
+      "sha256": "e97f4d249a12fce2e8397159d739a787446d4094fe20154cce972c2e42f9ce58"
+    },
+    {
+      "name": "build_review_workbook.py",
+      "bytes": 25766,
+      "sha256": "a4c527b9163d272f6a749929bf73a5e4bf319a4a7c9d7ec9149f2c1dcfeaf15e"
+    },
+    {
+      "name": "check_candidate.py",
+      "bytes": 12353,
+      "sha256": "e2054109493bf89cc840162049d66391231d3d1c2d4e227605a82f7f288ebe8e"
+    },
+    {
+      "name": "check_protocol_candidate.py",
+      "bytes": 11725,
+      "sha256": "5611f13e2c3c6cbb4d9a0771fb4ad547cf800508c831438aae36a19976298496"
+    },
+    {
+      "name": "evidence_review.json",
+      "bytes": 514066,
+      "sha256": "f2b39c22adafc92a08317aad69e063ae685a42d01361fafe6a060d64e0db18eb"
+    },
+    {
+      "name": "graph_model.py",
+      "bytes": 4608,
+      "sha256": "83b8f7be4a9903a71401f1e13fe0f47920ea99de74bd4a48cf10b2873d57ca18"
+    },
+    {
+      "name": "runtime_support.py",
+      "bytes": 39764,
+      "sha256": "4df1c70501598034caddc4fd6e41c6220a33cf32e9087d8a9dfc6dc169a7fe59"
+    },
+    {
+      "name": "upload_parts.py",
+      "bytes": 7003,
+      "sha256": "63150019b828461612cfda5e50d10c8e84eb82f0b25808b6d58806331b79e3aa"
+    }
+  ]
+}
