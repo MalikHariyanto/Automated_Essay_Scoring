@@ -1,4 +1,4 @@
-"""Build standalone, no-training E48 tokenizer coverage audit for Colab CPU."""
+"""Build standalone, no-training E48 tokenizer coverage audit for Colab without manual device selection."""
 from pathlib import Path
 import ast,hashlib,json,subprocess
 ROOT=Path(__file__).resolve().parents[1]
@@ -26,10 +26,11 @@ def build():
     def code(s):
         if not s.startswith('!'):compile(s,'audit','exec')
         cells.append({'cell_type':'code','metadata':{},'source':s.splitlines(keepends=True),'outputs':[],'execution_count':None})
-    md('''# Audit E48 · input, token, window dan pooling · CPU
+    md('''# Audit E48 · input, token, window dan pooling
 
 Tidak training, tidak CV/refit, tidak memuat bobot encoder, tidak mengubah dataset/rubrik.
-Gunakan runtime CPU Colab biasa. Dataset otomatis GitHub terpin dan tokenizer revisi asli E48.
+Boleh menggunakan runtime GPU Colab. Tidak ada variabel pilihan CPU/GPU atau inisialisasi device manual.
+Tokenisasi berjalan di CPU; GPU tidak diperlukan oleh audit token ini. Dataset otomatis GitHub terpin dan tokenizer revisi asli E48.
 Audit merekonstruksi input dari kode asli; bukan pembacaan memori/cache run GPU historis.
 
 Yang dibuktikan: berapa token soal/kunci dibuang, token jawaban yang tercakup,
@@ -91,7 +92,9 @@ display(summary)
     code("print('Hasil privat:',result_zip)\nfiles.download(str(result_zip))\n")
     fingerprint=hashlib.sha256('\n'.join(''.join(c['source']) for c in cells if c['cell_type']=='code').encode()).hexdigest()
     for i,c in enumerate(cells):c['id']=f'e48-audit-{i:02d}'
-    n={'nbformat':4,'nbformat_minor':5,'cells':cells,'metadata':{'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'},'colab':{'name':'Audit_E48_Input_Token_Window_CPU.ipynb'},'aes_audit':{'kind':'tokenizer_coverage_no_training','source_commit':SOURCE_COMMIT,'source_path':SOURCE_PATH,'original_functions_sha256':hashlib.sha256(original.encode()).hexdigest(),'code_sha256':fingerprint}}}
-    out=ROOT/'notebooks/audits/Audit_E48_Input_Token_Window_CPU.ipynb';out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(n,ensure_ascii=False,indent=1)+'\n')
+    n={'nbformat':4,'nbformat_minor':5,'cells':cells,'metadata':{'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'},'colab':{'name':'Audit_E48_Input_Token_Window.ipynb'},'aes_audit':{'kind':'tokenizer_coverage_no_training','source_commit':SOURCE_COMMIT,'source_path':SOURCE_PATH,'original_functions_sha256':hashlib.sha256(original.encode()).hexdigest(),'code_sha256':fingerprint}}}
+    out=ROOT/'notebooks/audits/Audit_E48_Input_Token_Window.ipynb';out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(n,ensure_ascii=False,indent=1)+'\n')
+    # Preserve the previously shared download URL with identical updated content.
+    (out.parent/'Audit_E48_Input_Token_Window_CPU.ipynb').write_bytes(out.read_bytes())
     print(out.relative_to(ROOT),fingerprint)
 if __name__=='__main__':build()

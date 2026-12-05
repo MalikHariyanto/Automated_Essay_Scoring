@@ -1,4 +1,4 @@
-"""CPU-only tokenizer audit. Does not train, load encoders, or change research data.
+"""Tokenizer audit without manual device selection. Does not train, load encoders, or change research data.
 
 Original window functions are embedded in the notebook by its builder. Supply them
 as module globals when using this module from Python (see build script).
@@ -157,7 +157,7 @@ def audit_dataset(dataset,tokenizers,output):
            'tokenizers':ROLE_SPECS,'config':CFG,'summary':summary.to_dict('records'),
            'limitations':limits.to_dict('records'),'workbook_sha256':hashlib.sha256(book.read_bytes()).hexdigest()}
     (output/'summary.json').write_text(json.dumps(proof,indent=2,ensure_ascii=False))
-    archive=output/'Audit_E48_Input_Window_CPU.zip'
+    archive=output/'Audit_E48_Input_Window.zip'
     with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
         z.write(book,book.name);z.write(output/'summary.json','summary.json')
     with zipfile.ZipFile(archive) as z:assert z.testzip() is None

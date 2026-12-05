@@ -6,7 +6,7 @@ import torch
 import nbformat
 from build_e48_token_audit_notebook import original_functions, ROOT
 
-n=json.loads((ROOT/'notebooks/audits/Audit_E48_Input_Token_Window_CPU.ipynb').read_text())
+n=json.loads((ROOT/'notebooks/audits/Audit_E48_Input_Token_Window.ipynb').read_text())
 nbformat.validate(nbformat.from_dict(n))
 code=[''.join(c['source']) for c in n['cells'] if c['cell_type']=='code']
 assert hashlib.sha256('\n'.join(code).encode()).hexdigest()==n['metadata']['aes_audit']['code_sha256']

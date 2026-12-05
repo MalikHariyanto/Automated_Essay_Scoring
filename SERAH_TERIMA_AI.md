@@ -1,3 +1,7 @@
+## Koreksi penggunaan runtime audit E48: GPU diperbolehkan, tanpa pilihan device manual · 5 Desember 2026
+
+Pengguna meminta memakai GPU dan menegaskan tidak perlu inisialisasi/pilihan CPU/GPU dalam kode. Notebook audit kini bernama `notebooks/audits/Audit_E48_Input_Token_Window.ipynb`; ZIP hasil `Audit_E48_Input_Window.zip`, pada branch `codex/audit-e48-token-coverage`. Label dan arahan wajib CPU dihapus. Runtime GPU Colab boleh dipilih pengguna; tidak ada DEVICE yang perlu diisi atau CUDA yang diwajibkan kode. Tokenizer dan pemeriksaan mask ringan tetap berjalan di CPU; tidak mengklaim akselerasi GPU atau menambahkan forward encoder/training. Nama notebook lama berakhiran CPU tetap merupakan alias isi terbaru untuk menjaga tautan yang sudah dibagikan. Batas bukti tetap: tes teknis sintetis lulus, belum menghitung truncation dengan tokenizer asli di Cloud karena policy HF403. Tidak mengubah resep/model/input E48.
+
 ## Audit token E48 siap dijalankan CPU; BGE juga window, jumlah truncation nyata belum tersedia · 5 Desember 2026
 
 Pengguna menyoroti dugaan pemotongan konteks dan keterbatasan fitur, menanyakan window BGE, serta meminta audit agar lokasi masalah terbukti. Jawaban faktual: RoBERTa batasinput512 danBGE1024 token pada resepE48, keduanya overlap128 serta meanCLSantarwindow;BGE dilanjutkanL2. Ini panjangurutan token, bukan dimensi vektor. Konteks soal+kunci dipotong lebih dahulu (soal64,total192), lalu diulang pada window jawaban; window jawaban tidak memulihkan konteks yang telah terbuang.
