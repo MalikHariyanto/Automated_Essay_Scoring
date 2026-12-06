@@ -3,6 +3,18 @@
 Notebook: [AES_ST3_Dual_Rubrik_S1S2S3.ipynb](notebook/AES_ST3_Dual_Rubrik_S1S2S3.ipynb).
 Ini varian baru; notebook ST3 refit-only lama dan final multi-trait tidak diganti.
 
+**Pilihan terbaru pengguna:** [ST3 Sigmoid S1/S2/S3](notebook/AES_ST3_Dual_Rubrik_S1S2S3_Sigmoid.ipynb).
+Pada versi sigmoid, keluaran MLP dibatasi0–1 saat training/prediksi lalu dikembalikan ke subtotal0–10.
+Catatan head linear di bawah hanya berlaku untuk varian historis tanpa akhiran `Sigmoid`.
+
+Notebook kini terdiri dari **16 cell kode berdasarkan proses**, masing-masing dengan heading:
+setup; import/hyperparameter; data/validasi; split; tokenisasi/window; fitur BGE/rubrik;
+arsitektur; metrik; training satu fit; alur CV/refit/TEST; fungsi laporan; run S1; run S2;
+run S3; perbandingan/download; prediksi baru. Fungsi yang satu proses dikumpulkan,
+bukan satu cell untuk setiap import/fungsi. Section S1/S2/S3 langsung menjalankan dan mengekspor hasilnya.
+`ipywidgets` bersifat opsional: versi bawaan tidak diperiksa/diganti oleh setup.
+Jika widget tidak tersedia atau gagal, satu laporan tetap diunduh dan file lain tersedia lewat panel Files.
+
 | Skenario | Jalur model | Jalur rubrik |
 |---|---|---|
 | S1 | RoBERTa fine-tuned → ScalarMix4 + gamma → BiGRU64/arah → co-attention → fitur768 → MLP256 → satu skor | RoBERTa pretrained frozen768, mengikuti baseline ST2 |
@@ -81,9 +93,11 @@ rekonstruksi yang memeriksa hash/dtype/shape/urutan seluruh tensor.
 Simpan paket tiap model dalam folder sendiri. Cell ekspor/download aman diulang
 tanpa training/TEST ulang. Hasil siswa/teks/bobot tetap privat.
 
-Kode dibagi per fungsi dan section pemanggilan S1/S2/S3, tanpa remote worker.
+Kode dikelompokkan per proses dan section pemanggilan S1/S2/S3, tanpa remote worker.
 Builder `scripts/build_st3_dual_three.py`; template `scripts/st3_dual_sections.py`;
 runtime `scripts/st3_dual_three.py`; pemeriksaan `scripts/check_st3_dual_three.py`.
+Untuk varian sigmoid tambahkan `--sigmoid` pada builder/checker. Pengelompokan proses
+diatur oleh `scripts/process_notebook_layout.py`; runtime sigmoid `scripts/st3_dual_three_sigmoid.py`.
 Uji teknik menggunakan encoder/label sintetis dan input GitHub asli;
 belum ada hasil training pretrained GPU atau bukti keunggulan varian.
 

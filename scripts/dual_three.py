@@ -94,7 +94,7 @@ import shutil
 
 from huggingface_hub import hf_hub_download
 
-CODE_SHA256 = "2e9a27e7bae5328feafe54884acdab924caf649ee161886e46c30825391164de"
+CODE_SHA256 = "0a8ac2343127d8c1e4c9d89aec0fea8eb2422dbfa4035aa28e2bbdfbdf4ac344"
 
 TRAITS = (
     ("isi", "Skor_Isi", 1, 4),

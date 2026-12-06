@@ -448,3 +448,29 @@ def predict_new(question, reference, answer, cfg, root, tok):
         "Subtotal": value,
         "Kategori": int(ordinal_copy([value], cfg)[0]),
     }
+
+
+def download_final_result(paths):
+    # Gunakan widget bawaan bila tersedia; training tidak bergantung padanya.
+    from google.colab import files
+
+    paths = [Path(path) for path in paths]
+    for path in paths:
+        print(path.name, round(path.stat().st_size / 1_000_000, 2), "MB", str(path))
+    try:
+        import ipywidgets as widgets
+
+        options = widgets.Dropdown(options=[(p.name, str(p)) for p in paths], description="File:")
+        button = widgets.Button(description="Download file terpilih")
+        button.on_click(lambda _: files.download(options.value))
+        display(widgets.VBox([options, button]))
+        print(
+            "Pilih satu file, lalu klik Download. Simpan paket bobot tiap model dalam folder sendiri."
+        )
+    except Exception as error:
+        print("Tombol widget tidak tersedia:", type(error).__name__)
+        print("Unduh file lain dari panel Files Colab → folder portable_output → Download.")
+    # Satu laporan otomatis, tanpa antrean banyak unduhan.
+    report = next((p for p in paths if "_Report_" in p.name), None)
+    if report is not None:
+        files.download(str(report))

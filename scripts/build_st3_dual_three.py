@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import black
 from build_st1_single_rubric_notebook import SETUP
+from process_notebook_layout import st3_process_layout
 
 ROOT = Path(__file__).resolve().parents[1]
 NAME = "AES_ST3_Dual_Rubrik_S1S2S3.ipynb"
@@ -167,6 +168,8 @@ def encode_roberta_rubric(self):
     # Reuse the already checked portable tensor packaging, embedded as visible functions.
     packaging = ast.parse((ROOT / "scripts/dual_three.py").read_text())
     for node in packaging.body:
+        if getattr(node, "name", "") == "download_final_result":
+            continue  # Optional widget UI is defined in the visible local sections.
         if getattr(node, "name", "") in ["package_final_results", "download_final_result"] or (
             isinstance(node, ast.Assign)
             and any(getattr(t, "id", "") == "RECONSTRUCT_AES_Dual_Rubrik" for t in node.targets)
@@ -213,7 +216,8 @@ Dua file otomatis GitHub pada folder `skripsi_final/input`. Dataset sumber2690 t
         )
         cells[0]["source"] = intro.splitlines(True)
     md("## 1. Setup pustaka")
-    code(SETUP.replace("'openpyxl>=3.1,<4'", "'openpyxl>=3.1,<4','ipywidgets>=8,<9'"))
+    # Widgets are optional download controls, not a training dependency.
+    code(SETUP)
     md(
         "## 2. Konfigurasi dan fungsi bersama\nSetiap cell mendefinisikan satu fungsi atau model. Training baru dipanggil di section S1/S2/S3."
     )
@@ -294,6 +298,7 @@ RoBERTa: Liu dkk.(2019), arXiv:1907.11692. BGE-M3: Chen dkk.(2024), arXiv:2402.0
 
 Concat rubrik1792→128 dan inisialisasi blok RoBERTa nol merupakan adaptasi lokal; manfaat belum diuji. S1/S2 baseline mengikuti ST2; S3 treatment baru. Ini perbandingan konfigurasi sistem, bukan isolasi seluruh efek encoder/fusion. Holdout telah berulang dilihat sehingga TEST baru tetap eksploratif. Kode lolos uji teknis sintetis; bukan bukti hasil pretrained GPU.
 """)
+    cells = st3_process_layout(cells)
     canonical = "\n\n".join(
         "".join(c["source"]).rstrip() for c in cells if c["cell_type"] == "code"
     )

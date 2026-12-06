@@ -1,3 +1,76 @@
+## Perbaikan setup ipywidgets dan notebook per proses selesai · 6 Desember 2026
+
+Pengguna mengalami error cellsetup `ipywidgets sudah dimuat dengan versi berbeda`.
+Penyebab: builderST3 menambahkan requirementipywidgets>=8,<9 ke daftar training lalu
+menolak versi7 Colab yang sudahdimuat. Guard tersebut terlalu ketat untuk dependensiUI.
+Pengguna sekaligus menolak fragmentasi satuimport/fungsi percell, lalu **eksplisit meminta
+AESdualrubrikS1/S2/S3 multi-trait juga disusun learnable per headingproses**.
+Instruksi terbaru: fungsi satu proses dikelompokkan, pemanggilan/output proses bersama;
+jangan kembali ke satu cell per fungsi/import.
+
+Branch `codex/st3-dual-rubric-three`, commit `770896aa917a84ecb3019f0463056b04f97b898a`. Semua14fileperubahan
+dipublikasikan juga ke default secara path-scoped bersamaMDini. Tidakforcepush,
+tidakmengubahAGENTS/dataset/rubrik/hasilprivat, tidakmembuatlaporananalisisbaru.
+
+**Notebook multi-trait:**
+[Colab](https://colab.research.google.com/github/MalikHariyanto/Automated_Essay_Scoring/blob/770896aa917a84ecb3019f0463056b04f97b898a/skripsi_final/notebook/AES_Dual_Rubrik_S1S2S3.ipynb) ·
+[Download](https://github.com/MalikHariyanto/Automated_Essay_Scoring/raw/770896aa917a84ecb3019f0463056b04f97b898a/skripsi_final/notebook/AES_Dual_Rubrik_S1S2S3.ipynb).
+Sebelum90codecell/113total, sekarang **14codecell/30total**. Proses:
+setup/import/config; data+validasi; split; tokenisasi/window; BGE/rubrik;
+arsitektur; training/loss/optimizer/EMA/eval; fungsiExcel/grafik; konfigurasiskenario;
+**S1CV→refit→TEST→report satu cell**;S2serupa;S3serupa;comparison/package/download;
+prediksibaru. Tidakada orphanheading atau fungsi/import satu cell terpisah.
+Tidakmengubah arsitektur/loss/hyperparameter/pooling/EMA/split/urutantraining.
+AST seluruh function/class runtime multi-trait dibanding parent07eb... **identik**;
+hanya grouping dan codefingerprint yangberubah.
+Notebook161195byte/codeSHA0a8ac2343127d8c1e4c9d89aec0fea8eb2422dbfa4035aa28e2bbdfbdf4ac344.
+
+**Notebook ST3sigmoid pilihanterbaru:**
+[Colab](https://colab.research.google.com/github/MalikHariyanto/Automated_Essay_Scoring/blob/770896aa917a84ecb3019f0463056b04f97b898a/skripsi_final/notebook/AES_ST3_Dual_Rubrik_S1S2S3_Sigmoid.ipynb) ·
+[Download](https://github.com/MalikHariyanto/Automated_Essay_Scoring/raw/770896aa917a84ecb3019f0463056b04f97b898a/skripsi_final/notebook/AES_ST3_Dual_Rubrik_S1S2S3_Sigmoid.ipynb).
+Sebelum102codecell/116total, sekarang **16codecell/34total**. Setup;
+imports/hyperparameter;data/validasi;split;tokenisasi/preflight;BGE/rubrik;
+arsitektur;empatmetrik;fit;pipelineCV/refitTEST;fungsiExcel/grafik;
+S1run+report;S2run+report;S3run+report;comparison/download;prediksibaru.
+Sigmoidketigamodel tetap; inisialisasinol/rubrik/schedulerhorizon25 tetap.
+Notebook133909byte/codeSHA76dda18e0706015099910105798192849830593938864ac0d70e826378968cf2.
+Varianlinearlama ikutdirapikan16codecell/34total/133822byte,
+codeSHAd305d6c4a323452e67763a3208f3604bad0f865bafe1dec4469a838bb005185b.
+Janganmengarahkankevarianlinear jika pengguna menghendakisigmoid.
+
+**Fixsetup:** ST3setup hanya memeriksa requirementtrainingTransformers/Openpyxl,
+bukanipywidgets. Tidakupgrade/downgrade/menolakwidgetbawaan. DownloadUI memakai
+widget yangtersedia tanpa versipin; jikaimport/renderwidgetgagal tetapautodownload
+satulaporan dan tampilkan instruksi panelFiles. Tidakmenonaktifkanguard versi
+Transformers/core yangmemangberpengaruhtraining. Quickfix notebooklama yangtelah
+disampaikankechat: hapusipywidgets>=8,<9darilistrequirements lalu ulang cellsetup;
+untukerrorwidgetinitidakperlu restart. Notebookpinnedlama tidakberubahotomatis.
+
+Builder `scripts/build_st3_dual_three.py`(+--sigmoid),`scripts/build_dual_three.py`
+memanggil helperbaru `scripts/process_notebook_layout.py`. Helper mengelompokkan
+kode nativevisible; tidakadaexecstring/remote worker/hidden training.
+Helperbuild membandingkanASTdefinisi sebelum/sesudah layout agaroperasitidakberubah.
+RuntimeST3fungsi yangberubah terhadapparent hanya `download_final_result`;
+fungsi/classtraining/model/evaluasitetapidentik. Guidesexistingdua notebook diperbarui.
+Fingerprintbaru menyebabkan identitasfolderbaru; janganmemaksareusehasilhashlama.
+
+**QA selesai:**
+1. `/tmp/aes-e48-env/bin/python -u scripts/check_st3_dual_three.py --sigmoid`,
+   exit0,log `/tmp/st3-layout-sigmoid-check.log`.
+2. ModeST3linear tanpa--sigmoid,exit0,log `/tmp/st3-layout-linear-check.log`.
+3. `/tmp/aes-e48-env/bin/python -u scripts/check_dual_three.py`,exit0,
+   log `/tmp/multi-layout-check.log`.
+Masing-masingmengeksekusi seluruhprocesscelltraining/reportcomparison denganfixture
+encoder/labelsintetis,15CV+3refit+3TEST; nativeexecutioninstrumentation hanyauntuk
+mengganti input/model eksternal ditempatpemanggilan yangsesuai dalamcellgabungan.
+Modelcode/statementsproduksi tidakdigantidenganworker. ST3setupactualjuga dieksekusi
+dengansimulasiipywidgets7.7.1preloaded: tidakerror/tidakpip/tidakrestart.
+Fallback widgetabsent/broken masing-masingmengunduhsatulaporan lulus.
+LiveGitHubinputSHA/exactsplit/source2690→2688,gradien/branchisolation,
+Excel/perbandingan9baris/cachecompleted/ZIPstandaloneCRC≤30MB/rekonstruksitensor
+lulus. Semua codecellmemilikiheadingproses;kodeempty/fragmentasiimports dihilangkan.
+BelumtrainingpretrainedGPU; tidakmengaranghasilQWKbaru atauklaimgain.
+
 ## ST3 S1/S2/S3 sigmoid diminta dan selesai · 6 Desember 2026
 
 Pengguna meminta **ST3 memakai sigmoid** setelah penjelasan perbedaan headlinear ST3 dan outputbounded multi-trait.
