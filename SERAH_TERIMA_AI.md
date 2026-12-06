@@ -1,3 +1,24 @@
+## Audit hasil ST4 aktual dan aturan output terbaru · 6 Desember 2026
+
+Pengguna mengirim ST4 parts001–010/020 dan meminta analisis serta membaca aturan output MD terbaru. Sepuluh container CRC/manifest/payloadSHA valid. Prefix master260364910byte menghasilkan19entry lengkap CRCvalid;18file yang tercantum manifest cocok ukuran/SHA. model_final_refit.pt tersedia243724206/504087771byte sehingga bobot/master utuh belum terverifikasi dan tidak diload. Laporan Excel/prediksi/history lengkap; jangan meminta ulang bagian1–10 atau memerlukan bobot untuk analisis metrik.
+
+ST4 adalah S3 single-target subtotal0–10 CORAL, bukan empat trait. CodeSHA11fbe61c50fd8a7f43f80a3621e3fef761edf183c519d7b3868da6e17bf5c35d cocok release. Split sama ST2. Lima CV baru bestepoch4/4/6/7/3; refit4epoch/horizon4,1076updates/0AMPskips,LRakhir0 sesuaiST2. Lima CV completed9/9/11/12/8epoch. Semua probabilitas threshold OOF/TEST/TRAIN monoton dan sum sesuai expectedscore. RMSE/QWK dihitung ulang dari prediksi cocok laporan/Excel; RMSE utama dibagi10, koefisien tetap asli.
+
+|Tahap/model|NRMSE full|NMAE full|Pearson|QWK|AC2|Kategori tepat|
+|---|---:|---:|---:|---:|---:|---:|
+|OOF ST2|0.094415|0.066443|0.696352|0.671798|0.977192|1150/2148|
+|OOF ST4|0.091586|0.064076|0.716332|0.687541|0.978263|1195/2148|
+|TEST ST2|0.102548|0.068628|0.605831|0.596218|0.974824|300/540|
+|TEST ST3|0.098731|0.077181|0.637233|0.523601|0.975538|190/540|
+|TEST ST4|0.098517|0.067116|0.616693|0.604867|0.975944|296/540|
+
+CV mean±SD ST4: NRMSE0.090859±0.012985; QWK0.680884±0.038997 (bukan pooledOOF). TEST ST4 vsST2 memperbaiki23kategori lama tetapi menimbulkan27kesalahan baru;92kategori berubah. Skor10 tepat193/273 vs200ST2;skor9 93/177 vs91;skor8 2/39;skor6 1/12. Mayoritas9/10 tetap450/540=83.33%; belum kuat membedakan skor lebih rendah. TEST QWKdelta+0.008649 bukan peningkatan besar/terbukti signifikan. Paired connectedgroupbootstrap2000seed20261206 CI95 deltaQWK[-0.025797,0.041173],deltaNRMSE[-0.007821,0.000167]; conditional fixedpredictions, bukan trainingseed/HPO atau koreksi penggunaan holdout berulang. Tetap eksploratif.
+
+Keputusan: ST4 kandidat ordinal lebih menjanjikan dariST3 dan membaik nominal atasST2 pada empatmetrikTEST; tidak menjamin keunggulan atau perbaikan Org/Lang. Jangan mengubahdecoder/threshold dengan TEST. Jika lanjut, nilai mekanisme distribusi threshold/OOF menurutsoal/skor terlebihdahulu, satuhipotesis, tanpa otomatis membuatkodebaru pada permintaananalisis.
+
+ATURAN OUTPUT terbaru di entryE62 berlaku lintaschat: ZIP laporan mandiri berisi filelaporan utuh <=30MB/paket; bobot/fiturbesar terpisah; satuautodownloadlaporan dan tombol satuunduhanperklik. Excel04 evaluasi/prediksi/detailbenarsalah/normalisasi dan05history/CVmeanSD/config/kontrak; singletrait sesuaikansatutarget danN, tidak memaksakan4trait. ST4 lama masih22sheet/satumaster20fragment; tidak mengklaim sudahmenerapkan kemasanbaru. Metrikraw+normalizedberlabel, koefisiensignedasli, tulisan/highlightperjawaban, stageOOF/TEST/TRAIN terpisah, prediksiindividual tetapprivat. Tidak mengubah kode berjalan atau menerbitkan workbook/bobot.
+
+
 ## E62 siap: satu S3 E61 + graph Org/Lang; kontrak output Excel/ZIP dibakukan · 6 Desember 2026
 
 **Permintaan aktif:** pengguna menyetujui rencana graph dan meminta kode; kemudian menegaskan format output dan seluruh isi Excel yang diminta harus ditulis eksplisit dalam MD serah terima. Entry ini sekaligus aturan lintas chat, bukan hanya catatan implementasi. Tidak meminta konfirmasi lagi. Tidak mengubah E61 yang sudah selesai, dataset/rubrik guru, HTML atau kode eksperimen lama.
