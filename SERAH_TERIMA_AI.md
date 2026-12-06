@@ -1,3 +1,89 @@
+## Klarifikasi terakhir: skor guru dipakai sebagai target training · 7 Desember 2026
+
+Pengguna meminta update serah terima setelah beberapa kali memastikan apakah skor
+guru masuk ke proses belajar. **Jawaban utama yang harus dinyatakan lebih dulu:
+skor guru dibaca dari dataset dan DIPAKAI saat training pada semua skenario.**
+Jangan menjelaskan “skor bukan fitur” dengan cara yang terdengar seolah skornya
+tidak dimasukkan. Ini klarifikasi mekanisme yang sudah ada, bukan perubahan kode,
+label, rubrik, arsitektur, atau eksperimen baru.
+
+### Peran data: masukan dan target
+
+| Komponen | Peran dalam kode saat ini |
+|---|---|
+| Soal + kunci jawaban | Konteks teks masukan |
+| Jawaban siswa | Teks yang dinilai |
+| Teks empat rubrik guru | Informasi pendukung masukan/conditioning sesuai encoder skenario |
+| Empat nilai guru | Target supervised learning, yaitu y |
+| Jumlah empat nilai guru | Target head subtotal per jawaban; bukan nilai holistik independen |
+
+Contoh ilustratif satu jawaban: empat skor guru `[3,2,1,2]`, sehingga target mentah
+lima output adalah `[3,2,1,2,8]`. Model membaca konteks, jawaban dan rubrik untuk
+menghasilkan prediksi. Prediksi dibandingkan dengan target tersebut, loss dihitung,
+kemudian backward/optimizer memperbarui bobot trainable. Nilai guru tidak dimasukkan
+sebagai petunjuk ke encoder/forward untuk jawaban yang sedang diprediksi.
+
+Rubrik **bukan target y berupa teks** pada implementasi ini. Tidak ada loss yang
+meminta model menghasilkan, menerjemahkan, atau memprediksi teks rubrik. Model
+belajar menerapkan kriteria rubrik melalui contoh pasangan jawaban–nilai guru.
+Angka kategori dalam deskriptor, misalnya “Skor2: ...”, merupakan pedoman umum,
+bukan nilai aktual jawaban siswa yang bocor ke input.
+
+Saat inferensi jawaban baru, soal/kunci/jawaban/rubrik tersedia, sedangkan nilai guru
+belum tersedia karena itulah yang diperkirakan. Saat VALIDATION/TEST, nilai guru
+dipakai untuk menghitung evaluasi, tidak untuk memperbarui bobot model. Validation
+dipakai memilih checkpoint/early stopping; TEST tidak menentukan checkpoint.
+
+### Bukti alur di kode terbaru
+
+Acuan tetap commit `0dbf35a693c23346a628a31a1ab80693dc192066`, notebook
+`skripsi_final/notebook/AES_Final_Dual_Rubrik_S1S2S3.ipynb` dan runtime
+`scripts/final_rubric_scenarios.py`.
+
+- Dataset reader menyimpan empat skor guru sebagai `bundle.y`.
+- `raw_joint_targets(bundle, indices)` mengambil empat nilai itu dan menambahkan
+  `four.sum(axis=1)` menjadi lima target mentah.
+- Di `train_joint`, target diubah ke skala0–1 dengan
+  `(raw - JOINT_MIN) / JOINT_SPAN`, lalu `pred = engine.forward(micro)`.
+- `joint_loss(pred, target, raw, cfg, org_weights)` menghitung MSE empat trait
+  dan MSE subtotal. Nilai kategori Organisasi di TRAIN juga menentukan bobot loss
+  S3 sesuai resep, bukan menjadi fitur encoder.
+- `loss.backward()` melalui scaler dan langkah AdamW melatih parameter yang
+  `requires_grad=True`. BGE frozen tidak diperbarui; modul pembaca/MLP di atasnya
+  tetap diperbarui menggunakan kesalahan terhadap nilai guru.
+
+Tidak perlu meminta pengguna menginput nilai secara manual: kolom nilai sudah
+dibaca dari dataset GitHub. Jangan menjadikan nilai aktual sebagai fitur baru
+untuk memenuhi salah paham “skor tidak dimasukkan”; itu akan membocorkan target.
+
+### Klarifikasi istilah encoder/fusion dari percakapan terakhir
+
+- **S1 “RoBERTa untuk keduanya”** berarti satu encoder fine-tuned yang sama membaca
+  esai (soal+kunci+jawaban) dan empat teks rubrik pada forward terpisah. Bukan dua
+  model RoBERTa atau dua guru. Jalur rubrik dapat mendapat gradien dari loss nilai.
+- **S2 “modul pembaca rubrik dilatih”** berarti query/proyeksi/interaksi fitur/readout
+  dan MLP dilatih. BGE esai dan BGE rubrik tetap frozen/cache. Teks rubrik tidak diubah.
+  Fitur esai dan rubrik diproyeksikan64, diinteraksikan secara element-wise, lalu
+  readout menambah logit trait. Ini bukan fine-tuning BGE.
+- **S3 tetap concat** dari varian dual sebelumnya: fitur esai RoBERTa768 dan proyeksi
+  BGE256 → concat1024; rubrik BGE1024 dan RoBERTa768 per aspek → concat1792→query64.
+  Operasi concat sama, tetapi dimensi/layer dan bobot setelahnya berbeda sesuai
+  fungsi. Concat sendiri tidak punya bobot; layer sesudahnya belajar lewat loss.
+  Tidak ada penilai ketiga, voting encoder, atau vektor BGE sebagai input encoder
+  RoBERTa. Attention/fusion memang menginteraksikan informasi setelah vektor terbentuk.
+
+### Status yang tidak berubah
+
+Notebook terbaru berisi14 cell per proses, S1/S2/S3 memakai rubrik sesuai encoder
+masing-masing, semua fresh5CV→refit→TEST. Empat keluaran trait + satu head subtotal.
+Evaluasi utama adalah mean empat metrik per trait; subtotal dan total siswa tambahan
+terpisah. Dua file input GitHub otomatis, sumber2690 termasuk2nol tetap utuh dan
+validasi kode menghasilkan2688 aktif. Uji teknis sintetis sudah lulus, tetapi belum
+ada hasil pretrained GPU untuk varian terbaru. Hasil AES_Final lama macroQWK TEST
+0,433512 bukan hasil varian baru ini. Tidak ada perubahan kode atau hasil pada update ini.
+
+[Buka notebook terbaru](https://colab.research.google.com/github/MalikHariyanto/Automated_Essay_Scoring/blob/0dbf35a693c23346a628a31a1ab80693dc192066/skripsi_final/notebook/AES_Final_Dual_Rubrik_S1S2S3.ipynb).
+
 ## Varian baru: rubrik sesuai encoder pada S1/S2/S3 selesai · 7 Desember 2026
 
 **Instruksi eksplisit terbaru menggantikan status proposal sebelumnya:** pengguna meminta
