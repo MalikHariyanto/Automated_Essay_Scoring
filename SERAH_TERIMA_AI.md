@@ -1,3 +1,9 @@
+## Koreksi kendala download E61: pengguna hanya menerima10file, jangan menganggap belum mengunggah sisanya · 6 Desember 2026
+
+Pengguna menegaskan yang berhasil didownload memang hanya10bagian. Kode download_e61_result diperiksa: loop files.download memicu setiappath tanpa menunggu konfirmasi penyelesaian browser. Manifest20bagian tidak membuktikan20file sudah diterima pengguna. Penyebab tepat (queue/browser/interupsi) belum diobservasi, jangan menyatakan batas10Chrome sebagai fakta. Tanggapan sebelumnya berulang meminta upload11–20 belum menyelesaikan masalah asal. Recovery harus berjalan di runtimeColab yang sama, tanpatraining/refit/testulang: cari upload_parts, bila perlu splitmasterZIPyangsudahada, lalu unduh satu bagian tiapklik (11–20) agar tidak memicu20request serentak. Jika runtimefileshilang jangan menjanjikan bisa dipulihkan dari prefix001–010. Pengguna tidak diminta uploadulang1–10.
+
+Preferensi berikutnya tetap ZIP laporan mandiri yang langsungberisiExcel/JSON/NPZ/history/grafik, terpisah dari bobotbesar; fileutuh dikelompokkan<=30MB. Bobotindividual>30MBdipisahkankedalam pakettersendiri, bukan menjadikan seluruhreportbergantungreassembly. Tidak mengubahkodeE61 historis atau mengklaim recovery telah berjalan diColabpengguna. Hanya MD diperbarui.
+
 ## Arahan pengguna: pertahankan perbaikan Organisasi E61, fokus Kebahasaan · 6 Desember 2026
 
 Pengguna meminta mempertahankan yang membuat Organisasi naik dan memperbaiki Kebahasaan. **Arah kerja berikutnya memakai resep E61 sebagai parent eksploratif**, bukan menyatakan E61 pemenang macro4 atau menyimpulkan scheduler penyebab empatperbaikanOrg. E48 tetap kontrol historis. Horizonrefit25 E61 dipertahankan sebagai bagian resep, tidak disweepulang. Jangan memasukkan labelnol sekaligus pada eksperimenisolasi ini atau menyusun outputOrgE61+LangE48 yang dipilih berdasarkanTEST. Tidak ada persetujuan menjalankan duaS3/sweep atau mengubah dataset/rubrikguru.
