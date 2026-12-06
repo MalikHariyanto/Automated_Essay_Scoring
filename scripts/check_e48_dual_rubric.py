@@ -52,8 +52,8 @@ def run():
             'question':'short question','reference':'short reference','text':f'answer {i}','raw_text':f'answer {i}'} for i in range(12)]
         y=np.array([[1+i%4,1+i%2,1+(i//2)%2,1+(i//3)%2] for i in range(12)],np.float32)
         bundle=m.Bundle(rows,y,np.arange(12),'SYNTHETIC',{'before_cleaning':14,'after_cleaning':12,'students_retained':12,
-            'excluded_records':[{'ID_Jawaban':'fixture_pending1','ID_Siswa':'s0','No_Soal':10,'Alasan':'fixture'},
-                                {'ID_Jawaban':'fixture_pending2','ID_Siswa':'s1','No_Soal':10,'Alasan':'fixture'}]})
+            'excluded_records':[{'ID_Jawaban':'fixture_pending1','ID_Siswa':'s0','No_Soal':10,'Alasan':'fixture','Jawaban':'pending text one'},
+                                {'ID_Jawaban':'fixture_pending2','ID_Siswa':'s1','No_Soal':10,'Alasan':'fixture','Jawaban':'pending text two'}]})
         split=m.make_joint_split(bundle);torch.manual_seed(42)
         bge=torch.nn.functional.normalize(torch.randn(12,1024),dim=1);rubric=torch.nn.functional.normalize(torch.randn(4,1024),dim=1)
         torch.manual_seed(44);base=parent.FusionJoint(TinyEncoder(),cfg,rubric);rng=torch.get_rng_state()

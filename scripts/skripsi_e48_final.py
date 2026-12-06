@@ -53,7 +53,7 @@ from collections import defaultdict
 import shutil
 from huggingface_hub import hf_hub_download
 
-CODE_SHA256 = "6c8ef3760f1ddefda144fe648d9c7d3377cf3646085e5eca0b52333a4e4882bb"
+CODE_SHA256 = "c74c8d0aa813ff7964766758fc9f767b13987ebf2365fcdc7d77f4771ded4f3a"
 TRAITS = (
     ("isi", "Skor_Isi", 1, 4),
     ("organisasi", "Skor_Organisasi", 1, 2),
@@ -1995,7 +1995,12 @@ def write_workbook(path, tables):
                     cell.number_format = '0.00"%"'
                 if name in ["Soal", "Kunci_Jawaban", "Jawaban", "Penjelasan"]:
                     cell.alignment = Alignment(wrap_text=True, vertical="top")
-        if "Jawaban" in headers:
+        # Sheet pengecualian juga berisi Jawaban, tetapi tidak memiliki prediksi model.
+        if "Jawaban" in headers and all(
+            name + suffix in headers
+            for name in OUTPUT_NAMES[:4]
+            for suffix in ["_prediksi", "_kategori", "_error", "_benar"]
+        ):
             for cells in ws.iter_rows(min_row=2):
                 wrong = False
                 for name in OUTPUT_NAMES[:4]:

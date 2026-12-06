@@ -63,6 +63,10 @@ self.register_buffer('roberta_rubric_mask',tokens['attention_mask'].detach().clo
         return node
 
     def visit_FunctionDef(self,node):
+        if node.name=='write_workbook':
+            # Use the current formatter for prediction and exclusion sheets alike.
+            source=ast.parse((ROOT/'scripts/skripsi_e48_sections.py').read_text())
+            return next(n for n in source.body if isinstance(n,ast.FunctionDef) and n.name=='write_workbook')
         if node.name=='optimizer_groups':
             for n in ast.walk(node):
                 if isinstance(n,ast.Tuple) and any(isinstance(v,ast.Constant) and v.value=='head.rubric_queries.' for v in n.elts):

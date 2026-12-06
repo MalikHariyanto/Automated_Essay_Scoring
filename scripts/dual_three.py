@@ -94,7 +94,7 @@ import shutil
 
 from huggingface_hub import hf_hub_download
 
-CODE_SHA256 = "0a8ac2343127d8c1e4c9d89aec0fea8eb2422dbfa4035aa28e2bbdfbdf4ac344"
+CODE_SHA256 = "8eaa6b298818459884d7e348089ca4fbf343572cf841faab5d65e9736995ec85"
 
 TRAITS = (
     ("isi", "Skor_Isi", 1, 4),
@@ -2076,7 +2076,13 @@ def write_workbook(path, tables):
                     cell.number_format = '0.00"%"'
                 if name in ["Soal", "Kunci_Jawaban", "Jawaban", "Penjelasan"]:
                     cell.alignment = Alignment(wrap_text=True, vertical="top")
-        if "Jawaban" in headers:
+        if "Jawaban" in headers and all(
+            (
+                name + suffix in headers
+                for name in OUTPUT_NAMES[:4]
+                for suffix in ["_prediksi", "_kategori", "_error", "_benar"]
+            )
+        ):
             for cells in ws.iter_rows(min_row=2):
                 wrong = False
                 for name in OUTPUT_NAMES[:4]:
