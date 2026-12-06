@@ -1,3 +1,33 @@
+## Hasil aktual E62 multi-trait: graph berjalan, target Org/Lang belum tercapai · 6 Desember 2026
+
+Pengguna berpindah dari chatmulti-traityanglimit dan mengunggah **E62_Report_Lengkap.zip**13960579byte, meminta bacaMDdananalisis. Ini E62 multi-trait parentE61+graph, **bukan ST5CORN singletrait**. Jangan mencampur hasil/kode duaworkflow. User belum meminta implementasi treatmentbaru pada turnini. MDterbaru dibaca dari default; entryST5/ST4/seluruhchatlain dipertahankan.
+
+ZIPCRCvalid,27entries berupa filelaporanutuh;25fileterdaftar manifest cocokSHA/size. Excel04/05, OOF2148×5, TEST540×5, TRAINonline2148×5, split/config/selection/history/foldcomplete/BGE/weightsindex lengkap. **Kemasanbaru berhasil: analisis laporan tidak perlu20bobot**. Bobot E62tidakdisertakan dan tidakdiload/ditrainulang; hashmodel pada refitcomplete/testproof konsisten, bukan verifikasibobotaktual. Jangan meminta bobot untuk metrik yang sudahdapatdihitung. Hasilprivat tidakdipublikasikan.
+
+CodeSHAe0ad1faa12237c00eaefc3e4fa29bf77dd5dc6c97d049f444684866eeeda22f1 samaE62published f074248e043b6e8363779d23de27b8dd87ed70c0. Source reset_e62_trait_graph.py dibacauntukinterpretasi. DatasetlocalactualSHA9889f3... cocok;semua2688ID/label/stage dicocokkan datasetGitHubpinned+split180c76. SeluruhprediksiExcel5output cocokNPZatol1e-12; RMSE/MAE/Pearson/QWK/AC2/pembulatan/count/NRMSEfull dihitungulang independen dan cocok1e-7. QWK/AC2agreementaktif1–4/1–2, errornormalisasiFULL4/2/2/2,subtotal10; tidakdibagiQWK. CVmeanSD32baris dihitung ulangperfold dan cocok1e-7; selectioncanonicalSHA/cfgSHA/OOFarraySHA/indicesSHA cocok. TESTNPZ/trainonlineSHA cocok proof/completion.
+
+| Trait | QWK OOF E61 | QWK OOF E62 | QWK TEST E48 | QWK TEST E61 | QWK TEST E62 | NRMSEfull TEST E62 | PearsonTEST E62 | AC2TEST E62 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|Isi|0.471552|0.487036|0.522346|0.520389|0.521440|0.132144|0.558191|0.913825|
+|Organisasi|0.497594|0.476863|0.309824|0.335671|0.308902|0.119257|0.369997|0.914703|
+|Kebahasaan|0.528516|0.517635|0.377567|0.348472|0.354067|0.139741|0.425598|0.879123|
+|Mekanik|0.612471|0.623107|0.528482|0.509707|0.503112|0.141215|0.558200|0.871934|
+
+E61comparison dari hasilterverifikasi diMD karena privateartifactsE61chatlain tidaktersedia diworkspaceini; tidakmengklaimpairedID-levelE61comparison atau auditbobotnyaulang. E48prediksiindividual tersedia privat dan dicocokkanID. MacroQWK4 OOF E62.526160 vsE61.527533;TEST.421880 vsE61.428560/E48.434555. MacroNRMSEfullTEST.133089 vsE61.133884, macroPearson.477997 vs.472384,macroAC2.894897 vs.894735. Semua4NRMSETESTmembaiksedikit dibandingE61, tetapi duaQWKsasaran tidaknaikbersama. Ini hasilcampuran, bukansemuametrikburuk/graphsamasekalitidakberguna. TidakadaanalisisCI/signifikansibaru atau atribusicausalgraphpasti merusak.
+
+**MinoritasTEST:** OrgCM[[11,20],[21,488]](rowsgold1/2,colsmodel1/2). Deteksiskor1=11/31=35.48%,E61=12/31;falsepositiveskor2→1tetap21. KebahasaanCM[[19,34],[21,466]]:deteksi1tetap19/53=35.85%,falsepositive22E61→21E62. Jadi gainQWKLang+.005595tidakberasal daripenambahandeteksi1; netperbaikanmayoritas1jawaban. OrgQWK−.026769. Catatanagregat tidakmembuktikansetiapIDselainnettersebutidentikE61. E62akurasitrait:TEST1834/2160=84.9074% vsE611832/2160; joint318/540=58.8889%samaE61. OOF7160/8592=83.3333%,joint1094/2148=50.9311%. Janganmenyebut84.9%esaibenarsemuatrait. OrgTESTkategori499/540=92.41%masihdi bawahkonstan2=509/540=94.26%; prediksikonstanQWK0, sehinggaakurasi ini bukankriteriatunggal. E62vsE48 Org4fix/1newerror;Lang3fix/3new;Isi26fix/19new;Mek5fix/5new. JumlahtepatdanQWKbisa bergerakberbeda karena distribusiagreement.
+
+**VALIDATION:** CVmeanQWKOrg.463807±.028353,Lang.515031±.015886;selectedcheckpointkelimafoldOrg.46650/.48173/.41417/.47934/.47730, tidakada>=.50. OOFOrg/LangkeduanyaturundariE61: prioritasgraphbelummenunjukkangainpadavalidation, bukanhanyaTESTanomali. CheckpointtetapminimumpooledNRMSE5aktif,bukanmaksQWKOrg/Lang; iniaturanlama yangsengajadipertahankanuntukisolasitreatment,bukanbug. AdaepochlainQWKtertentulebihtinggi, tetapi tidakmenggantiselection/threshold setelahTESTdibaca atau menyebutmengambilmaks tiaptrait menghasilkanmodelvalid. Mengubahcriterionadalahhipotesiseksperimenbaru, belumpersetujuanimplementasi.
+
+**Training:** bestCV[7,9,4,4,3],completed[12,14,9,9,8],patience5;minimumcriteriondanformula(base=(trait+.5subtotal)/1.5)terverifikasi. Refit4/horizon25,LRencoderakhir4.66628118288452e-6;AMPskips0semuafit;totalfit3.305jam(tidaksetup/BGE/report),refit1005.53detik/TEST15.36detik. RuntimeT4/Torch2.14.1cu130/Transformers4.48.3. Tidakditemukanerrornormalisasi/evaluasi atau trainingbelumselesai sebagaipenjelasanhasil.
+
+GraphrecordonlineakhirRMSOrg.652321/Lang.358223;EMAreadoutnorm.373043/.230043 dariinitial0 sesuaiarchitecture. Ini logyangmendukungjalurterlatih/berkontribusi,samaSekalibukanbuktiakurasiatau auditactualweightsyangbelumditerima. Graphhanyamengolahhiddentrait yangada,tanpainputinformasiobservasikualitasbahasabaru. Tidakbolehmenyimpulkankompleksitas16.768parameter otomatismenambahinformasisinyalrubrik. TRAINonlineakhirQWKOrg.528739/Lang.534921 berscopeberbedadariTRAINEMAfixedE61; janganmencampurkeduanyauntukmenghitunggapkausaloverfit.
+
+**Keputusan:** E62belumlayakmenggantikanE61parenteksploratif/E48kontrol dalamtargetkeduaQWKOrg/Lang>=.50. Tidakmeneruskangraphsebagaiimprovementterbukti atau menambahgraph/layer/epoch/seedberdasarkanTEST. Satu hasilnegatif bukanbuktisemuaGATtidakberguna. Untuklangkahberikutpilihsatuhypothesissecaradevelopment-only, pertimbangkankesesuaianobjective/checkpointdengantargetagreementataupeningkatansinyaltrait; belum membuatE63/treatmentbaru pada permintaananalisisini. Janganmenggantirubrik/skorguru/dataset denganalasanhasilbelumbaik, janganmemindahkanCORNsingletraitkeempatheadtanpaplanbaru. Semua hasilholdoutlamaeksploratif.
+
+Bukti privat: /workspace/private-e62-analysis/{analyze.py,verification.log,aggregate_verified.json,Excel/NPZ/JSONasli}; tidakdipush. HanyaMDagregataman; perhitunganindependenselesai exit0.
+
+
 ## ST5 diterbitkan: satu S3 CORN dari ST4; laporan ZIP mandiri · 6 Desember 2026
 
 Pengguna menolak audit tambahan, meminta langsung memilih improvement dan kemudian “GAS KASI GW CODENYA”. Pilihan disampaikan dan diterapkan: head/loss CORAL ST4 diganti CORN conditional ordinal. Tidak menjalankan audit penelitian tambahan, trainingGPU atau sweep. ST4 tetap utuh; baru5file source/notebook/checker/builder. Target tetap SATU subtotal guru0–10, bukan empat trait; jangan mengklaim hasilST5 membuktikanOrg/Lang membaik.
