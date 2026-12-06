@@ -1,3 +1,58 @@
+## Plan improvement S3 single-trait ST2: studi refit dahulu, CORAL kandidat berikutnya · 6 Desember 2026
+
+**Permintaan pengguna:** “improve s3 dari code single trait, analisis dan cari tau plan terbaik yang possible buat dicoba”. Fokusnya ST2, satu subtotal per jawaban. Pengguna meminta analisis dan plan; belum meminta implementasi notebook pada giliran ini. CORAL belum dipilih atau dijalankan. Tidak membuat notebook, mengubah source atau menjalankan training. Nama ST3 hanya usulan lanjutan, belum artefak terbit. Pembaruan ini hanya menambahkan catatan serah terima; data, teks, prediksi individual dan bobot tetap privat.
+
+**Fondasi:** source ST2 commit `0f642cbf1321eed731cb2eb957bb0863f98908d3`, report, prediksi dan history unggahan telah dibaca ulang. Arsitektur S3: RoBERTa fine-tuned 768 + BGE frozen 1024→proyeksi256→concat1024→MLP256→satu regresi; ScalarMix/BiGRU/co-attention/rubrik tetap. Target Skor_Total guru dibagi10 untuk MSE. Batch efektif8/micro1, lima CV, checkpoint minimum validation RMSE, refit ceil median epoch CV. Dataset2688 dan split sama dengan review berikutnya.
+
+S3 pooled OOF QWK0,671798 vs S1 0,664454, tetapi OOF RMSE S3 0,944147 vs S1 0,937218. TEST QWK S3 0,596218 vs S1 0,610855. Selisih kecil dan bootstrap berpasangan mencakup0. Ini belum membuktikan concat/BGE merusak hasil atau gate dibutuhkan. Bobot S3 belum diunggah; kontribusi aktivasi/gradien model terlatih belum diukur.
+
+### Diagnosis tambahan dari development OOF
+
+Dari2148 jawaban: subtotal4–7 sebanyak229(10,6611%), skor8 sebanyak201, skor9–10 sebanyak1718(79,9814%). Pada kelompok4–7, prediksi S3 rata-rata terlalu tinggi1,252515poin, RMSE1,806528, dan kelompok ini menyumbang39,0311% total squared error. Kelompok skor8 memiliki bias+0,484247/RMSE1,134148; skor9–10 bias−0,222474/RMSE0,727340. SD skor guru1,296521 vs prediksi1,062706 menunjukkan sebaran prediksi lebih sempit. Skor≤7 muncul di seluruh10soal, masing-masing16–27jawaban.
+
+Ini diagnosis, bukan bukti bahwa class weighting pasti mengatasi masalah. MSE sudah memberi penalti kuadrat besar pada229kasus tersebut; ketimpangan tidak otomatis menjadi satu-satunya penyebab.
+
+Clip raw OOF ke0–10 hanya mengubah RMSE0,944147→0,940021. QWK kategori tetap sama, sebab agreement sebelumnya sudah melakukan clipping sebelum pembulatan. Jadi bounded output/clip saja belum menjadi solusi QWK. Tidak mengubah laporan lama atau mencari ambang memakai TEST. Dimensi concat dan LayerNorm sah secara teknis, tetapi itu tidak membuktikan fitur sudah optimal.
+
+### Prioritas pertama: satu perubahan scheduler refit S3
+
+**Rekomendasi utama:** pertahankan arsitektur, loss, label, seed, LR, batch, dropout, normalisasi, dan pemilihan epoch ST2. Pakai keputusan lima CV lama: best epoch S3=[7,12,4,10,6]→refit7. Saat refit, pertahankan horizon scheduler maksimum25 yang digunakan CV, menggantikan pemadatan menjadi7. **Durasi refit tetap7epoch, bukan25epoch.**
+
+Pada2148TRAIN/batch8 ada269steps per epoch. Source dan history actual memastikan:
+
+| Horizon scheduler | Total steps | Warmup steps | LR encoder akhir epoch1 | Akhir epoch4 | Akhir epoch7 |
+|---|---:|---:|---:|---:|---:|
+| Refit lama:7 |1883|188|4,761062e−6|2,380531e−6|0|
+| Usulan:25 |6725|672|2,001488e−6|4,666281e−6|3,999670e−6|
+
+Warmup ratio tetap0,10; perubahan jumlah warmup adalah konsekuensi aturan horizon. Ini perbedaan proses yang terbukti, bukan otomatis bug atau penyebab tunggal. LR aktif lebih lama dapat membantu ataupun meningkatkan overfitting. Mekanisme ini sudah memiliki riwayat E17D/E17E dan E61/Research B multi-trait: jangan mengklaim metode baru atau menjalankan E61 dan Research B sebagai dua hipotesis berbeda. Target ST2 tetap terpisah dari empat trait.
+
+**Efisiensi:** studi refit-only tidak memerlukan lima CV baru, karena jalur CV tidak berubah dan keputusan7epoch sudah tersedia dalam arsip tervalidasi. Implementasi kelak dapat membawa metadata/summary CV lama beserta SHA report sebagai provenance, kemudian menjalankan satu refit dan satu TEST. OOF lama tetap diberi label sebagai hasil CV lama, bukan hasil improvement baru. Jangan menjanjikan raw OOF privat tersedia otomatis di GitHub; bila perlu melampirkannya, arsip lama perlu tersedia di runtime/diimpor terpisah. Jangan menanam data siswa di notebook publik. Dataset/rubrik tetap otomatis dari GitHub terpin dan diverifikasi SHA.
+
+Berdasarkan history T4 ST2, refit7epoch sebelumnya~32,9menit untuk training saja; setup, BGE/rubrik encoding, evaluasi dan export menambah waktu bila cache tidak tersedia. Bukan jaminan ETA. Tidak mencari epoch/horizon menggunakan TEST. Holdout lama sudah dibaca berulang, sehingga evaluasi berikutnya tetap eksploratif, bukan konfirmasi independen. Studi ini **tidak menargetkan kenaikan OOF**.
+
+### Kandidat perubahan metode berikutnya: CORAL
+
+Jika hendak memperbaiki mekanisme belajar skor, kandidat berikutnya adalah CORAL (rank-consistent ordinal regression), terpisah dari studi refit. Pertahankan encoder, proyeksi, concat dan komponen representasi; ubah scoring head/objective agar mempelajari batas skor ordinal, misalnya apakah nilai melampaui5,6,7,dan seterusnya. Hipotesisnya: supervisi batas skor dapat mengurangi kompresi prediksi dan overestimasi skor rendah. **Ordinal tidak otomatis menyeimbangkan kelas atau memperbaiki fitur yang buruk; peningkatan QWK belum terbukti.** Ini perubahan metode head+loss, bukan sekadar satu hyperparameter.
+
+Rubrik penuh0–10 memiliki10threshold. Label0–3 tidak memiliki contoh pada cakupan aktif, sehingga validitas untuk skor tersebut belum teruji. Jangan diam-diam mengubah rubrik menjadi4–10 atau membuat label baru. Jika memakai expected score=sum probabilitas melampaui tiap threshold untuk keluaran kontinu/RMSE/Pearson, jelaskan itu sebagai adaptasi decoding: helper asli CORAL menghitung threshold dengan probabilitas>.5. Pembulatan QWK/AC2 tetap mengikuti kontrak lama. Urutan probabilitas perlu diaudit; jangan mengklaim bias bebas selalu menjamin monotonicity pada setiap training step tanpa pemeriksaan.
+
+Bentuk head, normalisasi loss, inisialisasi bias dan aturan checkpoint harus dipastikan sebelum implementasi. Jangan sekaligus mengubah scheduler, sampler, class weighting, encoder LR atau seleksi ke QWK. Karena head/loss berubah, studi CORAL memerlukan lima CV baru, satu refit dan satu TEST. Empat metrik utama tetap RMSE/Pearson/QWK/GwetAC2; CV mean±SD, pooled OOF, TEST dan bias per skor dilaporkan terpisah.
+
+**Sumber primer yang dibaca:** README serta `coral_pytorch/layers.py`, `losses.py`, `dataset.py` pada [repository penulis](https://github.com/Raschka-research-group/coral-pytorch/tree/9129c609d25de5bfcaf2ee10eec934049abee596), commit9129c609d25de5bfcaf2ee10eec934049abee596. Sitasi: Cao, Mirjalili, Raschka(2020), *Rank Consistent Ordinal Regression for Neural Networks with Application to Age Estimation*, Pattern Recognition Letters140:325–331, [DOI10.1016/j.patrec.2020.11.008](https://doi.org/10.1016/j.patrec.2020.11.008). Source memakai satu proyeksi shared rank danK−1bias, dengan bias awal menurun.
+
+Full PDF belum dibaca pada telaah ini. Paper asalnya age estimation, sehingga merupakan dasar metode ordinal, bukan bukti langsung kenaikan AES. Snapshot mirror SJR yang telah diunduh dicek ulang melalui DuckDB: Pattern Recognition Letters tahun2020 tercatat journal/SJR0,669/best quartileQ1;2024/2025 jugaQ1. Ini bukti mirror venue/tahun, bukan verifikasi Scopus artikel langsung atau seluruh kategori.
+
+**Riwayat:** source E32 pada6f1a265 dibaca ulang. E32 memakai fixed midpoint/temperature0,10 dari scalar prediction, lalu menambahkan0,10×ordinal BCE keMSE trait. E40/E54 memakai categoricalCE. CORAL shared rank logit dengan bias yang dipelajari berbeda dari auxiliary fixed-cut E32, tetapi masih keluarga ordinal/CE yang sudah dicoba pada multi-trait. Jangan mengklaim proyek belum pernah mencoba ordinal. Target subtotal tunggal berbeda; hasil multi-trait tidak membuktikan CORAL pasti gagal/berhasil pada ST2.
+
+### Alternatif yang belum diprioritaskan
+
+- **Balanced MSE/BMC:** README/source snippet resmi [Ren dkk., CVPR2022](https://github.com/jiawei-ren/BalancedMSE/tree/c6f2f33eb05774819b71b93061de2bb7bf9bfaca) telah dibaca. BMC membandingkan prediksi dengan target lain dalam satu batch. Dengan micro1, loss dan gradien persis0; formula penulis diuji melalui autograd. Batch efektif8 pada ST2 tidak sama dengan loss lintas delapan jawaban, karena backward dilakukan per micro. Perlu retain/recompute/gradient-cache, bukan mengganti satu fungsi loss. Peluang teoritis batch8 tanpa skor≤7 sekitar40,52% berdasarkan distribusi pooled development; ini bukan log sampler actual. Paper visual regression bukan bukti AES atau kuartil jurnal; full paper/noise hyperparameter belum diverifikasi. Karena itu bukan patch pertama.
+- **LDS/inverse frequency:** README resmi YyzHarry/imbalanced-regression dibaca; keluarga LDS sudah memiliki riwayat E17B multi-trait dan E48/E49 single-trait300 historis. OOF hanya17jawaban berskor4; pembobotan agresif dapat memperbesar variansi dan merugikan mayoritas/globalRMSE. Belum terbukti terbaik pada ST2, jangan digabung dengan CORAL.
+- **Gate, fusion baru, sweep dropout/LR/epoch:** belum ada audit trained S3 yang menunjukkan concat sebagai penyebab. Gap TRAIN–OOF tidak menentukan angka dropout optimal. Mengubah banyak bagian sekaligus menghabiskan komputasi dan mengaburkan kesimpulan.
+
+**Status plan:** prioritaskan studi refit satu perubahan, kemudian pertimbangkan studi ordinal terpisah bila diperlukan. Ini rekomendasi analisis, bukan persetujuan pengguna atas CORAL atau klaim kode baru sudah terbit. Tidak menjanjikan hasil optimal/QWK tertentu, tidak mengubah definisi tepat kategori atau toleransi±0,7.
+
 ## Keputusan setelah membaca hasil E60: hentikan eskalasi exemplar; satu studi E61 berikutnya · 6 Desember 2026
 
 **Permintaan pengguna:** baca MD terbaru yang sudah memuat hasil E60, lalu putuskan next plan. Entry review ST2/E60 di bawah telah dibaca langsung dari default GitHub (blob awal155518117a0e99d5dc65f6d2f3443573cfb9d732). Pada workspace chat ini direktori private review chat lain tidak tersedia, sehingga angka berikut dirujuk ke review terbaru di MD, bukan diklaim dihitung ulang lagi atau bobot diperiksa di chat ini. Tidak membuat notebook baru atau mengubah E60/E61/Excel audit lama.
