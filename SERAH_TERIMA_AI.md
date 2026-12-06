@@ -1,3 +1,76 @@
+## Hasil aktual ST3: RMSE sedikit membaik, QWK dan ketepatan turun · 6 Desember 2026
+
+**Permintaan:** pengguna mengunggah ST3 bagian001–010dari020 dan meminta analisis. Fokus S3 single-trait/subtotal per jawaban, bukan empat trait. Pembaruan ini menggantikan status “belum ada hasil ST3” pada entry penerbitan sebelumnya. Tidak membuat treatment baru, melatih S1/S2, atau menjalankan CV. Preferensi kode selanjutnya hanya S3 tetap berlaku. Hanya MD serah terima ditambah; teks, identitas, prediksi individual, fitur dan bobot mahasiswa tidak dipublikasikan.
+
+**Kelengkapan:** sepuluh ZIP container valid, manifest reassembly identik, ukuran/SHA setiap payload cocok. Master dinyatakan516696562byte, tetapi bagian011–020 belum tersedia sehingga hash master dan bobot final lengkap belum terverifikasi. Pemindaian local ZIP headers memulihkan15entry lengkap dengan CRC cocok: Excel, SVG, report/contract/selection/refit/test/train/source/split, snapshotCV/baseline dan NPZBGE. Keempatbelas payload kecil yang terdaftar pada manifest hasil cocok SHA/ukuran. Satu payload yang belum utuh ialah model_final_refit.pt: tersedia245740192dari504087379byte; tidak di-load. **Laporan/prediksi sudah lengkap untuk analisis numerik; keterbatasan ini tidak berarti training belum selesai.**
+
+### Protokol actual sesuai kode
+
+CodeSHA a08333039dd9ef034752983360d920e15584492c6cff1911dede078a59583a1e cocok kode ST3 commit3ba44bb6dbba5ba94904c0f0f0a0d3a99a9c938d. Target satu Skor_Total guru0–10 per jawaban. Data/rubrik sama ST2,2690sumber→2688aktif/269siswa,2148development/540TEST; dua nol pending tetap tanpa prediksi. Label, ID dan split JSON cocok dataset GitHub yang sebelumnya diverifikasi. SplitSHA180c76f3773c7f2a2201ab9c4d797a0b6de16252af45cd90b9853c2f8e7fc9fc; connectedgroup development/TEST tidak beririsan.
+
+Snapshot CV/OOF lama cocok source dan report ST2 S3; parentreportSHA e1b610f837ee683a7ba34d39eec4915d012a6083900a3ee872201d69c2053896. Bestepoch[7,12,4,10,6]→median7, new_cv_fits0, satu refit7epoch/horizon25 dan satu TEST. Cfg training tetap ST2. Torch2.14.1+cu130/Transformers4.48.3/TeslaT4/cuda, hash BGE7bf0b503... dan rubrik ec91060c... juga sama ST2. NPZ actual2688×1024 dan rubrik1×1024 finite; urutanID dan hash array sesuai kontrak. Ini mendukung kesepadanan sumber/runtime, bukan bukti universal atau multiseed.
+
+Refit selesai7epoch,1883optimizersteps/1882steps LRaktif,AMPskips0. Warmup672steps; LRencoder akhir epoch7=3,999669585329589e−6, bukan0. Semua LRperepoch cocok rumus dan RMSE_online=10sqrt(MSEonline). Durasi1955,55detik≈32,59menit. Parameter trainable126001158; RoBERTa tetap dilatih, BGE frozen, residual rubrik tercatat berubah/nonzero. Tidak ditemukan bukti training berhenti/error atau scheduler tidak diterapkan.
+
+### TEST540: belum meningkatkan QWK
+
+Semua metrik dihitung ulang secara independen dari pasangan label/prediksi lalu dibandingkan JSONlocked/report dan Excel; cocok. QWK memakai kategori hasil pembulatan/clip lama; RMSE/MAE/Pearson memakai raw. Tidak ditemukan error format, pembulatan atau normalisasi sebagai penjelasan penurunan.
+
+| Ukuran TEST | S3 ST2 | S3 ST3 |
+|---|---:|---:|
+| RMSE raw0–10 |1,025476|0,987307|
+| NRMSE penuh /10 |0,102548|0,098731|
+| MAE raw |0,686279|0,771810|
+| Pearson |0,605831|0,637233|
+| QWK |0,596218|0,523601|
+| Gwet AC2 |0,974824|0,975538|
+| Tepat kategori |300/540(55,56%)|190/540(35,19%)|
+| Dalam toleransi raw±0,7 |360/540(66,67%)|286/540(52,96%)|
+
+QWK turun0,072617; tepat berkurang110jawaban/20,37poin persentase. Baseline konstan10 memberi273/540=50,56% tepat, di atas ST3. Ini tidak mengubah metrik utama: count dipakai menjelaskan kesalahan. AC2~0,9755 bukan97,55% prediksi tepat. RMSE0,9873 ialah~0,99poin pada skala0–10;0,0987 adalah NRMSE, bukan akurasi90,13%.
+
+### Prediksi bergeser ke9, terutama merugikan gold10
+
+Mean guru TEST9,177778. ST2meanpred9,147878/bias−0,029900/SD1,167399; ST3mean8,767997/bias−0,409781/SD0,910653; SDguru1,140933. Prediksi ST3 lebih sempit dan lebih rendah. Kategori10 turun267→44; kategori9 naik183→389(72,04% TEST). Raw ST3 tidak keluar0–10, tetapi head tetap linear seperti ST2; bukan karena sigmoid/clipping raw baru.
+
+| Skor guru | n | Mean prediksi ST2→ST3 | Tepat ST2→ST3 |
+|---|---:|---:|---:|
+|5|12|6,1864→6,4022|4→2|
+|6|12|8,0451→7,7655|0→1|
+|7|27|7,5254→7,3558|3→4|
+|8|39|8,2943→8,0976|2→10|
+|9|177|9,1077→8,7636|91→138|
+|10|273|9,6350→9,1544|200→35|
+
+Sebanyak271kategori berubah:60error lama diperbaiki, tetapi170error baru muncul. Transisi terbesar ialah165gold10 yang semula diprediksi10 menjadi9. Gold9 justru banyak membaik, termasuk50kasus prediksi10→9. Jadi bukan semua kelas memburuk; keuntungan skor menengah/9 tidak menutup kerugian kelas10.
+
+### Mengapa RMSE/Pearson membaik tetapi QWK turun?
+
+Kesalahan kategori berjarak≥2poin berkurang63→50. Total squared error raw turun567,8650→526,3782, sesuai RMSE lebih rendah. Namun lebih banyak jawaban mengalami error kecil satu poin; MAE dan ketepatan memburuk. Pearson menilai hubungan linear dan relatif tidak peka terhadap pergeseran konstan, sehingga ranking yang membaik belum berarti angka skor sudah lebih sepakat.
+
+QWK actual dari540pasangan kategori yang sama:
+
+- ST2: jumlah squared disagreement aktual605, ekspektasi berdasarkan marginal1498,333333. QWK=1−605/1498,333333=0,596218.
+- ST3: disagreement aktual591, ekspektasi1240,555556. QWK=1−591/1240,555556=0,523601.
+
+Disagreement aktual mengecil sedikit, tetapi distribusi prediksi yang lebih sempit/bergeser menurunkan denominator ekspektasi lebih banyak. Rasio aktual terhadap ekspektasi membesar, sehingga QWK turun. Faktor normalisasi jarak100 saling membatalkan pada rasio ini; rumus sama untuk kedua eksperimen. Unitnya satu subtotal per jawaban, bukan rerata QWK trait atau total siswa.
+
+### TRAIN dan ketidakpastian
+
+TRAIN_REFIT_IN_SAMPLE2148: RMSE ST2→ST3 0,681774→0,735452; MAE0,493638→0,590194; QWK0,830209→0,753767; tepat1341→969. Bias bergeser+0,119501→−0,274715; gold10TRAIN yang tepat809/995→162/995. Pergeseran skor tinggi juga muncul pada TRAIN. Tidak cukup menyimpulkan penurunan hanya karena distribusi TEST, atau model makin overfit. Aktivasi/gradien bobot lengkap belum diukur; penyebab internal encoder/head belum pasti.
+
+Paired bootstrap2000 connectedgroups pada fixed predictions, seed20261206,53groupsTEST. CI95%deltaST3−ST2: RMSE[−0,102759;+0,032294] (mencakup0), MAE[+0,024443;+0,143806], QWK[−0,142068;−0,021992], exactfraction[−0,285494;−0,120370]. Ini deskriptif kondisional, tidak mencakup variasi training/seed/HPO atau koreksi holdout yang dibaca berulang; tidak mengklaim p-value/kausalitas universal. Bukti mendukung kehati-hatian mengangkat gain RMSE kecil, sementara arah penurunan QWK/ketepatan jelas pada sampel tersimpan.
+
+**CV di Excel bukan hasil baru:** pooledOOFQWK0,671798 dan meanCVQWK0,665968 tetap hasil ST2. Jangan dianggap OOF baru ST3. Daftar2690essay terdiri2148TRAIN_REFIT_IN_SAMPLE+540TEST+2pending, bukan2688prediksi held-out.
+
+### Keputusan berikutnya
+
+Hipotesis paritas scheduler belum berhasil meningkatkan sasaran QWK ST3. Catat sebagai hasil campuran/negatif terhadap tujuan itu, bukan memperbaiki angka laporan atau menyebut eksperimen error. Jangan promosikan ST3 sebagai improvement menyeluruh hanya karena RMSE/Pearson naik. S3 ST2 tetap baseline kerja studi berikutnya; keputusan ini eksploratif, bukan pemilihan model konfirmatori berdasarkan TEST.
+
+Belum ada izin membuat treatment baru pada giliran analisis ini. Jika pengguna meminta lanjut, kandidat head/loss ordinal seperti CORAL perlu difinalkan sebagai satu perubahan dariST2 dan diuji CV baru, tanpa sekaligus memasang horizonST3/gate/reweighting. Tujuan praktis ialah membedakan batas9vs10 sambil menjaga skor rendah; bukan masalah dua trait1vs2 dari E60. CORAL masih kandidat dengan batas bukti/paper yang tercatat pada entryplan, bukan jaminan gain. Jangan menambah epoch sampaiLRnol, menambah offset atau menggeser ambang menggunakanTEST tanpa validasi development yang sah. Hasil ST3 tidak membuktikan E61multitrait atau semua horizon25 gagal; cakupannya berbeda.
+
+**Bukti lokal privat:** /workspace/private-st3-analysis/audit_results.py, audit.log, review_aggregate.json dan recovered/. Command /tmp/aes-e48-env/bin/python -u /workspace/private-st3-analysis/audit_results.py exit0. Source/code/contract/CVreference, data/split/label, BGEactual, scheduler/history,14payloadSHA/CRC, metrik Excel/JSON dan bootstrap diperiksa. Tidak melakukan training/inferensi atau mengeksekusi script unggahan. Bagian011–020 masih diperlukan untuk hash master dan audit bobot final; tidak perlu mengulang1–10.
+
 ## ST3 selesai: hanya S3, refit7/horizon25 tanpa CV ulang; baseline S1/S2 disimpan · 6 Desember 2026
 
 **Instruksi terbaru pengguna:** menyetujui plan dengan “oke gas”, kemudian menegaskan “s3 aja ya di code nya kali ini, simpen hasil s1 s2 di github, code code selanjutnya hanya menjalankan s3”. Ini mengizinkan implementasi tahap pertama studi refit; bukan persetujuan menjalankan CORAL atau beberapa kandidat sekaligus. **Notebook berikutnya hanya S3, kecuali pengguna meminta perubahan eksplisit.** Hasil S1/S2 tetap baseline historis, tidak dilatih ulang.
