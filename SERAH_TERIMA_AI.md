@@ -1,3 +1,78 @@
+## E62 siap: satu S3 E61 + graph Org/Lang; kontrak output Excel/ZIP dibakukan · 6 Desember 2026
+
+**Permintaan aktif:** pengguna menyetujui rencana graph dan meminta kode; kemudian menegaskan format output dan seluruh isi Excel yang diminta harus ditulis eksplisit dalam MD serah terima. Entry ini sekaligus aturan lintas chat, bukan hanya catatan implementasi. Tidak meminta konfirmasi lagi. Tidak mengubah E61 yang sudah selesai, dataset/rubrik guru, HTML atau kode eksperimen lama.
+
+**Artefak kode:** branch `codex/e62-e61-trait-graph`; [Colab E62](https://colab.research.google.com/github/MalikHariyanto/Automated_Essay_Scoring/blob/f074248e043b6e8363779d23de27b8dd87ed70c0/notebooks/multitrait_reset/AES_Reset_E62_S3_E61_Trait_GAT_Org_Lang.ipynb), [download notebook .ipynb](https://raw.githubusercontent.com/MalikHariyanto/Automated_Essay_Scoring/f074248e043b6e8363779d23de27b8dd87ed70c0/notebooks/multitrait_reset/AES_Reset_E62_S3_E61_Trait_GAT_Org_Lang.ipynb). Salinan identik di `eksperimen/03_tiga_input_multi_trait/notebooks/`. Runtime `scripts/reset_e62_trait_graph.py`, builder `scripts/build_multitrait_reset_e62_notebook.py`, checker `scripts/check_reset_e62.py`. Native73cell/46codecell/24section proses, codeSHA256 `e0ad1faa12237c00eaefc3e4fa29bf77dd5dc6c97d049f444684866eeeda22f1`. Gunakan Run all pada notebook baru; input GitHub otomatis dan perangkat auto tanpa cell/prompt inisiasi CPU/GPU. Ini training eksperimen baru dari pretrained yang ditetapkan, bukan melanjutkan checkpoint yang telah dinilai TEST.
+
+**Resep:** E61 parent eksploratif, E48 kontrol historis. Satu tambahan: empat hidden state trait64 menjadi node graph, dua additiveGATlayer (4head lalu1head), selfloops/ReLU; dua residual64→64 awal0 khususOrganisasi/Kebahasaan.16.768parameterbaru, LRkelompokheadlama1e-4; parameterlama/nama/optimizer/RNG/initforward dipertahankan. Tidakextraencoderforward. ConcatRoBERTa+BGE, prompt/rubrik/relasi lama, ScalarMix, weightedMSEOrg1,2/subtotal0,50, EMA, LR/seed/split/checkpointminimumNRMSE5aktif/patience5 tetap. RefitceilmedianbestepochCV dan schedulerhorizonmaksimumCV25. Satu5CV+1refit+1TEST, tanpa kontrolkedua/sweep/SIL/LRO/CE/PCGrad/exemplar. Semua teacherlabels hanya targetloss, tidak masuk graphnode/inputforward. Guru/rubrik tidakdiganti. Sharedparameter tetapdapatmengubahtraitlain; initidentik bukanjaminanOrgterjaga. TargetduaQWK>=0,50 belumdijamin.
+
+**Landasan/riwayat ilmiah:** adaptasi *Graph-Based Multi-Trait Essay Scoring*, Li&Ng, EMNLP2025, https://aclanthology.org/2025.emnlp-main.1691/ ; authorsource samlee946/GAT-AES commit95d052f7c92d6a0c4a006a693e2e51ebcaee6f80. Source/README/metadata dibaca, fullPDF/indexbelumdiverifikasi. Bukanreplikasipenuh karena paper juga embedding/engineeredfeature nodes/fiturInggris/BERTlarge; lokal hanyaempattraitnodes. Graphini bukan urutankalimat, dua-layercompletegraph tidakmembukainformasinodebaru. KeluargarelasiE4/E9/E33/E34 diakui. Modulgraph melanjutkan pilotResearchB yangbelumdilatih, bukan hipotesisintertraitbaru atau klaimoptimalpaper. AuditTRAIN mendukungmenjagakomponen, bukanmembuktikan graphpasti memperbaikigeneralisasi. Jangan menyalinTESTmonitoringper-epoch dariauthorcode.
+
+**Data yang dipakai:** GitHubcommit8f1fd236, SHA9889f3e4046a87af89a2477648016fbf1ccb41051054cde45e55b152d4b341ad, rubrikE35sameSHA, split180c76f3773c7f2a2201ab9c4d797a0b6de16252af45cd90b9853c2f8e7fc9fc.2690→2688 aktif/269siswa,2148development/540TEST. Dua record0berflagkonfirmasi tetapdipisahkanuntukisolasi graph; ini filterkategoriaktif, bukanstatus-basedloader atau prinsipbahwa0sah tidakbolehdipelajari. Userpernahmenginginkan0sahdisertakan: perluperubahanversidata/protokolyangjelas, janganrelabelatau diam-diamdigabungkeuji graph ini.
+
+### ATURAN TETAP — FORMAT OUTPUT EXCEL DAN ZIP YANG DIMINTA PENGGUNA
+
+**Berlaku untuk kode berikutnya juga.** Aturan kemasan baru di sini menggantikan caraE60/E61 yang membelah masterZIP menjadi .bin di dalam20ZIPcontainer dan memicu20downloadserentak. Untuk improvement multi-trait: satu resepS3. S1/S2/S3 terpisah hanya ketika pengguna memang meminta eksperimen pembanding. Gunakan istilah teknis standar **CV / cross-validation, TRAIN, VALIDATION, TEST, early stopping, loss, RMSE, QWK**; jangan memaksakan terjemahan istilah yang membingungkan.
+
+**1. Output saat running harus learnable dan jelas:** section proses berurutan; nama resep/fold/epoch; jumlah TRAIN/VALIDATION dan keteranganTESTtidakdipakai; loss dan komponennya; TRAIN RMSEraw pertrait serta NRMSEfull berlabelrentang; validationNRMSE5aktif/QWKOrg/Lang; bestepoch/early stoppingpatience; elapsedtime/LR/optimizerupdates/AMPskips. LoggraphRMS hanyaindikatorjalur, tidakdisebutbuktiakurasi. Jangan membuat beberapaS3 untuksatumpermintaanimprovement. TRAINonline diberi labeljelas karena bukan snapshotcheckpointakhir.
+
+**2. Excel utama `04_Prediksi_dan_Evaluasi.xlsx` wajib berisi:**
+
+| Sheet / keluaran | Isi yang harus tersedia dan maknanya |
+|---|---|
+| Ringkasan Utama | OOF dan TEST dipisah; macro empat trait, NRMSE/metric lain berlabel benar; subtotal/Total100 hanya tambahan. |
+| Metrik OOF dan Test | RMSE/MAE raw, NRMSE/NMAE, Pearson, QWK, GwetAC2, N, benar/salah dan akurasi pertrait; empattrait utama dipisah dari headsubtotal/jumlahtrait. |
+| Jumlah Prediksi Benar | Totalpenilaiantraitbenar/salahbesertapersen (penyebut4×N untukempattrait), **serta** jumlahesaidengankeempattraitbenarsekaligus/sedikitnyasatutraitsalahbesertapersen (penyebutN). Jangan menyebut84%traitbenar berarti84%esaisemuanyabenar. |
+| Prediksi per Jawaban | Seluruhesaiperstage OOF/TEST: IDjawaban/siswa,sekolah/soal, teksjawabanprivat, skorguru, prediksidesimal, kategoripembulatan, errorabsolut, benar/salah tiaptrait, normalisasirubrik/diagnosticaktif, subtotalprediksi/jumlahtrait, jumlahtraitbenar danempatbenarbersamaan. Tidakmenghilangkanbarisyangsalah. |
+| Highlight / bold | Prediksitraityangsalah(kolomdesimal/kategori/error/boolean) diboldmerah; teksesaibersangkutandibold jikaadasatutraitsalah. Bukanmenebakkataataufrasayangkelirutanpaanotasi. Jumlahbenarhijau/jumlahsalahmerah; tetapsertakanangka/persen agar mayoritasbenar/sisanyasalah mudahdibaca. |
+| Recall Precision Skor / Confusion Matrix | Hitunganperkategori, supportkelas, recall/precision/confusionuntukmenjelaskanminoritasdanmayoritas. Pendukungempatmetrikutama, bukanmenggantipenelitiandenganakurasi saja. |
+| Metrik per Soal | Metrikkeempattraitpernomorsoal/stage, N dan undefinedditangani benar. JanganmemilihkelompokuntukTRAINberdasarTEST. |
+| Metrik Total100 / Total Siswa | Totalper siswa10soal sebagaihasilbantu, penandaanlengkap10soal, duaestimasisubtotal/headvsjumlahtraitdipisah; janganmengisinilaipalsuuntukyangtidaklengkap. |
+| Train Online Akhir | PrediksiTRAINrefitepochterakhir yangdikumpulkansebelumsetiapupdate; **bukan** inferensiadaricheckpointakhirterhadapTRAIN. |
+| Pembersihan Nol | Recordyangdikecualikan/dasarprotokoltercatat; janganmenyebutjawabankosong jika selberisiangka atau mengubahgold. |
+| Panduan Baca | Definisiunit/rentang/perbedaanCVmean±SDvsOOF, macrovsakurasi, trainonlinevsEMA, legenda bold/highlight dan penjelasanZIP. |
+
+**3. Excel history `05_Riwayat_Pelatihan.xlsx` wajib berisi:**
+
+| Sheet / keluaran | Isi yang harus tersedia |
+|---|---|
+| Ringkasan Lima Fold | Bestepoch, jumlah epoch, waktufit, metrics pervalidationfold dan targetOrg/Lang; limafold bukanlimaresep. |
+| Riwayat CV | Loss/komponenloss, TRAINonline dan VALIDATIONEMA metrics tiapepoch/fold, LR, horizon, update/AMPskips dan statusseleksi. |
+| Riwayat Refit | Historyrefitdevelopment tanpaTEST; losskomponen, TRAINonlinemetrics/LR/horizon. |
+| Riwayat Training Metrik | RMSE/MAE/NRMSE/NMAE/Pearson/QWK/AC2 peroutput/epoch, TRAINonline berlabel. |
+| Riwayat Validasi Metrik | MetrikvalidationEMA tiapepoch/fold, dipisah dariTRAIN dan TEST. |
+| Riwayat Testing | Satu inferensiTESTfinal, durasi, kontrak/hash dan seluruhmetrikfinal. TidakadaTESTperepoch. |
+| CV Mean SD | Metrikmasing-masingfold dihitungterlebihdahulu, meanaritmetika danSDsampelddof1, jumlahfoldterdefinisi; berbeda dari pooledOOF. |
+| Bobot TRAIN per Fold | Bobotkelas/lossdihitungdariTRAINfoldsaja, berikutrefitdevelopment; tidakpakaiTEST. |
+| Konfigurasi / Kunci OOF dan Refit | Hyperparameter, seed/revisionmodel, data/rubrik/code/splitSHA, criterion, refitepoch, sealpemilihanyangterkunci. |
+| Rubrik Existing / Split dan Fold | Deskriptorasliyangdipakai, membershipstage/fold/connectedgroupuntukauditprivat; tidakmenerbitkanID/tekskeGitHub. |
+| Scheduler Refit vs CV | Epochaktualberbedadarihorizon; LRaktualtiapkelompoktercatat. |
+| Graph Online History / Graph EMA Norms (E62) | RMSkontribusi/entropygraphonline dan normparameterEMAterpilih, scopeberbeda. Nonzero bukanbuktiQWKnaik. |
+| Panduan Baca | Penjelasanbahasajelasdenganistilahteknisstandar, bukanmengubahnamaCV/early stopping. |
+
+**4. Aturan hitung metrik yang wajib dipertahankan:**
+
+- Metrikutama RMSE, Pearson, QWK, GwetAC2. Tampilkan **RMSE raw** dalamsatuanskorasli dan **NRMSE penuh**=RMSE/(maks−minrubrik), Isi4/Org2/Lang2/Mek2, subtotal10, Total100100. NMAEserupa. Diagnostic spanaktif3/1/1/1/6/60 harusterpisahdanberlabel. Jangan menggantidenominator demiangka terlihatlebihbaik.
+- QWK/Pearson/AC2 **tidakdibagirentang**. AC2 bukanpersenprediksitepat. Macro4 adalahmeanmetrikempatdimensi, **bukan** dihitungdarijumlahprediksibenar atau totalN. NRMSEmacro dirata-ratakansetelahsetiaptraitdinormalisasi; rawRMSErata-rataantartraitberbedaskalahanyadiagnostic.
+- CVmean±SD adalahmeanmetriktiapfold; pooledOOFdihitungdariprediksiout-of-foldtergabung. Janganmenyebutkeduanyaangka yangsama. Undefinedditulisnull/NA dengansupport/jumlahfoldterdefinisi, bukan0palsu.
+- Persen0–100memakaiformatliteralpersen, fraksi0–1memakaiExcelpercentformat; janganmengalikan100dua kali.
+- Prediksitepat berarti kategorisamadenganguru menggunakanaturanpembulatanyangditetapkan. ToleransiRAW±0,7 **bukanstandarpaper** dantidakmenjadidefinisitepat. Kolomdiagnostic±0,5warisanE61 tetapdipisah dari akurasikategori. JanganmengubahambangsesudahTEST.
+- Perbandingan/macroempattrait janganmencampursubtotal/Total100. UntukeksperimensingletraitST2, penyebut/rentangdisesuaikansatutarget0–10, bukanmemaksakan4×N; janganmengklaimQWKsubtotal membuktikanOrg/Lang.
+
+**5. Format file dan download:**
+
+- **Laporan harusZIPmandiri yanglangsungbisadibuka**, berisiExcel04/05, grafik, konfigurasi/summary/manifest/seal/split, OOFNPZ/TESTNPZ/TRAINonlineNPZ, testproof/refitcomplete/CVcomplete danBGEauditcacheyangmasihmuat. Tidakmengharuskanpenggabunganbobotuntukmembacaevaluasi.
+- E62 mengeluarkan `E62_Report_Lengkap.zip`. Jika melebihi30.000.000byte, kelompokkan **filelaporanutuh**keZIPterpisah≤30MB; janganmembelahmasterZIPmenjadi.bin yangdisamarkansebagaiZIPlaporan. Sebarukuransecukupnyamerata, sertakanmanifesttiappaket.
+- ZIP laporan pertama auto-download. Berikantombolpilihfileuntuklaporanlain/bobot, **satuunduhanperklik**; janganmenganggap20files.downloadberuntunberarti20filesudahditerimapengguna. SediakanpathfolderdanfallbackpanelFiles; cellpackaging/downloadbolehdiulang **tanpatraining**.
+- **Bobot/fiturbesar terpisah.** E62 menyimpanmodelasli/fullZIPasliuntukbackupdi runtime danmenghasilkan `E62_Weights_NNN_of_NNN.zip`, masing-masing≤30MB. SetiapZIPberisifile `.pt` standaryangdapatdibacaweights_only=True, manifesttensor/chunks danscriptpenggabung. Tensorbesarbolehdisliced; **clone**slice agarTorch tidakmenyimpanseluruhstorageasli. Paketdibagihampirmerata.
+- Semuabagianbobotdibutuhkanhanyajikaauditterlatihmemerlukanmodelutuh. Tidakmemintanyalagiuntukanalisismetrik/historyyangsudahadalengkapdiZIPlaporan. TiappaketharusCRC/SHA/ukuranterverifikasi.
+- Penggabungbobot memverifikasi coverage/tidakoverlap, dtype/shape/hashtiap tensor dancanonicalstateSHA. Nilaitensoridentik, tetapi **SHA filehasil torch.save bisa berbeda** darifileasli. Gunakan `RECONSTRUCTION_PROOF.json`/WEIGHTS_INDEX/canonicaltensorhash; jangansalahmenyebutmodelkoruphanyabedaSHAcontainer hasilre-serialize.
+- Semuaoutputpenelitian tetapprivat. **GitHub hanyacode/notebook/MDdanagregataman**, bukanExcelperjawaban/ID/teks/embeddings/bobot. Untukauditoffline berikut, asetconfig/tokenizerRoBERTaasli sudahtersedia dari `Audit_E61_Batch_Relasi.zip`; E62 memakai checkpoint/revisionyangsama, janganmemintaulangjikaasetmasihtersedia.
+
+**Verifikasi aktual kode E62:** `check_reset_e62.py` lulus schema/fingerprint/symbolnative, realdataset/rubrikGitHub+split, exactparameterlama/RNG/initoutputE61, tambahan16768parameter/optimizercoverage, incomingGATmath/permutation, cakupandeltaOrg/Langsaja padaupstreamtetap, gradients/readoutnormnonzero,6fits/oneTEST/cacheseal, horizonrefit, metrik/CVmeanSD/boldExcel, reportZIPmandiri, tensor64MBdibagi3ZIP≤30MBdanrekonstruksinilaitensoridentik(scalar/int/emptytermasuk), missingpartrejection, semua73nativecellRunallsampaiexport. SimulatedColab membuktikansatuautodownloadlaporan dancallbacktombolbobot perfile, bukanantrean20. Ini **fixtureteknisdenganencodersintetis**, belumtrainingpretrained/GPU atauhasilpenelitianE62/QWKnaik. Logprivat `/tmp/e62-check-final.log`. Sourcebaru tidakmengubahE61/runtime lama.
+
+**Publikasi terverifikasi:** commit `f074248e043b6e8363779d23de27b8dd87ed70c0` sudahdipush; HEADremote dan keduanotebook/runtime/builder/checker dibacaulang byteidentik. HanyaMDdefaultdiprepends denganSHAterbaruuntukmempertahankanseluruhriwayatchatlain. Tidakmembuatdokumenbelajarlainyangtidakdiminta.
+
 ## Next plan dipilih: pilot graph residual Org/Lang pada parent E61, belum kode/run baru · 6 Desember 2026
 
 Pengguna meminta 'GAS WHATS NEXT PLAN' setelah auditbatch128 dan seluruh2148TRAIN. **Pilihan kandidat berikutnya: graph residual dua layer khususOrganisasi/Kebahasaan yang terinspirasi GAT-AES2025, parentE61.** Ini usulanpilot empiris, bukan bukti audit bahwa graphdibutuhkan/pasti generalisasinya naik. Tidak meminta auditColab/filetambahan; offlineassets sekaranglengkap. E48tetapkontrolhistoris, E61parenteksploratif sesuaiarahanpengguna; TESTlamaeksploratif.
