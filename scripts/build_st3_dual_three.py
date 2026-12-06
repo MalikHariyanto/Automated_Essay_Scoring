@@ -16,7 +16,8 @@ def formatted(value):
     return black.format_str(value, mode=black.Mode(line_length=100))
 
 
-def build():
+def build(sigmoid=False):
+    notebook_name = NAME.replace(".ipynb", "_Sigmoid.ipynb") if sigmoid else NAME
     source = ast.parse((ROOT / "scripts/single_rubric_st2.py").read_text())
     extra = ast.parse((ROOT / "scripts/st3_dual_sections.py").read_text())
     overrides = {n.name: n for n in extra.body if isinstance(n, ast.FunctionDef)}
@@ -75,7 +76,9 @@ def build():
         ):
             continue
         if text.startswith("EXPERIMENT ="):
-            text = "EXPERIMENT = 'ST3_Dual_Rubrik_S1S2S3'"
+            text = "EXPERIMENT = " + repr(
+                "ST3_Dual_Rubrik_S1S2S3" + ("_Sigmoid" if sigmoid else "")
+            )
         if text.startswith("CODE_SHA256 ="):
             text = "CODE_SHA256 = '__CODE_SHA256__'"
         if text.startswith("DATA_COMMIT ="):
@@ -94,6 +97,8 @@ def build():
                 refit_horizon="maximum_cv_epochs",
                 rubric_roberta_policy="S1_frozen_S3_online_shared_encoder",
             )
+            if sigmoid:
+                values.update(recipe="ST3_dual_rubric_concat_sigmoid", output_activation="sigmoid")
             text = "CFG = " + repr(values)
         if getattr(node, "name", "") == "SingleScoreModel":
             init = next(n for n in node.body if getattr(n, "name", "") == "__init__")
@@ -121,6 +126,10 @@ def encode_roberta_rubric(self):
                 "q = self.rubric_query(self.rubric_vector.float())",
                 "rubric = self.rubric_vector.float()\n                if self.scenario == 'S3':\n                    rubric = torch.cat([rubric, self.encode_roberta_rubric()], dim=1)\n                q = self.rubric_query(rubric)",
             )
+            if sigmoid:
+                text = text.replace(
+                    "prediction = self.head(features)", "prediction = self.head(features).sigmoid()"
+                )
         if getattr(node, "name", "") == "fit":
             # Keep ST2 fit math and use ST3's horizon for both CV and refit.
             text = text.replace(
@@ -196,6 +205,13 @@ Semua skenario fresh **5CV → refit → satu TEST**. Maks25epoch/patience5; ref
 
 Dua file otomatis GitHub pada folder `skripsi_final/input`. Dataset sumber2690 termasuk2nol tetap utuh; validasi kode menghasilkan2688aktif. Rubrik sumber memuat deskriptor0, tidak diubah. Guru hanya target loss/evaluasi. Pilih GPU dari menu Colab, lalu Run all pada runtime baru.
 """)
+    if sigmoid:
+        intro = "".join(cells[0]["source"]).replace("— Dual Rubrik", "— Dual Rubrik + Sigmoid")
+        intro = intro.replace(
+            "Head linear lama tidak dibatasi sigmoid; prediksi di luar0–10 tetap tercatat dan RMSE secara teori bisa >1. Tidak memotong prediksi untuk memperbagus RMSE.",
+            "**Ketiga skenario memakai sigmoid setelah MLP**: output0–1 kemudian dikembalikan ke subtotal0–10. Ini aktivasi saat training dan prediksi, bukan clipping laporan. Bobot/query/residual awal, resep dan split lainnya tetap; tidak ada janji QWK meningkat. Gunakan folder baru dan training ulang, jangan pakai hasil versi linear.",
+        )
+        cells[0]["source"] = intro.splitlines(True)
     md("## 1. Setup pustaka")
     code(SETUP.replace("'openpyxl>=3.1,<4'", "'openpyxl>=3.1,<4','ipywidgets>=8,<9'"))
     md(
@@ -290,13 +306,13 @@ Concat rubrik1792→128 dan inisialisasi blok RoBERTa nol merupakan adaptasi lok
         "metadata": {
             "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
             "language_info": {"name": "python"},
-            "colab": {"name": NAME},
+            "colab": {"name": notebook_name},
             "accelerator": "GPU",
             "aes": {
                 "code_sha256": fingerprint,
-                "parent": PARENT,
+                "parent": "6d6127197b991c071261d7749a0ea469877af50d" if sigmoid else PARENT,
                 "scenarios": ["S1", "S2", "S3"],
-                "variant": "ST3_single_score_dual_rubric_concat",
+                "variant": "ST3_single_score_dual_rubric_concat" + ("_sigmoid" if sigmoid else ""),
                 "cv_fits": 15,
                 "refit_fits": 3,
                 "rubric_extra_parameters": 98304,
@@ -306,12 +322,13 @@ Concat rubrik1792→128 dan inisialisasi blok RoBERTa nol merupakan adaptasi lok
         "nbformat": 4,
         "nbformat_minor": 5,
     }
-    path = ROOT / "skripsi_final/notebook" / NAME
+    path = ROOT / "skripsi_final/notebook" / notebook_name
     path.write_text(json.dumps(notebook, ensure_ascii=False, indent=1) + "\n")
     runtime = "\n\n".join(definitions).replace("__CODE_SHA256__", fingerprint)
-    (ROOT / "scripts/st3_dual_three.py").write_text(runtime)
+    runtime_name = "st3_dual_three_sigmoid.py" if sigmoid else "st3_dual_three.py"
+    (ROOT / "scripts" / runtime_name).write_text(runtime)
     print("Built", len(cells), "cells;", fingerprint)
 
 
 if __name__ == "__main__":
-    build()
+    build(sigmoid="--sigmoid" in __import__("sys").argv)
