@@ -1,3 +1,41 @@
+## Audit batch E61 dan semua2148TRAIN selesai diCloud: tokenizer sudah tersedia, jangan meminta auditColab lagi · 6 Desember 2026
+
+Pengguna mengunggah Audit_E61_Batch_Relasi.zip (1739584byte). CRCvalid dan SHA/ukuran11payload cocok manifest; diagnostic_batch.json, configRoBERTaasli, tokenizer slow danreferencefast lengkap. Semua20bagian/model/OOF/TEST/BGE sudahlengkap pada entrysebelumnya. **Blocker tokenizer/HFtelahselesai: sekarangCloudbisa menjalankanencoderaktual offline. Jangan meminta pengguna mengulangcell/uploadtokenizer/bobotlagi.** Tidak mengubah dataset/rubrik/label atau fusionconcat; cosine tetapukuranANTARGRADIENuntukaudit.
+
+**Hasil128TRAIN/16batch8:** meanarahOrg–Lang +0,103284, negatif2/16batch (bukan8/16contohterstratifikasi sebelumnya). ArahjointSGDordepertama berpotensiberlawanan untukOrg2/16,Lang1/16,Isi1/16,Mek1/16,subtotal0/16. SampeljointlabelOrg1Lang1=13,Org1Lang2=1,Org2Lang1=4,Org2Lang2=110. Ini lebihmendekatiprioralami, tetapi tetap subset/finalEMAevalmode/sevenparameters, bukanhistoricalAdamWtraining. Seluruh160pairrecords/jointsummary/signederrorcounts/NRMSE/MSEweightedclassaggregation dihitungulangcocok. Tidakmenjadikanpersenkonflikpointwise50% sebagai prevalensidataset.
+
+**Replikasi independen actualmodel diCloud SUDAH dilakukan**, bukanfixture: TorchCPU2.6/Transformers4.48.3, originaltokenizerslow+referencefast, configasli, strictloadcheckpointEMAhash239af549..., BGEcacheaktual, inputdatasetpinned/splitE48 yangsama. OfflineflagsHF_HUB_OFFLINE/TRANSFORMERS_OFFLINE aktif, tanpa downloadpretrained/newtokenizer/train. Sampleindices/batchsupport/jointdirections samaexact; maxdelta rawRMSE/bypassRMSE CPU–Colab5,96e-8 dan maxdelta meancosine9,29e-8. Seluruh16batch direplikasi dalam38,999detik. Ini menutup kekurangan auditforwardasli, bukan bukti peningkatanQWK. Bobotfilehash tetap sama.
+
+Pada128jawaban, bypassrelasi menaikkan rawRMSEOrg0,220630→0,240829 danLang0,221691→0,224574; errorabsolutlebihburuk120/128Org dan119/128Lang. Orgbenar119→118,Lang120→120. Bypassmempengaruhikeluaran tidakotomatisbermanfaat; pada dataTRAINini justru kebanyakanmerugikan. Karena itu menghapusrelasiatauotomatisPCGrad belumdidukungsebagai prioritas.
+
+**Audit tambahanoffline mencakupSEMUA2148developmentTRAIN**, finalEMA/weights tetap/nooptimizer/noTEST: normalkeluaran, bypassrelasi, bypasspromptkhususLang, bypassrubrikkhususLang. Intervensi dihitung darihiddenstatesyangsama. Khusus duaLangvariant, preactivationasli disimpan sehingga keduaintervensi **terpisah**, tidakberakumulasi. Sharedrelationtetapaktif padaLangvariants; pengaruhkeOrgdiukur, bukanmenganggapheadindependen. Tesfixture terpisah membandingkan poststateintervention denganforwardlangsungyangmenolkanoutputbranch terkait, cocoktol1e-6 dan seluruhweightsunchanged. FixturehanyaQAteknis; tabelberikut actualcheckpoint/dataasli.
+
+| Intervensi pada checkpoint tetap | Org RMSEraw | Org NRMSEfull | Org benar | Lang RMSEraw | Lang NRMSEfull | Lang benar |
+|---|---:|---:|---:|---:|---:|---:|
+|Normal E61|0.216496|10.8248%|2018/2148|0.240260|12.0130%|2003/2148|
+|Bypass relasi semua trait|0.228881|11.4441%|2021/2148|0.241541|12.0771%|2004/2148|
+|Bypass prompt hanya Lang|0.216708|10.8354%|2019/2148|0.252721|12.6361%|1994/2148|
+|Bypass rubrik hanya Lang|0.216527|10.8263%|2020/2148|0.242470|12.1235%|1994/2148|
+
+
+| Intervensi TRAIN | QWK Org | QWK Lang | Pearson Lang | AC2 Lang |
+|---|---:|---:|---:|---:|
+|normal|0.575891|0.627003|0.660262|0.917625|
+|no_relation|0.582275|0.630307|0.657899|0.918156|
+|lang_no_prompt|0.582554|0.603066|0.637017|0.912552|
+|lang_no_rubric|0.584672|0.618203|0.653229|0.911755|
+
+
+**Nuansa metrik:** bypassrelasi pada seluruhTRAIN memberi QWKOrg+0,006384/Lang+0,003304 dan+3/+1kategori benar, tetapi rawRMSE/Pearsonkeduanya memburuk. Orgscore1tetap101/180; gainsOrgdarimayoritas. Jadi jangan menyebutbypassmerugikansemuametrik atau menjustifikasi penghapusan darisatuangka. KeduaLangablation justrumenurunkanQWKLang: prompt0,627003→0,603066, rubrik0,627003→0,618203. Rubrikbypassmenambah5deteksiskor1Lang143→148 tetapi falsepositiveskor2→1naik40→54; kesalahanmayoritastetapdiperhitungkan. ParametercabangmembantuTRAINtidakmembuktikangeneralisasi; hasilintervensibukanmodelbaruyangdilatih. BaselinefixedEMAOrgTRAINQWK0,575891/Lang0,627003 vsOOF0,497594/0,528516vsTEST0,335671/0,348472: gapyangteramati adalah kemampuanpadaTRAINyangbelumterbawakejawabanbaru, bukanbuktikapasitasnol atauidentifikasipenyebabfitur/label/shift.
+
+**Deteksi skor1TRAIN:** normal: Org1 101/180, Lang1 143/248; no_relation: Org1 101/180, Lang1 144/248; lang_no_prompt: Org1 103/180, Lang1 138/248; lang_no_rubric: Org1 103/180, Lang1 148/248. Semua tabelini **TRAINin-sample**, bukanOOF/validation/TEST, bukanhasilmelatihvarianbaru. BaselineNormal adalahcheckpointEMAakhir, bukanTRAINonlineakhir yangmodelnyaberubahselamaupdate. Janganmenggabungangka ini dengan historyTRAINonline atau mengklaim generalisasi membaik. NRMSEfull dibagirubrik4/2/2/2, bukan spanaktif. QWKTESTE61 tetapOrg0,335671/Lang0,348472; tidakdievaluasiulanguntukmemilihvariant.
+
+**Interpretasi/keputusan:** E61parenteksploratif sesuai pengguna/E48kontrol tetap. PrioritasmenjagarelasiOrg yangterlihatmembantu padaTRAIN, tidakmematikanrelasisebagai solusicoba-coba. Tidakmenganggapkonflikgradienglobal sebagaipenyebabutama; auditbatchmemperlemah alasanotomatisPCGrad. Auditbranchberikut untukmemisahkankontribusiprompt/rubrik hanyadiagnosis danbuktipemilihancalon, bukan otorisasi mengklaimE62baru/hipotesisnovel. E12sudahablasipromptglobal/E13khususOrg/E34relasi/E35rubrik; janganmenamaipenghapusancabanglamaseolahhipotesisbaru. Jika suatuvariant membantuTRAIN, tetapperluvalidasiOOFterpisahpadaprotokolyangditetapkan sebelumTEST; jikamerugikan, janganhapusjaluritu. Tidakmengubahambang/bobotLang/epoch/nilaiguru untukmengejarTEST.
+
+**Telaahsourcepaper lanjutan agar tidak menyalinCSPD secara buta:** DPREScommitb93e5db2e36028673265bf2e1b72f8f571926ccd, losses.py/run_main.py dibandingfullPDFunggahanEq10–11. Source SC_loss correlation_coefficient tidakcentering(PCCpaper), positive_hs=sim_scores[1:] memasukkannegativeyangjuga dipilih; hidden_sim_loss menetapkandiagonal-inf laluargminsehingganegativepairselalu(self,self) pada contohsintetis yangdites. Rumuspaperlambda*SCL+(1-lambda)*SDL tetapi run_main memakai(1-lambda)*scl+lambda*hsl; padaepoch1/50bobotsclsource0,0004vs0,9996paper. Ini ketidaksesuaianversisource yangdiobservasi, **bukan pembuktianpaperinvalid atau publishedresults menggunakanbugtersebut**; asosiasirepotitle/revisiondibatasi. CSPD bukan curriculumkesulitanesai; itu consistency–specificityprogressivedecoupling. Jangan menambahkanCSPDmentahkeE61 atau menyebutE58telahmereplikasinyapenuh.
+
+Buktikerjalokalprivat /tmp/e61-result-audit/batch_received/, offline_batch_replication.json, offline_replication.log, offline_runner.py, component_aggregate.json, private_component_predictions.npz, offline_component_audit.py, test_component_interventions.py, dpres_cspd_source_cautions.json. Audit2148selesai 417.09detik. Tidakmempublikasikanrawpredictions/teks/IDs/weights/tokenizerunggahan; hanyaagregat diMD. Tidakmembuatdokumenlain tanpadiminta. SeluruhhistoryMDchatlain dipertahankan.
+
 ## Audit lanjutan E61: arah gabungan loss dihitung; kode batch128 dan signedrelation siap · 6 Desember 2026
 
 Pengguna meminta 'LANJUT AUDITNYA' sesudah hasil16jawaban dan klarifikasi cosine. Tidak mengganti fusionconcat atau menambah cosine sebagaifitur/loss. Tidak membuatE62 atau mengulangtraining. Semua20bagianE61 danhasilgradien pertama sudah lengkap; tidak memintaunggahulangbobot.
