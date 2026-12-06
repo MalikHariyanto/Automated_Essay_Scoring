@@ -1,3 +1,96 @@
+## Penegasan jalur encoder dan tokenisasi multi-trait · 7 Desember 2026
+
+Pengguna meminta update MD setelah memastikan RoBERTa dan BGE-M3 mengekstraksi
+fitur melalui jalur masing-masing. **Tidak ada perubahan kode/arsitektur atau run
+training baru pada pembaruan ini.** Catatan ini melengkapi entry perbaikan struktur
+dan setup di bawah; riwayat lama dipertahankan seluruhnya.
+
+### Acuan notebook yang digunakan
+
+Kode terbaru yang sudah dipush: commit `770896aa917a84ecb3019f0463056b04f97b898a`,
+branch pengembangan `codex/st3-dual-rubric-three`, juga tersedia di default `codex/aes-learning`.
+
+- Multi-trait: `skripsi_final/notebook/AES_Dual_Rubrik_S1S2S3.ipynb`, **14 cell kode**.
+  [Colab](https://colab.research.google.com/github/MalikHariyanto/Automated_Essay_Scoring/blob/770896aa917a84ecb3019f0463056b04f97b898a/skripsi_final/notebook/AES_Dual_Rubrik_S1S2S3.ipynb).
+- Single-trait pilihan terbaru: `skripsi_final/notebook/AES_ST3_Dual_Rubrik_S1S2S3_Sigmoid.ipynb`,
+  **16 cell kode**, sigmoid pada S1/S2/S3, satu subtotal per jawaban.
+  [Colab](https://colab.research.google.com/github/MalikHariyanto/Automated_Essay_Scoring/blob/770896aa917a84ecb3019f0463056b04f97b898a/skripsi_final/notebook/AES_ST3_Dual_Rubrik_S1S2S3_Sigmoid.ipynb).
+- Jangan mengirim link versi lama 90/102 cell atau ST3 linear sebagai versi terbaru.
+  Heading mengikuti proses, fungsi pendukung satu proses dikelompokkan, pemanggilan
+  CV/refit/TEST/laporan berada dalam section masing-masing skenario. Tidak kembali
+  ke satu cell untuk tiap fungsi atau import. File Colab salinan lama tidak berubah otomatis.
+
+### Jalur S3 multi-trait yang sudah dijelaskan kepada pengguna
+
+```text
+Soal + kunci + jawaban siswa
+├─ tokenizer RoBERTa → encoder RoBERTa fine-tuned → ScalarMix per trait
+│  → CLS/mean window768 → LayerNorm768 ──────────────────────────┐
+└─ tokenizer BGE → encoder BGE frozen → fitur1024               │
+   → projection256 + LayerNorm256 ─────────────────────────────┴→ concat1024
+                                                               → head per trait
+
+Empat teks rubrik guru (Isi, Organisasi, Kebahasaan, Mekanik)
+├─ BGE frozen → empat vektor1024 ─┐
+└─ RoBERTa trainable → empat768 ──┴→ concat1792 per trait → query64
+                                     → attention atas token jawaban RoBERTa
+                                     → residual ke hidden trait
+```
+
+**Vektor BGE tidak dimasukkan sebagai input encoder RoBERTa dan tidak menggantikan
+hasil ekstraksi RoBERTa.** Keduanya membuat representasi dari teks melalui tokenizer
+dan encoder masing-masing. Fitur esai kedua cabang digabung setelah representasi terbentuk.
+RoBERTa esai dan rubrik pada S3 berbagi bobot encoder yang sama, dengan forward terpisah;
+tidak menambah encoder ketiga atau guru/model LLM.
+
+Batas penjelasan: setelah concat rubrik, query gabungan memang memengaruhi pembobotan
+token RoBERTa di modul attention. Jadi, jangan mengklaim kedua jalur sepenuhnya tidak
+berinteraksi sampai output akhir. Interaksi tersebut terjadi setelah vektorisasi,
+bukan karena encoder RoBERTa menerima embedding BGE sebagai input.
+
+Koreksi riwayat: sebelum dual rubrik pun **fitur esai RoBERTa sudah berasal dari
+RoBERTa sendiri**. Yang semula hanya direpresentasikan BGE adalah rubriknya.
+Jangan menyetujui premis bahwa fitur esai RoBERTa sebelumnya sekadar mengambil fitur BGE.
+
+Scope skenario multi-trait: **S1 RoBERTa saja, S2 BGE saja, S3 gabungan dua encoder**.
+S1/S2 mempertahankan baseline E47 tanpa jalur rubrik eksplisit; jangan tertukar dengan
+ST3 single-trait yang baseline-nya memiliki conditioning rubrik.
+MLP S1 `768→256→5`, S2 `1024→256→5`: angka5 adalah empat skor trait + satu subtotal,
+bukan lima window. S3 memprediksi empat trait melalui head distribusi dan subtotal
+melalui head sendiri. Subtotal head dan jumlah empat prediksi trait dapat berbeda.
+Skor guru hanya target loss/evaluasi, bukan input fitur.
+
+### Tokenisasi, vektorisasi, dan progress yang terlihat
+
+Pengguna tidak melihat progress tokenisasi RoBERTa seperti BGE. Sudah dijelaskan:
+
+- Tokenisasi menghasilkan ID token/mask/window; vektorisasi menghasilkan representasi
+  encoder. Tokenizer tidak ikut di-fine-tune pada kode ini.
+- BGE frozen meng-encode dataset di awal, menyimpan fitur dalam cache, lalu digunakan
+  ulang. Itulah progress ekstraksi fitur BGE yang terlihat terpisah.
+- Pada S1/S3, tokenisasi batch dipanggil lewat `JointEngine.forward` →
+  `pair_batch_windows` → `pair_content_windows`; encoder menerima `windows` lewat
+  `self.roberta(**windows, ...)`. Representasi RoBERTa dihitung dalam forward training;
+  loss/backward kemudian memperbarui bobot encoder. Tidak adanya progress tokenisasi
+  terpisah bukan berarti RoBERTa tidak memproses teks.
+- Token rubrik S3 disimpan di `roberta_rubric_ids`/mask; representasi rubrik dihitung
+  ulang dengan bobot model terkini. Istilah **RoBERTa online** berarti model training
+  yang sedang diperbarui, bukan layanan internet/API. Evaluasi multi-trait memakai
+  bobot EMA sesuai resep; jangan mencampur istilah online dengan EMA.
+- Frozen menentukan apakah bobot berubah. Progress mana yang terlihat merupakan
+  pilihan pengaturan log kode, bukan aturan bahwa hanya frozen encoder bisa terlihat.
+
+### Status yang tetap berlaku
+
+Dua input GitHub otomatis; dataset2690 termasuk2nol tetap di sumber, validasi kode
+memisahkan2pending sehingga2688aktif. Tidak mengganti skor guru/rubrik.
+Empat metrik utama tetap RMSE/Pearson/QWK/Gwet AC2; RMSE multi-trait memakai skala
+aktif per trait, bukan memaksa tiga koefisien lain ke0–1. Tidak menambah recall/MAE.
+Setup ST3 tidak memaksa ipywidgets8; widget hanya UI unduhan opsional, fallback tersedia.
+Uji teknis struktur/model/laporan sudah lulus sebagaimana entry sebelumnya;
+**belum ada hasil pretrained GPU untuk varian dual rubrik terbaru** dan tidak ada
+klaim QWK meningkat. Pengguna meminta handover ini, bukan eksperimen baru.
+
 ## Perbaikan setup ipywidgets dan notebook per proses selesai · 6 Desember 2026
 
 Pengguna mengalami error cellsetup `ipywidgets sudah dimuat dengan versi berbeda`.
