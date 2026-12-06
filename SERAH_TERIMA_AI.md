@@ -1,3 +1,37 @@
+## ST3 S1/S2/S3 sigmoid diminta dan selesai · 6 Desember 2026
+
+Pengguna meminta **ST3 memakai sigmoid** setelah penjelasan perbedaan headlinear ST3 dan outputbounded multi-trait.
+Dibuat varian terpisah ketiga skenario: `AES_ST3_Dual_Rubrik_S1S2S3_Sigmoid.ipynb`.
+[Colab](https://colab.research.google.com/github/MalikHariyanto/Automated_Essay_Scoring/blob/07eb318baee008ee1d5c9c189484f528347b089b/skripsi_final/notebook/AES_ST3_Dual_Rubrik_S1S2S3_Sigmoid.ipynb) ·
+[Download](https://github.com/MalikHariyanto/Automated_Essay_Scoring/raw/07eb318baee008ee1d5c9c189484f528347b089b/skripsi_final/notebook/AES_ST3_Dual_Rubrik_S1S2S3_Sigmoid.ipynb).
+Kode branch `codex/st3-dual-rubric-three`, commit `07eb318baee008ee1d5c9c189484f528347b089b`; parentlinear `6d6127197b991c071261d7749a0ea469877af50d`.
+`prediction=self.head(features).sigmoid()` diterapkan saat TRAIN/VALIDATION/refit/TEST/prediksi baru
+untuk S1/S2/S3. Target tetap skor/10, decode subtotal0–10. Bukan clip angkaExcel;
+sigmoid membatasi keluaran namun tidak menjamin QWKnaik dan dapatmengecilkangradien ketika saturasi.
+Tidak mengubah initquery/residual, LR, loss, split, seed, horizon25, EMA(policy none),
+rubrik/data atau modulmodel lain. User menanyakan pilihan inisialisasi optimal; itu diskusi,
+bukan otorisasi otomatis menambah treatment baru. Janganklaim inisialisasi tertentu terbukti optimal.
+
+Builder/checker lama ditambah flag `--sigmoid`; mode default tetap menghasilkan notebook/runtime
+linear **byte-identik**(fingerprint b67232...). Runtimebaru `scripts/st3_dual_three_sigmoid.py`.
+Root `ST3_Dual_Rubrik_S1S2S3_Sigmoid`, cfgoutput_activation='sigmoid',recipe/hashbaru;
+tidakmemakai cachebobot/CV linear. Butuhtrainingbaru5CV+refit+TEST masing-masing (18fits total).
+Notebook116cell/102code/144298byte, codeSHA f15ffd6b73a3b668f3c35b1884c76f5d91852fd26c271b26adb4b571997b947e.
+InputGitHubdua file/sumber2690 termasuk2nol/aktif2688/exactsplit tetap. Empatmetrik/report/ZIP tetap.
+
+QA `/tmp/aes-e48-env/bin/python -u scripts/check_st3_dual_three.py --sigmoid`,exit0,
+log `/tmp/st3-sigmoid-check.log`. Ujibatas0–1/decoded0–10 seluruhmodel termasuklogit±50;
+wholeRunall102cell(exceptsetupalreadyinstalled),15CV+3refit+3TEST/cachereuse,
+Excel/perbandingan9baris/NPZ/ZIPCRC≤30MB/rekonstruksitensorS3 sama lulus.
+Encoder/label training sintetis, bukanpretrainedGPU; tidakmengaranghasilQWKbaru.
+Publikasihanya4filekode danMDexisting secara path-scoped tanpa forcepush/menimpa kerja chatlain.
+
+Penjelasan anotasi pengguna dijawab di chat, tidakdibuat laporan analisis terpisah:
+“dual”=dua representasi encoder untuk **masing-masing empat teksrubrik**, bukan dua aspek;
+MLP768/1024→256→**5**=4trait+1subtotal, bukan5window;
+“RoBERTaonline”=bobotmodeltrainingterkini yangdi-finetune, bukanlayananinternet.
+S1/S2multi-trait tetapbaselineE47 tanpa jalurrubrik eksplisit; jangan tertukar ST3S1/S2rubricconditioned.
+
 ## ST3 dual rubrik S1/S2/S3 lengkap siap · 6 Desember 2026
 
 Pengguna meminta perlakuan dual-rubrik juga untuk AES ST3 dan versi **S1/S2/S3**.

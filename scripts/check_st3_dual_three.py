@@ -20,7 +20,10 @@ import torch
 from openpyxl import load_workbook
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import st3_dual_three as m
+import importlib
+
+SIGMOID = "--sigmoid" in sys.argv
+m = importlib.import_module("st3_dual_three_sigmoid" if SIGMOID else "st3_dual_three")
 import single_rubric_st2 as old
 from check_st1_single_rubric import Tok
 
@@ -52,7 +55,8 @@ class TinyEncoder(torch.nn.Module):
 def main():
     torch.set_num_threads(2)
     torch.manual_seed(4444)
-    path = ROOT / "skripsi_final/notebook/AES_ST3_Dual_Rubrik_S1S2S3.ipynb"
+    name = "AES_ST3_Dual_Rubrik_S1S2S3" + ("_Sigmoid" if SIGMOID else "") + ".ipynb"
+    path = ROOT / "skripsi_final/notebook" / name
     notebook = json.loads(path.read_text())
     nbformat.validate(nbformat.from_dict(notebook))
     codes = ["".join(c["source"]) for c in notebook["cells"] if c["cell_type"] == "code"]
@@ -157,7 +161,7 @@ def main():
         if key != "rubric_query.weight":
             assert torch.equal(value, model.state_dict()[key]), key
     # Different GEMM widths/storage can change CPU rounding at the last bits.
-    torch.testing.assert_close(a, b, atol=1e-5, rtol=1e-4)
+    torch.testing.assert_close(a.sigmoid() if SIGMOID else a, b, atol=1e-5, rtol=1e-4)
     # Activate the zero-start path for an isolated gradient/content-sensitivity check.
     with torch.no_grad():
         model.rubric_query.weight[:, 1024:].normal_(std=0.02)
@@ -187,6 +191,23 @@ def main():
         )
     s2 = m.SingleScoreModel(None, bge_rubric, {**cfg, "scenario": "S2"})
     assert not hasattr(s2, "roberta")
+    if SIGMOID:
+        for scenario, instance in [("S1", s1), ("S2", s2), ("S3", model)]:
+            engine = m.Engine(instance, bundle, bge, {**cfg, "scenario": scenario}, tok)
+            with torch.no_grad():
+                prediction = engine.forward([0])
+                assert bool(((prediction >= 0) & (prediction <= 1)).all())
+                raw = engine.predict([0])
+                assert bool(((raw >= 0) & (raw <= 10)).all())
+                old_bias = instance.head[-1].bias.clone()
+                for bias in [-50.0, 50.0]:
+                    instance.head[-1].bias.fill_(bias)
+                    extreme = engine.forward([0])
+                    assert bool(((extreme >= 0) & (extreme <= 1)).all())
+                instance.head[-1].bias.copy_(old_bias)
+        print(
+            "PASS sigmoid train/inference bounds on all three scenarios, including extreme logits"
+        )
     del model, base, s1, s2
     print(
         "PASS independent encoder branches, concat1792, +98304 parameters, initial parity and live rubric gradients"
