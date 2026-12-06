@@ -1,3 +1,9 @@
+## Koreksi dua skor nol: cek langsung dataset GitHub yang dipakai E61 · 6 Desember 2026
+
+Dataset terpin8f1fd236 diunduh langsung, SHA9889f3e4046a87af89a2477648016fbf1ccb41051054cde45e55b152d4b341ad cocok. Ada dua baris semuaempattrait/subtotal0 dari2690baris. **Keduanya bukan sel jawaban kosong**: jawaban berupa isian numerik singkat. Status_Penilaian keduanya bertuliskan 'Perlu konfirmasi nilai 0'. Pernyataan asisten sebelumnya tentang dua contoh kosong tidak tepat. Keberadaan label0 memang nyata; statuskonfirmasi juga nyata. Tidak menentukan validitas nilai dari status ini saja. Dataset path sama pada branch default menghasilkan404, sehingga tidak mengklaim versi default terbaru identik; yang terverifikasi adalah dataset pinned yang dipakai E61.
+
+Loader E61 mengecualikan setiap baris jika ada trait==0, bukan membaca Status_Penilaian. Jadi penjelasan sebelumnya seolah kode menyeleksi berdasarkan pending harus dikoreksi: ini filter nol menyeluruh. Dua baris tersebut tidak masuk TRAIN/CV/TEST. Nol sah sesuai penilaian guru layak disertakan pada versi berikut, dengan kategori/normalisasi target mencakup0 serta kontrak/split baru. Jangan menyebut isian ini kosong, mengubah skor guru/status otomatis, atau diam-diam mengubah E61. Pengguna sedang meminta pemeriksaan; belum membuat versi pengganti. Hanya koreksi serah terima, tanpa publikasi data individual.
+
 ## Hasil aktual ST3: RMSE sedikit membaik, QWK dan ketepatan turun · 6 Desember 2026
 
 **Permintaan:** pengguna mengunggah ST3 bagian001–010dari020 dan meminta analisis. Fokus S3 single-trait/subtotal per jawaban, bukan empat trait. Pembaruan ini menggantikan status “belum ada hasil ST3” pada entry penerbitan sebelumnya. Tidak membuat treatment baru, melatih S1/S2, atau menjalankan CV. Preferensi kode selanjutnya hanya S3 tetap berlaku. Hanya MD serah terima ditambah; teks, identitas, prediksi individual, fitur dan bobot mahasiswa tidak dipublikasikan.
