@@ -1,0 +1,50 @@
+[
+  {
+    "priority": "P0",
+    "plan": "E61: paritas horizon scheduler refit",
+    "evidence": "F01,F02,F03; exact source+LR arithmetic; differentialCVtest",
+    "change": "Refit actualepochs tetapmedianCV; schedulerhorizon tetapmaxCV25. Progressmanualtidakmengubahshuffle.",
+    "not_changed": "S3E48, semuaLR/loss/seed/data/split/rubrik/EMA; tidakstackE60/SIL/LRO.",
+    "hypothesis": "PreservingselectedCVtrajectory mayreduce protocol-inducedOOF→TESTgap.",
+    "success_criteria": "ReportQWKOrg/Lang,macro4,NRMSE,minorityrecall/precision; both0,50targetnotguaranteed. NoTEST-basedselection.",
+    "falsification": "If targetdiscriminationdoesnotimprove, scheduleraloneisnotasufficientexplanation. Do notretuneTEST.",
+    "status": "E61 disiapkan dan diuji, belum training penelitian. Research B Schedule_Consistent_Refit menguji perubahan searah: pilih satu, jangan menjalankan keduanya sebagai hipotesis berbeda.",
+    "novelty": "PemulihanprotokolE17D, bukanhipotesis/metodebaru."
+  },
+  {
+    "priority": "P1",
+    "plan": "DiagnosischeckpointterlatihdiTRAIN",
+    "evidence": "F16,F24,F29; bobotE59tidakdikirim",
+    "change": "Ukurgradnorm/cosine tiaploss pada sharedparameter subset; sensitivitaskonteks/urutan hanya sebagaiintervention, bukanakurasi pada label palsu.",
+    "not_changed": "Tidakoptimizer.step; tidakmelatihkandidatbaru; tidakmenilaiulanglabelguru.",
+    "hypothesis": "Interferensi atauketidakpekaanstruktur hanya layakditreatmentsetelahterukur.",
+    "success_criteria": "Conflictrate/norm/sample/supportparametersubsettercatat; bandingkanpertrait/prompt/kelas.",
+    "falsification": "Noconflictevidence→janganPCGrad; lowbranchsensitivitywithoutproof→janganmenyalahkanconcat.",
+    "status": "BelumterukurkarenaweightsterlatihE59tidaktersedia; E61akanmenyimpanbobotuntukaudit.",
+    "novelty": "Diagnosis, bukanmenamaiulangMoE/gate."
+  },
+  {
+    "priority": "P1",
+    "plan": "Auditkonstruk/raterpadakasusdiscordantOOF",
+    "evidence": "F07,F09,F11,F28; literaturevalidity",
+    "change": "Blindreviewguru untukjawabanlebihpanjangnamunOrg/Lang1 danIsi≥3; duaraterspadasubsampelterstratifikasi.",
+    "not_changed": "Skorguruyangada tidakdiubahotomatis; tidakpakaiTESTuntukmemilihmodel.",
+    "hypothesis": "Evidencefortargetspecificqualityandlabelreliabilitymaybelimited.",
+    "success_criteria": "IAAdanrubricagreement; alasanpenilaiantercatat; datareviewprivat.",
+    "falsification": "If ratersagreeandfeaturesclear, donotblamelabels; investigatelearnedrepresentation.",
+    "status": "Rencanapengumpulandatabukti; bukanpermintaanpenggunamengonfirmasisekarang.",
+    "novelty": "Validitaspenelitian, bukantrikoptimisasi."
+  },
+  {
+    "priority": "P2",
+    "plan": "Representationtreatmentsetelahdiagnosis",
+    "evidence": "DPRES/SICTS/ArTS/GATauthorcodeandF19-F27",
+    "change": "Pilihsatukomponen yangsesuaidenganmekanismeterukur; cekregisterdanactualassumptionsbinarytraits.",
+    "not_changed": "Tidakmenumpukkomponenataumengklaimpaperfull direproduksidariregularizersaja.",
+    "hypothesis": "Conditionaltodirectevidence; belumditetapkanmetodebaru.",
+    "success_criteria": "Buktikandifferentiablepathaktif, diagnosiskonteks, comparisonwithsameprotocol.",
+    "falsification": "Noevidenceortransfermismatch→rejectcandidatebeforeexpensiveGPUrun.",
+    "status": "Belum dipilih sebagai treatment; keputusan metode mengikuti bukti, tanpa mengarang penyebab.",
+    "novelty": "Noarbitrarynewlambda/seed/gate/CEasnewhypothesis."
+  }
+]

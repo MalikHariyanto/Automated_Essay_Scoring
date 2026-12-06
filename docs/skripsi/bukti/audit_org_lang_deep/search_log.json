@@ -1,0 +1,914 @@
+[
+  {
+    "query": "\"multi-trait\" \"essay\" in:readme",
+    "total_count": 42,
+    "items": [
+      {
+        "full_name": "MalikHariyanto/Automated_Essay_Scoring",
+        "description": null,
+        "html_url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring",
+        "default_branch": "codex/aes-learning",
+        "updated_at": "2026-11-07T13:52:12Z"
+      },
+      {
+        "full_name": "haberlah/automated-essay-scoring",
+        "description": "Automated Essay Scoring system (AES) for Year 5 NAPLAN essays using LightGBM with uncertainty quantification. Achieves 6/8 deployment thresholds via intelligent deferral. Includes edge-deployable AI feedback generation. UTS | Institute of Data Capstone Project.",
+        "html_url": "https://github.com/haberlah/automated-essay-scoring",
+        "default_branch": "main",
+        "updated_at": "2026-11-30T04:44:42Z"
+      },
+      {
+        "full_name": "AwakenPurity/NarrativeBench",
+        "description": "Benchmarking Multi-trait Automated Scoring and Feedback Efficacy of Large Language Models for Chinese Narrative Essays",
+        "html_url": "https://github.com/AwakenPurity/NarrativeBench",
+        "default_branch": "main",
+        "updated_at": "2026-11-10T12:58:28Z"
+      },
+      {
+        "full_name": "jxylalala-source/READER",
+        "description": null,
+        "html_url": "https://github.com/jxylalala-source/READER",
+        "default_branch": "main",
+        "updated_at": "2026-11-21T14:58:36Z"
+      },
+      {
+        "full_name": "HZY-blcu/MMES-CSL",
+        "description": "MMES-CSL: A Multi-Modal and Multi-Trait Essay Scoring Dataset for Chinese as a Second Language",
+        "html_url": "https://github.com/HZY-blcu/MMES-CSL",
+        "default_branch": "main",
+        "updated_at": "2026-11-18T11:19:09Z"
+      },
+      {
+        "full_name": "doheejin/ArTS",
+        "description": "This repository is the implementation of the ArTS architecture, introduced in the paper, Autoregressive Score Generation for Multi-trait Essay Scoring (EACL Findings 2024).",
+        "html_url": "https://github.com/doheejin/ArTS",
+        "default_branch": "main",
+        "updated_at": "2026-11-11T11:59:47Z"
+      },
+      {
+        "full_name": "2471236541/MtAES",
+        "description": "Multi-Trait Automated Essay Scoring and Its Gated Trait-Level Correction Method under Low-Resource Conditions",
+        "html_url": "https://github.com/2471236541/MtAES",
+        "default_branch": "main",
+        "updated_at": "2026-10-31T10:08:42Z"
+      },
+      {
+        "full_name": "ChengshuaiZhao0/Awesome-Trustworthy-AI4Edu",
+        "description": null,
+        "html_url": "https://github.com/ChengshuaiZhao0/Awesome-Trustworthy-AI4Edu",
+        "default_branch": "main",
+        "updated_at": "2026-10-26T20:41:29Z"
+      },
+      {
+        "full_name": "Emma-language-1/Emma-language-1",
+        "description": null,
+        "html_url": "https://github.com/Emma-language-1/Emma-language-1",
+        "default_branch": "main",
+        "updated_at": "2026-10-10T14:32:17Z"
+      },
+      {
+        "full_name": "chrisliu298/awesome-rubric-rewards",
+        "description": "A curated list of rubrics, checklists, criteria sets, principles, and scoring guides used to score, rank, verify, filter, or train modern generative models.",
+        "html_url": "https://github.com/chrisliu298/awesome-rubric-rewards",
+        "default_branch": "main",
+        "updated_at": "2026-12-04T18:08:50Z"
+      },
+      {
+        "full_name": "kk-fish/prose-aes",
+        "description": "prose-aes",
+        "html_url": "https://github.com/kk-fish/prose-aes",
+        "default_branch": "main",
+        "updated_at": "2026-09-17T08:49:55Z"
+      },
+      {
+        "full_name": "doheejin/SWIM",
+        "description": "Official repository for the EMNLP paper, \"SWIM: Student Writing Simulation via Proficiency-Conditioned Generation\"",
+        "html_url": "https://github.com/doheejin/SWIM",
+        "default_branch": "main",
+        "updated_at": "2026-11-06T01:23:25Z"
+      },
+      {
+        "full_name": "dsdfcs/AEF",
+        "description": null,
+        "html_url": "https://github.com/dsdfcs/AEF",
+        "default_branch": "main",
+        "updated_at": "2026-09-03T09:29:30Z"
+      },
+      {
+        "full_name": "samlee946/GAT-AES",
+        "description": null,
+        "html_url": "https://github.com/samlee946/GAT-AES",
+        "default_branch": "main",
+        "updated_at": "2026-09-01T05:30:42Z"
+      },
+      {
+        "full_name": "Atiyahsama/HiFTS",
+        "description": "[EMNLP 2026 Findings] A Unified Framework to Elicit Structured Feedback for Interpretable Multi-Trait Essay Scoring",
+        "html_url": "https://github.com/Atiyahsama/HiFTS",
+        "default_branch": "main",
+        "updated_at": "2026-08-28T12:25:37Z"
+      }
+    ]
+  },
+  {
+    "query": "\"essay scoring\" \"organization\" in:readme",
+    "total_count": 230,
+    "items": [
+      {
+        "full_name": "Wait021/ArxivDaily",
+        "description": "每日论文日报：arXiv 关键词（翻译智能体/Agent/PPT）+ HF 本周热门榜 + LLM 全文中文总结，GitHub Actions 自动运行",
+        "html_url": "https://github.com/Wait021/ArxivDaily",
+        "default_branch": "main",
+        "updated_at": "2026-12-01T02:53:29Z"
+      },
+      {
+        "full_name": "tahir80/Agentic_AI_papers",
+        "description": null,
+        "html_url": "https://github.com/tahir80/Agentic_AI_papers",
+        "default_branch": "main",
+        "updated_at": "2026-11-12T03:16:02Z"
+      },
+      {
+        "full_name": "grrlkk/writing-agent-arxiv-daily",
+        "description": "Daily arXiv tracker for writing agent / revision-control research",
+        "html_url": "https://github.com/grrlkk/writing-agent-arxiv-daily",
+        "default_branch": "main",
+        "updated_at": "2026-11-12T02:55:59Z"
+      },
+      {
+        "full_name": "gopala-kr/summary",
+        "description": "summaries of all the papers I read",
+        "html_url": "https://github.com/gopala-kr/summary",
+        "default_branch": "master",
+        "updated_at": "2026-11-19T22:50:26Z"
+      },
+      {
+        "full_name": "xiaohuiyan/awesome-experience-driven-agents",
+        "description": "A curated list of LLM agents that learn from their own trajectories: formation, organization, utilization, and maintenance of agent experience. Companion to the survey \"From Trajectories to Experience\".",
+        "html_url": "https://github.com/xiaohuiyan/awesome-experience-driven-agents",
+        "default_branch": "main",
+        "updated_at": "2026-12-05T08:11:30Z"
+      },
+      {
+        "full_name": "Jeryi-Sun/LLM-and-Law",
+        "description": "This repository is dedicated to summarizing papers related to large language models with the field of law",
+        "html_url": "https://github.com/Jeryi-Sun/LLM-and-Law",
+        "default_branch": "main",
+        "updated_at": "2026-12-01T18:48:45Z"
+      },
+      {
+        "full_name": "darisdzakwanhoesien2/teaching_tools",
+        "description": null,
+        "html_url": "https://github.com/darisdzakwanhoesien2/teaching_tools",
+        "default_branch": "main",
+        "updated_at": "2026-06-20T16:30:21Z"
+      },
+      {
+        "full_name": "sereguillakimberly/output-scanner",
+        "description": null,
+        "html_url": "https://github.com/sereguillakimberly/output-scanner",
+        "default_branch": "main",
+        "updated_at": "2026-12-02T04:43:30Z"
+      },
+      {
+        "full_name": "meleseabrham/Online-Examination-and-Academic-Management-System",
+        "description": null,
+        "html_url": "https://github.com/meleseabrham/Online-Examination-and-Academic-Management-System",
+        "default_branch": "main",
+        "updated_at": "2026-08-03T14:04:22Z"
+      },
+      {
+        "full_name": "Joaco6000/Admissions-Agent",
+        "description": "Admissions Agent that helps you with your university aplication and gives you an estimated percentage of posibilities of aceptacion based on your academic profile.",
+        "html_url": "https://github.com/Joaco6000/Admissions-Agent",
+        "default_branch": "main",
+        "updated_at": "2026-12-02T00:30:58Z"
+      },
+      {
+        "full_name": "zeleny-ondrej/STNN-Weekly-Arxiv",
+        "description": "Scraping repository of the most relevant topics with regards to Spatio-Temporal Neural Networks available in the arXiv archive. The repository and workflow is based on https://github.com/SpikingChen/SNN-Daily-Arxiv.",
+        "html_url": "https://github.com/zeleny-ondrej/STNN-Weekly-Arxiv",
+        "default_branch": "master",
+        "updated_at": "2026-11-10T03:53:48Z"
+      },
+      {
+        "full_name": "SARAGEH/student-atlas-public",
+        "description": null,
+        "html_url": "https://github.com/SARAGEH/student-atlas-public",
+        "default_branch": "main",
+        "updated_at": "2026-10-26T18:14:57Z"
+      },
+      {
+        "full_name": "Lyz103/LLM-Agent-Paper-daily",
+        "description": "Automatically Update LLM-Agent Papers Daily using Github Actions (Update Every 12th hours)",
+        "html_url": "https://github.com/Lyz103/LLM-Agent-Paper-daily",
+        "default_branch": "main",
+        "updated_at": "2026-11-09T18:08:40Z"
+      },
+      {
+        "full_name": "YuzeHao2023/daily-arxiv-ai4bio",
+        "description": "🎓Automatically Update AI4Bio Papers Daily using Github Actions",
+        "html_url": "https://github.com/YuzeHao2023/daily-arxiv-ai4bio",
+        "default_branch": "main",
+        "updated_at": "2026-12-05T06:23:09Z"
+      },
+      {
+        "full_name": "roberto1648/Exploring-the-application-of-AI-to-student-essay-assessment",
+        "description": "Apply a general-purpose LLM to the scoring of open-ended student essays and see how could it be aligned with human scoring.",
+        "html_url": "https://github.com/roberto1648/Exploring-the-application-of-AI-to-student-essay-assessment",
+        "default_branch": "main",
+        "updated_at": "2026-11-28T18:15:06Z"
+      }
+    ]
+  },
+  {
+    "query": "\"essay scoring\" \"grammar\" in:readme",
+    "total_count": 407,
+    "items": [
+      {
+        "full_name": "omarsabri125/essay-scoring",
+        "description": null,
+        "html_url": "https://github.com/omarsabri125/essay-scoring",
+        "default_branch": "main",
+        "updated_at": "2026-12-03T11:31:36Z"
+      },
+      {
+        "full_name": "VuVietAnh2309/VuVietAnh2309",
+        "description": "About me",
+        "html_url": "https://github.com/VuVietAnh2309/VuVietAnh2309",
+        "default_branch": "main",
+        "updated_at": "2026-11-20T04:42:31Z"
+      },
+      {
+        "full_name": "Wait021/ArxivDaily",
+        "description": "每日论文日报：arXiv 关键词（翻译智能体/Agent/PPT）+ HF 本周热门榜 + LLM 全文中文总结，GitHub Actions 自动运行",
+        "html_url": "https://github.com/Wait021/ArxivDaily",
+        "default_branch": "main",
+        "updated_at": "2026-12-01T02:53:29Z"
+      },
+      {
+        "full_name": "professorrogeriodeoliveira-byte/redacao-ia-educacional",
+        "description": "Open-source toolkit and NLP pipelines for Portuguese language analysis, essay evaluation, and automated educational resources.",
+        "html_url": "https://github.com/professorrogeriodeoliveira-byte/redacao-ia-educacional",
+        "default_branch": "main",
+        "updated_at": "2026-12-05T01:55:56Z"
+      },
+      {
+        "full_name": "ciaranburr/ell-detector-bias",
+        "description": null,
+        "html_url": "https://github.com/ciaranburr/ell-detector-bias",
+        "default_branch": "main",
+        "updated_at": "2026-12-04T23:23:19Z"
+      },
+      {
+        "full_name": "gopala-kr/summary",
+        "description": "summaries of all the papers I read",
+        "html_url": "https://github.com/gopala-kr/summary",
+        "default_branch": "master",
+        "updated_at": "2026-11-19T22:50:26Z"
+      },
+      {
+        "full_name": "refatulhassanshakib-lgtm/automated-essay-grading",
+        "description": "Automated essay scoring with NLP (work in progress)",
+        "html_url": "https://github.com/refatulhassanshakib-lgtm/automated-essay-grading",
+        "default_branch": "main",
+        "updated_at": "2026-12-04T15:02:37Z"
+      },
+      {
+        "full_name": "Jeryi-Sun/LLM-and-Law",
+        "description": "This repository is dedicated to summarizing papers related to large language models with the field of law",
+        "html_url": "https://github.com/Jeryi-Sun/LLM-and-Law",
+        "default_branch": "main",
+        "updated_at": "2026-12-01T18:48:45Z"
+      },
+      {
+        "full_name": "sereguillakimberly/output-scanner",
+        "description": null,
+        "html_url": "https://github.com/sereguillakimberly/output-scanner",
+        "default_branch": "main",
+        "updated_at": "2026-12-02T04:43:30Z"
+      },
+      {
+        "full_name": "zeleny-ondrej/STNN-Weekly-Arxiv",
+        "description": "Scraping repository of the most relevant topics with regards to Spatio-Temporal Neural Networks available in the arXiv archive. The repository and workflow is based on https://github.com/SpikingChen/SNN-Daily-Arxiv.",
+        "html_url": "https://github.com/zeleny-ondrej/STNN-Weekly-Arxiv",
+        "default_branch": "master",
+        "updated_at": "2026-11-10T03:53:48Z"
+      },
+      {
+        "full_name": "cmivqa/ro-arxiv-daily",
+        "description": "Automatically Update Arxiv Papers Daily using Github Actions (Update Every 8th hours)",
+        "html_url": "https://github.com/cmivqa/ro-arxiv-daily",
+        "default_branch": "main",
+        "updated_at": "2026-11-09T18:12:17Z"
+      },
+      {
+        "full_name": "cnlinxi/LLM-paper-daily",
+        "description": "Automatically Update LLM Papers Daily using Github Actions. Ref: https://github.com/Vincentqyw/cv-arxiv-daily",
+        "html_url": "https://github.com/cnlinxi/LLM-paper-daily",
+        "default_branch": "main",
+        "updated_at": "2026-11-09T18:36:21Z"
+      },
+      {
+        "full_name": "Xuchen-Li/cv-arxiv-daily",
+        "description": "Automatically update arXiv papers about SOT & VLT,  Multi-modal Learning, LLM and Video Understanding using Github Actions.",
+        "html_url": "https://github.com/Xuchen-Li/cv-arxiv-daily",
+        "default_branch": "master",
+        "updated_at": "2026-11-09T18:36:09Z"
+      },
+      {
+        "full_name": "Lyz103/LLM-Agent-Paper-daily",
+        "description": "Automatically Update LLM-Agent Papers Daily using Github Actions (Update Every 12th hours)",
+        "html_url": "https://github.com/Lyz103/LLM-Agent-Paper-daily",
+        "default_branch": "main",
+        "updated_at": "2026-11-09T18:08:40Z"
+      },
+      {
+        "full_name": "YuzeHao2023/daily-arxiv-ai4bio",
+        "description": "🎓Automatically Update AI4Bio Papers Daily using Github Actions",
+        "html_url": "https://github.com/YuzeHao2023/daily-arxiv-ai4bio",
+        "default_branch": "main",
+        "updated_at": "2026-12-05T06:23:09Z"
+      }
+    ]
+  },
+  {
+    "query": "\"essay scoring\" \"cross-prompt\" in:readme",
+    "total_count": 49,
+    "items": [
+      {
+        "full_name": "VuVietAnh2309/VuVietAnh2309",
+        "description": "About me",
+        "html_url": "https://github.com/VuVietAnh2309/VuVietAnh2309",
+        "default_branch": "main",
+        "updated_at": "2026-11-20T04:42:31Z"
+      },
+      {
+        "full_name": "cmivqa/ro-arxiv-daily",
+        "description": "Automatically Update Arxiv Papers Daily using Github Actions (Update Every 8th hours)",
+        "html_url": "https://github.com/cmivqa/ro-arxiv-daily",
+        "default_branch": "main",
+        "updated_at": "2026-11-09T18:12:17Z"
+      },
+      {
+        "full_name": "cnlinxi/LLM-paper-daily",
+        "description": "Automatically Update LLM Papers Daily using Github Actions. Ref: https://github.com/Vincentqyw/cv-arxiv-daily",
+        "html_url": "https://github.com/cnlinxi/LLM-paper-daily",
+        "default_branch": "main",
+        "updated_at": "2026-11-09T18:36:21Z"
+      },
+      {
+        "full_name": "Xuchen-Li/cv-arxiv-daily",
+        "description": "Automatically update arXiv papers about SOT & VLT,  Multi-modal Learning, LLM and Video Understanding using Github Actions.",
+        "html_url": "https://github.com/Xuchen-Li/cv-arxiv-daily",
+        "default_branch": "master",
+        "updated_at": "2026-11-09T18:36:09Z"
+      },
+      {
+        "full_name": "pasariga/OpenEssayScore",
+        "description": "Chinese essay scoring research toolkit: TF-IDF/Ridge, native 0–10 scores, CPU inference and Python/CLI/HTTP APIs; weights have separate rights.",
+        "html_url": "https://github.com/pasariga/OpenEssayScore",
+        "default_branch": "main",
+        "updated_at": "2026-10-31T21:55:38Z"
+      },
+      {
+        "full_name": "hito-boo/enem-essay-scoring",
+        "description": "Avaliação automática de redações do Enem com um Transformer multicompetência (BERT + 5 cabeças) que prevê as cinco notas em uma só passagem. Inclui regressão ordinal, LoRA, quantização INT8 e profiling, construído no contexto de TCC em Ciência da Computação (UEM).",
+        "html_url": "https://github.com/hito-boo/enem-essay-scoring",
+        "default_branch": "main",
+        "updated_at": "2026-11-04T20:49:31Z"
+      },
+      {
+        "full_name": "Suhas-Koheda/AES",
+        "description": null,
+        "html_url": "https://github.com/Suhas-Koheda/AES",
+        "default_branch": "main",
+        "updated_at": "2026-10-22T16:59:38Z"
+      },
+      {
+        "full_name": "Ahmad307777/Automated-Essay-Scoring-Tool",
+        "description": null,
+        "html_url": "https://github.com/Ahmad307777/Automated-Essay-Scoring-Tool",
+        "default_branch": "main",
+        "updated_at": "2026-10-15T03:57:41Z"
+      },
+      {
+        "full_name": "yibinhuan/DCR-AES",
+        "description": "Official reproducibility code for DCR-AES: distribution-calibrated relative-quality learning and prompt-level robust optimization for source-only cross-prompt automated essay scoring.",
+        "html_url": "https://github.com/yibinhuan/DCR-AES",
+        "default_branch": "main",
+        "updated_at": "2026-10-08T11:31:16Z"
+      },
+      {
+        "full_name": "Yanzhideng1111/ODAA-AES",
+        "description": "Ordinal-Aware Dual Adversarial Alignment for Cross-Prompt Automated Essay Scoring",
+        "html_url": "https://github.com/Yanzhideng1111/ODAA-AES",
+        "default_branch": "main",
+        "updated_at": "2026-10-08T05:42:00Z"
+      },
+      {
+        "full_name": "mshanturov/Cross-Prompt-Automated-Essay-Scoring-for-arabic",
+        "description": "Cross-Prompt Automated Essay Scoring для арабского языка: trait-specific attention, ordinal learning и prompt-invariant representations",
+        "html_url": "https://github.com/mshanturov/Cross-Prompt-Automated-Essay-Scoring-for-arabic",
+        "default_branch": "master",
+        "updated_at": "2026-09-17T13:42:20Z"
+      },
+      {
+        "full_name": "fadilkusuma300-creator/REC",
+        "description": null,
+        "html_url": "https://github.com/fadilkusuma300-creator/REC",
+        "default_branch": "main",
+        "updated_at": "2026-09-08T15:35:07Z"
+      },
+      {
+        "full_name": "michael-oduwaiye/HFC-AES-System",
+        "description": "A Hybrid Feature-based Cross-prompt (HFC-AES) Automated Essay Grading System combining DeBERTa-v3 neural embeddings with handcrafted linguistic features for interpretable essay scoring. Final Year Computer Science Thesis Project (KWASU).",
+        "html_url": "https://github.com/michael-oduwaiye/HFC-AES-System",
+        "default_branch": "main",
+        "updated_at": "2026-08-06T14:01:39Z"
+      },
+      {
+        "full_name": "ezzini/Human-Centred-SLR",
+        "description": null,
+        "html_url": "https://github.com/ezzini/Human-Centred-SLR",
+        "default_branch": "main",
+        "updated_at": "2026-07-22T00:07:11Z"
+      },
+      {
+        "full_name": "sakshis30/automated-essay-grading",
+        "description": "Hybrid automated essay grading using NLP feature engineering and LSTM-based deep learning.",
+        "html_url": "https://github.com/sakshis30/automated-essay-grading",
+        "default_branch": "main",
+        "updated_at": "2026-07-14T09:34:11Z"
+      }
+    ]
+  },
+  {
+    "query": "\"essay scoring\" \"discourse\" in:readme",
+    "total_count": 130,
+    "items": [
+      {
+        "full_name": "Wait021/ArxivDaily",
+        "description": "每日论文日报：arXiv 关键词（翻译智能体/Agent/PPT）+ HF 本周热门榜 + LLM 全文中文总结，GitHub Actions 自动运行",
+        "html_url": "https://github.com/Wait021/ArxivDaily",
+        "default_branch": "main",
+        "updated_at": "2026-12-01T02:53:29Z"
+      },
+      {
+        "full_name": "tahir80/Agentic_AI_papers",
+        "description": null,
+        "html_url": "https://github.com/tahir80/Agentic_AI_papers",
+        "default_branch": "main",
+        "updated_at": "2026-11-12T03:16:02Z"
+      },
+      {
+        "full_name": "grrlkk/writing-agent-arxiv-daily",
+        "description": "Daily arXiv tracker for writing agent / revision-control research",
+        "html_url": "https://github.com/grrlkk/writing-agent-arxiv-daily",
+        "default_branch": "main",
+        "updated_at": "2026-11-12T02:55:59Z"
+      },
+      {
+        "full_name": "bansky-cl/low-resource-generation-arxiv-daily-paper",
+        "description": "low-resource-generation",
+        "html_url": "https://github.com/bansky-cl/low-resource-generation-arxiv-daily-paper",
+        "default_branch": "main",
+        "updated_at": "2026-11-11T22:27:33Z"
+      },
+      {
+        "full_name": "gopala-kr/summary",
+        "description": "summaries of all the papers I read",
+        "html_url": "https://github.com/gopala-kr/summary",
+        "default_branch": "master",
+        "updated_at": "2026-11-19T22:50:26Z"
+      },
+      {
+        "full_name": "Jeryi-Sun/LLM-and-Law",
+        "description": "This repository is dedicated to summarizing papers related to large language models with the field of law",
+        "html_url": "https://github.com/Jeryi-Sun/LLM-and-Law",
+        "default_branch": "main",
+        "updated_at": "2026-12-01T18:48:45Z"
+      },
+      {
+        "full_name": "davidjurgens/potato-showcase",
+        "description": "Examples of Data Annotation Designs for the Potato Annotation Tool",
+        "html_url": "https://github.com/davidjurgens/potato-showcase",
+        "default_branch": "main",
+        "updated_at": "2026-11-09T20:54:34Z"
+      },
+      {
+        "full_name": "zeleny-ondrej/STNN-Weekly-Arxiv",
+        "description": "Scraping repository of the most relevant topics with regards to Spatio-Temporal Neural Networks available in the arXiv archive. The repository and workflow is based on https://github.com/SpikingChen/SNN-Daily-Arxiv.",
+        "html_url": "https://github.com/zeleny-ondrej/STNN-Weekly-Arxiv",
+        "default_branch": "master",
+        "updated_at": "2026-11-10T03:53:48Z"
+      },
+      {
+        "full_name": "cmivqa/ro-arxiv-daily",
+        "description": "Automatically Update Arxiv Papers Daily using Github Actions (Update Every 8th hours)",
+        "html_url": "https://github.com/cmivqa/ro-arxiv-daily",
+        "default_branch": "main",
+        "updated_at": "2026-11-09T18:12:17Z"
+      },
+      {
+        "full_name": "cnlinxi/LLM-paper-daily",
+        "description": "Automatically Update LLM Papers Daily using Github Actions. Ref: https://github.com/Vincentqyw/cv-arxiv-daily",
+        "html_url": "https://github.com/cnlinxi/LLM-paper-daily",
+        "default_branch": "main",
+        "updated_at": "2026-11-09T18:36:21Z"
+      },
+      {
+        "full_name": "Xuchen-Li/cv-arxiv-daily",
+        "description": "Automatically update arXiv papers about SOT & VLT,  Multi-modal Learning, LLM and Video Understanding using Github Actions.",
+        "html_url": "https://github.com/Xuchen-Li/cv-arxiv-daily",
+        "default_branch": "master",
+        "updated_at": "2026-11-09T18:36:09Z"
+      },
+      {
+        "full_name": "haberlah/automated-essay-scoring",
+        "description": "Automated Essay Scoring system (AES) for Year 5 NAPLAN essays using LightGBM with uncertainty quantification. Achieves 6/8 deployment thresholds via intelligent deferral. Includes edge-deployable AI feedback generation. UTS | Institute of Data Capstone Project.",
+        "html_url": "https://github.com/haberlah/automated-essay-scoring",
+        "default_branch": "main",
+        "updated_at": "2026-11-30T04:44:42Z"
+      },
+      {
+        "full_name": "roberto1648/Exploring-the-application-of-AI-to-student-essay-assessment",
+        "description": "Apply a general-purpose LLM to the scoring of open-ended student essays and see how could it be aligned with human scoring.",
+        "html_url": "https://github.com/roberto1648/Exploring-the-application-of-AI-to-student-essay-assessment",
+        "default_branch": "main",
+        "updated_at": "2026-11-28T18:15:06Z"
+      },
+      {
+        "full_name": "ajdavidl/Portuguese-NLP",
+        "description": "List of resources and tools developed with focus on Portuguese.",
+        "html_url": "https://github.com/ajdavidl/Portuguese-NLP",
+        "default_branch": "main",
+        "updated_at": "2026-11-26T23:58:37Z"
+      },
+      {
+        "full_name": "zzhenxi/zzhenxi",
+        "description": null,
+        "html_url": "https://github.com/zzhenxi/zzhenxi",
+        "default_branch": "main",
+        "updated_at": "2026-07-24T12:27:36Z"
+      }
+    ]
+  },
+  {
+    "query": "\"essay scoring\" \"imbalanced\" in:readme",
+    "total_count": 94,
+    "items": [
+      {
+        "full_name": "gopala-kr/summary",
+        "description": "summaries of all the papers I read",
+        "html_url": "https://github.com/gopala-kr/summary",
+        "default_branch": "master",
+        "updated_at": "2026-11-19T22:50:26Z"
+      },
+      {
+        "full_name": "Jeryi-Sun/LLM-and-Law",
+        "description": "This repository is dedicated to summarizing papers related to large language models with the field of law",
+        "html_url": "https://github.com/Jeryi-Sun/LLM-and-Law",
+        "default_branch": "main",
+        "updated_at": "2026-12-01T18:48:45Z"
+      },
+      {
+        "full_name": "Zhen-Tan-dmml/LLM4Annotation",
+        "description": null,
+        "html_url": "https://github.com/Zhen-Tan-dmml/LLM4Annotation",
+        "default_branch": "main",
+        "updated_at": "2026-12-02T06:41:45Z"
+      },
+      {
+        "full_name": "Rahulk9520/Rahulk9520",
+        "description": null,
+        "html_url": "https://github.com/Rahulk9520/Rahulk9520",
+        "default_branch": "main",
+        "updated_at": "2025-06-24T15:46:33Z"
+      },
+      {
+        "full_name": "zeleny-ondrej/STNN-Weekly-Arxiv",
+        "description": "Scraping repository of the most relevant topics with regards to Spatio-Temporal Neural Networks available in the arXiv archive. The repository and workflow is based on https://github.com/SpikingChen/SNN-Daily-Arxiv.",
+        "html_url": "https://github.com/zeleny-ondrej/STNN-Weekly-Arxiv",
+        "default_branch": "master",
+        "updated_at": "2026-11-10T03:53:48Z"
+      },
+      {
+        "full_name": "Xuchen-Li/cv-arxiv-daily",
+        "description": "Automatically update arXiv papers about SOT & VLT,  Multi-modal Learning, LLM and Video Understanding using Github Actions.",
+        "html_url": "https://github.com/Xuchen-Li/cv-arxiv-daily",
+        "default_branch": "master",
+        "updated_at": "2026-11-09T18:36:09Z"
+      },
+      {
+        "full_name": "Lyz103/LLM-Agent-Paper-daily",
+        "description": "Automatically Update LLM-Agent Papers Daily using Github Actions (Update Every 12th hours)",
+        "html_url": "https://github.com/Lyz103/LLM-Agent-Paper-daily",
+        "default_branch": "main",
+        "updated_at": "2026-11-09T18:08:40Z"
+      },
+      {
+        "full_name": "YuzeHao2023/daily-arxiv-ai4bio",
+        "description": "🎓Automatically Update AI4Bio Papers Daily using Github Actions",
+        "html_url": "https://github.com/YuzeHao2023/daily-arxiv-ai4bio",
+        "default_branch": "main",
+        "updated_at": "2026-12-05T06:23:09Z"
+      },
+      {
+        "full_name": "kamelnebhi/multitask-essay-scoring",
+        "description": "Multitask RoBERTa cross-encoder for analytic essay scoring on ELLIPSE, with ONNX export and INT8 quantization.",
+        "html_url": "https://github.com/kamelnebhi/multitask-essay-scoring",
+        "default_branch": "main",
+        "updated_at": "2026-11-30T13:34:56Z"
+      },
+      {
+        "full_name": "shamazharikh/qwen-rlcd",
+        "description": "Jev-style calibrated decision model (Choice/Score/Noul) on Qwen3.5-0.8B",
+        "html_url": "https://github.com/shamazharikh/qwen-rlcd",
+        "default_branch": "main",
+        "updated_at": "2026-10-03T08:43:59Z"
+      },
+      {
+        "full_name": "Ibtasam-Ahmad/zero-to-ai-engineer",
+        "description": null,
+        "html_url": "https://github.com/Ibtasam-Ahmad/zero-to-ai-engineer",
+        "default_branch": "main",
+        "updated_at": "2026-11-18T13:19:47Z"
+      },
+      {
+        "full_name": "shaokangW/LLM-wisdom",
+        "description": "The papers related to the LLM wisdom, including test-time scaling, knowledge editing, model recognition, capacity enhancement, RAG, Agent, internal mechanism of LLM and etc. ",
+        "html_url": "https://github.com/shaokangW/LLM-wisdom",
+        "default_branch": "main",
+        "updated_at": "2026-11-12T17:28:55Z"
+      },
+      {
+        "full_name": "s4dz/s4dz",
+        "description": null,
+        "html_url": "https://github.com/s4dz/s4dz",
+        "default_branch": "main",
+        "updated_at": "2026-11-12T04:37:16Z"
+      },
+      {
+        "full_name": "HarshChoudhary2003/1000-AI-projects",
+        "description": "A comprehensive library of 1,000 production-ready AI & ML projects across 25 domains with Python scripts, Jupyter Notebooks, and architecture blueprints.machine-learning, deep-learning, reinforcement-learning, nlp, computer-vision,  python, jupyter-notebooks, artificial-intelligence, portfolio, algorithms, data-science",
+        "html_url": "https://github.com/HarshChoudhary2003/1000-AI-projects",
+        "default_branch": "main",
+        "updated_at": "2026-11-11T09:14:11Z"
+      },
+      {
+        "full_name": "StP00h/fixed-but-flagged",
+        "description": "A checkable case study of Qwen3-0.6B as a short-answer grader: 129 real responses on fictional Chinese tasks, full case logs and labels. Same model, opposite failure modes — it keeps criticizing fixed answers on reasoning tasks, and approves flawed ones on conformance tasks.",
+        "html_url": "https://github.com/StP00h/fixed-but-flagged",
+        "default_branch": "main",
+        "updated_at": "2026-11-08T14:51:13Z"
+      }
+    ]
+  },
+  {
+    "query": "\"Scoring-invariance\" in:readme",
+    "total_count": 92,
+    "items": [
+      {
+        "repo": "Arvin-Chaser/CSC4801_TeamZzz",
+        "description": null
+      },
+      {
+        "repo": "suencgo/protedit-open-compile-data",
+        "description": "ProtEdit spec-collapse ablation - code + full data (open/original BCC prompts, 350 task cards, model params, runners, validators, workers, source structures)"
+      },
+      {
+        "repo": "suencgo/protedit-open-compile",
+        "description": "ProtEdit spec-collapse ablation: open BCC template x temperature, 6 LLMs x 3 backends x 350 tasks"
+      },
+      {
+        "repo": "lovesky514514-cmd/formula-invariant-chemical-diversification",
+        "description": "Data and code for Formula-Invariant Chemical Diversification in oxide materials databases"
+      },
+      {
+        "repo": "usmanwaheed6668/hackathon-git-practice",
+        "description": null
+      },
+      {
+        "repo": "bdouble/anti-slop",
+        "description": "Anti-slop: a Claude Code plugin and Agent Skill that prevents AI-writing patterns at generation time and remediates them in existing prose. Zero-dependency linter over 70 catalogued patterns."
+      }
+    ]
+  },
+  {
+    "query": "\"Grammar-aware\" \"Essay\" in:readme",
+    "total_count": 10,
+    "items": [
+      {
+        "repo": "Miserlou/Glance",
+        "description": "Good reads, extremely fucking fast."
+      },
+      {
+        "repo": "THU-MAIC/Awesome-AI-Era-Edu",
+        "description": null
+      },
+      {
+        "repo": "sambacha/compendium",
+        "description": "The Greatest Collection of anything related to finance and crypto"
+      },
+      {
+        "repo": "bemafred/sky-omega-public",
+        "description": "A public window into Sky Omega—an experiment in co-created intelligence and emergent systems."
+      },
+      {
+        "repo": "GlanceApps/Glance-Website",
+        "description": "The Glance website."
+      },
+      {
+        "repo": "Ti-NID/Ti-NID",
+        "description": "Ti-NID: A Tibetan Instruction Dataset Based on Native Bi-tuples and Grammatical Constraints"
+      }
+    ]
+  },
+  {
+    "query": "\"Graph-Based Multi-Trait\" in:readme",
+    "total_count": 3,
+    "items": [
+      {
+        "repo": "samlee946/GAT-AES",
+        "description": null
+      },
+      {
+        "repo": "Mondrian-He/awesome-emnlp-2025-artist",
+        "description": "This is a repository dedicated to high quality figures from EMNLP 2025 long papers."
+      },
+      {
+        "repo": "ezzini/Human-Centred-SLR",
+        "description": null
+      }
+    ]
+  },
+  {
+    "query": "\"Conundrums\" \"Essay\" in:readme",
+    "total_count": 121,
+    "items": [
+      {
+        "repo": "joemanley201/universityRecommendationSystem",
+        "description": "Recommendation System for Graduate Level Universities in the United States"
+      },
+      {
+        "repo": "aditya-sureshkumar/University-Recommendation-System",
+        "description": null
+      },
+      {
+        "repo": "LiXinyuan1015/NLP-for-Education",
+        "description": "This is a list of papers and related URLs cited by \"Survey of Natural Language Processing for Education: Taxonomy, Systematic Review, and Future Trends\"."
+      },
+      {
+        "repo": "filipecalegario/awesome-generative-ai",
+        "description": "A curated list of Generative AI tools, works, models, and references"
+      },
+      {
+        "repo": "Chunngai/aes-papers",
+        "description": "Paper list for automated essay scoring (AES)."
+      },
+      {
+        "repo": "samlee946/Conundrums-in-Cross-Prompt-Automated-Essay-Scoring-Making-Sense-of-the-State-of-the-Art",
+        "description": null
+      }
+    ]
+  },
+  {
+    "query": "\"Cross-Prompt\" \"Making Sense\" in:readme",
+    "total_count": 4,
+    "items": [
+      {
+        "repo": "samlee946/Conundrums-in-Cross-Prompt-Automated-Essay-Scoring-Making-Sense-of-the-State-of-the-Art",
+        "description": null
+      },
+      {
+        "repo": "Chunngai/aes-papers",
+        "description": "Paper list for automated essay scoring (AES)."
+      },
+      {
+        "repo": "LiXinyuan1015/NLP-for-Education",
+        "description": "This is a list of papers and related URLs cited by \"Survey of Natural Language Processing for Education: Taxonomy, Systematic Review, and Future Trends\"."
+      },
+      {
+        "repo": "ezzini/Human-Centred-SLR",
+        "description": null
+      }
+    ]
+  },
+  {
+    "query": "\"Many Hands Make Light Work\" in:readme",
+    "total_count": 121,
+    "items": [
+      {
+        "repo": "dynastyprocess/data",
+        "description": "An open-data fantasy football repository, maintained by DynastyProcess.com"
+      },
+      {
+        "repo": "ngbracket/ngx-layout",
+        "description": "Clone of the Angular FlexLayout "
+      },
+      {
+        "repo": "aadi1011/AI-ML-Roadmap-from-scratch",
+        "description": "Become skilled in Artificial Intelligence, Machine Learning, Generative AI, Deep Learning, Data Science, Natural Language Processing, Reinforcement Learning and more with this complete 0 to 100 repository."
+      },
+      {
+        "repo": "ServiceNowDevProgram/ActionPack",
+        "description": "This repository is action packed with flow actions!"
+      },
+      {
+        "repo": "kaijieshi7/awesome-dynamic-convolution",
+        "description": "Dynamic convolution Paper collection."
+      },
+      {
+        "repo": "nflverse/nflreadpy",
+        "description": "python port of nflreadr package for loading nflverse data"
+      }
+    ]
+  },
+  {
+    "query": "\"Automated Essay Scoring\" \"pre-training\" in:readme",
+    "total_count": 52,
+    "items": [
+      {
+        "repo": "tomohideshibata/BERT-related-papers",
+        "description": "BERT-related papers"
+      },
+      {
+        "repo": "LiXinyuan1015/NLP-for-Education",
+        "description": "This is a list of papers and related URLs cited by \"Survey of Natural Language Processing for Education: Taxonomy, Systematic Review, and Future Trends\"."
+      },
+      {
+        "repo": "cnunlp/Chinese-Essay-Dataset-For-Pre-Training",
+        "description": "A Chinese essay dataset for AES pre-training"
+      },
+      {
+        "repo": "Chunngai/aes-papers",
+        "description": "Paper list for automated essay scoring (AES)."
+      },
+      {
+        "repo": "keyurfaldu/AIgrads",
+        "description": "This is a niche collection of research papers which are proven to be gradients pushing the field of Natural Language Processing, Deep Learning and Artificial Intelligence"
+      },
+      {
+        "repo": "gotutiyan/GEC-Info",
+        "description": "Repository to collect and categorize Grammatical Error Correction papers."
+      }
+    ]
+  },
+  {
+    "query": "\"Organization\" \"essay\" \"RoBERTa\" in:readme",
+    "total_count": 190,
+    "items": [
+      {
+        "repo": "vivek3141/ghostbuster",
+        "description": "Ghostbuster: Detecting Text Ghostwritten by Large Language Models (NAACL 2024)"
+      },
+      {
+        "repo": "keon/awesome-nlp",
+        "description": ":book: A curated list of resources dedicated to Natural Language Processing (NLP)"
+      },
+      {
+        "repo": "ICTMCG/Awesome-Machine-Generated-Text",
+        "description": "Continuously updated list of related resources for generative LLMs like GPT and their analysis and detection."
+      },
+      {
+        "repo": "shilida/Computational-Argumentation",
+        "description": null
+      },
+      {
+        "repo": "datainsightat/introduction_llm",
+        "description": "Explore the world of Large Language Models (LLMs) with this introductory repository. Learn about LLM architectures, pre-training, fine-tuning techniques, popular models, and their applications. Delve into their limitations and ethical considerations using hands-on Jupyter notebooks."
+      },
+      {
+        "repo": "Chunngai/aes-papers",
+        "description": "Paper list for automated essay scoring (AES)."
+      }
+    ]
+  },
+  {
+    "query": "\"SaMRL\" in:readme",
+    "total_count": 5,
+    "items": [
+      {
+        "repo": "SAM-RL/SambotRL",
+        "description": null
+      },
+      {
+        "repo": "hiendang7613/SAMRL",
+        "description": null
+      },
+      {
+        "repo": "lphucthinh40/ros_samrl",
+        "description": null
+      },
+      {
+        "repo": "iamyixuan/SAMRL-paper-sub",
+        "description": "Source code for model and training of lambda ppo for NPP control, excluding the environment."
+      },
+      {
+        "repo": "Chunngai/aes-papers",
+        "description": "Paper list for automated essay scoring (AES)."
+      }
+    ]
+  }
+]

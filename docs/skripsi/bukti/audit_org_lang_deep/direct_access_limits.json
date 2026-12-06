@@ -1,0 +1,20 @@
+[
+  {
+    "url": "https://aclanthology.org/2025.findings-emnlp.142.pdf",
+    "status": "inaccessible",
+    "error": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+    "action": "No bypass attempted; use available official GitHub metadata/author sources and uploaded PDFs."
+  },
+  {
+    "url": "https://api.crossref.org/works/10.18653/v1/2025.findings-emnlp.142",
+    "status": "inaccessible",
+    "error": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+    "action": "No bypass attempted; use available official GitHub metadata/author sources and uploaded PDFs."
+  },
+  {
+    "url": "https://www.scopus.com/sources",
+    "status": "inaccessible",
+    "error": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+    "action": "No bypass attempted; use available official GitHub metadata/author sources and uploaded PDFs."
+  }
+]

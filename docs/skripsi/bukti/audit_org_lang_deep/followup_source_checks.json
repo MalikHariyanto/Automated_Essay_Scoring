@@ -1,0 +1,79 @@
+[
+  {
+    "repo": "samlee946/LRA-AES",
+    "source_commit": "24cf1a0c3fa2e8f5ba96192d47d3bcfc8fa75720",
+    "fork": false,
+    "parent": null,
+    "association": "Berkaitan tema cross-prompt multipletraits; READMEhanyajudul, asosiasipaper2026 belumdibuktikan fullPDF.",
+    "source_observation": "Sourcejoint_model.py menyiapkan regression/ranking dan pemilihancontoh; pada trainingloop yangdirilis knn_loss diinisialisasi0 lalu dibagiN tanpa term tambahan sebelum digabungMSE.",
+    "limitation": "Jangan menganggap jalurknn/ranking dilatih hanya karena fungsi/class tersedia. Jangan meniru transductiveTESTselectionkeprotokollokal.",
+    "files": [
+      {
+        "path": "independent_model.py",
+        "sha256": "cf3dd9ad371c0d15b0d67e0199d5d0b377e83d3642cb965e159aeb352fb2405b",
+        "bytes": 70413
+      },
+      {
+        "path": "joint_model.py",
+        "sha256": "6c07198d0f947ad5a06dbc03ee682086bd89aadaa1bcb584edfc39c0949e0d2e",
+        "bytes": 61358
+      }
+    ],
+    "URL": "https://github.com/samlee946/LRA-AES/tree/24cf1a0c3fa2e8f5ba96192d47d3bcfc8fa75720"
+  },
+  {
+    "repo": "samlee946/AES-NPCR",
+    "source_commit": "7a89a331be1f81871764b3eb4257f6732cabe9fb",
+    "fork": true,
+    "parent": "CarryCKW/AES-NPCR",
+    "association": "Fork dariCarryCKW/AES-NPCR; README mengidentifikasi COLING2022 paperpairwisecontrastiveregression.",
+    "source_observation": "BERTshared encodepasangan; linearpoolingdifference→sigmoidprediksi pairscore. Module-levelBERT.cuda() memaksaGPU.",
+    "limitation": "Bukan primarycodeauthorbranchyangdiverifikasi; bukan replikasi lokal, bukan bukti gainOrg/Langbiner; jangan salin perangkatmanual.",
+    "files": [
+      {
+        "path": "aes-neural-pairwise-contrastive-regression/main.py",
+        "sha256": "536e83a192d4689fe1e022fd88915e824ed0a58e894201cc6ca3640b73e5fcb9",
+        "bytes": 7443
+      },
+      {
+        "path": "aes-neural-pairwise-contrastive-regression/selectpair.py",
+        "sha256": "2c08a8baf06c23401d6ad7d487d901439ae84b32651f3936de10366d1987fed8",
+        "bytes": 693
+      },
+      {
+        "path": "aes-neural-pairwise-contrastive-regression/networks/core_networks.py",
+        "sha256": "286592d329ecc865f29ebdf4a48afb561a3e51590c10a3405d0d8b74d6bf856a",
+        "bytes": 2115
+      }
+    ],
+    "URL": "https://github.com/samlee946/AES-NPCR/tree/7a89a331be1f81871764b3eb4257f6732cabe9fb"
+  },
+  {
+    "repo": "samlee946/Automated-Chinese-Essay-Scoring-from-Multiple-Traits",
+    "source_commit": "0220a83940c1b76086475ba17636eb483efd72a9",
+    "fork": false,
+    "parent": null,
+    "association": "Repo bertema judulpaperCOLING2022; README tidak tersedia pada snapshot.",
+    "source_observation": "traits_score.py dapatdiakses; relevansi empattraitChineseorganization/topic/logic/language diperoleh dariabstractresmi, bukan hasilreproduksi.",
+    "limitation": "Association/protokol/angka hasilbelumterverifikasi; dataset1220Chineseberbeda darijawabanIndonesia.",
+    "files": [
+      {
+        "path": "traits_score.py",
+        "sha256": "370a601b9cbd59b969672d31ea3d8f1a6ac0de9bdc8966be69aae89833340620",
+        "bytes": 25069
+      }
+    ],
+    "URL": "https://github.com/samlee946/Automated-Chinese-Essay-Scoring-from-Multiple-Traits/tree/0220a83940c1b76086475ba17636eb483efd72a9"
+  },
+  {
+    "repo": "doheejin/Coherence_AES",
+    "source_commit": "714dd5baffc7ef0b4601fadd29d1a908c86b7c14",
+    "fork": true,
+    "parent": "Youmna-H/Coherence_AES",
+    "association": "Fork dariYoumna-H/Coherence_AES, paperNAACL2018; di luarcore2022–2026.",
+    "source_observation": "Release berisi synthetic/adversarialcoherencedatasets; README saja dibaca.",
+    "limitation": "Fondasi konseptual, bukan metodebaruterkini atau alasantambahaturan skorguru pada wordshuffle.",
+    "files": [],
+    "URL": "https://github.com/doheejin/Coherence_AES/tree/714dd5baffc7ef0b4601fadd29d1a908c86b7c14"
+  }
+]

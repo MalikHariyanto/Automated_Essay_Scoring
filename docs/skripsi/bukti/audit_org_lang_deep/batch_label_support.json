@@ -1,0 +1,112 @@
+[
+  {
+    "fold": 1,
+    "trait": "organisasi",
+    "TRAIN_N": 1718,
+    "TRAIN_score1_N": 161,
+    "effective_batch": 8,
+    "probability_no_score1_full_batch": 0.454348887193883,
+    "expected_full_batches_without_score1": 97.23066185949097,
+    "basis": "Hypergeometric sampling without replacement; expectation, not reconstructed actual epoch order. Tailbatch excluded.",
+    "interpretation": "Pointwise MSE remains valid. Check label-correlation/ranking assumptions before adopting batch-based auxiliary losses; not proof E57 failure."
+  },
+  {
+    "fold": 1,
+    "trait": "kebahasaan",
+    "TRAIN_N": 1718,
+    "TRAIN_score1_N": 213,
+    "effective_batch": 8,
+    "probability_no_score1_full_batch": 0.34602050367910364,
+    "expected_full_batches_without_score1": 74.04838778732818,
+    "basis": "Hypergeometric sampling without replacement; expectation, not reconstructed actual epoch order. Tailbatch excluded.",
+    "interpretation": "Pointwise MSE remains valid. Check label-correlation/ranking assumptions before adopting batch-based auxiliary losses; not proof E57 failure."
+  },
+  {
+    "fold": 2,
+    "trait": "organisasi",
+    "TRAIN_N": 1718,
+    "TRAIN_score1_N": 147,
+    "effective_batch": 8,
+    "probability_no_score1_full_batch": 0.48815739326969293,
+    "expected_full_batches_without_score1": 104.46568215971429,
+    "basis": "Hypergeometric sampling without replacement; expectation, not reconstructed actual epoch order. Tailbatch excluded.",
+    "interpretation": "Pointwise MSE remains valid. Check label-correlation/ranking assumptions before adopting batch-based auxiliary losses; not proof E57 failure."
+  },
+  {
+    "fold": 2,
+    "trait": "kebahasaan",
+    "TRAIN_N": 1718,
+    "TRAIN_score1_N": 200,
+    "effective_batch": 8,
+    "probability_no_score1_full_batch": 0.37072633023913515,
+    "expected_full_batches_without_score1": 79.33543467117492,
+    "basis": "Hypergeometric sampling without replacement; expectation, not reconstructed actual epoch order. Tailbatch excluded.",
+    "interpretation": "Pointwise MSE remains valid. Check label-correlation/ranking assumptions before adopting batch-based auxiliary losses; not proof E57 failure."
+  },
+  {
+    "fold": 3,
+    "trait": "organisasi",
+    "TRAIN_N": 1718,
+    "TRAIN_score1_N": 155,
+    "effective_batch": 8,
+    "probability_no_score1_full_batch": 0.46857862079266444,
+    "expected_full_batches_without_score1": 100.27582484963018,
+    "basis": "Hypergeometric sampling without replacement; expectation, not reconstructed actual epoch order. Tailbatch excluded.",
+    "interpretation": "Pointwise MSE remains valid. Check label-correlation/ranking assumptions before adopting batch-based auxiliary losses; not proof E57 failure."
+  },
+  {
+    "fold": 3,
+    "trait": "kebahasaan",
+    "TRAIN_N": 1718,
+    "TRAIN_score1_N": 200,
+    "effective_batch": 8,
+    "probability_no_score1_full_batch": 0.37072633023913515,
+    "expected_full_batches_without_score1": 79.33543467117492,
+    "basis": "Hypergeometric sampling without replacement; expectation, not reconstructed actual epoch order. Tailbatch excluded.",
+    "interpretation": "Pointwise MSE remains valid. Check label-correlation/ranking assumptions before adopting batch-based auxiliary losses; not proof E57 failure."
+  },
+  {
+    "fold": 4,
+    "trait": "organisasi",
+    "TRAIN_N": 1719,
+    "TRAIN_score1_N": 129,
+    "effective_batch": 8,
+    "probability_no_score1_full_batch": 0.5350499254670918,
+    "expected_full_batches_without_score1": 114.50068404995766,
+    "basis": "Hypergeometric sampling without replacement; expectation, not reconstructed actual epoch order. Tailbatch excluded.",
+    "interpretation": "Pointwise MSE remains valid. Check label-correlation/ranking assumptions before adopting batch-based auxiliary losses; not proof E57 failure."
+  },
+  {
+    "fold": 4,
+    "trait": "kebahasaan",
+    "TRAIN_N": 1719,
+    "TRAIN_score1_N": 193,
+    "effective_batch": 8,
+    "probability_no_score1_full_batch": 0.3848857178503963,
+    "expected_full_batches_without_score1": 82.36554361998482,
+    "basis": "Hypergeometric sampling without replacement; expectation, not reconstructed actual epoch order. Tailbatch excluded.",
+    "interpretation": "Pointwise MSE remains valid. Check label-correlation/ranking assumptions before adopting batch-based auxiliary losses; not proof E57 failure."
+  },
+  {
+    "fold": 5,
+    "trait": "organisasi",
+    "TRAIN_N": 1719,
+    "TRAIN_score1_N": 128,
+    "effective_batch": 8,
+    "probability_no_score1_full_batch": 0.5377539048756431,
+    "expected_full_batches_without_score1": 115.07933564338762,
+    "basis": "Hypergeometric sampling without replacement; expectation, not reconstructed actual epoch order. Tailbatch excluded.",
+    "interpretation": "Pointwise MSE remains valid. Check label-correlation/ranking assumptions before adopting batch-based auxiliary losses; not proof E57 failure."
+  },
+  {
+    "fold": 5,
+    "trait": "kebahasaan",
+    "TRAIN_N": 1719,
+    "TRAIN_score1_N": 186,
+    "effective_batch": 8,
+    "probability_no_score1_full_batch": 0.39927238304796464,
+    "expected_full_batches_without_score1": 85.44428997226443,
+    "basis": "Hypergeometric sampling without replacement; expectation, not reconstructed actual epoch order. Tailbatch excluded.",
+    "interpretation": "Pointwise MSE remains valid. Check label-correlation/ranking assumptions before adopting batch-based auxiliary losses; not proof E57 failure."
+  }
+]

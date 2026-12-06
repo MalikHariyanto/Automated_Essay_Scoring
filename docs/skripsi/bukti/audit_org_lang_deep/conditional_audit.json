@@ -1,0 +1,488 @@
+{
+  "length_strata": [
+    {
+      "stage": "DEVELOPMENT",
+      "trait": "organisasi",
+      "word_bin": "0-30",
+      "N": 189,
+      "score1_N": 98,
+      "score1_correct": 79,
+      "score1_recall": 0.8061224489795918,
+      "score2_N": 91,
+      "score2_false_positives": 55,
+      "score2_false_positive_rate": 0.6043956043956044
+    },
+    {
+      "stage": "DEVELOPMENT",
+      "trait": "organisasi",
+      "word_bin": "31-50",
+      "N": 229,
+      "score1_N": 35,
+      "score1_correct": 6,
+      "score1_recall": 0.17142857142857143,
+      "score2_N": 194,
+      "score2_false_positives": 4,
+      "score2_false_positive_rate": 0.020618556701030927
+    },
+    {
+      "stage": "DEVELOPMENT",
+      "trait": "organisasi",
+      "word_bin": "51-80",
+      "N": 1023,
+      "score1_N": 32,
+      "score1_correct": 0,
+      "score1_recall": 0.0,
+      "score2_N": 991,
+      "score2_false_positives": 0,
+      "score2_false_positive_rate": 0.0
+    },
+    {
+      "stage": "DEVELOPMENT",
+      "trait": "organisasi",
+      "word_bin": "81-120",
+      "N": 590,
+      "score1_N": 13,
+      "score1_correct": 0,
+      "score1_recall": 0.0,
+      "score2_N": 577,
+      "score2_false_positives": 0,
+      "score2_false_positive_rate": 0.0
+    },
+    {
+      "stage": "DEVELOPMENT",
+      "trait": "organisasi",
+      "word_bin": "121-max",
+      "N": 117,
+      "score1_N": 2,
+      "score1_correct": 0,
+      "score1_recall": 0.0,
+      "score2_N": 115,
+      "score2_false_positives": 0,
+      "score2_false_positive_rate": 0.0
+    },
+    {
+      "stage": "DEVELOPMENT",
+      "trait": "kebahasaan",
+      "word_bin": "0-30",
+      "N": 189,
+      "score1_N": 117,
+      "score1_correct": 100,
+      "score1_recall": 0.8547008547008547,
+      "score2_N": 72,
+      "score2_false_positives": 47,
+      "score2_false_positive_rate": 0.6527777777777778
+    },
+    {
+      "stage": "DEVELOPMENT",
+      "trait": "kebahasaan",
+      "word_bin": "31-50",
+      "N": 229,
+      "score1_N": 51,
+      "score1_correct": 18,
+      "score1_recall": 0.35294117647058826,
+      "score2_N": 178,
+      "score2_false_positives": 12,
+      "score2_false_positive_rate": 0.06741573033707865
+    },
+    {
+      "stage": "DEVELOPMENT",
+      "trait": "kebahasaan",
+      "word_bin": "51-80",
+      "N": 1023,
+      "score1_N": 47,
+      "score1_correct": 4,
+      "score1_recall": 0.0851063829787234,
+      "score2_N": 976,
+      "score2_false_positives": 3,
+      "score2_false_positive_rate": 0.0030737704918032786
+    },
+    {
+      "stage": "DEVELOPMENT",
+      "trait": "kebahasaan",
+      "word_bin": "81-120",
+      "N": 590,
+      "score1_N": 31,
+      "score1_correct": 1,
+      "score1_recall": 0.03225806451612903,
+      "score2_N": 559,
+      "score2_false_positives": 0,
+      "score2_false_positive_rate": 0.0
+    },
+    {
+      "stage": "DEVELOPMENT",
+      "trait": "kebahasaan",
+      "word_bin": "121-max",
+      "N": 117,
+      "score1_N": 2,
+      "score1_correct": 0,
+      "score1_recall": 0.0,
+      "score2_N": 115,
+      "score2_false_positives": 0,
+      "score2_false_positive_rate": 0.0
+    },
+    {
+      "stage": "TEST",
+      "trait": "organisasi",
+      "word_bin": "0-30",
+      "N": 45,
+      "score1_N": 13,
+      "score1_correct": 10,
+      "score1_recall": 0.7692307692307693,
+      "score2_N": 32,
+      "score2_false_positives": 20,
+      "score2_false_positive_rate": 0.625
+    },
+    {
+      "stage": "TEST",
+      "trait": "organisasi",
+      "word_bin": "31-50",
+      "N": 66,
+      "score1_N": 4,
+      "score1_correct": 1,
+      "score1_recall": 0.25,
+      "score2_N": 62,
+      "score2_false_positives": 3,
+      "score2_false_positive_rate": 0.04838709677419355
+    },
+    {
+      "stage": "TEST",
+      "trait": "organisasi",
+      "word_bin": "51-80",
+      "N": 241,
+      "score1_N": 7,
+      "score1_correct": 1,
+      "score1_recall": 0.14285714285714285,
+      "score2_N": 234,
+      "score2_false_positives": 2,
+      "score2_false_positive_rate": 0.008547008547008548
+    },
+    {
+      "stage": "TEST",
+      "trait": "organisasi",
+      "word_bin": "81-120",
+      "N": 158,
+      "score1_N": 7,
+      "score1_correct": 0,
+      "score1_recall": 0.0,
+      "score2_N": 151,
+      "score2_false_positives": 0,
+      "score2_false_positive_rate": 0.0
+    },
+    {
+      "stage": "TEST",
+      "trait": "organisasi",
+      "word_bin": "121-max",
+      "N": 30,
+      "score1_N": 0,
+      "score1_correct": 0,
+      "score1_recall": null,
+      "score2_N": 30,
+      "score2_false_positives": 0,
+      "score2_false_positive_rate": 0.0
+    },
+    {
+      "stage": "TEST",
+      "trait": "kebahasaan",
+      "word_bin": "0-30",
+      "N": 45,
+      "score1_N": 21,
+      "score1_correct": 16,
+      "score1_recall": 0.7619047619047619,
+      "score2_N": 24,
+      "score2_false_positives": 18,
+      "score2_false_positive_rate": 0.75
+    },
+    {
+      "stage": "TEST",
+      "trait": "kebahasaan",
+      "word_bin": "31-50",
+      "N": 66,
+      "score1_N": 14,
+      "score1_correct": 4,
+      "score1_recall": 0.2857142857142857,
+      "score2_N": 52,
+      "score2_false_positives": 3,
+      "score2_false_positive_rate": 0.057692307692307696
+    },
+    {
+      "stage": "TEST",
+      "trait": "kebahasaan",
+      "word_bin": "51-80",
+      "N": 241,
+      "score1_N": 10,
+      "score1_correct": 1,
+      "score1_recall": 0.1,
+      "score2_N": 231,
+      "score2_false_positives": 2,
+      "score2_false_positive_rate": 0.008658008658008658
+    },
+    {
+      "stage": "TEST",
+      "trait": "kebahasaan",
+      "word_bin": "81-120",
+      "N": 158,
+      "score1_N": 8,
+      "score1_correct": 0,
+      "score1_recall": 0.0,
+      "score2_N": 150,
+      "score2_false_positives": 0,
+      "score2_false_positive_rate": 0.0
+    },
+    {
+      "stage": "TEST",
+      "trait": "kebahasaan",
+      "word_bin": "121-max",
+      "N": 30,
+      "score1_N": 0,
+      "score1_correct": 0,
+      "score1_recall": null,
+      "score2_N": 30,
+      "score2_false_positives": 0,
+      "score2_false_positive_rate": 0.0
+    }
+  ],
+  "minority_clusters": [
+    {
+      "stage": "DEVELOPMENT",
+      "trait": "organisasi",
+      "minority_answers": 180,
+      "minority_connected_groups": 59,
+      "all_groups": 211,
+      "largest_group_minority_count": 10,
+      "minority_length_only_AUROC": 0.8476738934056007,
+      "prediction_AUROC": 0.8785653794037941
+    },
+    {
+      "stage": "DEVELOPMENT",
+      "trait": "kebahasaan",
+      "minority_answers": 248,
+      "minority_connected_groups": 72,
+      "all_groups": 211,
+      "largest_group_minority_count": 10,
+      "minority_length_only_AUROC": 0.8100318336162988,
+      "prediction_AUROC": 0.8525594227504244
+    },
+    {
+      "stage": "TEST",
+      "trait": "organisasi",
+      "minority_answers": 31,
+      "minority_connected_groups": 12,
+      "all_groups": 53,
+      "largest_group_minority_count": 6,
+      "minority_length_only_AUROC": 0.7176944039546234,
+      "prediction_AUROC": 0.7941567906711453
+    },
+    {
+      "stage": "TEST",
+      "trait": "kebahasaan",
+      "minority_answers": 53,
+      "minority_connected_groups": 18,
+      "all_groups": 53,
+      "largest_group_minority_count": 8,
+      "minority_length_only_AUROC": 0.7814303978923715,
+      "prediction_AUROC": 0.843438843903762
+    }
+  ],
+  "cross_trait": [
+    {
+      "stage": "DEVELOPMENT",
+      "trait": "organisasi",
+      "minority_N": 180,
+      "minority_and_Isi_ge3": 75,
+      "minority_and_other_target2": 48
+    },
+    {
+      "stage": "DEVELOPMENT",
+      "trait": "kebahasaan",
+      "minority_N": 248,
+      "minority_and_Isi_ge3": 140,
+      "minority_and_other_target2": 116
+    },
+    {
+      "stage": "TEST",
+      "trait": "organisasi",
+      "minority_N": 31,
+      "minority_and_Isi_ge3": 15,
+      "minority_and_other_target2": 12
+    },
+    {
+      "stage": "TEST",
+      "trait": "kebahasaan",
+      "minority_N": 53,
+      "minority_and_Isi_ge3": 35,
+      "minority_and_other_target2": 34
+    }
+  ],
+  "length_shift": [
+    {
+      "trait": "organisasi",
+      "dev_score1_words_median": 27.0,
+      "test_score1_words_median": 48.0,
+      "KS_statistic": 0.2417562724014337,
+      "KS_pvalue_naive_IID_diagnostic": 0.07536218992974163,
+      "warning": "Length distribution only; IID p-value ignores repeated students and is not causal/significance evidence."
+    },
+    {
+      "trait": "kebahasaan",
+      "dev_score1_words_median": 33.5,
+      "test_score1_words_median": 40.0,
+      "KS_statistic": 0.10491479001825928,
+      "KS_pvalue_naive_IID_diagnostic": 0.6766458385644233,
+      "warning": "Length distribution only; IID p-value ignores repeated students and is not causal/significance evidence."
+    }
+  ],
+  "group_test_support": [
+    {
+      "question": "1",
+      "trait": "organisasi",
+      "score1_answers": 5,
+      "score1_groups": 5
+    },
+    {
+      "question": "10",
+      "trait": "organisasi",
+      "score1_answers": 2,
+      "score1_groups": 2
+    },
+    {
+      "question": "2",
+      "trait": "organisasi",
+      "score1_answers": 5,
+      "score1_groups": 5
+    },
+    {
+      "question": "3",
+      "trait": "organisasi",
+      "score1_answers": 2,
+      "score1_groups": 2
+    },
+    {
+      "question": "4",
+      "trait": "organisasi",
+      "score1_answers": 3,
+      "score1_groups": 3
+    },
+    {
+      "question": "5",
+      "trait": "organisasi",
+      "score1_answers": 5,
+      "score1_groups": 5
+    },
+    {
+      "question": "6",
+      "trait": "organisasi",
+      "score1_answers": 1,
+      "score1_groups": 1
+    },
+    {
+      "question": "7",
+      "trait": "organisasi",
+      "score1_answers": 3,
+      "score1_groups": 3
+    },
+    {
+      "question": "8",
+      "trait": "organisasi",
+      "score1_answers": 3,
+      "score1_groups": 3
+    },
+    {
+      "question": "9",
+      "trait": "organisasi",
+      "score1_answers": 2,
+      "score1_groups": 2
+    },
+    {
+      "question": "1",
+      "trait": "kebahasaan",
+      "score1_answers": 5,
+      "score1_groups": 5
+    },
+    {
+      "question": "10",
+      "trait": "kebahasaan",
+      "score1_answers": 8,
+      "score1_groups": 8
+    },
+    {
+      "question": "2",
+      "trait": "kebahasaan",
+      "score1_answers": 6,
+      "score1_groups": 6
+    },
+    {
+      "question": "3",
+      "trait": "kebahasaan",
+      "score1_answers": 4,
+      "score1_groups": 4
+    },
+    {
+      "question": "4",
+      "trait": "kebahasaan",
+      "score1_answers": 4,
+      "score1_groups": 4
+    },
+    {
+      "question": "5",
+      "trait": "kebahasaan",
+      "score1_answers": 6,
+      "score1_groups": 6
+    },
+    {
+      "question": "6",
+      "trait": "kebahasaan",
+      "score1_answers": 5,
+      "score1_groups": 5
+    },
+    {
+      "question": "7",
+      "trait": "kebahasaan",
+      "score1_answers": 4,
+      "score1_groups": 4
+    },
+    {
+      "question": "8",
+      "trait": "kebahasaan",
+      "score1_answers": 5,
+      "score1_groups": 5
+    },
+    {
+      "question": "9",
+      "trait": "kebahasaan",
+      "score1_answers": 6,
+      "score1_groups": 6
+    }
+  ],
+  "label_correlation": [
+    {
+      "trait1": "isi",
+      "trait2": "organisasi",
+      "Pearson": 0.4534575815049421
+    },
+    {
+      "trait1": "isi",
+      "trait2": "kebahasaan",
+      "Pearson": 0.36725734310972724
+    },
+    {
+      "trait1": "isi",
+      "trait2": "mekanik",
+      "Pearson": 0.40014307208894706
+    },
+    {
+      "trait1": "organisasi",
+      "trait2": "kebahasaan",
+      "Pearson": 0.5587157240432054
+    },
+    {
+      "trait1": "organisasi",
+      "trait2": "mekanik",
+      "Pearson": 0.49028172483583915
+    },
+    {
+      "trait1": "kebahasaan",
+      "trait2": "mekanik",
+      "Pearson": 0.6267332505334267
+    }
+  ]
+}

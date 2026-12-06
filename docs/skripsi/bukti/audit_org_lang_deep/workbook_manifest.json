@@ -1,0 +1,133 @@
+{
+  "file": "Audit_Mendalam_Organisasi_Kebahasaan_2026-12-06.xlsx",
+  "sha256": "1ea30520f53077083d9c547555d46d767fd5429807742199cc313728450c4ac8",
+  "bytes": 172242,
+  "sheets": {
+    "00_Mulai_di_Sini": {
+      "rows": 72,
+      "columns": 4
+    },
+    "01_Temuan": {
+      "rows": 37,
+      "columns": 9
+    },
+    "02_Rencana": {
+      "rows": 4,
+      "columns": 10
+    },
+    "03_Paper_Telaah": {
+      "rows": 20,
+      "columns": 14
+    },
+    "04_Paper_Screening": {
+      "rows": 132,
+      "columns": 13
+    },
+    "05_Kode_Penulis": {
+      "rows": 159,
+      "columns": 8
+    },
+    "06_Metrik_Run": {
+      "rows": 32,
+      "columns": 10
+    },
+    "07_Distribusi_Skor": {
+      "rows": 130,
+      "columns": 7
+    },
+    "08_Support_Per_Soal": {
+      "rows": 260,
+      "columns": 8
+    },
+    "09_CI_Cluster": {
+      "rows": 4,
+      "columns": 9
+    },
+    "10_Shift_Panjang": {
+      "rows": 2,
+      "columns": 6
+    },
+    "11_Error_Strata_Panjang": {
+      "rows": 20,
+      "columns": 10
+    },
+    "12_Kelompok_Minoritas": {
+      "rows": 4,
+      "columns": 8
+    },
+    "13_Margin_Prediksi": {
+      "rows": 20,
+      "columns": 10
+    },
+    "14_LR_CV_Refit": {
+      "rows": 15,
+      "columns": 12
+    },
+    "15_Registry_69": {
+      "rows": 69,
+      "columns": 10
+    },
+    "16_Log_Pencarian": {
+      "rows": 15,
+      "columns": 4
+    },
+    "17_Log_Akses": {
+      "rows": 60,
+      "columns": 7
+    },
+    "18_QA_Kode": {
+      "rows": 6,
+      "columns": 2
+    },
+    "19_Batas_Audit": {
+      "rows": 6,
+      "columns": 4
+    },
+    "20_Definisi": {
+      "rows": 10,
+      "columns": 2
+    },
+    "21_Profil_Data": {
+      "rows": 12,
+      "columns": 2
+    },
+    "22_Korelasi_Trait": {
+      "rows": 6,
+      "columns": 3
+    },
+    "23_Kasus_Discordant": {
+      "rows": 4,
+      "columns": 5
+    },
+    "24_CV_MeanSD_E48": {
+      "rows": 32,
+      "columns": 6
+    },
+    "25_Perubahan_Prediksi": {
+      "rows": 24,
+      "columns": 12
+    },
+    "26_Data_Grafik": {
+      "rows": 4,
+      "columns": 4
+    },
+    "27_Kode_Followup": {
+      "rows": 4,
+      "columns": 9
+    },
+    "28_Provenance_PDF": {
+      "rows": 3,
+      "columns": 6
+    },
+    "29_Rubrik_dan_Task": {
+      "rows": 9,
+      "columns": 11
+    },
+    "30_Support_Batch": {
+      "rows": 10,
+      "columns": 9
+    }
+  },
+  "research_training_performed": false,
+  "individual_student_data_included": false
+}

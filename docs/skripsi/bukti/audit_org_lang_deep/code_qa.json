@@ -1,0 +1,18 @@
+{
+  "E61_notebook": "notebooks/multitrait_reset/AES_Reset_E61_S3_E48_Refit_Horizon_Parity.ipynb",
+  "code_sha256": "2997d083c982d261724911acb5eebc311ef71a2fd6095f1f0327d93c17deffbc",
+  "tested_scope": "TinyEncoder syntheticfixture80answers; not pretrained/GPU research training",
+  "checks": [
+    "Notebookschema/fingerprint/nativeglobals/oneS3/no manualdevice",
+    "RealGitHubinput SHA/rubrik/splitE48",
+    "E48init/RNG/forwardbit-identical",
+    "E48originalCVfinalweights/predictions/LRbit-identical aftermanualprogress",
+    "Refit actualepochcount unchanged; horizonchanges schedule asintended",
+    "FiveCV+one refit+oneTEST andverifiedreuse",
+    "Full/activerange metrics, meanSD, bold/readback/CRC/hash",
+    "61MBfixturebalanced3parts<=30MB; byte-exactSHAreassembly",
+    "Every nativecodecell Runall throughZIP and simulatedColabdownloads"
+  ],
+  "test_status": "ALL E61 CHECKS PASSED",
+  "research_effectiveness": "Notmeasured/notguaranteed"
+}

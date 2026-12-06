@@ -1,0 +1,367 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2021.findings.xml",
+    "status": "accessible",
+    "bytes": 1094492,
+    "sha256": "da44d16975d2a309833a184757bd5f78b556a3e660259964bc52674852984fca",
+    "collection": "2021.findings"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2021.bea.xml",
+    "status": "accessible",
+    "bytes": 35537,
+    "sha256": "b74a72c82c5698fefccc57e98901a5c5fea9211db75fd90a7b7045e2e54e812e",
+    "collection": "2021.bea"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2021.acl.xml",
+    "status": "accessible",
+    "bytes": 1460223,
+    "sha256": "dcf7f59c1102624721454df654848faca0c90246c116bde4602f59b0d6acec9d",
+    "collection": "2021.acl"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2021.emnlp.xml",
+    "status": "accessible",
+    "bytes": 1628250,
+    "sha256": "b9f6a3ed856f16a11f4ae72c45eb953efd2ae34a9442a8b9cdcbf8366053fc03",
+    "collection": "2021.emnlp"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2021.naacl.xml",
+    "status": "accessible",
+    "bytes": 993662,
+    "sha256": "e82bab2b08e23216eb3672a77dbf0ebb12f59d796da0bc3f9fdf662fda683efd",
+    "collection": "2021.naacl"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2021.eacl.xml",
+    "status": "accessible",
+    "bytes": 646532,
+    "sha256": "b8277a8aa78ec577905a9fc7fb43bc146abfc349124ab727b2657947fbcb3d0e",
+    "collection": "2021.eacl"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2021.coling.xml",
+    "status": "inaccessible",
+    "error": "HTTP Error 404: Not Found",
+    "collection": "2021.coling"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2022.findings.xml",
+    "status": "accessible",
+    "bytes": 2361939,
+    "sha256": "55f91ee36ef6b26e61103e612d81386261da332e3fd2d5e1f9d1aac76c7aeaa9",
+    "collection": "2022.findings"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2022.bea.xml",
+    "status": "accessible",
+    "bytes": 52038,
+    "sha256": "f417b2f28508b960fc3216063de15425cad62e449d11b1edc8595beee82f9cd2",
+    "collection": "2022.bea"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2022.acl.xml",
+    "status": "accessible",
+    "bytes": 1557732,
+    "sha256": "89a912f8688ff457080c599dfdeefabfce0bedd2ac4070e3da2bf3d1cfe0cec1",
+    "collection": "2022.acl"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2022.emnlp.xml",
+    "status": "accessible",
+    "bytes": 2023601,
+    "sha256": "abdab3246b1e532eaa29dbeeddd0fa65aee4898aa6e0bcf6568f8bc322d1a9ec",
+    "collection": "2022.emnlp"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2022.naacl.xml",
+    "status": "accessible",
+    "bytes": 1092830,
+    "sha256": "b1a416f4327e20d6bf54ee833292c78b472d3979ec7ad8149ec59846db5cacd5",
+    "collection": "2022.naacl"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2022.eacl.xml",
+    "status": "inaccessible",
+    "error": "HTTP Error 404: Not Found",
+    "collection": "2022.eacl"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2022.coling.xml",
+    "status": "accessible",
+    "bytes": 1084808,
+    "sha256": "f5cb46be655afd2efc19f230ede7a1ad9521966eb9a6d55bce1a1b29228ab73a",
+    "collection": "2022.coling"
+  },
+  {
+    "status": "cached official source",
+    "collection": "2023.findings"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2023.bea.xml",
+    "status": "accessible",
+    "bytes": 124735,
+    "sha256": "8dd9a6c005aeaee0d0b51be8af9f197d1e2e73a01096cb1587344260ffee9b8a",
+    "collection": "2023.bea"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2023.acl.xml",
+    "status": "accessible",
+    "bytes": 2796251,
+    "sha256": "eb81f3bca25cae1e2ccd5e8db9d03946350727240c141f0ce9a1aa88bdb903e6",
+    "collection": "2023.acl"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2023.emnlp.xml",
+    "status": "accessible",
+    "bytes": 2312338,
+    "sha256": "53da02679d255364fe87a61690b7dec92a879f755788831d4fd0e3eee813e3af",
+    "collection": "2023.emnlp"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2023.naacl.xml",
+    "status": "inaccessible",
+    "error": "HTTP Error 404: Not Found",
+    "collection": "2023.naacl"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2023.eacl.xml",
+    "status": "accessible",
+    "bytes": 679274,
+    "sha256": "ff3bfc9820e249c450ba565997d6083850e2b9fd147a48e0c5151f6307da3edc",
+    "collection": "2023.eacl"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2023.coling.xml",
+    "status": "inaccessible",
+    "error": "HTTP Error 404: Not Found",
+    "collection": "2023.coling"
+  },
+  {
+    "status": "cached official source",
+    "collection": "2024.findings"
+  },
+  {
+    "status": "cached official source",
+    "collection": "2024.bea"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2024.acl.xml",
+    "status": "accessible",
+    "bytes": 2293708,
+    "sha256": "802b8228276fe25cdb13883f5e5cd632d636d93045e7af788bbe7a70072a8be9",
+    "collection": "2024.acl"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2024.emnlp.xml",
+    "status": "accessible",
+    "bytes": 3616427,
+    "sha256": "3b5ce55f32fd4802545bb12e3310a90f5f324c6add9fd355acbda484d19d71ba",
+    "collection": "2024.emnlp"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2024.naacl.xml",
+    "status": "accessible",
+    "bytes": 1409174,
+    "sha256": "79158053fe7f9e7903272109f36081bb545fec479e186892a4d7b9bd32dbbdbb",
+    "collection": "2024.naacl"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2024.eacl.xml",
+    "status": "accessible",
+    "bytes": 627192,
+    "sha256": "3f700d0ebf3dd0c7d388dba81ceab6fa70b8d2828f98b06781601193999c046e",
+    "collection": "2024.eacl"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2024.coling.xml",
+    "status": "accessible",
+    "bytes": 2093,
+    "sha256": "2bb5aa7bce1980fb073f03ecebae2fe63ebbe38c87c9a7e6701f5a0663c78648",
+    "collection": "2024.coling"
+  },
+  {
+    "status": "cached official source",
+    "collection": "2025.findings"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2025.bea.xml",
+    "status": "accessible",
+    "bytes": 205302,
+    "sha256": "619c76c3c57ac0149ac2a2c43d600e04db7be22d298e843f5bea3d3da789f8bb",
+    "collection": "2025.bea"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2025.acl.xml",
+    "status": "accessible",
+    "bytes": 5215518,
+    "sha256": "45db73e9fbe60f48c32d0cbff48160f4674de2a724819c797913a39c278ef49a",
+    "collection": "2025.acl"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2025.emnlp.xml",
+    "status": "accessible",
+    "bytes": 5567215,
+    "sha256": "3e94165c8bb968cf2c07049246c903d6285fd2a925c9c3cd9b761cc3e984cf06",
+    "collection": "2025.emnlp"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2025.naacl.xml",
+    "status": "accessible",
+    "bytes": 2212882,
+    "sha256": "7bcf485eccf697813bbaf314c69f90e62f3ef5da2345fc076ee738874e8367e1",
+    "collection": "2025.naacl"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2025.eacl.xml",
+    "status": "inaccessible",
+    "error": "HTTP Error 404: Not Found",
+    "collection": "2025.eacl"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2025.coling.xml",
+    "status": "accessible",
+    "bytes": 1548017,
+    "sha256": "9d6c1ed5f9a3831957f31d0a2c3cbce2ae60cd26eeb1e340bc84aabc9746b060",
+    "collection": "2025.coling"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2026.findings.xml",
+    "status": "accessible",
+    "bytes": 13867028,
+    "sha256": "99ece8b7036df3576a3cbd558e09e19844335dea15391f8adece64f6873d534e",
+    "collection": "2026.findings"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2026.bea.xml",
+    "status": "accessible",
+    "bytes": 194575,
+    "sha256": "cdf4a13718ceed9b95eaff5d73e8ab6a3e26666f2f4f8f3631fad7a6cffd40a8",
+    "collection": "2026.bea"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2026.acl.xml",
+    "status": "accessible",
+    "bytes": 7373046,
+    "sha256": "459ebbf99ec4d41bce4595ee73808db3a602888efc08803d13b1ffce77b401ca",
+    "collection": "2026.acl"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2026.emnlp.xml",
+    "status": "accessible",
+    "bytes": 7956845,
+    "sha256": "ed9da057e14f598667e674bf749d3370774578e5ba17d0eda1335ff1fdf6c830",
+    "collection": "2026.emnlp"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2026.naacl.xml",
+    "status": "inaccessible",
+    "error": "HTTP Error 404: Not Found",
+    "collection": "2026.naacl"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2026.eacl.xml",
+    "status": "accessible",
+    "bytes": 1582170,
+    "sha256": "e634957f9186120c08d094967d129cadcafc2a00d9c7e1fa7caf9fae177d46fe",
+    "collection": "2026.eacl"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2026.coling.xml",
+    "status": "inaccessible",
+    "error": "HTTP Error 404: Not Found",
+    "collection": "2026.coling"
+  },
+  {
+    "collection": "2021.tacl",
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2021.tacl.xml",
+    "status": "accessible",
+    "sha256": "7b848cd8092425e2458f7c2327e8412654fe6c1e13b6ac48ebfb3c0465f7bffa"
+  },
+  {
+    "collection": "2021.cl",
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2021.cl.xml",
+    "status": "accessible",
+    "sha256": "fe06504cb76a8fe7896099b0947dd78aa500a28bff21219dfdf9713ad17fc05f"
+  },
+  {
+    "collection": "2022.tacl",
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2022.tacl.xml",
+    "status": "accessible",
+    "sha256": "5709fc8665be16e3bdfb989477df8eea15bee3d13e4d5536f06d195f1e7ce192"
+  },
+  {
+    "collection": "2022.cl",
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2022.cl.xml",
+    "status": "accessible",
+    "sha256": "c62941748cf386165d3fe6683f3ed5a367a58b24cb72665e62c1bfd201ddb490"
+  },
+  {
+    "collection": "2023.tacl",
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2023.tacl.xml",
+    "status": "accessible",
+    "sha256": "8bd55e1da14d3c29ba590f05d3acc7aa71c8d78d9f511cba855e0c3187f62d7c"
+  },
+  {
+    "collection": "2023.cl",
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2023.cl.xml",
+    "status": "accessible",
+    "sha256": "6aaf08ac8e30b7a3c456d578203ea785f193c3aef2817f9bb025555e827ca20c"
+  },
+  {
+    "collection": "2024.tacl",
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2024.tacl.xml",
+    "status": "accessible",
+    "sha256": "07549d767c72eccf680c8cee7985d9d8c3a357154aae90c299824e95d9a0be37"
+  },
+  {
+    "collection": "2024.cl",
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2024.cl.xml",
+    "status": "accessible",
+    "sha256": "c9c261b160d1aa9f41ea75232783593fba8cf16e01410f4f4c158893d7dc8ead"
+  },
+  {
+    "collection": "2025.tacl",
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2025.tacl.xml",
+    "status": "accessible",
+    "sha256": "568773c8f7ec4e8ce92152d2ecd494b43eabc9e5412d3fbf0ee78c6693945c77"
+  },
+  {
+    "collection": "2025.cl",
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2025.cl.xml",
+    "status": "accessible",
+    "sha256": "a3549259ede8cc6ece4e64587e29339634a929e4ee5a07e30be02101e8565841"
+  },
+  {
+    "collection": "2026.tacl",
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2026.tacl.xml",
+    "status": "accessible",
+    "sha256": "a742b0991dd51e1faa509f089519a125aa542cafc6398614cf954742d3760a63"
+  },
+  {
+    "collection": "2026.cl",
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2026.cl.xml",
+    "status": "accessible",
+    "sha256": "5cb004554627a31952029be0abf3537895825a0196342f871ef80ff9bd714849"
+  },
+  {
+    "collection": "2022.lrec",
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2022.lrec.xml",
+    "status": "accessible",
+    "sha256": "57602b86475baccc5eddd6ea002e9143fd5c99290f1d8a8d7d0ce2bf9af4af65"
+  },
+  {
+    "collection": "2024.lrec",
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2024.lrec.xml",
+    "status": "accessible",
+    "sha256": "fd6ef271832f8a9b62f0f6ce8335f25fb6671500645bef7f2053ebf31304c0f9"
+  },
+  {
+    "collection": "2026.lrec",
+    "url": "https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2026.lrec.xml",
+    "status": "accessible",
+    "sha256": "f4b1899c10abbfe722552cd2948a4fcd9460a17ffde1cf5f3454f154607fcd53"
+  }
+]

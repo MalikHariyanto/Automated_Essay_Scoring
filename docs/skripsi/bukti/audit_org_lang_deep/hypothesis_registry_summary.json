@@ -1,0 +1,1911 @@
+[
+  {
+    "id": "E1",
+    "family": "baseline_concat",
+    "parent": "pre-reset complex S3",
+    "change": "Concat CLS RoBERTa768 + BGE→256, shared MLP256 empat skor; reset ke model sederhana.",
+    "status_historical": "scoring_snapshot_available",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E1_S3_MultiTrait.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [
+      {
+        "stage": "TEST",
+        "variant": "S3",
+        "macro_QWK_4traits": 0.32489144137736015,
+        "n_answers": 270.0,
+        "origin": "public ringkasan test"
+      }
+    ],
+    "source_variants": 1
+  },
+  {
+    "id": "E2",
+    "family": "independent_heads",
+    "parent": "E1",
+    "change": "Ganti shared MLP menjadi empat head independen hidden64; tetap encoder bersama.",
+    "status_historical": "scoring_snapshot_available",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E2_S3_MultiTrait_TraitHeads.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [
+      {
+        "stage": "TEST",
+        "variant": "S3",
+        "macro_QWK_4traits": 0.32098390864672305,
+        "n_answers": 270.0,
+        "origin": "public ringkasan test"
+      }
+    ],
+    "source_variants": 1
+  },
+  {
+    "id": "E3",
+    "family": "trait_token_attention",
+    "parent": "E2",
+    "change": "Empat query trainable untuk pooling token jawaban per trait mengganti CLS.",
+    "status_historical": "scoring_snapshot_available",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E3_S3_MultiTrait_TraitAttention.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [
+      {
+        "stage": "TEST",
+        "variant": "S3",
+        "macro_QWK_4traits": 0.33084987239692043,
+        "n_answers": 270.0,
+        "origin": "public ringkasan test"
+      }
+    ],
+    "source_variants": 1
+  },
+  {
+    "id": "E4",
+    "family": "intertrait_attention",
+    "parent": "E2",
+    "change": "Attention hidden64 antarempat trait; tiga trait lain sebagai konteks tiap target.",
+    "status_historical": "scoring_snapshot_available",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E4_S3_MultiTrait_InterTraitAttention.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [
+      {
+        "stage": "TEST",
+        "variant": "S3",
+        "macro_QWK_4traits": 0.3221242139352224,
+        "n_answers": 270.0,
+        "origin": "public ringkasan test"
+      }
+    ],
+    "source_variants": 1
+  },
+  {
+    "id": "E5",
+    "family": "class_weighted_mse",
+    "parent": "E2",
+    "change": "Bobot kategori inverse-sqrt frekuensi relatif, cap2 dan mean1 dari TRAIN masing-masing trait.",
+    "status_historical": "scoring_snapshot_available",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E5_S3_MultiTrait_WeightedLoss.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [
+      {
+        "stage": "OOF",
+        "variant": "default",
+        "macro_QWK_4traits": 0.47447372510683195,
+        "n_answers": 1070,
+        "origin": "CV OOF per Trait"
+      },
+      {
+        "stage": "TEST",
+        "variant": "default",
+        "macro_QWK_4traits": 0.35844988291665625,
+        "n_answers": 270,
+        "origin": "Test per Trait"
+      }
+    ],
+    "source_variants": 1
+  },
+  {
+    "id": "E6",
+    "family": "encoder_fusion_gate_per_trait",
+    "parent": "E2",
+    "change": "Gate dinamis dua encoder per jawaban dan per trait; 2×softmax awal identik concat.",
+    "status_historical": "source_only_result_not_found",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E6_S3_MultiTrait_TraitGatedConcat.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [],
+    "source_variants": 1
+  },
+  {
+    "id": "E7",
+    "family": "encoder_fusion_static_per_trait",
+    "parent": "E2/E6",
+    "change": "Dua logit global per trait, sama untuk semua jawaban; delapan parameter.",
+    "status_historical": "source_only_result_not_found",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E7_S3_MultiTrait_StaticTraitMix.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [],
+    "source_variants": 1
+  },
+  {
+    "id": "E8",
+    "family": "relevance_content_features",
+    "parent": "E2",
+    "change": "Dua fitur jarak BGE RMS/log1p jawaban–soal dan jawaban–referensi untuk Isi.",
+    "status_historical": "source_only_result_not_found",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E8_S3_MultiTrait_BGERelevance.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [],
+    "source_variants": 1
+  },
+  {
+    "id": "E9",
+    "family": "prompt_attention; intertrait_attention; relation_loss",
+    "parent": "E2",
+    "change": "Paket adaptasi ProTACT: prompt attention, intertrait attention dan loss selisih skor pasangan trait berkorelasi.",
+    "status_historical": "source_only_result_not_found",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E9_S3_MultiTrait_ProTACTAdaptation.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [],
+    "source_variants": 1
+  },
+  {
+    "id": "E10",
+    "family": "relation_loss_ablation",
+    "parent": "E9",
+    "change": "Ablasi koefisien loss relasi0,1→0, attention kedua jalur tetap.",
+    "status_historical": "source_only_result_not_found",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E10_S3_MultiTrait_NoRelationLoss.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [],
+    "source_variants": 1
+  },
+  {
+    "id": "E11",
+    "family": "intertrait_attention_ablation",
+    "parent": "E10",
+    "change": "Hapus intertrait attention; pertahankan prompt attention.",
+    "status_historical": "source_only_result_not_found",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E11_S3_MultiTrait_PromptAttentionOnly.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [],
+    "source_variants": 1
+  },
+  {
+    "id": "E12",
+    "family": "prompt_attention_ablation",
+    "parent": "E10",
+    "change": "Hapus prompt attention, pertahankan intertrait attention dan konteks encoder.",
+    "status_historical": "source_only_result_not_found",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E12_S3_MultiTrait_InterTraitAttentionOnly.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [],
+    "source_variants": 1
+  },
+  {
+    "id": "E13",
+    "family": "organization_prompt_ablation",
+    "parent": "E10",
+    "change": "Bypass residual prompt attention khusus Organisasi; encoder tetap menerima soal/referensi.",
+    "status_historical": "scoring_snapshot_available",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E13_S3_MultiTrait_OrganisasiPromptAblation.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [
+      {
+        "stage": "OOF",
+        "variant": "default",
+        "macro_QWK_4traits": 0.48474102434179345,
+        "n_answers": 1070,
+        "origin": "CV OOF per Trait"
+      },
+      {
+        "stage": "TEST",
+        "variant": "default",
+        "macro_QWK_4traits": 0.4159453380395104,
+        "n_answers": 270,
+        "origin": "Test per Trait"
+      }
+    ],
+    "source_variants": 1
+  },
+  {
+    "id": "E14",
+    "family": "scenario_comparison; shared_head_control",
+    "parent": "E13/workflow",
+    "change": "Kontrol S1/S2/S3 dengan shared MLP256; varian peluncur S1/S2 bukan hipotesis baru.",
+    "status_historical": "scoring_snapshot_available",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E14_S1_S2_Banding_MultiTrait.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [
+      {
+        "stage": "OOF",
+        "variant": "default",
+        "macro_QWK_4traits": 0.47110682608478033,
+        "n_answers": 1070,
+        "origin": "CV OOF per Trait"
+      },
+      {
+        "stage": "TEST",
+        "variant": "default",
+        "macro_QWK_4traits": 0.31611863250850797,
+        "n_answers": 270,
+        "origin": "Test per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "S1",
+        "macro_QWK_4traits": 0.4300035928796552,
+        "n_answers": 1070,
+        "origin": "CV OOF per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "S2",
+        "macro_QWK_4traits": 0.015083017366084304,
+        "n_answers": 1070,
+        "origin": "CV OOF per Trait"
+      },
+      {
+        "stage": "TEST",
+        "variant": "S1",
+        "macro_QWK_4traits": 0.33481192643990537,
+        "n_answers": 270,
+        "origin": "Test per Trait"
+      },
+      {
+        "stage": "TEST",
+        "variant": "S2",
+        "macro_QWK_4traits": 0.02362715825003245,
+        "n_answers": 270,
+        "origin": "Test per Trait"
+      }
+    ],
+    "source_variants": 2
+  },
+  {
+    "id": "E15",
+    "family": "encoder_fusion_gate_per_trait",
+    "parent": "E14",
+    "change": "Gate per trait dua encoder pada fondasi shared-head E14; keluarga mekanisme E6.",
+    "status_historical": "source_only_result_not_found",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E15_S1_S2_S3_TraitGatedConcat.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [],
+    "source_variants": 1
+  },
+  {
+    "id": "E16",
+    "family": "encoder_fusion_gate_per_trait; prompt_attention; intertrait_attention",
+    "parent": "E6+E10+E14",
+    "change": "Paket gate dinamis per trait + prompt/intertrait attention, independent heads; banyak komponen sekaligus.",
+    "status_historical": "source_only_result_not_found",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/f9597d48e0d316a53bd8846f3c6cfb4f5972fa2b/eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E16_E6_E10_E14_MultiTrait.ipynb",
+    "source_commit": "f9597d48e0d316a53bd8846f3c6cfb4f5972fa2b",
+    "metric_points": [],
+    "source_variants": 1
+  },
+  {
+    "id": "E17A",
+    "family": "partial_finetuning",
+    "parent": "E16",
+    "change": "Freeze embeddings dan delapan layer bawah, latih empat layer atas RoBERTa; dropout frozen dimatikan.",
+    "status_historical": "source_only_result_not_found",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/c409ee9152020d8c5e5b13542e0f9e881dd5b834/eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E17A_PartialFineTuning.ipynb",
+    "source_commit": "c409ee9152020d8c5e5b13542e0f9e881dd5b834",
+    "metric_points": [],
+    "source_variants": 1
+  },
+  {
+    "id": "E17B",
+    "family": "label_distribution_smoothing; class_weighted_mse",
+    "parent": "E17A",
+    "change": "LDS Gaussian radius1/sigma1 dengan inverse-sqrt power0,5, mean1 TRAIN, hanya Isi.",
+    "status_historical": "source_only_result_not_found",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/2961e29bedf07ff281b1045dedc29b7c7466190e/eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E17B_Isi_TemperedLDS.ipynb",
+    "source_commit": "2961e29bedf07ff281b1045dedc29b7c7466190e",
+    "metric_points": [],
+    "source_variants": 1
+  },
+  {
+    "id": "E17C",
+    "family": "head_dropout_tuning",
+    "parent": "E14 S3",
+    "change": "Concat full fine-tuning, dropout MLP0,2→0,1; berbeda fondasi dari partial E17A/B.",
+    "status_historical": "scoring_snapshot_available",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/f4caf0e02beedc2082fe94fa506d1ab9902b0149/eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E17C_S3_Concat_Dropout01_Native_Learnable_GPU.ipynb",
+    "source_commit": "f4caf0e02beedc2082fe94fa506d1ab9902b0149",
+    "metric_points": [
+      {
+        "stage": "OOF",
+        "variant": "E17C",
+        "macro_QWK_4traits": 0.4232556278585964,
+        "n_answers": 1070,
+        "origin": "audited scheduler result summary"
+      },
+      {
+        "stage": "TEST",
+        "variant": "E17C",
+        "macro_QWK_4traits": 0.3470285051229659,
+        "n_answers": 270,
+        "origin": "audited scheduler result summary"
+      }
+    ],
+    "source_variants": 1
+  },
+  {
+    "id": "E17D",
+    "family": "refit_scheduler_horizon",
+    "parent": "E17C",
+    "change": "Horizon scheduler refit25 dengan durasi ceil median CV; ada pilot development nested; CPU lokal/Colab hanya port runtime.",
+    "status_historical": "scoring_snapshot_available",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/1b8ff71d79fa69897c21ea9ed851bfc9000d283f/eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E17D_Colab_CPU_Drive.ipynb",
+    "source_commit": "1b8ff71d79fa69897c21ea9ed851bfc9000d283f",
+    "metric_points": [
+      {
+        "stage": "OOF",
+        "variant": "E17C",
+        "macro_QWK_4traits": 0.4232556278585964,
+        "n_answers": 1070,
+        "origin": "audited scheduler result summary"
+      },
+      {
+        "stage": "TEST",
+        "variant": "E17C",
+        "macro_QWK_4traits": 0.3470285051229659,
+        "n_answers": 270,
+        "origin": "audited scheduler result summary"
+      },
+      {
+        "stage": "OOF",
+        "variant": "E17D",
+        "macro_QWK_4traits": 0.4268137173506209,
+        "n_answers": 1070,
+        "origin": "audited scheduler result summary"
+      },
+      {
+        "stage": "TEST",
+        "variant": "E17D",
+        "macro_QWK_4traits": 0.2938439851835662,
+        "n_answers": 270,
+        "origin": "audited scheduler result summary"
+      }
+    ],
+    "source_variants": 3
+  },
+  {
+    "id": "E17E",
+    "family": "hyperparameter_search",
+    "parent": "E17C",
+    "change": "Optuna TPE60trial, konfirmasi top5+baseline dan stabilitas seed; peluncur lanjut bukan mekanisme tambahan.",
+    "status_historical": "scoring_snapshot_available",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/3a5df48a3cded15dcc074287ecbd74dbf5966abe/eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E17E_Lanjut_Konfirmasi_dan_Test.ipynb",
+    "source_commit": "3a5df48a3cded15dcc074287ecbd74dbf5966abe",
+    "metric_points": [
+      {
+        "stage": "OOF",
+        "variant": "default",
+        "macro_QWK_4traits": 0.41664666804399125,
+        "n_answers": 1070,
+        "origin": "CV OOF per Trait"
+      },
+      {
+        "stage": "TEST",
+        "variant": "default",
+        "macro_QWK_4traits": 0.29475569082673736,
+        "n_answers": 270,
+        "origin": "Test per Trait"
+      }
+    ],
+    "source_variants": 2
+  },
+  {
+    "id": "E18A",
+    "family": "relevance_content_features_cosine",
+    "parent": "E17C",
+    "change": "Riwayat fitur cosine BGE untuk Isi; kode terbaru sengaja dinonaktifkan dan tidak lagi menjalankan model.",
+    "status_historical": "retired_disabled_source",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/4402bc491afcd1322ec6159b9b0028b5277063fa/eksperimen/03_tiga_input_multi_trait/notebooks/AES_Reset_E18A_Isi_BGERelevance_Native_Learnable_GPU.ipynb",
+    "source_commit": "4402bc491afcd1322ec6159b9b0028b5277063fa",
+    "metric_points": [],
+    "source_variants": 1
+  },
+  {
+    "id": "E18B",
+    "family": "hyperparameter_transfer",
+    "parent": "E13+E17E Trial60",
+    "change": "Transfer paket hyperparameter Trial60 ke arsitektur E13; bukan HPO baru.",
+    "status_historical": "scoring_snapshot_available",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/9959c8892af39333877ff21b504164a685717509/notebooks/multitrait_reset/AES_Reset_E18B_E13_Trial60_Validasi.ipynb",
+    "source_commit": "9959c8892af39333877ff21b504164a685717509",
+    "metric_points": [
+      {
+        "stage": "OOF",
+        "variant": "default",
+        "macro_QWK_4traits": 0.4399532737175597,
+        "n_answers": 1070,
+        "origin": "CV OOF per Trait"
+      }
+    ],
+    "source_variants": 1
+  },
+  {
+    "id": "E19",
+    "family": "class_weighted_mse",
+    "parent": "E13",
+    "change": "Bobot label1 Organisasi relatif1,2 dan mean1 TRAIN; ambang1,50 tetap.",
+    "status_historical": "scoring_snapshot_available",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E19_E13_Bobot_Organisasi_Validasi.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [
+      {
+        "stage": "OOF",
+        "variant": "default",
+        "macro_QWK_4traits": 0.4713402227884633,
+        "n_answers": 1070,
+        "origin": "CV OOF per Trait"
+      }
+    ],
+    "source_variants": 1
+  },
+  {
+    "id": "E20",
+    "family": "checkpoint_selection; multiseed_check",
+    "parent": "E19",
+    "change": "Satu fit menghasilkan A minRMSE dan B maxQWK dalam marginRMSE0,01; varian seed43 adalah konfirmasi.",
+    "status_historical": "scoring_snapshot_available",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E20_E19_Pilih_Checkpoint_AB.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [
+      {
+        "stage": "OOF",
+        "variant": "A",
+        "macro_QWK_4traits": 0.460205516187674,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "B",
+        "macro_QWK_4traits": 0.4988280581817037,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "default",
+        "macro_QWK_4traits": 0.460205516187674,
+        "n_answers": 1070,
+        "origin": "CV OOF per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "A",
+        "macro_QWK_4traits": 0.48195392785110786,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "B",
+        "macro_QWK_4traits": 0.5063251605427139,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "default",
+        "macro_QWK_4traits": 0.48195392785110786,
+        "n_answers": 1070,
+        "origin": "CV OOF per Trait"
+      }
+    ],
+    "source_variants": 2
+  },
+  {
+    "id": "E21",
+    "family": "fold_prediction_ensemble; test_evaluation",
+    "parent": "E20 seed43",
+    "change": "Rata-rata prediksi mentah lima fold A/B untuk test; bukan arsitektur baru.",
+    "status_historical": "scoring_snapshot_available",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E21_S3_Test_Checkpoint_AB.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [
+      {
+        "stage": "OOF",
+        "variant": "A",
+        "macro_QWK_4traits": 0.4877090690089854,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "B",
+        "macro_QWK_4traits": 0.5117400857057971,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "default",
+        "macro_QWK_4traits": 0.4877090690089854,
+        "n_answers": 1070,
+        "origin": "CV OOF per Trait"
+      }
+    ],
+    "source_variants": 1
+  },
+  {
+    "id": "E22",
+    "family": "lexical_content_evidence",
+    "parent": "E21",
+    "change": "Lima petunjuk leksikal konteks soal10 untuk Isi melalui residual awalnol; pilot development.",
+    "status_historical": "scoring_snapshot_available",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E22_S3_Bukti_Konteks_Isi.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [
+      {
+        "stage": "OOF",
+        "variant": "A",
+        "macro_QWK_4traits": 0.4805756669567233,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "B",
+        "macro_QWK_4traits": 0.5057473120266885,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "default",
+        "macro_QWK_4traits": 0.4805756669567233,
+        "n_answers": 1070,
+        "origin": "CV OOF per Trait"
+      }
+    ],
+    "source_variants": 1
+  },
+  {
+    "id": "E23",
+    "family": "class_weighted_mse; multiseed_check",
+    "parent": "E21",
+    "change": "Bobot Isi label1 dua kali kategori2–4, mean1 TRAIN; seed43 dan44 bukan dua hipotesis independen.",
+    "status_historical": "scoring_snapshot_available",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E23_Konfirmasi_Seed44.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [
+      {
+        "stage": "OOF",
+        "variant": "A",
+        "macro_QWK_4traits": 0.4726757671514942,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "B",
+        "macro_QWK_4traits": 0.5076779177036977,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "default",
+        "macro_QWK_4traits": 0.4726757671514942,
+        "n_answers": 1070,
+        "origin": "CV OOF per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "A",
+        "macro_QWK_4traits": 0.48305771680805926,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "B",
+        "macro_QWK_4traits": 0.51043442518825,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "default",
+        "macro_QWK_4traits": 0.48305771680805926,
+        "n_answers": 1070,
+        "origin": "CV OOF per Trait"
+      }
+    ],
+    "source_variants": 2
+  },
+  {
+    "id": "E24",
+    "family": "nli_evidence_pilot",
+    "parent": "E21 development",
+    "change": "NLI frozen untuk dukungan lokasi sekolah/rumah; pilot bukti, belum fitur scorer S3.",
+    "status_historical": "pilot_inference_evidence_only",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E24_Pilot_Bukti_Konteks_NLI.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [],
+    "source_variants": 1
+  },
+  {
+    "id": "E24B",
+    "family": "nli_evidence_pilot",
+    "parent": "E24",
+    "change": "NLI enam pernyataan untuk lokasi/peristiwa/pelaku/waktu dan kontrol; bukan training AES baru.",
+    "status_historical": "pilot_inference_evidence_only",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E24B_Pilot_Empat_Unsur_NLI.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [],
+    "source_variants": 1
+  },
+  {
+    "id": "E24C",
+    "family": "extractive_qa_evidence_pilot",
+    "parent": "E24/B",
+    "change": "QA ekstraktif untuk empat unsur, probe kritis dan review buta; gate kelayakan fitur sebelum CV scorer.",
+    "status_historical": "pilot_inference_evidence_only",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E24C_Pilot_Ekstraksi_Bukti_QA.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [],
+    "source_variants": 1
+  },
+  {
+    "id": "E25",
+    "family": "class_weighted_mse_control",
+    "parent": "E23 seed44",
+    "change": "Kontrol Isi1× vs2× pada seed44; bukan treatment atau label baru.",
+    "status_historical": "scoring_snapshot_available",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E25_S3_Kontrol_Isi_1x_Seed44.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [
+      {
+        "stage": "OOF",
+        "variant": "A",
+        "macro_QWK_4traits": 0.48459346461823105,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "B",
+        "macro_QWK_4traits": 0.5173838211584835,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "default",
+        "macro_QWK_4traits": 0.48459346461823105,
+        "n_answers": 1070,
+        "origin": "CV OOF per Trait"
+      }
+    ],
+    "source_variants": 1
+  },
+  {
+    "id": "E26",
+    "family": "prediction_ensemble",
+    "parent": "E21-B+E14 S1",
+    "change": "Ensemble prediksi Isi 0,75 S3 +0,25 S1; trait lain tetap S3, tanpa training baru.",
+    "status_historical": "historical_prediction_ensemble_no_training",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": null,
+    "source_commit": null,
+    "metric_points": [
+      {
+        "stage": "development",
+        "variant": "S1 E14",
+        "macro_QWK_4traits": 0.4300035928796553,
+        "n_answers": 1070,
+        "origin": "ensemble results; no training"
+      },
+      {
+        "stage": "development",
+        "variant": "S3 E21-B",
+        "macro_QWK_4traits": 0.511740085705797,
+        "n_answers": 1070,
+        "origin": "ensemble results; no training"
+      },
+      {
+        "stage": "development",
+        "variant": "E26",
+        "macro_QWK_4traits": 0.5168016665094668,
+        "n_answers": 1070,
+        "origin": "ensemble results; no training"
+      },
+      {
+        "stage": "test",
+        "variant": "S1 E14",
+        "macro_QWK_4traits": 0.3348119264399054,
+        "n_answers": 270,
+        "origin": "ensemble results; no training"
+      },
+      {
+        "stage": "test",
+        "variant": "S3 E21-B",
+        "macro_QWK_4traits": 0.4152269189157,
+        "n_answers": 270,
+        "origin": "ensemble results; no training"
+      },
+      {
+        "stage": "test",
+        "variant": "E26",
+        "macro_QWK_4traits": 0.41739984867962,
+        "n_answers": 270,
+        "origin": "ensemble results; no training"
+      }
+    ],
+    "source_variants": 0
+  },
+  {
+    "id": "E27",
+    "family": "bigru_coattention_representation",
+    "parent": "E25",
+    "change": "Paket ScalarMix4+BiGRU64/arah+co-attention dua arah referensi–jawaban+masked mean, dilatih ulang multi-trait.",
+    "status_historical": "scoring_snapshot_available",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E27_S3_E43_CoAttention_MultiTrait.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [
+      {
+        "stage": "OOF",
+        "variant": "A",
+        "macro_QWK_4traits": 0.3788667380790196,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "B",
+        "macro_QWK_4traits": 0.4179268408375073,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "default",
+        "macro_QWK_4traits": 0.3788667380790196,
+        "n_answers": 1070,
+        "origin": "CV OOF per Trait"
+      }
+    ],
+    "source_variants": 1
+  },
+  {
+    "id": "E28",
+    "family": "scalar_mix_shared",
+    "parent": "E25",
+    "change": "Campur empat hidden layer terakhir dengan empat bobot dan gamma shared.",
+    "status_historical": "scoring_snapshot_available",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E28_S3_ScalarMix4_MultiTrait.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [
+      {
+        "stage": "OOF",
+        "variant": "A",
+        "macro_QWK_4traits": 0.5112734604036792,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "B",
+        "macro_QWK_4traits": 0.5287137436422984,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "default",
+        "macro_QWK_4traits": 0.5112734604036792,
+        "n_answers": 1070,
+        "origin": "CV OOF per Trait"
+      }
+    ],
+    "source_variants": 1
+  },
+  {
+    "id": "E29",
+    "family": "scalar_mix_per_trait",
+    "parent": "E28",
+    "change": "ScalarMix4+gamma independen masing-masing trait, encoder tetap satu.",
+    "status_historical": "scoring_snapshot_available",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E29_S3_ScalarMix_PerTrait.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [
+      {
+        "stage": "OOF",
+        "variant": "A",
+        "macro_QWK_4traits": 0.5246017809483527,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "B",
+        "macro_QWK_4traits": 0.530327452922969,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "default",
+        "macro_QWK_4traits": 0.5246017809483527,
+        "n_answers": 1070,
+        "origin": "CV OOF per Trait"
+      }
+    ],
+    "source_variants": 1
+  },
+  {
+    "id": "E30",
+    "family": "hyperparameter_transfer",
+    "parent": "E29+E17E Trial60",
+    "change": "Transfer LR/dropout/WD/warmup Trial60 ke ScalarMix per trait; bukan pencarian baru.",
+    "status_historical": "scoring_snapshot_available",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E30_S3_ScalarMix_PerTrait_Trial60.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [
+      {
+        "stage": "OOF",
+        "variant": "A",
+        "macro_QWK_4traits": 0.46822437023402047,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "B",
+        "macro_QWK_4traits": 0.4879725098884096,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "default",
+        "macro_QWK_4traits": 0.46822437023402047,
+        "n_answers": 1070,
+        "origin": "CV OOF per Trait"
+      }
+    ],
+    "source_variants": 1
+  },
+  {
+    "id": "E31",
+    "family": "ema_weights",
+    "parent": "E29",
+    "change": "EMA bobot untuk validasi/checkpoint, online tetap dilatih; efek stabilitas diuji.",
+    "status_historical": "scoring_snapshot_available",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E31_S3_PerTrait_EMA.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [
+      {
+        "stage": "OOF",
+        "variant": "A",
+        "macro_QWK_4traits": 0.5114408178212685,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "B",
+        "macro_QWK_4traits": 0.5228620996492889,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "default",
+        "macro_QWK_4traits": 0.5114408178212685,
+        "n_answers": 1070,
+        "origin": "CV OOF per Trait"
+      }
+    ],
+    "source_variants": 1
+  },
+  {
+    "id": "E32",
+    "family": "ordinal_loss",
+    "parent": "E31",
+    "change": "Tambahkan ordinal BCE dari scalar pada batas rubrik; suhu0,10 dan koefisien0,10.",
+    "status_historical": "scoring_snapshot_available",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E32_S3_PerTrait_EMA_Ordinal.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [
+      {
+        "stage": "OOF",
+        "variant": "A",
+        "macro_QWK_4traits": 0.49814835073993113,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "B",
+        "macro_QWK_4traits": 0.5244291489491636,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "default",
+        "macro_QWK_4traits": 0.49814835073993113,
+        "n_answers": 1070,
+        "origin": "CV OOF per Trait"
+      }
+    ],
+    "source_variants": 1
+  },
+  {
+    "id": "E33",
+    "family": "intertrait_residual_gate",
+    "parent": "E31",
+    "change": "Gate 2×sigmoid pada residual ANTARTRAIT hidden64; bukan gate fusion RoBERTa/BGE.",
+    "status_historical": "scoring_snapshot_available",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E33_S3_PerTrait_EMA_TraitGate.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [
+      {
+        "stage": "OOF",
+        "variant": "A",
+        "macro_QWK_4traits": 0.5025575311303547,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "B",
+        "macro_QWK_4traits": 0.5220034279483554,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "default",
+        "macro_QWK_4traits": 0.5025575311303547,
+        "n_answers": 1070,
+        "origin": "CV OOF per Trait"
+      }
+    ],
+    "source_variants": 1
+  },
+  {
+    "id": "E34",
+    "family": "intertrait_attention_ablation",
+    "parent": "E31",
+    "change": "Hapus residual/attention antartrait, empat head tetap berbagi encoder RoBERTa.",
+    "status_historical": "scoring_snapshot_available",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E34_S3_PerTrait_EMA_NoInterTrait.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [
+      {
+        "stage": "OOF",
+        "variant": "A",
+        "macro_QWK_4traits": 0.4988502001638056,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "B",
+        "macro_QWK_4traits": 0.5231213247882909,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "default",
+        "macro_QWK_4traits": 0.4988502001638056,
+        "n_answers": 1070,
+        "origin": "CV OOF per Trait"
+      }
+    ],
+    "source_variants": 1
+  },
+  {
+    "id": "E35",
+    "family": "rubric_attention",
+    "parent": "E31",
+    "change": "Query embedding BGE deskriptor rubrik membaca token jawaban; empat residual ke hidden64.",
+    "status_historical": "scoring_snapshot_available",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E35_S3_PerTrait_EMA_RubricAttention.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [
+      {
+        "stage": "OOF",
+        "variant": "A",
+        "macro_QWK_4traits": 0.5046743070898915,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "B",
+        "macro_QWK_4traits": 0.5123609141556948,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "default",
+        "macro_QWK_4traits": 0.5046743070898915,
+        "n_answers": 1070,
+        "origin": "CV OOF per Trait"
+      }
+    ],
+    "source_variants": 1
+  },
+  {
+    "id": "E36",
+    "family": "runtime_reproduction_control",
+    "parent": "E31/E35",
+    "change": "Ulang kontrol E31 di T4 untuk membandingkan E35; bukan teknologi baru.",
+    "status_historical": "scoring_snapshot_available",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E36_S3_PerTrait_EMA_T4_Control.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [
+      {
+        "stage": "OOF",
+        "variant": "A",
+        "macro_QWK_4traits": 0.5056114211651148,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "B",
+        "macro_QWK_4traits": 0.5203191921164287,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "default",
+        "macro_QWK_4traits": 0.5056114211651148,
+        "n_answers": 1070,
+        "origin": "CV OOF per Trait"
+      }
+    ],
+    "source_variants": 1
+  },
+  {
+    "id": "E37",
+    "family": "rubric_learning_rate_tuning",
+    "parent": "E35",
+    "change": "Turunkan LR query/key/residual rubrik1e-4→3e-5; fondasi/rubrik tetap.",
+    "status_historical": "scoring_snapshot_available",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E37_S3_Rubric_LR3e5_T4.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [
+      {
+        "stage": "OOF",
+        "variant": "A",
+        "macro_QWK_4traits": 0.5098183821947349,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "B",
+        "macro_QWK_4traits": 0.5182157063484009,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "default",
+        "macro_QWK_4traits": 0.5098183821947349,
+        "n_answers": 1070,
+        "origin": "CV OOF per Trait"
+      }
+    ],
+    "source_variants": 1
+  },
+  {
+    "id": "E38",
+    "family": "rubric_learning_rate_tuning",
+    "parent": "E37",
+    "change": "LR query/residual Kebahasaan1e-4, komponen rubrik lain3e-5; variasi LR lokal.",
+    "status_historical": "scoring_snapshot_available",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E38_S3_Rubric_LR_PerTrait_T4.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [
+      {
+        "stage": "OOF",
+        "variant": "A",
+        "macro_QWK_4traits": 0.5127055631799302,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "B",
+        "macro_QWK_4traits": 0.5154479076773971,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "default",
+        "macro_QWK_4traits": 0.5127055631799302,
+        "n_answers": 1070,
+        "origin": "CV OOF per Trait"
+      }
+    ],
+    "source_variants": 1
+  },
+  {
+    "id": "E39",
+    "family": "context_conditioned_rubric_query",
+    "parent": "E37",
+    "change": "Tambah proyeksi concat jawaban1024→64 pada query rubrik tiap trait; contextual query.",
+    "status_historical": "scoring_snapshot_available",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E39_S3_Rubric_Context_Query_T4.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [
+      {
+        "stage": "OOF",
+        "variant": "A",
+        "macro_QWK_4traits": 0.5152392157952755,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "B",
+        "macro_QWK_4traits": 0.517889339751548,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "default",
+        "macro_QWK_4traits": 0.5152392157952755,
+        "n_answers": 1070,
+        "origin": "CV OOF per Trait"
+      }
+    ],
+    "source_variants": 1
+  },
+  {
+    "id": "E40",
+    "family": "categorical_expected_score; auxiliary_cross_entropy",
+    "parent": "E37",
+    "change": "Classifier4/2/2/2 +expected score; MSE dan CE/logK koefisien0,02, bukan CORAL scalar E32.",
+    "status_historical": "scoring_snapshot_available",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E40_S3_Distribusi_Kategori_T4.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [
+      {
+        "stage": "OOF",
+        "variant": "A",
+        "macro_QWK_4traits": 0.5220039129059978,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "B",
+        "macro_QWK_4traits": 0.5336843061015369,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "default",
+        "macro_QWK_4traits": 0.5220039129059978,
+        "n_answers": 1070,
+        "origin": "CV OOF per Trait"
+      }
+    ],
+    "source_variants": 1
+  },
+  {
+    "id": "E41",
+    "family": "cross_entropy_ablation; final_refit",
+    "parent": "E40",
+    "change": "Nonaktifkan kontribusi CE, pertahankan head distribusi/expected score; notebook lanjut refit bukan hipotesis tambahan.",
+    "status_historical": "scoring_snapshot_available",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E41_Lanjut_Refit_Test_Prediksi_GPU.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [
+      {
+        "stage": "OOF",
+        "variant": "A",
+        "macro_QWK_4traits": 0.5208483982304339,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "B",
+        "macro_QWK_4traits": 0.5292153293159013,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "default",
+        "macro_QWK_4traits": 0.5208483982304339,
+        "n_answers": 1070,
+        "origin": "CV OOF per Trait"
+      }
+    ],
+    "source_variants": 2
+  },
+  {
+    "id": "E42",
+    "family": "auxiliary_cross_entropy",
+    "parent": "E41",
+    "change": "CE khusus Mekanik nominal0,02/4 dengan normalisasi logK; MSE tetap aktif.",
+    "status_historical": "scoring_snapshot_available",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E42_S3_CE_Khusus_Mekanik_T4.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [
+      {
+        "stage": "OOF",
+        "variant": "A",
+        "macro_QWK_4traits": 0.5112256148630502,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "B",
+        "macro_QWK_4traits": 0.5314416177185192,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "default",
+        "macro_QWK_4traits": 0.5112256148630502,
+        "n_answers": 1070,
+        "origin": "CV OOF per Trait"
+      }
+    ],
+    "source_variants": 1
+  },
+  {
+    "id": "E43",
+    "family": "trait_specific_structural_features",
+    "parent": "E41",
+    "change": "Isi masked mean; Org sentenceBiGRU; Lang8fitur permukaan; Mech10indikator ortografis, residual awalnol.",
+    "status_historical": "scoring_snapshot_available",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E43_S3_Empat_Jalur_Trait_T4.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [
+      {
+        "stage": "OOF",
+        "variant": "A",
+        "macro_QWK_4traits": 0.5174012473434214,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "B",
+        "macro_QWK_4traits": 0.5263016810821446,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "default",
+        "macro_QWK_4traits": 0.5174012473434214,
+        "n_answers": 1070,
+        "origin": "CV OOF per Trait"
+      }
+    ],
+    "source_variants": 1
+  },
+  {
+    "id": "E44",
+    "family": "organization_structural_path_ablation",
+    "parent": "E43",
+    "change": "Nonaktifkan/bekukan hanya tambahan sentenceBiGRU Organisasi; jalur lainnya tetap.",
+    "status_historical": "scoring_snapshot_available",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E44_S3_Tanpa_Jalur_Organisasi_GPU.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [
+      {
+        "stage": "OOF",
+        "variant": "A",
+        "macro_QWK_4traits": 0.4995869972913907,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "B",
+        "macro_QWK_4traits": 0.5290331636338734,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "default",
+        "macro_QWK_4traits": 0.4995869972913907,
+        "n_answers": 1070,
+        "origin": "CV OOF per Trait"
+      }
+    ],
+    "source_variants": 1
+  },
+  {
+    "id": "E45-LLM",
+    "family": "llm_pairwise_auxiliary_ranking",
+    "parent": "E41",
+    "change": "Teacher lokal Qwen1.5B memberi preferensi pasangan TRAIN+swap-consistency/confidence; loss logistic-ranking tambahan.",
+    "status_historical": "teacher_preflight_failed_no_student_result",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E45_S3_LLM_Pairwise_Lokal_GPU.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [],
+    "source_variants": 1
+  },
+  {
+    "id": "E45-MOE",
+    "family": "trait_mixture_of_experts",
+    "parent": "E41",
+    "change": "Dua expert shared dan satu private per trait, router3pilihan pada hidden64; berbeda total dari E45 LLM.",
+    "status_historical": "scoring_snapshot_available",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E45_S3_Trait_MoE_GPU.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [
+      {
+        "stage": "OOF",
+        "variant": "A",
+        "macro_QWK_4traits": 0.5197721842932863,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "B",
+        "macro_QWK_4traits": 0.5268816906179496,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "default",
+        "macro_QWK_4traits": 0.5197721842932863,
+        "n_answers": 1070,
+        "origin": "CV OOF per Trait"
+      }
+    ],
+    "source_variants": 1
+  },
+  {
+    "id": "E46",
+    "family": "pairwise_ablation_control",
+    "parent": "E41/E45-LLM",
+    "change": "Kontrol student tanpa teacher/auxranking; ulang baseline, bukan metode baru.",
+    "status_historical": "scoring_snapshot_available",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E46_S3_Kontrol_Tanpa_Pairwise_GPU.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [
+      {
+        "stage": "OOF",
+        "variant": "A",
+        "macro_QWK_4traits": 0.5182938354694058,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "B",
+        "macro_QWK_4traits": 0.5252792449526523,
+        "n_answers": 1070,
+        "origin": "OOF A B per Trait"
+      },
+      {
+        "stage": "OOF",
+        "variant": "default",
+        "macro_QWK_4traits": 0.5182938354694058,
+        "n_answers": 1070,
+        "origin": "CV OOF per Trait"
+      }
+    ],
+    "source_variants": 1
+  },
+  {
+    "id": "E47",
+    "family": "auxiliary_subtotal_head; lora; scenario_comparison",
+    "parent": "E41 + dataset4sekolah",
+    "change": "Dataset2690→2688valid, S1/S2 transfer Trial60, S3 subtotal loss0,5/1 dan opsi LoRA; banyak kandidat, shared split baru.",
+    "status_historical": "scoring_snapshot_available",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E47_S1S2S3_MultiTrait_Total_GPU.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [
+      {
+        "stage": "OOF",
+        "variant": "S1_transfer_Trial60",
+        "macro_QWK_4traits": 0.47095985069582685,
+        "n_answers": 2148,
+        "origin": "Metrik OOF dan Test"
+      },
+      {
+        "stage": "OOF",
+        "variant": "S2_transfer_Trial60",
+        "macro_QWK_4traits": 0.06855579394868627,
+        "n_answers": 2148,
+        "origin": "Metrik OOF dan Test"
+      },
+      {
+        "stage": "OOF",
+        "variant": "S3_kontrol_E41_total",
+        "macro_QWK_4traits": 0.5220689113899497,
+        "n_answers": 2148,
+        "origin": "Metrik OOF dan Test"
+      },
+      {
+        "stage": "OOF",
+        "variant": "S3_lambda_total_050",
+        "macro_QWK_4traits": 0.5275822123589298,
+        "n_answers": 2148,
+        "origin": "Metrik OOF dan Test"
+      },
+      {
+        "stage": "OOF",
+        "variant": "S3_tanpa_fusion_LayerNorm",
+        "macro_QWK_4traits": 0.5195052221316127,
+        "n_answers": 2148,
+        "origin": "Metrik OOF dan Test"
+      },
+      {
+        "stage": "OOF",
+        "variant": "S3_LoRA_pilot",
+        "macro_QWK_4traits": 0.5345734097120592,
+        "n_answers": 2148,
+        "origin": "Metrik OOF dan Test"
+      },
+      {
+        "stage": "TEST",
+        "variant": "S1_transfer_Trial60",
+        "macro_QWK_4traits": 0.3411996175942584,
+        "n_answers": 540,
+        "origin": "Metrik OOF dan Test"
+      },
+      {
+        "stage": "TEST",
+        "variant": "S2_transfer_Trial60",
+        "macro_QWK_4traits": 0.0732815044219533,
+        "n_answers": 540,
+        "origin": "Metrik OOF dan Test"
+      },
+      {
+        "stage": "TEST",
+        "variant": "S3_lambda_total_050",
+        "macro_QWK_4traits": 0.40412243743123333,
+        "n_answers": 540,
+        "origin": "Metrik OOF dan Test"
+      }
+    ],
+    "source_variants": 1
+  },
+  {
+    "id": "E48",
+    "family": "hyperparameter_search",
+    "parent": "E47 S3 subtotal0,50",
+    "change": "TPE delapan konfigurasi termasuk kontrol; cari LR encoder/head/subtotal dan dropout, min normalizedRMSE5.",
+    "status_historical": "scoring_snapshot_available",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E48_S3_Bayesian_MultiTrait_Total_GPU.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [
+      {
+        "stage": "OOF",
+        "variant": "E48_00_control",
+        "macro_QWK_4traits": 0.521771865531759,
+        "n_answers": 2148,
+        "origin": "Metrik OOF dan Test"
+      },
+      {
+        "stage": "OOF",
+        "variant": "E48_01_TPE",
+        "macro_QWK_4traits": 0.514219846980232,
+        "n_answers": 2148,
+        "origin": "Metrik OOF dan Test"
+      },
+      {
+        "stage": "OOF",
+        "variant": "E48_02_TPE",
+        "macro_QWK_4traits": 0.5194462503008956,
+        "n_answers": 2148,
+        "origin": "Metrik OOF dan Test"
+      },
+      {
+        "stage": "OOF",
+        "variant": "E48_03_TPE",
+        "macro_QWK_4traits": 0.5139186367976167,
+        "n_answers": 2148,
+        "origin": "Metrik OOF dan Test"
+      },
+      {
+        "stage": "OOF",
+        "variant": "E48_04_TPE",
+        "macro_QWK_4traits": 0.5248104424508861,
+        "n_answers": 2148,
+        "origin": "Metrik OOF dan Test"
+      },
+      {
+        "stage": "OOF",
+        "variant": "E48_05_TPE",
+        "macro_QWK_4traits": 0.4989662229451918,
+        "n_answers": 2148,
+        "origin": "Metrik OOF dan Test"
+      },
+      {
+        "stage": "OOF",
+        "variant": "E48_06_TPE",
+        "macro_QWK_4traits": 0.528103783471287,
+        "n_answers": 2148,
+        "origin": "Metrik OOF dan Test"
+      },
+      {
+        "stage": "OOF",
+        "variant": "E48_07_TPE",
+        "macro_QWK_4traits": 0.5204772371985148,
+        "n_answers": 2148,
+        "origin": "Metrik OOF dan Test"
+      },
+      {
+        "stage": "TEST",
+        "variant": "E48_00_control",
+        "macro_QWK_4traits": 0.43455480688701215,
+        "n_answers": 540,
+        "origin": "Metrik OOF dan Test"
+      }
+    ],
+    "source_variants": 1
+  },
+  {
+    "id": "E49",
+    "family": "threshold_calibration",
+    "parent": "E48 terpilih",
+    "change": "Kalibrasi ambang per trait biner dari OOF, tanpa training; skor kontinu tetap.",
+    "status_historical": "scoring_snapshot_available",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E49_S3_Kalibrasi_Ambang_CPU.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [
+      {
+        "stage": "OOF_CALIBRATOR_FIT",
+        "variant": "DEFAULT_1_50",
+        "macro_QWK_4traits": 0.521771865531759,
+        "n_answers": 2148,
+        "origin": "Metrik Per Trait"
+      },
+      {
+        "stage": "OOF_CALIBRATOR_FIT",
+        "variant": "KALIBRASI",
+        "macro_QWK_4traits": 0.5451247010630081,
+        "n_answers": 2148,
+        "origin": "Metrik Per Trait"
+      },
+      {
+        "stage": "TEST_EXPLORATORY",
+        "variant": "DEFAULT_1_50",
+        "macro_QWK_4traits": 0.43455480688701215,
+        "n_answers": 540,
+        "origin": "Metrik Per Trait"
+      },
+      {
+        "stage": "TEST_EXPLORATORY",
+        "variant": "KALIBRASI",
+        "macro_QWK_4traits": 0.42149528495840355,
+        "n_answers": 540,
+        "origin": "Metrik Per Trait"
+      }
+    ],
+    "source_variants": 1
+  },
+  {
+    "id": "E50",
+    "family": "class_weighted_mse; checkpoint_selection",
+    "parent": "E48/control",
+    "change": "Rasio label1 biner1,2/1/1 vs1,5 dan2, seleksi maxmacroQWK4 tieNRMSE4; kontrol fresh karena kriteria berubah.",
+    "status_historical": "scoring_snapshot_available",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E50_S3_WeightedMSE_QWK_PerTrait_GPU.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [
+      {
+        "stage": "OOF",
+        "variant": "E50_00_control",
+        "macro_QWK_4traits": 0.5317148072471201,
+        "n_answers": 2148,
+        "NRMSE4": 0.2462024092674255,
+        "origin": "Ringkasan Utama"
+      },
+      {
+        "stage": "OOF",
+        "variant": "E50_01_ratio_150",
+        "macro_QWK_4traits": 0.5419525667535269,
+        "n_answers": 2148,
+        "NRMSE4": 0.2468733042478561,
+        "origin": "Ringkasan Utama"
+      },
+      {
+        "stage": "OOF",
+        "variant": "E50_02_ratio_200",
+        "macro_QWK_4traits": 0.5355915973885299,
+        "n_answers": 2148,
+        "NRMSE4": 0.2495716661214828,
+        "origin": "Ringkasan Utama"
+      },
+      {
+        "stage": "TEST",
+        "variant": "E50_01_ratio_150",
+        "macro_QWK_4traits": 0.4186616471550778,
+        "n_answers": 540,
+        "NRMSE4": 0.2553350031375885,
+        "origin": "Ringkasan Utama"
+      }
+    ],
+    "source_variants": 1
+  },
+  {
+    "id": "E51",
+    "family": "encoder_fusion_static_global; encoder_fusion_gate_shared",
+    "parent": "E48 arsitektur/control E50",
+    "change": "Kode punya weighted GLOBAL2logit atau gated SHARED2sumber; satu mode perrun, snapshot aktual weighted.",
+    "status_historical": "scoring_snapshot_available",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E51_S3_Weighted_Gated_Concat_GPU.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [
+      {
+        "stage": "OOF",
+        "variant": "E51_weighted",
+        "macro_QWK_4traits": 0.5340575164167426,
+        "n_answers": 2148,
+        "NRMSE4": 0.246477022767067,
+        "origin": "Ringkasan Utama"
+      },
+      {
+        "stage": "TEST",
+        "variant": "E51_weighted",
+        "macro_QWK_4traits": 0.4123990722000043,
+        "n_answers": 540,
+        "NRMSE4": 0.2533491849899292,
+        "origin": "Ringkasan Utama"
+      }
+    ],
+    "source_variants": 1
+  },
+  {
+    "id": "E52",
+    "family": "subtotal_consistency_loss",
+    "parent": "control E50",
+    "change": "Tambah consistency0,10 antara headsubtotal dan jumlah trait; head subtotal loss0,50 tetap.",
+    "status_historical": "scoring_snapshot_available",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E52_S3_Subtotal_Consistency_GPU.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [
+      {
+        "stage": "OOF",
+        "variant": "E52_consistency",
+        "macro_QWK_4traits": 0.5338873540843139,
+        "n_answers": 2148,
+        "NRMSE4": 0.2458261698484421,
+        "origin": "Ringkasan Utama"
+      },
+      {
+        "stage": "TEST",
+        "variant": "E52_consistency",
+        "macro_QWK_4traits": 0.3997338518990169,
+        "n_answers": 540,
+        "NRMSE4": 0.2533973753452301,
+        "origin": "Ringkasan Utama"
+      }
+    ],
+    "source_variants": 1
+  },
+  {
+    "id": "E53",
+    "family": "encoder_fusion_gate_per_trait",
+    "parent": "E48/control E50",
+    "change": "Empat router1024→2, gated concat per trait; adaptasi keluarga gate yang sudah E6/E15/E16.",
+    "status_historical": "scoring_snapshot_available",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/35b79a09f95e204f2ae9f782aa25d88ede51e7ca/notebooks/multitrait_reset/AES_Reset_E53_S3_Trait_Specific_Gated_Concat_GPU.ipynb",
+    "source_commit": "35b79a09f95e204f2ae9f782aa25d88ede51e7ca",
+    "metric_points": [
+      {
+        "stage": "OOF",
+        "variant": "E53_gated_per_trait",
+        "macro_QWK_4traits": 0.534680248440028,
+        "n_answers": 2148,
+        "NRMSE4": 0.245745897293091,
+        "origin": "Ringkasan Utama"
+      },
+      {
+        "stage": "TEST",
+        "variant": "E53_gated_per_trait",
+        "macro_QWK_4traits": 0.410834985020342,
+        "n_answers": 540,
+        "NRMSE4": 0.254248470067978,
+        "origin": "Ringkasan Utama"
+      }
+    ],
+    "source_variants": 1
+  },
+  {
+    "id": "E54",
+    "family": "replacement_cross_entropy",
+    "parent": "control E50",
+    "change": "CE mengganti MSE khusus Org/Lang; kontrol tetapweightedMSE, mean1 TRAIN, hanya pemenang OOF ditest.",
+    "status_historical": "scoring_snapshot_available",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/6f1a26500ee33a01c684f424aa1e08b55c9d915c/notebooks/multitrait_reset/AES_Reset_E54_S3_Concat_WeightedCE_GPU.ipynb",
+    "source_commit": "6f1a26500ee33a01c684f424aa1e08b55c9d915c",
+    "metric_points": [
+      {
+        "stage": "OOF",
+        "variant": "E54_00_control",
+        "macro_QWK_4traits": 0.5289810055965088,
+        "n_answers": 2148,
+        "NRMSE4": 0.24499799028093397,
+        "origin": "Ringkasan Utama"
+      },
+      {
+        "stage": "OOF",
+        "variant": "E54_01_org_lang_ce",
+        "macro_QWK_4traits": 0.526157581377221,
+        "n_answers": 2148,
+        "NRMSE4": 0.2475397170902538,
+        "origin": "Ringkasan Utama"
+      },
+      {
+        "stage": "TEST",
+        "variant": "E54_00_control",
+        "macro_QWK_4traits": 0.40726998005936454,
+        "n_answers": 540,
+        "NRMSE4": 0.25355725937163437,
+        "origin": "Ringkasan Utama"
+      }
+    ],
+    "source_variants": 1
+  },
+  {
+    "id": "E55",
+    "family": "class_weighted_cross_entropy",
+    "parent": "kandidat CE E54",
+    "change": "Naikkan rasio label1 Org/Lang menjadi1,5; variasi pembobotan CE, bukan keluarga hipotesis baru.",
+    "status_historical": "code_available_result_not_received",
+    "status_current_note": "Historical record; do not infer unknown results as failure",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/5dc1d08cdc8f0e0dc83b407c2d893f9d54164986/notebooks/multitrait_reset/AES_Reset_E55_S3_Concat_MinorityCE_GPU.ipynb",
+    "source_commit": "5dc1d08cdc8f0e0dc83b407c2d893f9d54164986",
+    "metric_points": [],
+    "source_variants": 1
+  },
+  {
+    "id": "E56",
+    "family": "encoder_branch_dropout",
+    "parent": "kandidat CE E54",
+    "change": "Drop SELURUH proyeksi BGE256 pada10%jawaban saat TRAIN, masksharedtrait/subtotal; tanpa rescale, kedua cabang aktif evaluasi.",
+    "status_historical": "running_per_user_result_not_received",
+    "status_current_note": "Skipped by user; noresult",
+    "source_URL": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/c5e6a5a76cbee1a393e372221de471d2eef64005/notebooks/multitrait_reset/AES_Reset_E56_S3_Concat_BGEBranchDropout_GPU.ipynb",
+    "source_commit": "c5e6a5a76cbee1a393e372221de471d2eef64005",
+    "metric_points": [],
+    "source_variants": 1
+  },
+  {
+    "id": "E57",
+    "family": "SILtwo-view",
+    "parent": "E48_00_control",
+    "change": "E48 + localtwo-viewSIL onOrg/Lang",
+    "status_historical": null,
+    "status_current_note": "Resultaudited, nottargetgain",
+    "source_URL": null,
+    "source_commit": null,
+    "metric_points": null,
+    "source_variants": 1
+  },
+  {
+    "id": "E58",
+    "family": "OrthogonalityLROlocal",
+    "parent": "E48_00_control",
+    "change": "E48 + fixedDCTdetachedanchorLRO, partialDPRESadaptation",
+    "status_historical": null,
+    "status_current_note": "Resultaudited, nottargetgain",
+    "source_URL": null,
+    "source_commit": null,
+    "metric_points": null,
+    "source_variants": 1
+  },
+  {
+    "id": "E59",
+    "family": "Rubriclevelcontrast",
+    "parent": "E48_00_control",
+    "change": "E48 + existingrubriclevel1/2attentioncontrast",
+    "status_historical": null,
+    "status_current_note": "Resultaudited; Orgcategoriesidentical,Langworse",
+    "source_URL": null,
+    "source_commit": null,
+    "metric_points": null,
+    "source_variants": 1
+  },
+  {
+    "id": "E60",
+    "family": "Learnedexemplar matching",
+    "parent": "E48_00_control",
+    "change": "E48 + TRAINreferencebank/comparison; progress-wrapper RNGconfoundflagged",
+    "status_historical": null,
+    "status_current_note": "Codepublished; noresultprovided; do notoverwriteactiverun",
+    "source_URL": null,
+    "source_commit": null,
+    "metric_points": null,
+    "source_variants": 1
+  },
+  {
+    "id": "E61",
+    "family": "Restoredrefitprotocolparity",
+    "parent": "E48_00_control",
+    "change": "E48 + originalCVschedulerhorizonrefit; manualprogresspreservesiterator",
+    "status_historical": null,
+    "status_current_note": "Codeprepared/QA; noactualresearchrun; notnovelmethod",
+    "source_URL": null,
+    "source_commit": null,
+    "metric_points": null,
+    "source_variants": 1
+  }
+]
