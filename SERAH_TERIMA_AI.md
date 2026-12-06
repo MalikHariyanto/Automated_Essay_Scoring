@@ -1,3 +1,119 @@
+## Varian baru: rubrik sesuai encoder pada S1/S2/S3 selesai · 7 Desember 2026
+
+**Instruksi eksplisit terbaru menggantikan status proposal sebelumnya:** pengguna meminta
+kode baru AESFinal untuk improvement, dengan S1 memakai RoBERTa untuk esai danrubrik,
+S2 memakai BGE untuk keduanya, S3 memakai fusion keduaencoder. Menegaskan dua jalur
+vektorisasi terpisah dan struktur learnable per proses seperti versi14cell.
+Ini sudahdiimplementasikan, bukan sekadar rencana. Notebook lama tidakditimpa.
+
+Branch `codex/final-rubric-per-scenario`, commit `0dbf35a693c23346a628a31a1ab80693dc192066`.
+[Colab baru](https://colab.research.google.com/github/MalikHariyanto/Automated_Essay_Scoring/blob/0dbf35a693c23346a628a31a1ab80693dc192066/skripsi_final/notebook/AES_Final_Dual_Rubrik_S1S2S3.ipynb) ·
+[Download](https://github.com/MalikHariyanto/Automated_Essay_Scoring/raw/0dbf35a693c23346a628a31a1ab80693dc192066/skripsi_final/notebook/AES_Final_Dual_Rubrik_S1S2S3.ipynb).
+Panduan `skripsi_final/FINAL_DUAL_RUBRIK_S1S2S3.md`;
+builder/runtime/template/checker `scripts/build_final_rubric_scenarios.py`,
+`scripts/final_rubric_scenarios.py`, `scripts/final_rubric_scenarios_sections.py`,
+`scripts/check_final_rubric_scenarios.py`. Enamfilebaru saja, ditambahkan ke default
+bersamaMDini secara path-scoped. Parentcode `9d9e0ff462fd078870f003276044d2a760d97c54`.
+Notebook30cell/14code/168444byte, codeSHA
+`854c4d62300381c647e159b88769bece1e81a564bf6f02f53bb943f3673b04a8`.
+
+### Model aktual dan batas klaim
+
+**S1** memakai `RubricSingleEncoderJoint`: RoBERTafine-tuned menghasilkan tokenesai
+danempatCLS768rubrik dengan encoder yangsama/bobotterkini pada forward terpisah.
+FiturdasarCLS/meanwindow768→LN→MLP256→5logit tetap. Rubrik768→query64,
+tokenjawaban768→key64, scaled-dotattention pada tokenjawabansaja→konteks768
+→readout1pertrait→tambahan empatlogittrait→sigmoid. TidakadaBGEbuffer/fiturBGE
+di modelS1 dan `JointEngine` tidakmengirimkwargsBGEkeS1. PrediksibaruS1 juga
+tidakmemanggilbge_features. Tokenrubriktersimpan, embeddingtidakdicache/detachtraining.
+Tambahan248.832parameter terhadapbaselineE47; readoutbaru0, query/keyinitstandar.
+
+**S2** classyangsama tanpaRoBERTa. CacheesaiBGE1024frozen danrubrik4×1024frozen
+berasal dari modelBGE/revisi yangsama. LN1024→MLP256→5logit dasar;
+hidden256→fitur64, rubrik1024→query64pertrait, interaksi element-wise
+`fitur64*tanh(query64)`→readout1pertrait→tambahanempatlogittrait→sigmoid.
+BGEencoder tidakdilatih; MLP/proyeksi/query/readout dilatih. TidakadaRoBERTa
+atau tokenisasi pada forwardS2. Tambahan278.784parameter terhadapbaselineE47;
+readoutbaru0, query/proyeksiinitstandar. Ini modulasi fitur lokal, bukan cosinegrader
+atau tokenattentionBGE. Karena rubrictextkonstan, gradient/nonzero belummembuktikan
+semantikr ub rik atau gainQWK; pengaruhnya perlu dievaluasi denganhasil run.
+
+**S3** tetap `FusionJoint` dualrubrik sebelumnya, ASTmodel/training/loss/metrikidentikparent.
+Esai RoBERTa→ScalarMixpertrait→CLS/mean768+LN danBGE1024→projection256+LN,
+baru concat1024. RubrikRoBERTa768 danBGE1024 dibentuk terpisah→concat1792
+→query64pertrait→attentiontokenRoBERTa→hiddenresidual. Relasi/promptattention/
+headkategori/heads ubtotal tetap. TambahanS3dual196.608parameter terhadapE48awal;
+tidakmenambah treatment lain padaS3 yangsudahdual. Dibanding AES_Final yangdiunggah,
+S3baru memangmenambahjalurRoBERTarubrik (AES_Finalrunlama rubrikBGE saja).
+JanganmengatakanembeddingBGE menjadi inputencoderRoBERTa; interaksimulai setelah
+representasi terbentuk. Ini duaencoder,bukanmodelpenilaiketiga/LLM.
+
+Class `SingleEncoderJoint` lama masihditampilkan sebagai pondasiMLP yangdiinherit,
+bukan skenario keempat/kontroltambahan yangdilatih. ModelaktualS1/S2 subclassrubrik.
+HeadsubtotalS1/S2 tetapdarifiturdasar; rubriclangsungmengondisikan empatlogittrait.
+Gradienparameterbersama dapatmemengaruhisubtotal tidaklangsung. Totalhead vsjumlah
+empatprediksi tidakdipaksaidentik. Masing-masing output5=4trait+subtotal,bukan5window.
+
+### Protokol, hyperparameter dan laporan
+
+S1/S2 **bukan lagi baselineE47 identik**: mempertahankan angka trainingtransfer
+Trial60 tetapi arsitekturditambahmodulrubrik. EncoderLR1.640743321580258e−5(S1),
+head/modulrubrikLR3.345252006826264e−5,wd.03,warmup.10,dropout.30,
+subtotalλ.25,lossOrguniform. TidakHPOindependenbaru atau klaim angkaoptimalarsitekturbaru.
+S3 tetap E48dual:encoder5e−6/head1e−4/rubrik3e−5/wd.01/dropout.20,
+Org1.2/subtotalλ.5/EMA. Perbandingan konfigurasi sistem denganrubrik,
+bukanisolasi satu efekfusion; bentukhead dan mekanismerubrik antarskenario berbeda.
+
+SemuaS1/S2/S3fresh5CV→ceilmedianbestepoch→refit→TEST, total18trainingfits.
+Max25/patience5,seed44/CV45–49/refit44,batch8micro1,EMAsemua,
+criterionminimumpooledRMSE5aktif, refithorizon=durasiaktualE48 (bukan25ST3/E61).
+Dataset/rubrik dua inputotomatis GitHub `skripsi_final/input`, commitc52626...,
+source2690termasuk2nolutuh→validasilabel2688aktif/split2148dev540TEST/180c76...same.
+Rubrikarsipmemuatdeskriptor0tetap; guruhanyatargetloss/metrik. Tanpamanualupload,
+Drive ataucellCPU/GPUinit. PilihGPUdi menu, runtimebaru, Runallberurutan.
+Rootisolated `/content/AES_Final_Rubrik_Per_Skenario`; hash/Cfgbaru, tidakreusebobotlama.
+
+Learnable14cellperproses:setup/config;data;split;tokenisasi;BGE/rubrik;arsitektur;
+training/loss/EMA/metrik;laporan;konfigurasiskenario;S1CV/refit/TEST/report;
+S2serupa;S3serupa;comparison/download;prediksibaru. Fungsi satuprosesdikumpulkan,
+tidak satuimport/fungsi percell; semua kode native terlihat, tanpa remote worker.
+CacheBGEglobal sebelumS1 diperuntukkanS2/S3; S1 tidakmenggunakannya.
+
+EmpatmetrikutamaRMSE/Pearson/QWK/GwetAC2; macro=meanempattrait.
+RMSE skor0–1spansaktif3/1/1/1; signedcoeff/NAasli. Subtotal/totalsiswa tambahan
+terpisah, bukanpenggantimacro. CVmean±SD/pooledOOF/TRAINonline/TRAINfinal/TEST dibedakan.
+Excel04/05/kurva/JSON/checkpoints masing-masingmodel; tabelparameter mencatatencoder
+rubrik danLRaktual. ReportS1tidakmengekspor fiturBGEsalahlabel.
+`rubric_representations_final.npz`:S1hanyaRoBERTa4×768/query4×64;
+S2hanyaBGE4×1024/query4×64;S3keduanya/concat4×1792/query4×64.
+ScopefinalEMA, bukanOOF/buktisemantik. Comparison9baris darihasilfreshketiganya.
+ZIPreportmandiri≤30MB/bobot.ptstandar/index/helper terpisah, satulaporanautodownload,
+widgetopsionalfallbackpanelFiles, perbaikanguardisi_benar tetap. Semua hasil siswa privat.
+
+RujukanfondasiTransformer/RoBERTa/BGE/ELMo/AdamWtetap. ModulasiS2 adaptasilokal
+interaksifitur, rujukanumumPerez2018FiLM(AAAI/arXiv1709.07871); bukanreplikaFiLM
+atau buktiindeks/hasilAES. Query64/readout/inisialisasitidakdiklaimoptimal.
+Hipotesisimprovementbelumhasil; acuanAES_FinalTESTmacroQWK0,433512 tetaphasilrunlama,
+bukanangkauntukvariantbaru. Holdouttelahdiperiksahistoris, hasilberikutnyaeksploratif.
+
+### QA yang selesai
+
+`/tmp/aes-e48-env/bin/python -u scripts/check_final_rubric_scenarios.py` exit0,
+log `/tmp/final-rubric-scenarios-check-final.log`.
+Native schema/fingerprint/14heading/globals; actualGitHubSHA/2690→2688/exactsplit;
+ASTcommonS3/training/loss/metricsformatteridentikparent;
+S1forbiddenBGEobjecttidakdibaca, nogradbuffersBGE, duaforwardRoBERTaesai/rubrik
+gradiennonzero saatjaluraktif dan sensitivitasrubrik; S2noroberta/notokenizerforward,
+BGEfrozen/querygradientnonzero/sensitivitasrubrik; paramcounts248832/278784;
+commonbaselineinitstateidentik/outputinitialevalcocokdalamtoleransifloat.
+S3perubahanBGEfiturmengubahfusionoutputtetapi outputencoderRoBERTa(esai+rubrik)
+tetapidentik, membuktikan tidakada feedingBGEkeencoderRBpadafixture.
+Seluruh14cellRunall dieksekusi dengan15CV+3refit+3TEST/report,
+setupdengansimulasiwidget7preloadedtidakpip/restart; readoutrubrikS1/S2belajarnonzero;
+artefakrubrikperencoder/Excelpending/perbandingan9baris/ZIPCRC≤30MB/namaunik;
+inferenceS1tanpaBGEdanrekonstruksiseluruhtensorbobotS1sama lulus.
+Encoder/labeltrainingQA **sintetis**; tidakada pretrainedGPUrunatau hasilQWKbaru.
+
 ## Hasil AES_Final S3 diterima, dihitung ulang, dan bug ekspor diperbaiki · 7 Desember 2026
 
 Pengguna mengunggah **AES_Final_Report_001.zip** dan meminta analisis + update serah terima.
