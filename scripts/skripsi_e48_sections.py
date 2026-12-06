@@ -214,7 +214,12 @@ def write_workbook(path,tables):
                 if name in METRICS or name in ['Rata-rata','SD'] or any(name.startswith(m+' ') for m in METRICS):cell.number_format='0.000000'
                 if name.endswith('(%)'):cell.number_format='0.00"%"'
                 if name in ['Soal','Kunci_Jawaban','Jawaban','Penjelasan']:cell.alignment=Alignment(wrap_text=True,vertical='top')
-        if 'Jawaban' in headers:
+        # Sheet pengecualian juga berisi Jawaban, tetapi tidak memiliki prediksi model.
+        if 'Jawaban' in headers and all(
+            name+suffix in headers
+            for name in OUTPUT_NAMES[:4]
+            for suffix in ['_prediksi','_kategori','_error','_benar']
+        ):
             for cells in ws.iter_rows(min_row=2):
                 wrong=False
                 for name in OUTPUT_NAMES[:4]:

@@ -87,12 +87,14 @@ def run():
                 "excluded_records": [
                     {
                         "ID_Jawaban": "pending1",
+                        "Jawaban": "pending text one",
                         "ID_Siswa": "s0",
                         "No_Soal": 10,
                         "Alasan": "fixture",
                     },
                     {
                         "ID_Jawaban": "pending2",
+                        "Jawaban": "pending text two",
                         "ID_Siswa": "s1",
                         "No_Soal": 10,
                         "Alasan": "fixture",

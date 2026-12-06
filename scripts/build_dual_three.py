@@ -30,6 +30,9 @@ class Update(ast.NodeTransformer):
      n.value=ast.parse('self.rubric_queries[index](torch.cat([rubric_vector,roberta_rubric_vector],dim=-1)).reshape(1,1,64)',mode='eval').body
   return node
  def visit_FunctionDef(self,node):
+  if node.name=='write_workbook':
+   source=ast.parse((ROOT/'scripts/skripsi_e48_sections.py').read_text())
+   return next(n for n in source.body if isinstance(n,ast.FunctionDef) and n.name=='write_workbook')
   if node.name=='export_report':
    for n in ast.walk(node):
     if isinstance(n,ast.Dict) and any(isinstance(k,ast.Constant) and k.value=='Skenario' and isinstance(v,ast.Constant) and v.value=='S3' for k,v in zip(n.keys,n.values)):

@@ -1,3 +1,157 @@
+## Hasil AES_Final S3 diterima, dihitung ulang, dan bug ekspor diperbaiki · 7 Desember 2026
+
+Pengguna mengunggah **AES_Final_Report_001.zip** dan meminta analisis + update serah terima.
+Kemudian bertanya siapa yang mengolah dua representasi rubrik dan menyebut rancangan
+S1 rubrikRoBERTa/S2 rubrikBGE/S3 fusion. Pertanyaan itu dijawab sebagai penjelasan desain;
+**belum ada instruksi eksplisit mengganti arsitektur baseline multi-trait**.
+
+### Identitas hasil: jangan tertukar dengan varian dual rubrik
+
+ZIP privat14.476.203byte/SHA256
+`106d8061923a60c884cce19159006b3303cdb93de416e3719368b860a3189254`.
+Manifestexperiment `E48_FINAL`, candidate `E48_00_control`, scenarioS3,
+codeSHA `6c8ef3760f1ddefda144fe648d9c7d3377cf3646085e5eca0b52333a4e4882bb`.
+Ini **run baru AES_Final lama, S3 saja, rubrik BGE saja**; bukan hasil dual-rubrik
+multi-trait S1/S2/S3 dan bukan ST3 satu subtotal. Kedua encoder esai tetap ada.
+S1/S2 pada sheet **Baseline Historis** berasal dari TEST E47, tidak dilatih ulang di ZIP ini.
+Jangan menyebut ketiganya hasil fresh notebook ini.
+
+Dataset sumber2690/269siswa×10jawaban; kode memisahkan2labelnolpending→2688aktif,
+development2148/TEST540, splitSHA180c76f3773c7f2a2201ab9c4d797a0b6de16252af45cd90b9853c2f8e7fc9fc.
+Source datasetSHA9889f3... sama. Dua pending tetap muncul tanpa prediksi pada2690baris
+SemuaJawaban. Dua siswa punya9record analisis dan total10soal mereka tetapNA;
+267siswa lengkap (213OOF/54TEST). Bukan dua siswa hanya mengerjakan9soal.
+
+### Hasil empat metrik yang diverifikasi
+
+RMSE berikut memakai skor skalaaktif0–1: Isi dibagi3, tiga trait lain dibagi1.
+QWK/Pearson/GwetAC2 koefisien asli. Jangan dibandingkan langsung dengan RMSE lama
+yang memakai span penuh4/2/2/2 seolah terjadi peningkatan metode.
+
+| Tahap | RMSE macro4 | Pearson macro4 | QWK macro4 | Gwet AC2 macro4 |
+|---|---:|---:|---:|---:|
+| TRAIN_MODEL_FINAL (in-sample) |0,222791|0,652550|0,606148|0,909911|
+| Pooled OOF |0,240513|0,584514|0,522461|0,892452|
+| TEST540 |0,246170|0,471633|0,433512|0,891900|
+
+**TRAINQWK sekarang benar-benar tersedia** dari satu inferensi checkpointEMAfinal
+pada development; bukan menamai OOF sebagaiTRAIN dan bukan TRAINonline campuran update.
+Angka ini khusus run baru tersebut; arsip E48original sebelumnya tidak menyimpan evalTRAINini.
+MeanQWK macro dari mean lima fold=0,515675, berbeda sah dari pooledOOF0,522461.
+
+| Trait TEST | RMSE | Pearson | QWK | Gwet AC2 | Kategori benar |
+|---|---:|---:|---:|---:|---:|
+| Isi |0,177369|0,555016|0,529119|0,911374|361/540|
+| Organisasi |0,247248|0,337317|0,316013|0,909883|497/540|
+| Kebahasaan |0,276910|0,437901|0,360433|0,876252|484/540|
+| Mekanik |0,283154|0,556297|0,528482|0,870093|485/540|
+
+OOFQWK pertrait: Isi0,483401/Org0,490178/Kebahasaan0,520858/Mekanik0,595407.
+TRAINfinalQWK pertrait0,526948/0,587104/0,624486/0,686053.
+QWKOrgLang turun OOF→TEST, tetapi perbedaanpartisi/frekuensi/ukuranminoritas juga
+berpengaruh; angka ini tidak cukup membuktikan satu penyebab arsitektur tertentu.
+Model masih lemah mengenali dua kategori pada dua target, bukan masalah ekspor metrik.
+
+TEST benar1827/2160skortrait=**84,5833%**, empat trait benar bersamaan318/540=58,8889%.
+OOF7158/8592=83,3101%,joint1096/2148=51,0242%.
+TRAINfinal7309/8592=85,0675%,joint1147/2148=53,3985%.
+Target pengguna80% adalah **rata-rata akurasi empat trait**, bukan jointcorrect;
+target hitungan ini tercapai, tetapi target QWKtrait0,55–0,60 belum tercapai Org/Lang.
+
+Pembanding mayoritas **dipilih dari guru development/TRAIN**, bukan disetel memakaiTEST:
+Isi4/Org2/Lang2/Mek2 → TEST1757/2160=81,3426%. Model bertambah70skor benar,
+selisih3,2407poinpersentase. Ini ilustrasi mengapa80%sendiri tidak membuktikan
+kemampuan kuat membedakan semua kelas. QWK bukan hitunganbenar/N.
+DistribusiTEST: Org1=31/Org2=509,Lang1=53/Lang2=487.
+CMOrg (barisguru1,2/kolompred1,2) [[12,19],[24,485]];
+CMLang [[20,33],[23,464]]. Artinya skor1Org benar12dari31 dan Lang20dari53.
+Ini hitungan diagnosis untuk penjelasan, bukan penambahan recall/confusion ke empat
+metrik utama yang diminta pengguna. AC2tinggi tidak otomatis berarti QWK/Pearson tinggi.
+
+### Perbandingan E48 historis dan agregasi total
+
+E48controlTESTlama QWKmacro4=0,434555; runini0,433512 (delta−0,001043).
+Delta pertrait QWK Isi+0,006773/Org+0,006189/Lang−0,017134/Mekanik0.
+Hasil sangat dekat sebagai rerun resep sama; tidak mengklaim improvement/signifikansi
+atau menyatakan semua perbedaan pasti hanya berasal dari floatingpoint.
+Tidak ada trainingdualrubrik baru yang dapat dibandingkan dari unggahan ini.
+
+SubtotalheadTESTQWK0,583610 (satu jawaban, bukanmacro4).
+Total10jawaban siswa lengkapTEST54orang: QWKhead0,742224 dan
+QWKtotalpenjumlahantrait0,792452; OOF213orang0,812246/0,843078.
+Semua nilai tersebut dihitung ulang dari pasangan skor agregat tersendiri,
+**bukan rata-rata QWKtrait dan bukan QWK utama penelitian multi-trait**.
+Agregasi dapat mengubah variansi/kompensasi error, sehingga tidak boleh memakai
+nilai total0,79 sebagai pengganti QWKempattrait0,4335. Ini menjelaskan perbedaan
+yang sebelumnya membingungkan pengguna, bukan mengubah definisi QWK.
+
+### Training dan verifikasi artefak
+
+BestepochCV [7,6,4,3,4] → ceilmedian4 → refit4epoch,
+CVhorizon25/refithorizon4 sesuai E48original (bukan ST3/E61 horizonrefit25).
+EpochCVselesai[12,11,9,8,9],total49 +4refit; durasifit10.713,48detik≈2,976jam,
+belumtermasuk encoding/setup/report. GPUmetadataTeslaT4/torch2.14.1+cu130/
+Transformers4.48.3; metadataampbfloat16; AMPskips0. EMAfinal digunakan.
+LRakhirrefitsemuakelompok0 sesuai schedulerhorizon4.
+Manifest menyatakan TESTtidakuntukselection; holdout sudah diperiksa historis,
+jadi tetap eksploratif, bukan bukti evaluasi konfirmatori independen.
+
+Fileprivat `/workspace/private-final-run-analysis/` berisi ZIPterekstrak,analyze.py,
+verification.log,verified_aggregates.json. Jangan upload teks/ID/embeddings/ZIP ke repo publik.
+CRC ZIP26entrylulus; seluruh24filemanifest dan25recordPACKAGE_MANIFEST diverifikasiSHA/ukuran.
+NPZprediksiOOF/TEST/TRAINfinaldicocokkan berdasarindices+ID dengan labeldatasetGitHubasli;
+urutanOOF berbeda dari listdevelopment tetapi himpunan/unik/cakupan sama dan pairing benar.
+Seluruh15barisempatmetrik diperhitungkan ulang independen (RMSE/Pearson/sklearnQWK/
+rumusAC2), cocok≤1e−7 denganExcel/summary. Countkategori/joint/meanCV±SD,
+bestepochminimumcriterionRMSE5/median4/refitseal/pointermodelTRAINTEST,
+total siswa dan pendingNA cocok. Bobot tidak ada di reportZIP; tidak mereplay encoder
+atau mengklaim audit numerik tensor pretrained dari arsip ini. Laporan cukup untuk analisisangka.
+
+### Jawaban pertanyaan terbaru: siapa yang memutuskan fusion rubrik?
+
+Desainer kode menetapkan struktur concat dan query; **bobotnya dipelajari dari loss
+terhadap skor guru**, bukan ada penilaiLLM/modelguru ketiga.
+Pada S3dualrubrik multi-trait, vektorBGE1024 danRoBERTa768 dari tiapteksrubrik
+di-concat1792→Linear64query. TokenjawabanRoBERTa→key64; dotproduct/softmax
+menghasilkan bobotattention, konteksditambahhidden trait, headmengeluarkanskor.
+Bukan votingduaencoder, bukan membandingkankesamaanantarvektorrubrik untuk menentukan
+gurumana benar, dan bukan sekadar cosinesimilarity sebagai nilaiakhir.
+GradienweightedMSEempattrait+lossheadsubtotal melalui AdamW menentukan parameter.
+
+Usulanpengguna: S1membaca rubrik denganRoBERTa,S2denganBGE,S3fusionkeduanya.
+Itu rancangan pembanding dengan rubricconditioning pada semua skenario yang masukakal,
+tetapi **multi-traitlatest saatini S1/S2 masihbaselineE47 tanpa jalurrubrik eksplisit**;
+S3saja dualrubrik. ST3singletrait berbeda: baselineS1/S2 sudahmemakaidukunganrubrik
+encoder masing-masing; S1rubrikRoBERTapretrainedfrozen sedangkan esainya fine-tuned.
+Jangan mengklaim usulan baru sudahdiimplementasikan atau mengubahnya diam-diam.
+
+### Perbaikan bug ekspor dari turn sebelum unggahan (sekarang dipush)
+
+Usererror `KeyError: isi_benar` terjadi karena `write_workbook` menganggap setiap
+sheetdengankolomJawaban juga berisi kolomprediksi. SheetPengecualianLabel punyaJawaban
+tanpa `_benar`. Formatter kini mewarnai prediksi hanya jika seluruhkolom terkait ada;
+tidak membuat labelpalsu, tidak membuang pending, tidak mengubah metrik/training.
+Quickfix ke pengguna: fungsiada di **AES_Final section10 Laporanpenelitian**, cari
+`def write_workbook(path,tables)`, ganti `if 'Jawaban' in headers:` menjadi guard
+`and all(name+suffix in headers for name in OUTPUT_NAMES[:4] for suffix in
+['_prediksi','_kategori','_error','_benar'])`. Jalankan ulang **cell definisi fungsi
+dan cell archive=export_report(...) saja**, janganRunall/CV/refit/TEST.
+FileZIPunggahan kini sudahmemuatExcelselesai; kasusKeyErrorsudah terlewati pada hasilini.
+
+Commitkode `9d9e0ff462fd078870f003276044d2a760d97c54`,branch `codex/st3-dual-rubric-three`.
+Sourcefix template `scripts/skripsi_e48_sections.py`, formatterdipropagasikeAES_Final,
+AES_Dual_RubrikS3lama danAES_Dual_Rubrik_S1S2S3; builderpinnedparentmengambil
+formatterterkini. Testregresi `scripts/check_workbook_exclusion_formatting.py`
+mereproduksibuglama lalu memeriksa seluruh3formatter: pendingtetaputuh, highlight
+salahprediksitetapmerah, sheetinspeksitanpaprediksitidakcrash.
+Fixtureeksportfull diperbaiki agar2pending benar-benarpunyakolomJawaban seperti dataasli.
+QA exit0check_skripsi_e48_final.py/check_dual_three.py/check_e48_dual_rubric.py;
+logs /tmp/e48-export-fix-check.log,/tmp/dual-export-fix-check.log,
+/tmp/dual-s3-export-fix-check.log. Ini trainingteknissintetis, bukanhasiluserbaru.
+Strukturmulti14codecell tetap; ST3sigmoid tidakdiubah. Hanyaformatreport+fingerprint
+berubah; statecurrentruntimeuser jangan digantihashbarunya saat memperbaikiekspor.
+Kodeperbaikan tersediauntukrunberikutnya, tidakperluulangrun yanglaporannya telahselesai.
+
 ## Penegasan jalur encoder dan tokenisasi multi-trait · 7 Desember 2026
 
 Pengguna meminta update MD setelah memastikan RoBERTa dan BGE-M3 mengekstraksi

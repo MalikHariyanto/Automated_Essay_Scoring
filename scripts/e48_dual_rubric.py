@@ -44,7 +44,7 @@ from collections import defaultdict
 import shutil
 from huggingface_hub import hf_hub_download
 
-CODE_SHA256 = "91bcf6d1b816cd34aef35b66fcdc844b99ba15fca28932aefb7bd380b1f1b2fa"
+CODE_SHA256 = "9e91aee3aaeb67c3d095138a5d2c0d06568eebc89dee48a34a99eeef14c2d48d"
 TRAITS = (
     ("isi", "Skor_Isi", 1, 4),
     ("organisasi", "Skor_Organisasi", 1, 2),
@@ -1974,7 +1974,13 @@ def write_workbook(path, tables):
                     cell.number_format = '0.00"%"'
                 if name in ["Soal", "Kunci_Jawaban", "Jawaban", "Penjelasan"]:
                     cell.alignment = Alignment(wrap_text=True, vertical="top")
-        if "Jawaban" in headers:
+        if "Jawaban" in headers and all(
+            (
+                name + suffix in headers
+                for name in OUTPUT_NAMES[:4]
+                for suffix in ["_prediksi", "_kategori", "_error", "_benar"]
+            )
+        ):
             for cells in ws.iter_rows(min_row=2):
                 wrong = False
                 for name in OUTPUT_NAMES[:4]:
