@@ -2,6 +2,7 @@
 import ast,hashlib,json,subprocess
 from pathlib import Path
 import black
+from process_notebook_layout import multi_process_layout
 ROOT=Path(__file__).resolve().parents[1];PARENT='12b59cf90471f17dc0f1a32d5aa89ed3fabc2c76'
 NAME='AES_Dual_Rubrik_S1S2S3.ipynb'
 class Update(ast.NodeTransformer):
@@ -127,6 +128,7 @@ RESULTS['{scenario}']={{'cfg':cfg_{scenario},'folder':DIR_{scenario}}}
  code("SOAL=''\nKUNCI_JAWABAN=''\nJAWABAN_SISWA=''\nif all(t.strip() for t in [SOAL,KUNCI_JAWABAN,JAWABAN_SISWA]):\n    for scenario,record in RESULTS.items():\n        print(scenario)\n        display(predict_answer(SOAL,KUNCI_JAWABAN,JAWABAN_SISWA,record['cfg'],rubric_vectors,record['folder']))\nelse:print('Opsional: isi tiga teks dan ulang section ini untuk prediksi baru.')")
  md('''## 19. Referensi metode
 RoBERTa: Liu dkk.(2019), arXiv:1907.11692. BGE-M3: Chen dkk.(2024), arXiv:2402.03216. Attention: Vaswani dkk.(2017), arXiv:1706.03762. ScalarMix: Peters dkk.(2018), ELMo. AdamW: Loshchilov dan Hutter(2019), ICLR. QWK: Cohen(1968); Gwet AC2: Gwet(2014). TransferTrial60 berasal dari HPO S3 E17E menggunakan OptunaTPE, bukan HPO independen S1/S2. Fusionrubrikconcat1792→64 adalah adaptasi lokal, bukan klaim replikasi penuh atau keunggulanterbukti dari paper. Holdout sudahdigunakanhistoris; hasilbaru eksploratif.\n''')
+ cells=multi_process_layout(cells)
  canonical='\n\n'.join(''.join(c['source']).rstrip() for c in cells if c['cell_type']=='code');fingerprint=hashlib.sha256(canonical.encode()).hexdigest()
  for i,c in enumerate(cells):
   c['id']=f'three-{i:03d}'

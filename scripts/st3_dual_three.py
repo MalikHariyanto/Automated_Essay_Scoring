@@ -82,7 +82,7 @@ SCENARIOS = ("S1", "S2", "S3")
 EXPERIMENT = "ST3_Dual_Rubrik_S1S2S3"
 
 
-CODE_SHA256 = "b67232f045c86514026e81fa8cec0dbf1279e443a1f8e99807f10cf6af5e36c2"
+CODE_SHA256 = "d305d6c4a323452e67763a3208f3604bad0f865bafe1dec4469a838bb005185b"
 
 
 DATA_COMMIT = "c52626e674486bf8503bd6486774cd79a6dffd5c"
@@ -2126,6 +2126,30 @@ def predict_new(question, reference, answer, cfg, root, tok):
     }
 
 
+def download_final_result(paths):
+    from google.colab import files
+
+    paths = [Path(path) for path in paths]
+    for path in paths:
+        print(path.name, round(path.stat().st_size / 1000000, 2), "MB", str(path))
+    try:
+        import ipywidgets as widgets
+
+        options = widgets.Dropdown(options=[(p.name, str(p)) for p in paths], description="File:")
+        button = widgets.Button(description="Download file terpilih")
+        button.on_click(lambda _: files.download(options.value))
+        display(widgets.VBox([options, button]))
+        print(
+            "Pilih satu file, lalu klik Download. Simpan paket bobot tiap model dalam folder sendiri."
+        )
+    except Exception as error:
+        print("Tombol widget tidak tersedia:", type(error).__name__)
+        print("Unduh file lain dari panel Files Colab → folder portable_output → Download.")
+    report = next((p for p in paths if "_Report_" in p.name), None)
+    if report is not None:
+        files.download(str(report))
+
+
 def package_final_results(archive_path, file_limit=30000000, scenario="S3"):
     archive_path = Path(archive_path)
     folder = archive_path.parent / "portable_output"
@@ -2253,23 +2277,6 @@ def package_final_results(archive_path, file_limit=30000000, scenario="S3"):
     paths.append(p)
     print("Laporan/bobot:", folder)
     return paths
-
-
-def download_final_result(paths):
-    from google.colab import files
-    import ipywidgets as widgets
-
-    paths = [Path(p) for p in paths]
-    for p in paths:
-        print(p.name, round(p.stat().st_size / 1000000.0, 2), "MB", str(p))
-    options = widgets.Dropdown(options=[(p.name, str(p)) for p in paths], description="File:")
-    button = widgets.Button(description="Download file terpilih")
-    button.on_click(lambda _: files.download(options.value))
-    display(widgets.VBox([options, button]))
-    print(
-        "Satu klik satu download. Laporan dapat dibaca tanpa bobot. Fallback: panel Files → portable_output → Download."
-    )
-    files.download(str(next((p for p in paths if "_Report_" in p.name))))
 
 
 RECONSTRUCT_AES_Dual_Rubrik = "import io,json,hashlib,zipfile\nfrom pathlib import Path\nimport torch\nroot=Path(__file__).resolve().parent\nindex=json.loads((root/'WEIGHTS_INDEX.json').read_text());pieces={}\nfor rec in index['packages']:\n    with zipfile.ZipFile(root/rec['file']) as z:\n        assert z.testzip() is None\n        b=z.read('tensor_chunks.pt');assert hashlib.sha256(b).hexdigest()==rec['payload_sha256']\n        part=torch.load(io.BytesIO(b),map_location='cpu',weights_only=True)\n    assert set(part)=={x['key'] for x in rec['chunks']}\n    for c in rec['chunks']:\n        t=part[c['key']];assert t.numel()==c['numel']\n        assert hashlib.sha256(t.view(torch.uint8).numpy().tobytes()).hexdigest()==c['sha256']\n        pieces.setdefault(c['tensor'],[]).append((c['offset'],t))\nstate={}\nfor rec in index['tensors']:\n    parts=sorted(pieces.pop(rec['name']));position=0\n    for start,t in parts:assert start==position;position+=t.numel()\n    assert position==rec['numel']\n    t=torch.cat([v for _,v in parts]).reshape(rec['shape']);assert str(t.dtype)==rec['dtype']\n    assert hashlib.sha256(t.reshape(-1).view(torch.uint8).numpy().tobytes()).hexdigest()==rec['sha256']\n    state[rec['name']]=t\nassert not pieces\ntorch.save({**index['metadata'],'state_dict':state},root/'model_final_refit.pt')\n(root/'RECONSTRUCTION_PROOF.json').write_text(json.dumps({'tensor_hashes_verified':True,'note':'torch.save file bytes may differ; tensor values verified'},indent=2))\nprint('Verified all tensors; reconstructed model_final_refit.pt')\n"

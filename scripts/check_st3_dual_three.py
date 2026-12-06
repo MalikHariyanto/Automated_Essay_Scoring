@@ -11,6 +11,7 @@ import sys
 import tempfile
 import types
 import zipfile
+from unittest.mock import patch
 from pathlib import Path
 
 os.environ.update(USE_TF="0", USE_FLAX="0", USE_TORCH="1", HF_HOME="/tmp/st3-dual-qa-hf")
@@ -60,9 +61,38 @@ def main():
     notebook = json.loads(path.read_text())
     nbformat.validate(nbformat.from_dict(notebook))
     codes = ["".join(c["source"]) for c in notebook["cells"] if c["cell_type"] == "code"]
+    assert len(codes) == 16
+    assert all(
+        i and notebook["cells"][i - 1]["cell_type"] == "markdown"
+        for i, c in enumerate(notebook["cells"])
+        if c["cell_type"] == "code"
+    )
     fingerprint = notebook["metadata"]["aes"]["code_sha256"]
     canonical = "\n\n".join(s.replace(fingerprint, "__CODE_SHA256__").rstrip() for s in codes)
     assert hashlib.sha256(canonical.encode()).hexdigest() == fingerprint == m.CODE_SHA256
+    setup = next(s for s in codes if "# Setup text-only" in s)
+    # Reproduce Colab's preloaded ipywidgets7. Setup must neither reject nor upgrade it.
+    import importlib.metadata as metadata
+
+    actual_version = metadata.version
+    seen = []
+
+    def fake_version(name):
+        seen.append(name)
+        return "7.7.1" if name == "ipywidgets" else actual_version(name)
+
+    widget = types.ModuleType("ipywidgets")
+    widget.__version__ = "7.7.1"
+    with (
+        patch.dict(sys.modules, {"ipywidgets": widget}),
+        patch.object(metadata, "version", side_effect=fake_version),
+        patch.object(
+            subprocess, "check_call", side_effect=AssertionError("Unexpected pip install")
+        ),
+    ):
+        exec(compile(setup, "actual setup cell", "exec"), {})
+    assert "ipywidgets" not in seen
+    print("PASS actual setup cell with preloaded ipywidgets7; no rejection, pip upgrade or restart")
     for cell in codes:
         compile(cell, "ST3 native", "exec")
     tree = symtable.symtable("\n\n".join(codes), "ST3", "exec")
@@ -220,6 +250,21 @@ def main():
     with tempfile.TemporaryDirectory(prefix="st3-dual-qa-") as directory:
         root = Path(directory)
         paths = m.download_inputs(root)
+        downloads_seen = []
+        fake_colab = types.ModuleType("google.colab")
+        fake_colab.files = types.SimpleNamespace(download=lambda path: downloads_seen.append(path))
+        sample = root / "S1_Report_001.zip"
+        sample.write_bytes(b"fixture")
+        with patch.dict(sys.modules, {"google.colab": fake_colab, "ipywidgets": None}):
+            m.download_final_result([sample])
+        assert downloads_seen == [str(sample)]
+        # A broken optional widget must not block saving the report either.
+        broken = types.ModuleType("ipywidgets")
+        broken.Dropdown = lambda **kw: (_ for _ in ()).throw(RuntimeError("fixture widget failure"))
+        with patch.dict(sys.modules, {"google.colab": fake_colab, "ipywidgets": broken}):
+            m.download_final_result([sample])
+        assert downloads_seen == [str(sample), str(sample)]
+        print("PASS report download fallback with absent/broken widgets; one automatic report only")
         actual = m.read_data(paths["dataset"])
         actual_split = m.make_split(actual, m.CFG)
         records, rubric_text = m.read_rubric(paths["rubric"])
@@ -239,12 +284,13 @@ def main():
         data_done = False
         real_download = m.download_inputs
         calls = {"test": 0}
-        for number, cell in enumerate(codes):
-            if "# Setup text-only" in cell:
-                continue  # Already pinned local QA environment.
-            if cell.startswith("ROOT ="):
+
+        def before_statement(statement):
+            nonlocal data_done
+            if statement.startswith("ROOT ="):
                 namespace["download_inputs"] = lambda folder: paths
-            if cell.startswith("tokens ="):
+                data_done = True
+            if statement.startswith("tokens ="):
                 assert data_done
                 namespace.update(bundle=bundle, split=m.make_split(bundle, cfg))
                 namespace["CFG"].update(
@@ -255,19 +301,34 @@ def main():
                     }
                 )
                 namespace["tokenizer"] = lambda cfg, role: tok
-                namespace["encoder"] = lambda cfg, role: TinyEncoder()
-                namespace["prepare_features"] = lambda *args: (bge, bge_rubric, [])
-                namespace["prepare_roberta_rubric"] = lambda *args: rb_rubric
                 namespace["rubric_text"] = "rubric descriptor"
                 namespace["ROOT"] = root / "native_run"
                 namespace["ROOT"].mkdir()
-                original_predict = namespace["Engine"].predict
-                # Validation/test counts are also verified below from saved stage rows.
-            if cell.startswith("comparison ="):
+            if " = prepare_features(bundle," in statement:
+                namespace["encoder"] = lambda cfg, role: TinyEncoder()
+                namespace["prepare_features"] = lambda *args: (bge, bge_rubric, [])
+                namespace["prepare_roberta_rubric"] = lambda *args: rb_rubric
+            if statement.startswith("comparison ="):
                 namespace["download_final_result"] = lambda paths: None
-            exec(compile(cell, f"native cell {number}", "exec"), namespace)
-            if cell.startswith("ROOT ="):
-                data_done = True
+
+        namespace["__qa_before"] = before_statement
+        for number, cell in enumerate(codes):
+            if "# Setup text-only" in cell:
+                continue  # Already exercised above with preloaded widget7.
+            tree = ast.parse(cell)
+            body = []
+            for node in tree.body:
+                hook = ast.Expr(
+                    value=ast.Call(
+                        func=ast.Name(id="__qa_before", ctx=ast.Load()),
+                        args=[ast.Constant(ast.unparse(node))],
+                        keywords=[],
+                    )
+                )
+                body.extend([hook, node])
+            tree.body = body
+            ast.fix_missing_locations(tree)
+            exec(compile(tree, f"native process cell{number}", "exec"), namespace)
         reports = namespace["reports"]
         folders = namespace["run_dirs"]
         assert set(reports) == {"S1", "S2", "S3"}

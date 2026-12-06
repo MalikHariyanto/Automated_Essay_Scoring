@@ -1,8 +1,16 @@
 # AES dual rubrik — S1, S2, S3
 
-[Buka Colab](https://colab.research.google.com/github/MalikHariyanto/Automated_Essay_Scoring/blob/codex/dual-rubric-s1s2s3/skripsi_final/notebook/AES_Dual_Rubrik_S1S2S3.ipynb) · [Download](https://github.com/MalikHariyanto/Automated_Essay_Scoring/raw/refs/heads/codex/dual-rubric-s1s2s3/skripsi_final/notebook/AES_Dual_Rubrik_S1S2S3.ipynb)
+[Buka Colab](https://colab.research.google.com/github/MalikHariyanto/Automated_Essay_Scoring/blob/codex/aes-learning/skripsi_final/notebook/AES_Dual_Rubrik_S1S2S3.ipynb) · [Download](https://github.com/MalikHariyanto/Automated_Essay_Scoring/raw/refs/heads/codex/aes-learning/skripsi_final/notebook/AES_Dual_Rubrik_S1S2S3.ipynb)
 
-Semua skenario **dilatih baru**, bukan mengambil hasil historis. Jalankan notebook berurutan di runtimeGPUbaru. Ada section tersendiri untuk CV dan refit/TEST masing-masing S1, S2, S3. Total15fitCV+3refit, lalu3evaluasiTEST, sehingga waktunya lebih lama daripada S3saja.
+Semua skenario **dilatih baru**, bukan mengambil hasil historis. Jalankan notebook berurutan di runtime GPU baru. Setiap skenario memiliki satu section yang langsung menjalankan CV → refit → TEST → laporan. Total15fitCV+3refit, lalu3evaluasiTEST, sehingga waktunya lebih lama daripada S3saja.
+
+Notebook sekarang berisi **14 cell kode berdasarkan proses**: setup/import/konfigurasi;
+data/validasi; split; tokenisasi/window; BGE/rubrik; arsitektur; loss/optimizer/EMA/training;
+fungsi laporan; konfigurasi skenario; run S1; run S2; run S3; perbandingan/download; prediksi baru.
+Semua fungsi yang satu proses berada dalam satu cell, bukan dipisah satu fungsi/import satu cell.
+Fungsi pendukung tetap terlihat penuh. Heading menjelaskan apakah cell mendefinisikan mekanisme
+atau benar-benar menjalankan proses. Pengelompokan diatur `scripts/process_notebook_layout.py`.
+Arsitektur, hyperparameter, split, loss, metrik dan urutan pemanggilan training tidak diubah.
 
 | Skenario | Model | Alur |
 |---|---|---|
