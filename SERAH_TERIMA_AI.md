@@ -1,3 +1,78 @@
+## ST3 dual rubrik S1/S2/S3 lengkap siap · 6 Desember 2026
+
+Pengguna meminta perlakuan dual-rubrik juga untuk AES ST3 dan versi **S1/S2/S3**.
+Ini single-trait/satu Skor_Total guru per jawaban, bukan empat output multi-trait E48.
+Instruksi S3-only/refit-only lama digantikan khusus notebook baru ini. Notebook ST3 historis,
+ST2, AES_Final dan dual multi-trait tetap utuh. Tidak memasukkan graph/CORN/LLM/EMA/HPO baru.
+
+Branch kode `codex/st3-dual-rubric-three`, commit `6d6127197b991c071261d7749a0ea469877af50d`.
+[Colab](https://colab.research.google.com/github/MalikHariyanto/Automated_Essay_Scoring/blob/6d6127197b991c071261d7749a0ea469877af50d/skripsi_final/notebook/AES_ST3_Dual_Rubrik_S1S2S3.ipynb) ·
+[Download](https://github.com/MalikHariyanto/Automated_Essay_Scoring/raw/6d6127197b991c071261d7749a0ea469877af50d/skripsi_final/notebook/AES_ST3_Dual_Rubrik_S1S2S3.ipynb).
+Panduan `skripsi_final/ST3_DUAL_RUBRIK_S1S2S3.md`; builder/checker/runtime/template
+`scripts/build_st3_dual_three.py`, `scripts/check_st3_dual_three.py`,
+`scripts/st3_dual_three.py`, `scripts/st3_dual_sections.py`.
+Enam file baru ditambahkan ke default bersama MD secara path-scoped; tidak menimpa kerja chat lain.
+
+S1/S2 baseline struktur ST2: S1 RoBERTa fine-tuned + ScalarMix4/gamma + BiGRU64/arah +
+co-attention + fitur768 + MLP256→1; rubrik RoBERTa pretrained frozen768 seperti sebelumnya.
+S2 BGE frozen1024→projection256 + conditioning rubrikBGE + MLP256→1; tidak memiliki RoBERTa.
+S3 tetap sequence/pooling/ST3, fitur esai RoBERTa768 dan BGE1024→256 terpisah lalu concat1024→MLP256→1.
+Treatment S3: teks rubrik guru yang sama→BGE frozen1024 dan **RoBERTa online768**,
+baru concat1792→query128→attention token jawaban/residual lama. RoBERTa esai/rubrik
+berbagi encoder yang sama, bukan encoder ketiga. Token/window rubrik sekali;
+mean CLS seluruh window/L2 embedding RoBERTa dihitung tiap forward dengan bobot terkini,
+tanpa detach/cache fitur selama train. BGE tetap cache frozen. Query tanpa bias
+1024→128 menjadi1792→128, blok BGE disalin dan blok RoBERTa nol dalam forkRNG:
+tambahan **98.304parameter**. Inisialisasi netral, output fixture cocok dalam toleransi
+numerik float; tidak mengklaim bit-identik GPU/trainingtrajectory atau gain QWK.
+
+Semua model **fresh5CV→refit→TEST**, total15CV+3refit. Tidak memakai keputusan epoch
+CV lama ST2 karena treatment rubrik baru. Refit ceil median bestepoch masing-masing,
+**horizon scheduler maksimum25 sesuai ST3**, bukan durasirefit ST2.
+Seed42/CV43–47/refit142, max25/patience5, MSE targetskor/10, batch8micro1,
+LRencoder5e−6/lain1e−4/AdamWwd.01/warmup.10/dropoutMLP.1/clip1 tetap ST2/ST3.
+S1/S2 **bukan transfer Trial60 multi-trait**, bukan HPO independen baru.
+Ini perbandingan konfigurasi sistem, bukan isolasi seluruh efekfusion.
+
+Dua file GitHub otomatis pada `skripsi_final/input`, commitinput c52626e674486bf8503bd6486774cd79a6dffd5c,
+SHA sumber tetap9889f3.../5e3606...; 2690jawaban source termasuk2nol tetaputuh.
+Kode validasi label memisahkan2pending→2688aktif, split180c76.../2148development/540TEST.
+269siswa tetap10jawaban diserahkan; duaorang9record analisis. Rubrik14deskriptor
+memuat kategori0 dan tidakdiubah. Soal+kunci konteks lalujawaban; guru hanya targetloss/metrik.
+Perangkat otomatis, tanpa upload manual/Drive/GPUinitprompt. PilihGPU/runtimebaru/Runall.
+
+Evaluasi/output mengikuti permintaanfinal: hanya RMSE/Pearson/QWK/GwetAC2;
+**RMSE tampil dari skor dibagi10** karena targetrubrikST3 penuh0–10, bukan spansaktif
+3/1/1/1 multi-trait. Internal JSON/criterion tetap rawpoints dengan konversi display;
+loss/operasi training tidakdiganti. Linearhead asli tidakdibatasi sigmoid;
+out-of-range dicatat utuh sehingga RMSE secara teori>1 mungkin. Clip hanya salinan
+kategori agreement/count, tie0.5bawah. Koefisien asli signed/undefined, tidakdipaksa0–1.
+Tidakrecall/MAE/toleransi/confusion. Count kategori benar/salah tetap rincian,
+bukan pengganti metrik. CVmean±SD/pooledOOF/TEST/TRAINfinalin-sample/TRAINonline terpisah.
+Holdout historis eksploratif, bukan klaim TEST benar-benar baru.
+
+Folder/output terpisah permodel/kontrak. Excel04 empatmetrik/prediksi/benarsalah/semua
+jawaban/pending, Excel05 CVmeanSD/history/LR/epoch/refit/parameter/split; grafikSVG
+TRAINonline/VALIDATION perCV dan refit; JSON/split/provenance; NPZrubrikfinal.
+S3NPZ menyimpan BGE1×1024,RoBERTa1×768,concat1×1792 finalcheckpoint, bukanOOF.
+PerbandinganExcel9baris(model×OOF/TEST/TRAINfinal) dari hasilfreshketiganya.
+ZIPreportmandiri≤30MB, bobot .pt standar/tensorZIP/index/helper terpisah≤30MB,
+satuautodownload dan tombolpilihfile. TidakpecahmasterZIP jadi .bin20bagian.
+Seluruh output siswa/bobot privat; GitHub hanya code/docs.
+
+QA `/tmp/aes-e48-env/bin/python -u scripts/check_st3_dual_three.py` exit0,
+log `/tmp/st3-dual-check-publish.log`. Seluruh **102nativecodecell** (setup dilewati
+karena environmentQA sudahpin) dieksekusi berurutan dengan encoder/label sintetik:
+15CV+3refit+3TEST, cachecompleted tanpa retrain, report/recompare/ZIP. LiveGitHub
+inputSHA/2690→2688/rubrik14/exactsplit terverifikasi. S1 invariant BGE, S2noRoBERTa,
+query1792/+98304/BGEblockcopy/RBblock0/commonstateidentik, approximateinitialeval,
+gradiennonzero kedua encoderforward dan keduablok query dengan jaluraktif.
+Exceljumlah/empatmetrik/9barisperbandingan, ZIPCRC/≤30MB/namaunik,
+rekonstruksibobotS3 seluruh tensor sama lulus. BelumtrainingpretrainedGPU;
+targetQWKnaik belumdibuktikan. Notebook116cell/102code,144026byte,
+fileSHA f9fd78e99b2e989dbe8aca43598add284a6967a106c113e790f8843d63f2650d,
+codeSHA b67232f045c86514026e81fa8cec0dbf1279e443a1f8e99807f10cf6af5e36c2.
+
 ## Dual rubrik lengkap S1/S2/S3 dan concat eksplisit siap · 6 Desember 2026
 
 Pengguna menyadari notebook AES_Final sebelumnya hanyaS3 dan meminta **AESdualrubrik S1/S2/S3 lengkap**, learnable/persection. InstruksiS3-only lama kini **digantikan untuk notebook baru ini**: semuaS1/S2/S3 harus fresh5CV→refit→TEST. Selanjutnya pengguna menegaskan RoBERTa dan BGE mempunyai jalur sendiri, baru concat/fusion. Disampaikan bahwa S1/S2 tetapbaselineE47 (tidakditambahperlakuanrubrikbaru), sedangkan dualrubrik diterapkan diS3. Pernyataan awal commentary tentang setiapbaselineikutrubrik sudah dikoreksi sebelumimplementasi. FilefinalE48 danvardualS3lama tetaputuh.
