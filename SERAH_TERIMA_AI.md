@@ -1,3 +1,27 @@
+## Log S1: refit dan TEST selesai; gagal hanya ekspor Excel · 7 Desember 2026
+
+Pengguna mengunggah log S1 setelah reconnect dan mengira refit yang merah.
+Pembacaan log menunjukkan lima CV selesai, best epoch [9,8,6,3,5], median6;
+refit6epoch selesai, TRAIN final dan TEST sudah tercetak. Traceback muncul di
+`ARCHIVES["S1"] = export_report(...)` → `write_workbook` → `KeyError: isi_benar`.
+Ini bug formatter sheet pengecualian yang sudah diperbaiki di source, bukan kegagalan
+training/refit. Jangan menyuruh Run all, mengulang CV/refit, atau menjalankan TEST lagi.
+
+Angka konsol sementara (belum dicocokkan dengan ZIP/NPZ run ini):
+OOFmacroQWK0,474627; TRAINfinal0,688529; TEST0,407724.
+TEST pertrait QWK Isi0,535823/Organisasi0,209481/Kebahasaan0,394393/Mekanik0,491201;
+RMSEmacro0,247896/Pearson0,455586/GwetAC2 0,890716.
+Jangan menggabungkan hasil ini dengan AES_Final S3 TEST0,433512 atau menyebutnya
+hasil varian rubrik-per-skenario terbaru: log tidak menyertakan codeSHA/cfg lengkap.
+
+Pemulihan: definisikan ulang hanya formatter dengan guard kolom prediksi lengkap,
+lalu ulangi export_report memakai cfg_S1/result_S1/refit_S1/train_S1/test_S1/DIR_S1
+yang sudah ada; setelah sukses isi ARCHIVES dan RESULTS S1, lanjut S2.
+Perbaikan source commit9d9e0ff sudah ada di default. Fungsi formatter berada pada
+bagian laporan, bukan cell pemanggil archive=export_report. Bila pengguna kesulitan
+mencari fungsi, berikan satu cell baru berisi formatter lengkap dan panggilan ekspor,
+tanpa pemanggilan training/evaluate_saved_model. Runtime/variabel hasil harus tetap ada.
+
 ## Klarifikasi terakhir: skor guru dipakai sebagai target training · 7 Desember 2026
 
 Pengguna meminta update serah terima setelah beberapa kali memastikan apakah skor
