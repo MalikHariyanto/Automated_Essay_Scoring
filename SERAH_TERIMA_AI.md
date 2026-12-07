@@ -1,3 +1,55 @@
+## Dua kode final empat head LINEAR: concat vs residual LMF, tanpa head total · 8 Desember 2026
+
+**Instruksi terbaru pengguna sudah dieksekusi:** setelah audit notebookteman, pengguna melanjutkan pekerjaan dan mengganti rancangan menjadi **dua notebook empat MLP/GELU/outputlinear tanpa sigmoid**, kode1concat dan kode2residualLMF. Kemudian ia menegaskan **skor total tidak perlu menjadi output/loss**, dan menyetujui macroQWK = rata-rataQWKempatdimensi, bukanQWKpenjumlahanskor/flattenkategori. Ia meminta outputmanusiawi/satuZIPsesuaipermintaansebelumnya dan laporanarsitektur/encoder/hyperparameter setelahkode selesai. Keputusan ini menggantikan rencanaunpublished sebelumnya “kode1warisanE48expectedscore/kode2semuasigmoid” dan menggantikan statusjedaentryreviewteman di bawah. Tidak mengembalikan sigmoid, headsubtotal, kategorimin1, seed44 ataujalurrubrikterpisah.
+
+### Artefak baru
+
+- `skripsi_final/notebook/AES_Kode_1_Concat_Empat_Head_Linear.ipynb`.
+- `skripsi_final/notebook/AES_Kode_2_Residual_LMF_Empat_Head_Linear.ipynb`.
+- Paket unduhkode `downloads/AES_Dua_Kode_Linear_Concat_dan_Residual_LMF.zip` (2notebooknative+BACA_DULU.txt;73456byte, SHA68a0368aef068bbfce1757e905c2cc48bfa45315417a4745ab8dae491c6be129).
+- Builder `scripts/build_no_rubric_variants.py`; sourcehelper `scripts/no_rubric_variant_sections.py`; runtimegenerasi `scripts/final_no_rubric_kode1.py`/`kode2.py`; checker `scripts/check_no_rubric_variants.py`.
+- Kode1 codeSHA `c2c9fa0259b1c939075887cf91341c9127faf180bace757bf3ff6e35ba9b52f2`, ipynbSHA`e758174465cf4818e554c321b3d55deed904f7aff9e0d9ddaa34e35b2cdfa02c`.
+- Kode2 codeSHA `47ba9b34d630c3a77dc1fd3e484784f9f2a3d2552065fdf8fe2495be66201956`, ipynbSHA`83dfab491e3497c6f0dba5d69515e588813c8fd1b0b1ad284ee67154d07181a3`.
+
+Indukpinned `ca0b597ed7a0ca900f470c5f88b8d90d69911cd5`. Notebooklama tetaputuh. Dua draftunpublishedlama bernama AES_Kode_1_Tanpa_Teks_Rubrik_Warisan_E48 dan AES_Kode_2_Tanpa_Teks_Rubrik_Arsitektur_Setara **bukanversiterbaru dan tidakdipublish**. Janganmelanjutkandraftsigmoid atau memberikan tautan lama. HTMLSpiderlama tetapmengajarkannotebooklama; belumdimintamembuatHTMLduakodelinearini, janganmengaku sudahsinkron.
+
+### Input, encoder dan data
+
+Soal→kuncijawaban→jawabansiswa satuurutan penuh. RubrikExceltetapdibaca untukvalidasikategori/laporan, **deskriptortidakditokenisasi**, tidakadaencodingrubrikterpisah. Guruempatkolom dipakaisebagaitargetloss, bukanfitur. NolvalidIsi0–4/lain0–2; seluruh2690jawaban/269siswa. Labeldanfileinputasli tetap; teacherSkorTotal boleh diperiksasamadenganjumlah4label sebagai validasiskema, bukan targetmodel.
+
+S1hanyatokenizer/encoder`flax-community/indonesian-roberta-base` revision`cc5ecee7de8532880ad08d802292a6f42865bc83`, fine-tuned,768dim. S2hanya`BAAI/bge-m3` revision`5617a9f61b028005a4858fdac845db406aefb181`, frozen/eval/no_grad,1024dim. S3duajalurterpisahdengan tokenizer/modelmilikmasing-masing, bukanembeddingBGEkeencoderRoBERTa. RoBERTamax512/overlap128; BGE1024/128. Kapasitasdari `len(build_inputs_with_special_tokens([]))`, sehingga regressionbugbackend0vswrapper2 tetapfixed. Semua token dicakup; tidakadaattentionglobalantarwindow. Cleaning/punctuation/kapitalisasi/paragraf tetap.
+
+Splitgroupstudent+duplikatseed42SHA`3de74b74c7fecbedf4a551ff7fb92559b16bd7b976b9b2ea7d406a24ba3f828d`:2130dev/560TEST; fold1–3=1700/430,fold4–5=1710/420. Seed42untuksemuafit/refit, bukansweep/seed+fold.
+
+### Arsitektur aktual
+
+Pada **setiapencoder yangdipakai**, masing-masingtraitmemilikiScalarMixempatlayerterakhir+gamma (4logit+1gamma,20parameterperencoder). EmpatqueryLinearwidth→64 terpisah/keywidth→64shared; querymean token soal atau fallbackCLS, key/value bagiantokenjawaban. Attentionsoftmaxdot/8; windowtanpajawaban amankeNaN denganfallbackmaskdummy dandikalikan0context. CLSdanattendedcontext dirata-rataantarwindow pertrait/jawaban. Organisasijugamendapatpromptattention; tidakadaunusedqueryOrg. Special/padding tidakmenjadikeyjawaban. S1/S2masing-masing20parameterScalarMix, S3=40karena keduajalurmemakai modulini. Ini adaptasibaru yangdimintapengguna, bukanE48identik/terbuktioptimum.
+
+S1meanCLS768→LayerNorm768. S2meanCLS1024→L2→LayerNorm1024. S3RmeanCLS768→LayerNorm768; BmeanCLS1024→L2→Linear1024→256+LayerNorm256. EmpatMLPmasing-masingfitur→256/GELU/dropout0,30→Linear256→1. InputS1=768,S2/S3=1024. Contextpromptdiproyeksikan lewatsharedLinearwidth→256zero-init danmenambahpreactivationhidden. Hidden4trait256→dotproduct/16→maskdiagonal→softmaxketigatraitlain→Linear256→256zero-initresidual→classifierlinearmilikmasing-masingtrait. BobotempatMLPindependen, tetapadaketergantunganmelaluiintertraitattention. **KeluaranNx4, tidakadasigmoid/softmaxkategori/headsubtotal**. Softmaxattentiontetapperlu danbukanaktivasioutput.
+
+**Kode1S3:** concatR768+B256=1024.
+**Kode2S3:** `concat(R768,B256) + alpha * LMF(R768,B256)`, rank4/output1024. Faktorbias-augmentedB257/R769; faktorXavierperrank, weightnormalstd0,5/bias0. InteraksiLMF dinormalisasiL2×sqrt1024 agarskalasebandingconcatLayerNorm, dropout0,30. Alphaawal0/LR1e-4/weightdecay0.0. Ini **residualberbasisconcat**, tidakmeniru residualRoBERTa-onlyteman. Userdiberitahu dalamcommentary/headernotebook: dipilihagarbentukempatMLP1024samaantarvariant. RujukanprinsipLMFLiu2018ACL/P18-1209; skala/rank/inisialisasilokalbukanoptimumAESterbukti. Modulbaru dibuatdalamfork_rngsehinggabobot/RNGkomponenbersama identikdengankode1; alpha0memberiparitasconcat, kemudiansuksesmenerimagradien danfaktorbelajar.
+
+S1/S2identikdiantara2notebook. NonencodertrainablecountS1=1297944/S2=1708056/S3concat=2216236/S3resLMF=6419761 (+4203525LMF). Janganmengklaimjumlahparametersketigasistemidentik; polamodul/hidden/dropout/outputdisamakan, lebarinput/jumlahjalurberbeda.
+
+BGEbackbonefrozen **disimpan diluarmodeltrainable/EMA**, lazyservicekeycheckpoint/revision/device, eval/no_grad/fork_rng. Tidakdi-copyEMA/masukoptimizer. KarenaScalarMix/tokenattentionBGElearnable, butuhhiddenstates saatforwardtiapfit/inferensi; bukanreusecacheembedding1vektor. TidakmenyimpansemuatokenBGEkememori/disk; chunkforwardBGEbatch4. Bisa lebihlambatdariversifrozenCLS-cache. PretrainedBGEweights tidakdisertakanZIP; sumberrevisionterpin diperlukan saat load. Pengguna diberitahukonsekuensiini.
+
+### Training/metrik/laporan
+
+AdamWLRRoBERTa5e-6/lain1e-4,wd0,03(wdalpha0),warmuplinear0,10/lineardecay,clip1,batch8/micro1,max25/patience5. AMPBF16jikaGPUmendukung,selainituFP16GradScaler;CPUfloat32. EMAdynamicmax0,99/offset10 (updatepertamacopy), validasi/inferensiEMA. Loss **meanMSEnormalisasiempattrait**, tidakadakolom/losskelima. Bestepoch/earlystop=minpooledRMSEnormalisasi4validasi. Refitbaru2130 selamaceilmedianbestepoch5fold. Sumbermodel2memakaifusionbedahanyaS3; bukanHPObaru.
+
+**RMSEutama sekarangdalam poinrubrik**, sesuai naskah; RMSE Normalisasi tetapkolomterpisah. Pearsonkontinu tanpa clip, QWK/AC2 dari kategori terdekat setelah clip salinan (tie ke bawah). Prediksilinear bolehkeluarrubrik; aslinyatidakdiubah untukRMSE/Pearson. NegatifPearson/QWK/AC2sah; undefinedkosong,bukandiganti0. PertraitOOFgabungprediksi5fold laluhitung ulang, macro=rata-rata4nilai metrik. Tidakmenumpukdimensi/menjumlahkanskoruntukQWKutama. CVmeanSDterpisah. Totalhanyajumlah4prediksidilaporan,tanpametriktotalkelima.
+
+Excel04: CaraBaca/Ringkasan/MetrikperTrait/PrediksiValidasi-Uji-Latih/SemuaJawaban(BenarSalahmerahbold),BenarSalah,HasilperSoal,DistribusiSkor,MatriksKesalahan,DiLuarRentang,PembandingMayoritasdanMeanTRAINperfold. BaselinehanyamemakailabelTRAIN, bukanVALID/TEST. Excel05: RingkasanPelatihan6fit(5CV+refit)bestepoch/counts/durasi/alphaEMA,CVmeanSD,historylatihvalidasiper-epoch/LR/EMA/AMP/durasikumulatif/alphaonline, config/split/rubrik/selection/testcache. MasterRingkasan_Penelitian3skenario. GrafikRMSEnormalisasidiberinamaexplisit danaxisdinamisagarlinearerror>1tidakterpotong. Semuahasil+bobot3modelfinal/konfigurasi/inputmenjadisatuHasil_AES_S1_S2_S3.zip/1downloadpernotebook, bukanpecahan/dropdown. Paketkode2notebookterpisahdaripakethasilrun.
+
+Completedfold/refit/prediksitrain/testcacheSHA/config/selectionvalidasi direuse; **bukanresumemidepochoptimizer/RNG**. Dua notebookpunyaroot/codehashterpisah; runtimebaruuntukmasing-masing, baselineS1/S2akanulangjikaruntimebaru. Tidakmencampurcheckpointlama5output/bounded/rubrikinput. TESThistorissudahdilihatberulang; klaimeksploratif.
+
+### Verifikasi dan batas
+
+`/tmp/aes-standard-lr-qa/bin/python -u scripts/check_no_rubric_variants.py`, exit0;logprivat`/tmp/aes-linear-two-variants-check.log`. Builddeterministik14cellnativepernotebook/fingerprint/syntax/schema, tanpaexec/eval/sigmoid, data2690/zero/splitactual/rubrikofficial. ActualRobertaTokenizerFast+XLMRobertaTokenizerFastwith/withoutpostprocessorwrapperregression danrandomHF_RobertaModel512forward/backward lulus. Fulltokencoverage/overlap/paddingkeduasisi, descriptorperubahan tidakmengubahtokeninput,4headparametersdisjoint, gradientattentionsemuatraittermasukOrg,20/40ScalarMix, BGEfrozengradNone,optimizercoverage/nonencoderLR,linearoutofrange,RMSEunitraw1/norm0,5 lulus. LMFalpha0exactconcatparity danfaktorbelajarsetelahalphaopen; inisialisasi/RNGbersamakeduamodelidentik.
+
+**Dua notebook benar-benar dieksekusi seluruh14cell dengan encoder/dataSINTETISCPU**, total30CV+6refit+6TEST, Nx4caches, Excelmacropertrait/dists/confusion/history/counts,ZIPCRC+manifestSHA+weightpayload/1unduhanpernotebook,completedfit/prediksireusetanparecompute. ZIPkode dibukakembaliCRC/byteipynb/schema/emptyoutputlulus. Setup/pretrainedGPUfullrunbelumdilakukan,HuggingFacecheckpointdownloadCloudsebelumnyaterhalangpolicy. **JanganmenjanjikanbebaserrorsemuaGPU/peningkatanQWK/last-runpastioptimal; jelaskanbatasQAini.** Tidakmemublikasikanrunfixtureatauhasilprivatmahasiswa;hanyasourcekosonghasil/paketkode/serahterima. Notebookteman tidakdiunggah atau diedit. Kode/HTMLlama tidakditimpa. Publikasi path-scopedtempindexdarilatestremote dan nonforcepush, menjaga pekerjaan chatlain.
+
 ## Audit tiga notebook teman; pengembangan dua kode pengguna dijeda · 8 Desember 2026
 
 **Instruksi aktif:** pengguna meminta “hentikan dulu analisa lu, cek code temen gw ini dan report ke gw”. Pengerjaan dua notebook tanpa teksrubrik dihentikan sementara; jangan otomatis melanjutkan implementasi setelah laporan ini. Tidak mengubah atau menjalankan notebook teman. Tidak mengunggah notebook teman ke GitHub. Hanya membaca JSON/source, AST, konfigurasi dan signature; seluruh codecell lolos parse Python. Semua output kosong dan execution_countNone, sehingga **tidak ada metrik hasil aktual untuk dinilai**.

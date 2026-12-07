@@ -1,3 +1,22 @@
+## Terbaru · dua model empat trait linear · 8 Desember 2026
+
+- [Kode 1: concat, empat head linear](notebook/AES_Kode_1_Concat_Empat_Head_Linear.ipynb).
+- [Kode 2: concat + residual LMF, empat head linear](notebook/AES_Kode_2_Residual_LMF_Empat_Head_Linear.ipynb).
+- [Unduh dua notebook dalam satu ZIP](../downloads/AES_Dua_Kode_Linear_Concat_dan_Residual_LMF.zip).
+
+Kedua notebook memakai S1 RoBERTa, S2 BGE frozen dan S3 dua jalur encoder;
+ScalarMix/attention/mean window, empat MLP256/GELU/keluaran linear. Tidak ada sigmoid
+atau head/loss skor total. Rubrik hanya acuan kategori, bukan teks input encoder.
+Metrik utama per trait dan rata-rata empat trait; RMSE poin serta normalisasi terpisah.
+Kode2 mengubah hanya fusion S3 menjadi concat+alpha×LMF rank4. Hasil belum tersedia.
+
+Gunakan runtime GPU baru dan jalankan 14 cell berurutan. Seluruh hasil S1/S2/S3 tiap
+notebook otomatis dikemas menjadi satu ZIP dengan satu download. Lulus uji teknis CPU
+sintetis sampai CV/refit/TEST/Excel/ZIP; belum full training pretrained GPU.
+[Keputusan dan verifikasi terbaru](../SERAH_TERIMA_AI.md).
+
+---
+
 # Kode final skripsi AES
 
 [Buka notebook di Colab](https://colab.research.google.com/github/MalikHariyanto/Automated_Essay_Scoring/blob/codex/skripsi-final-e48/skripsi_final/notebook/AES_Final.ipynb) · [Download notebook](https://github.com/MalikHariyanto/Automated_Essay_Scoring/raw/refs/heads/codex/skripsi-final-e48/skripsi_final/notebook/AES_Final.ipynb)
