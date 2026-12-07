@@ -71,6 +71,30 @@ def configure_scenario(shared, scenario):
         cfg.update(s3_mlp_dropout=0.30)
     return cfg
 
+def scenario_settings_table(shared):
+    return pd.DataFrame(
+        [
+            {
+                "Skenario": "S1",
+                "Arsitektur": "RoBERTa → rata-rata CLS → empat MLP trait 768–256–1; subtotal terpisah",
+                "Encoder dilatih": "RoBERTa",
+                "Input": "Soal, kunci, empat rubrik, jawaban",
+            },
+            {
+                "Skenario": "S2",
+                "Arsitektur": "BGE frozen → rata-rata CLS + L2 → empat MLP trait 1024–256–1; subtotal terpisah",
+                "Encoder dilatih": "Tidak ada; MLP dilatih",
+                "Input": "Soal, kunci, empat rubrik, jawaban",
+            },
+            {
+                "Skenario": "S3",
+                "Arsitektur": "RoBERTa + ScalarMix per trait; BGE frozen → proyeksi → concat → head per trait",
+                "Encoder dilatih": "RoBERTa",
+                "Input": "Soal, kunci, empat rubrik, jawaban",
+            },
+        ]
+    )
+
 print("Perbaikan terpasang: empat MLP trait terpisah pada S1 dan S2.")
 print("Head subtotal tetap cabang tambahan; pemilihan epoch hanya empat trait.")
 print("Jalankan kembali cell skenario yang ingin dilatih. Cache fitur BGE tetap dipakai.")
