@@ -1,3 +1,46 @@
+## Empat trait memilih epoch, skor nol normal, seed 42 dan satu ZIP · 7 Desember 2026
+
+Permintaan terbaru selesai pada [AES_Final_Empat_Trait_Laporan_Sederhana.ipynb](skripsi_final/notebook/AES_Final_Empat_Trait_Laporan_Sederhana.ipynb), varian dari input rubrik gabungan commit `e498c2542dc39da148b460888545d8c41d747c98`. Notebook terdahulu dipertahankan. Pengguna meminta tabel sederhana/manusiawi, seluruh hasil satu ZIP otomatis, dan best epoch hanya dipengaruhi empat trait. Ia kemudian mengonfirmasi skor 0 dipakai normal sesuai rubrik serta meminta seed 42. **Jika ada pertanyaan/keputusan baru yang memerlukan jawaban pengguna, jeda seluruh proses sampai ia menjawab; pengguna sedang AFK.** Jangan meneruskan pekerjaan sambil menunggu jawaban baru.
+
+### Kategori rubrik yang benar dan data
+
+File `Rubrik_AES.xlsx` yang dikunci hash ternyata memuat deskriptor skor 0 untuk semua trait. Contoh Isi 0: “Tidak menjawab atau jawaban tidak relevan.” Karena pengguna memilih mengikuti file resmi itu, rentang aktif terbaru adalah **Isi 0–4, Organisasi/Kebahasaan/Mekanik 0–2**. Semua **2690 jawaban / 269 siswa** digunakan, termasuk dua jawaban yang sebelumnya dipisahkan. Tidak menghapus, mengganti, mengimputasi, atau memberi bobot khusus pada nol. Seluruh teks asli dan label sumber dibandingkan kembali terhadap workbook; tetap identik.
+
+Validasi label berarti memeriksa semua skor bertipe integer, finite, berada pada kategori rubrik resmi, dan subtotal guru sama dengan jumlah empat trait. Bukan deteksi otomatis salah label dan bukan confident learning. Kategori input rubrik juga diperiksa cocok dengan kategori model sebelum training. Konfirmasi ini menggantikan asumsi historis bahwa nol perlu dipisahkan karena tidak termasuk kategori aktif.
+
+Normalisasi mengikuti rentang lengkap: span empat trait `[4,2,2,2]`, subtotal 0–10. Keluaran kategori head S3 menjadi `[5,3,3,3]` logit, skor kontinu tetap expected category. Model S1/S2 tetap MLP lima output sigmoid, S3 tetap empat head trait + satu head subtotal. Ekstensi kategori ini mengubah skala normalisasi dan kategori evaluasi; metrik historis dengan domain 1–4/1–2 tidak identik kontraknya.
+
+### Seed dan pemilihan model
+
+**Seed 42** dipakai untuk split, training setiap fold, dan refit pada semua skenario; tidak memakai seed+nomor fold atau sweep multi-seed. Grouping siswa dan teks duplikat dipertahankan untuk mencegah kebocoran. Split baru berisi **2130 development / 560 TEST**. Target 20% berlaku pada kelompok, bukan harus tepat 20% baris. Fold 1–3 masing-masing 1700 latih/430 validasi; fold 4–5 masing-masing 1710/420. Split SHA `3de74b74c7fecbedf4a551ff7fb92559b16bd7b976b9b2ea7d406a24ba3f828d`.
+
+`selection_score` sekarang hanya memakai empat kolom trait: akar mean squared normalized error seluruh jawaban × empat trait. Subtotal tidak masuk best epoch, early stopping, dan penentuan epoch refit (ceil median best epoch lima fold). Ringkasan laporan tetap rata-rata aritmetika empat metrik trait; rata-rata empat RMSE berbeda dari pooled RMSE untuk pemilihan epoch. Head dan loss subtotal **masih dipertahankan sebagai auxiliary**, berbobot 0.25; permintaan pengguna menyasar pengaruh subtotal pada pemilihan epoch, bukan menghapus auxiliary loss. Jangan mengklaim subtotal tidak memengaruhi pembelajaran representasi.
+
+Input tetap soal → kunci → empat rubrik → jawaban, diproses menurut skenario: S1 RoBERTa; S2 BGE-M3 frozen; S3 kedua encoder secara independen lalu concat fitur 768+256. ScalarMix per trait, prompt/intertrait attention, projection/norm dan EMA tetap. LR encoder 5e-6, modul lain 1e-4; weight decay 0.03, head dropout 0.30, warmup 0.10, maksimal 25 epoch, patience 5, batch efektif 8/microbatch 1. Seed/domain/selection berubah sesuai instruksi terbaru; bukan run yang dapat melanjutkan bobot lama.
+
+### Isi laporan dan kontrak unduhan
+
+Format notebook tetap **14 cell native per proses**, fungsi terlihat langsung. Excel menggunakan nama kolom Indonesia, angka numerik, persen literal yang benar, nilai tak terdefinisi kosong, header/filter/freeze, teks dibungkus, serta prediksi salah dan jawaban terkait merah tebal.
+
+- Per skenario, `04_Prediksi_dan_Evaluasi.xlsx`: Cara Baca, Ringkasan (rata-rata 4 trait), Metrik per Trait, Prediksi Validasi, Prediksi Uji, Prediksi Data Latih, Benar dan Salah, Hasil per Soal, Semua Jawaban, Subtotal Tambahan, Metrik Subtotal, Total per Siswa. Prediksi memuat guru/prediksi kontinu/kategori/selisih absolut/benar-salah per trait. Semua 2690 jawaban tersedia; tidak ada sheet khusus pengecualian nol.
+- Per skenario, `05_Riwayat_Pelatihan.xlsx`: Ringkasan Pelatihan menggabungkan lima CV + refit, jumlah latih/validasi/uji, best epoch CV, epoch refit, epoch dijalankan, dan durasi menit. Ada CV rata-rata/SD, riwayat CV dan refit, metrik per epoch empat trait, pengaturan ringkas, pembagian data, rubrik dan dasar ilmiah pemeriksaan data. Refit tidak diberi best epoch validasi palsu.
+- `Ringkasan_Penelitian.xlsx`: Skenario hanya **3 baris** dengan arsitektur singkat, ringkasan metrik, hasil per trait, benar/salah, dan satu sheet Ringkasan Pelatihan berisi **18 baris** (6 fit × 3 skenario). Tidak ada tabel kombinasi seed yang tidak dijalankan.
+- Grafik SVG RMSE empat trait, loss, Pearson, QWK dan AC2; konfigurasi/split/hash, prediksi NPZ, audit encoding, input asli dan cache BGE tersedia. Bobot final disimpan lengkap di `S1/refit`, `S2/refit`, `S3/refit`.
+
+Setelah ketiga skenario selesai, `package_all_results` membuat **satu `Hasil_AES_S1_S2_S3.zip`**, tanpa nested ZIP/pecahan bobot/dropdown/batas 30 MB. Penulisan ZIP64 dan hashing dilakukan streaming; CRC dan SHA seluruh isi diverifikasi, lalu `files.download` dipanggil **sekali otomatis**. Semua file hasil tiap skenario, dua input, cache, ringkasan dan tiga bobot final disertakan. Bobot final tidak digandakan di folder reports. BGE pretrained frozen tetap dependensi checkpoint eksternal yang dipin, bukan disertakan penuh. Paket dapat besar karena dua encoder RoBERTa final disertakan. Browser/Colab tetap menentukan izin dan penyelesaian transfer.
+
+### Landasan ilmiah
+
+Sheet **Data dan Rubrik** memuat Breck, Zinkevich, Polyzotis, Whang & Roy (2019), *Data Validation for Machine Learning*, SysML, https://mlsys.org/Conferences/2019/doc/2019/167.pdf (validasi skema/rentang/domain), dan Northcutt, Jiang & Chuang (2021), *Confident Learning: Estimating Uncertainty in Dataset Labels*, JAIR 70:1373–1411, DOI10.1613/jair.1.12125. Dokumentasi resmi tensorflow/data-validation serta README cleanlab dibaca dari GitHub untuk memverifikasi prinsip dan identitas rujukan. PDF situs penerbit/arXiv terhalang proxy 403, sehingga tidak mengklaim membaca PDF penuh atau mengutip halaman tertentu. Notebook tidak menjalankan TFDV/cleanlab. Paper mendukung pemeriksaan label, **tidak membenarkan membuang nol yang sah menurut rubrik**.
+
+### Bukti verifikasi
+
+Builder/helper/runtime/checker: `scripts/build_readable_aes.py`, `scripts/readable_aes_sections.py`, `scripts/final_readable_aes.py`, `scripts/check_readable_aes.py`. Code SHA `ab0c667d29ae2d67ba168b22dfb9dd3c13faca007a1b641473ac1263688dc5e5`, notebook SHA `dca3fe591fcbffd2f2979b288bc9fe5ce1f4ba6f596779a11c9c9d997914fcda`. Root baru `/content/AES_Final_Empat_Trait_Laporan_Sederhana`.
+
+Command `/tmp/aes-standard-lr-qa/bin/python -u scripts/check_readable_aes.py`, cwd `/workspace/Automated_Essay_Scoring`, **exit 0**, log `/tmp/aes-readable-check.log`. Torch2.6 CPU / Transformers4.48.3 / Tokenizers0.21.4. Pemeriksaan mencakup data asli2690/teks/label/nol/domain/split42; schema/fingerprint/14cell; ScalarMix/model umum/optimizer/isolasi encoder/window/token/cache; kriteria empat trait; simulasi training dengan subtotal membaik tetapi empat trait memburuk tetap bestepoch1 dan earlystop2; seluruh14cell dengan tokenizer/encoder/label sintetis menyelesaikan15CV+3refit+3TEST; Excel3skenario/18fit/pertrait/rata-rata; styling/NA/persen/teks/formula-safe; reuse completed fit/prediction; satu panggilan download/satu ZIP tanpa nestedZIP; semua SHA/CRC dan semua tensor tiga model tetap identik setelah dimuat dari ZIP; inferensi baru S1 tanpa BGE. Rebuild deterministik, syntax, kesamaan seluruh definisi runtime/native dan seed42 diperiksa lagi setelah run.
+
+Ini QA sintetis CPU, **belum training pretrained GPU atau hasil QWK penelitian baru**. Tokenizer/model pretrained asli masih terhalang proxy Cloud ke Hugging Face sebagaimana varian induk. Tidak menjamin tanpa error di semua runtime atau hasil lebih baik. Hasil privat siswa/bobot hasil QA tidak dipublikasikan. Hanya kode, notebook kosong dan serah terima diperbarui.
+
 ## Rubrik bersama jawaban sesuai encoder S1/S2/S3, format learnable · 7 Desember 2026
 
 Pengguna memilih teks rubrik digabung dengan jawaban, lalu menegaskan soal/kunci/rubrik/jawaban harus divektorisasi menurut skenario. Notebook baru [AES_Final_Rubrik_Input_Gabungan_S1S2S3.ipynb](skripsi_final/notebook/AES_Final_Rubrik_Input_Gabungan_S1S2S3.ipynb) selesai. Induk Standard LR commit `5d28925d37778c7f2c771de682b552595775ea64` dan notebook lama dipertahankan. Tidak menjalankan HPO atau mengklaim hasil penelitian baru.
