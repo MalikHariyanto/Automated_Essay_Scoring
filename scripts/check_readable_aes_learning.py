@@ -76,7 +76,7 @@ def check():
         file.write(script)
         file.flush()
         subprocess.run(["node", "--check", file.name], check=True)
-    print("PASS exact CSS template, 14 source cells/2883 lines, anchored notes, effective configs, pending results, offline assets and ZIP", flush=True)
+    print("PASS exact CSS template, 14 complete source cells, anchored notes, effective configs, pending results, offline assets and ZIP", flush=True)
 
     shots = Path("/tmp/aes-four-trait-guide-qa")
     shots.mkdir(exist_ok=True)

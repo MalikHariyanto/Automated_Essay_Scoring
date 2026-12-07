@@ -24,8 +24,8 @@ function aesVocabulary() {
 function modelDiagram() {
   const box=node('div',undefined,'diagram');box.append(node('h3','Alur model · klik komponen untuk melihat kode'));
   const paths=[
-    ['S1',[['X gabungan','pair_content_windows'],['RoBERTa 768','encoder'],['Mean CLS + LayerNorm','SingleEncoderJoint.forward'],['MLP 768 → 256 → 5','SingleEncoderJoint.__init__']]],
-    ['S2',[['X gabungan','pair_content_windows'],['BGE frozen 1024 + L2','paired_pretrained_values'],['LayerNorm + MLP 1024 → 256 → 5','SingleEncoderJoint.forward']]],
+    ['S1',[['X gabungan','pair_content_windows'],['RoBERTa 768','encoder'],['Mean CLS + LayerNorm','SingleEncoderJoint.forward'],['4 MLP trait 768 → 256 → 1 + subtotal','SingleEncoderJoint.__init__']]],
+    ['S2',[['X gabungan','pair_content_windows'],['BGE frozen 1024 + L2','paired_pretrained_values'],['LayerNorm + 4 MLP trait 1024 → 256 → 1 + subtotal','SingleEncoderJoint.forward']]],
     ['S3',[['RoBERTa + ScalarMix per trait','ScalarMix.forward'],['BGE frozen → proyeksi 256','MultiTraitModel.__init__'],['Concat 768 + 256 = 1024','MultiTraitModel.forward'],['Empat head 1024 → 64','PromptAwareHeads.trait_state'],['Intertrait + kategori 5/3/3/3','PromptAwareHeads.finish']]],
   ];
   for(const [name,parts] of paths){const row=node('div',undefined,'diagram-row');row.append(node('b',name));parts.forEach(([label,target],i)=>{if(i)row.append(node('span','→'));const button=aesSourceButton(label,target);if(name==='S3')button.classList.add('fusion');row.append(button)});box.append(row)}
@@ -43,7 +43,7 @@ function renderGuide() {
   if(state.chapter===0)root.append(aesTable(['Objek','Contoh pada kode','Apa yang berubah?'],D.taxonomy));
   if(state.chapter===5){
     root.append(aesTable(['Komponen','Ukuran/keluaran','Jenis'],D.architecture));
-    root.append(aesCard('Lima keluaran model, empat trait utama','Empat skor trait + satu subtotal auxiliary. Best epoch memakai empat trait; loss masih menyertakan subtotal. S1/S2 memakai satu MLP bersama, S3 mempunyai empat head trait terpisah.'));
+    root.append(aesCard('Lima keluaran model, empat trait utama','Empat skor trait + satu subtotal auxiliary. Best epoch memakai empat trait; loss masih menyertakan subtotal. Ketiga skenario mempunyai empat head trait terpisah serta cabang subtotal tambahan. S1/S2 memakai hidden 256 dan sigmoid; S3 hidden 64, attention dan expected category score.'));
   }
   if(state.chapter===6)root.append(aesTable(['Tahap','Data yang dipakai','Tujuan'],D.trainingStages));
   const tools=node('div',undefined,'scenario-tags'),code=node('button','Buka kode & sticky note →','btn primary');

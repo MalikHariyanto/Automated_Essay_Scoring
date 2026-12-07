@@ -19,7 +19,7 @@ from readable_aes_learning_content import (
 
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATE_PIN = "86450878517f3a3bb418915094bfa60b19133830"
-SOURCE_PIN = "977e8f671d5696f0e52fac566dab919f763df7e4"
+SOURCE_PIN = "ca0b597ed7a0ca900f470c5f88b8d90d69911cd5"
 SOURCE_PATH = "skripsi_final/notebook/AES_Final_Empat_Trait_Laporan_Sederhana.ipynb"
 HTML_PATH = "docs/Belajar_Kode_AES_Empat_Trait.html"
 ZIP_PATH = "downloads/Paket_Belajar_AES_Empat_Trait.zip"
@@ -82,7 +82,8 @@ def effective_settings(notebook):
             if isinstance(n, ast.Expr) and isinstance(n.value, ast.Call) and isinstance(n.value.func, ast.Attribute) and n.value.func.attr == "update":
                 cfg.update({kw.arg: value(kw.value, scenario) for kw in n.value.keywords})
         if scenario in ["S1", "S2"]:
-            cfg.update(simple_dropout=0.30, simple_hidden=256)
+            cfg.update(simple_dropout=0.30, simple_hidden=256,
+                       single_encoder_architecture="four_independent_trait_mlps_v1")
         else:
             cfg.update(s3_mlp_dropout=0.30)
         effective[scenario] = cfg
@@ -276,7 +277,7 @@ def build():
     hyper = []
     only_s3 = {"s3_encoder_lr", "projection_lr", "s3_mlp_lr", "s3_layers_lr", "total_head_lr",
                "s3_mlp_dropout", "scalar_mix_layers", "scalar_mix_gamma_initial"}
-    only_single = {"head_lr", "simple_hidden", "simple_dropout"}
+    only_single = {"head_lr", "simple_hidden", "simple_dropout", "single_encoder_architecture"}
     only_bge = {"bge_max_length", "bge_overlap", "bge_batch"}
     only_roberta = {"roberta_max_length", "roberta_overlap"}
     def display_setting(scenario, key):
@@ -310,8 +311,8 @@ def build():
             ["Argumen fungsi", "cfg, text, tokenizer, maximum", "Cara Python mengirim objek; artinya mengikuti objek yang dibawa"],
             ["Metadata", "Hash, nama folder, revision, stage", "Mencatat identitas dan peran run"],
         ],
-        scenarios=[["S1", "RoBERTa → mean CLS → LayerNorm → MLP 768–256–5", "RoBERTa"],
-                   ["S2", "BGE frozen → mean CLS/L2 → LayerNorm → MLP 1024–256–5", "Tidak ada; head/norm dilatih"],
+        scenarios=[["S1", "RoBERTa → mean CLS → LayerNorm → 4 MLP trait 768–256–1 + subtotal terpisah", "RoBERTa"],
+                   ["S2", "BGE frozen → mean CLS/L2 → LayerNorm → 4 MLP trait 1024–256–1 + subtotal terpisah", "Tidak ada; head/norm dilatih"],
                    ["S3", "RoBERTa + ScalarMix per trait; BGE → proyeksi; concat → empat head + subtotal", "RoBERTa"]],
         architecture=[["Input", "Soal + kunci + empat rubrik + jawaban", "X mentah"],
                       ["RoBERTa", "768 fitur/token", "Parameter pretrained ikut dilatih"],
