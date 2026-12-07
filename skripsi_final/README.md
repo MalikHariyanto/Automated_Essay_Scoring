@@ -1,3 +1,12 @@
+## Checkpoint Google Drive · versi terbaru 8 Desember 2026
+
+Kedua notebook linear di bawah sekarang menyimpan bobot terbaik, prediksi, riwayat
+serta pemeriksaan hash setelah setiap fold langsung ke
+`MyDrive/AES_Empat_Trait_Linear/<nama notebook>/`.
+Setelah reconnect, buka notebook yang sama, mount Drive, lalu Run all; fit yang
+sudah selesai dimuat dan dilewati. Fold yang terputus diulang dari awal fold itu.
+Ini bukan checkpoint optimizer tengah epoch. Paket ZIP kode sudah diperbarui.
+
 ## Terbaru · dua model empat trait linear · 8 Desember 2026
 
 - [Kode 1: concat, empat head linear](notebook/AES_Kode_1_Concat_Empat_Head_Linear.ipynb).

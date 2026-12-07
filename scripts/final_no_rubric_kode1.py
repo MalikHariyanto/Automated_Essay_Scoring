@@ -61,7 +61,7 @@ from collections import defaultdict
 import shutil
 from huggingface_hub import hf_hub_download
 
-CODE_SHA256 = "c2c9fa0259b1c939075887cf91341c9127faf180bace757bf3ff6e35ba9b52f2"
+CODE_SHA256 = "ba8f0a9147536efdba1e01de487a39fde6af19c941ba65ffbdc72420dab9b17c"
 TRAITS = (("isi", "Skor_Isi", 0, 4), ("organisasi", "Skor_Organisasi", 0, 2), ("kebahasaan", "Skor_Tata_Bahasa", 0, 2), ("mekanik", "Skor_Mekanik", 0, 2))
 OUTPUT_NAMES = ["isi", "organisasi", "kebahasaan", "mekanik"]
 JOINT_MIN = np.zeros(4, dtype=np.float32)
@@ -1057,6 +1057,7 @@ def cached_training(folder, bundle, training, validation, bge, cfg, rubric, epoc
             if validation is None
             else np.load(folder / "validation.npz", allow_pickle=False)["prediction"]
         )
+        print("Checkpoint selesai dimuat; training dilewati:", folder.name, flush=True)
         return (p, record["info"])
     state, prediction, info = train_joint(
         bundle, training, validation, bge, cfg, rubric, epochs, seed
@@ -1066,18 +1067,24 @@ def cached_training(folder, bundle, training, validation, bge, cfg, rubric, epoc
     np.savez_compressed(folder / "train_online_last.npz", **online)
     names.append("train_online_last.npz")
     if validation is None:
-        torch.save(
+        save_checkpoint_atomic(
             {"state_dict": state, "cfg": cfg, "code": CODE_SHA256, "inference_weights": "ema"},
             folder / "model_final_refit.pt",
         )
         names.append("model_final_refit.pt")
     else:
+        save_checkpoint_atomic(
+            {"state_dict": state, "cfg": cfg, "code": CODE_SHA256, "inference_weights": "ema", "best_epoch": info["best_epoch"]},
+            folder / "model_fold_terbaik.pt",
+        )
+        names.append("model_fold_terbaik.pt")
         np.savez_compressed(folder / "validation.npz", prediction=prediction)
         names.append("validation.npz")
     dump(
         marker,
         {"contract": contract, "files": {n: digest(folder / n) for n in names}, "info": info},
     )
+    print("Checkpoint tersimpan:", folder, flush=True)
     return (prediction, info)
 
 
@@ -2074,7 +2081,7 @@ def reading_guide():
             ),
             (
                 "Progres",
-                "Fit selesai dapat direuse. Optimizer/RNG tengah epoch tidak disimpan; runtime Colab yang hilang perlu disiapkan ulang.",
+                "Pada Colab checkpoint langsung di Drive setelah tiap fold selesai. Reconnect dan RunAll notebook sama akan memuat fit selesai; fold terputus diulang. Tidak resume optimizer tengah epoch.",
             ),
         ],
         columns=["Bagian", "Penjelasan"],
@@ -2472,3 +2479,27 @@ def history_report_row(h, stage, fold):
         "Update optimizer": h["optimizer_updates"],
         "Langkah AMP dilewati": h["AMP_skips"],
     }
+
+def save_checkpoint_atomic(payload, path):
+    """Marker selesai baru ditulis setelah bobot dan prediksi fit tersimpan."""
+    path = Path(path)
+    pending = path.with_suffix(path.suffix + ".pending")
+    torch.save(payload, pending)
+    pending.replace(path)
+
+
+def prepare_run_folder(name):
+    """Simpan langsung ke Drive pada Colab; nama tetap untuk reconnect notebook yang sama."""
+    if "google.colab" in sys.modules:
+        from google.colab import drive
+
+        drive.mount("/content/drive", force_remount=False)
+        storage = Path("/content/drive/MyDrive/AES_Empat_Trait_Linear")
+        print("Checkpoint otomatis tersimpan di Google Drive.")
+    else:
+        storage = Path.cwd() / "AES_Empat_Trait_Linear"
+        print("Di luar Colab: checkpoint disimpan lokal di", storage)
+    folder = storage / name
+    folder.mkdir(parents=True, exist_ok=True)
+    print("Folder run:", folder)
+    return folder

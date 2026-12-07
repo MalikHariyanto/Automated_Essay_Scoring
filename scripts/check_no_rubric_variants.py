@@ -335,10 +335,36 @@ def main():
             downloads = []
             fake = types.ModuleType("google.colab")
             fake.files = types.SimpleNamespace(download=lambda p: downloads.append(p))
+            mounts = []
+            fake.drive = types.SimpleNamespace(
+                mount=lambda path, force_remount=False: mounts.append(
+                    (path, force_remount)
+                )
+            )
+
+            def drive_path(path):
+                return (
+                    temp / "mounted-drive"
+                    if str(path) == "/content/drive/MyDrive/AES_Empat_Trait_Linear"
+                    else Path(path)
+                )
+
+            with (
+                patch.dict(sys.modules, {"google.colab": fake}),
+                patch.object(m, "Path", drive_path),
+            ):
+                drive_folder = m.prepare_run_folder("smoke")
+            assert drive_folder == temp / "mounted-drive/smoke" and mounts == [
+                ("/content/drive", False)
+            ]
+            resuming = False
 
             def before(statement):
                 if statement.startswith("ROOT ="):
                     namespace["BASE_CONFIG"] = {**cfg, "architecture_variant": variant}
+                    namespace["prepare_run_folder"] = (
+                        lambda name: native_dir / "Drive" / name
+                    )
                 if statement.startswith("input_paths = download_inputs"):
 
                     def inputs(folder):
@@ -358,8 +384,10 @@ def main():
                     and "runtime_versions" in statement
                 ):
                     namespace["encoder"] = encoder
-                if statement.startswith("cfg_S2 ="):
+                if statement.startswith("cfg_S2 =") and not resuming:
                     assert calls.count("roberta") > 0
+                if statement.startswith("cfg_S1 =") and resuming:
+                    namespace["train_joint"] = forbidden
 
             namespace["__before"] = before
             cwd = Path.cwd()
@@ -407,6 +435,18 @@ def main():
                 for scenario, record in namespace["RESULTS"].items():
                     folder = record["folder"]
                     assert len(list(folder.glob("fold_*/complete.json"))) == 5
+                    for checkpoint in folder.glob("fold_*/model_fold_terbaik.pt"):
+                        payload = torch.load(
+                            checkpoint, map_location="cpu", weights_only=True
+                        )
+                        assert (
+                            payload["best_epoch"] >= 1
+                            and payload["inference_weights"] == "ema"
+                        )
+                        assert not any(
+                            "total_head" in key for key in payload["state_dict"]
+                        )
+                    assert len(list(folder.glob("fold_*/model_fold_terbaik.pt"))) == 5
                     proof = json.loads(
                         (folder / "reports/joint_input_encoding.json").read_text()
                     )
@@ -463,6 +503,16 @@ def main():
                     assert z.testzip() is None and not any(
                         n.endswith(".zip") for n in z.namelist()
                     )
+                    assert (
+                        len(
+                            [
+                                name
+                                for name in z.namelist()
+                                if name.endswith("model_fold_terbaik.pt")
+                            ]
+                        )
+                        == 15
+                    )
                     manifest = json.loads(z.read("Daftar_File.json"))
                     for rec in manifest["files"]:
                         assert (
@@ -485,6 +535,49 @@ def main():
                 with patch.object(namespace["JointEngine"], "predict", forbidden):
                     for code in codes[9:12]:
                         exec(compile(code, "reuse", "exec"), namespace)
+                # Simulate a fresh kernel: recreate every definition and data object,
+                # then require all completed folds/refits/predictions to be reused.
+                resuming = True
+                namespace = {"__name__": "fresh_kernel", "__before": before}
+                calls.clear()
+                with (
+                    patch.dict(sys.modules, {"google.colab": fake}),
+                    patch.object(
+                        subprocess,
+                        "check_call",
+                        side_effect=AssertionError("unexpected install"),
+                    ),
+                ):
+                    for number, code in enumerate(codes[:12]):
+                        code = code.replace(
+                            "3de74b74c7fecbedf4a551ff7fb92559b16bd7b976b9b2ea7d406a24ba3f828d",
+                            split["split_sha256"],
+                        )
+                        tree = ast.parse(code)
+                        body = []
+                        for node in tree.body:
+                            body += [
+                                ast.Expr(
+                                    ast.Call(
+                                        ast.Name("__before", ast.Load()),
+                                        [ast.Constant(ast.unparse(node))],
+                                        [],
+                                    )
+                                ),
+                                node,
+                            ]
+                        tree.body = body
+                        ast.fix_missing_locations(tree)
+                        exec(
+                            compile(tree, f"fresh-kernel-{variant}-{number}", "exec"),
+                            namespace,
+                        )
+                assert not calls and set(namespace["RESULTS"]) == set(m.SCENARIOS)
+                print(
+                    "PASS Drive path/mount, best EMA weights every fold and fresh-kernel reconnect without retraining",
+                    variant,
+                    flush=True,
+                )
                 print(
                     "PASS native14cells/15CV+3refit+3TEST, four-column caches, Excel macro/diagnostics, one ZIP/download and completed-fit reuse",
                     variant,

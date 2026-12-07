@@ -500,7 +500,7 @@ def reading_guide():
             ),
             (
                 "Progres",
-                "Fit selesai dapat direuse. Optimizer/RNG tengah epoch tidak disimpan; runtime Colab yang hilang perlu disiapkan ulang.",
+                "Pada Colab checkpoint langsung di Drive setelah tiap fold selesai. Reconnect dan RunAll notebook sama akan memuat fit selesai; fold terputus diulang. Tidak resume optimizer tengah epoch.",
             ),
         ],
         columns=["Bagian", "Penjelasan"],
@@ -873,3 +873,28 @@ def history_report_row(h, stage, fold):
         "Update optimizer": h["optimizer_updates"],
         "Langkah AMP dilewati": h["AMP_skips"],
     }
+
+
+def prepare_run_folder(name):
+    """Simpan langsung ke Drive pada Colab; nama tetap untuk reconnect notebook yang sama."""
+    if "google.colab" in sys.modules:
+        from google.colab import drive
+
+        drive.mount("/content/drive", force_remount=False)
+        storage = Path("/content/drive/MyDrive/AES_Empat_Trait_Linear")
+        print("Checkpoint otomatis tersimpan di Google Drive.")
+    else:
+        storage = Path.cwd() / "AES_Empat_Trait_Linear"
+        print("Di luar Colab: checkpoint disimpan lokal di", storage)
+    folder = storage / name
+    folder.mkdir(parents=True, exist_ok=True)
+    print("Folder run:", folder)
+    return folder
+
+
+def save_checkpoint_atomic(payload, path):
+    """Marker selesai baru ditulis setelah bobot dan prediksi fit tersimpan."""
+    path = Path(path)
+    pending = path.with_suffix(path.suffix + ".pending")
+    torch.save(payload, pending)
+    pending.replace(path)

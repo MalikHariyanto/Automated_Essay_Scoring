@@ -63,6 +63,29 @@ def build():
     )
     assert "subtotal_loss" not in loss and "sl.item" not in loss
     helpers["train_joint"] = loss
+    cache = old["cached_training"].replace(
+        "        torch.save(", "        save_checkpoint_atomic("
+    )
+    cache = cache.replace(
+        '    else:\n        np.savez_compressed(folder / "validation.npz", prediction=prediction)',
+        """    else:
+        save_checkpoint_atomic(
+            {"state_dict": state, "cfg": cfg, "code": CODE_SHA256, "inference_weights": "ema", "best_epoch": info["best_epoch"]},
+            folder / "model_fold_terbaik.pt",
+        )
+        names.append("model_fold_terbaik.pt")
+        np.savez_compressed(folder / "validation.npz", prediction=prediction)""",
+    )
+    cache = cache.replace(
+        '        return (p, record["info"])',
+        '        print("Checkpoint selesai dimuat; training dilewati:", folder.name, flush=True)\n        return (p, record["info"])',
+    )
+    cache = cache.replace(
+        "    return (prediction, info)",
+        '    print("Checkpoint tersimpan:", folder, flush=True)\n    return (prediction, info)',
+    )
+    assert "model_fold_terbaik.pt" in cache
+    helpers["cached_training"] = cache
     metrics = old["four_metrics"].replace(
         "((actual - predicted) / (high - low)) ** 2", "(actual - predicted) ** 2"
     )
@@ -106,7 +129,12 @@ def build():
         "paired_pretrained_values",
         "readable_history",
     }
-    extra = "\n\n".join(helpers[n] for n in helpers if n not in old) + "\n"
+    extra = (
+        "\n\n".join(
+            helpers[n] for n in helpers if n not in old and n != "prepare_run_folder"
+        )
+        + "\n"
+    )
     sha_old = next(
         ast.literal_eval(n.value)
         for n in ast.parse(source).body
@@ -124,7 +152,14 @@ def build():
                 lines[n.lineno - 1 : n.end_lineno] = []
             elif isinstance(n, ast.Assign):
                 keys = {getattr(t, "id", "") for t in n.targets}
-                if "OUTPUT_NAMES" in keys:
+                if "ROOT" in keys:
+                    lines[n.lineno - 1 : n.end_lineno] = [
+                        helpers["prepare_run_folder"]
+                        + "\n\nROOT = prepare_run_folder("
+                        + repr(Path(NAMES[variant]).stem)
+                        + ")\n"
+                    ]
+                elif "OUTPUT_NAMES" in keys:
                     lines[n.lineno - 1 : n.end_lineno] = [
                         'OUTPUT_NAMES = ["isi", "organisasi", "kebahasaan", "mekanik"]\n'
                     ]
@@ -255,7 +290,13 @@ Jumlah4prediksi hanya informasi total, bukan output/loss/metrik kelima.
 Semua hasil, Excel prediksi/history, grafik, konfigurasi dan bobotfinal3model masuk
 **satu ZIP dengan satu download otomatis**. Browser mengatur transfernya. RunAll14cell
 berurutan di runtimeGPU baru; jangan mencampur definisi dua notebook. Selesai-fit dapat
-direuse, tetapi optimizer/RNG tengah epoch tidak dicheckpoint. Tidak menjaminQWKnaik.
+direuse. Pada Colab, folder kerja langsung di Google Drive/MyDrive/AES_Empat_Trait_Linear.
+Saat pertama jalan, izinkan mount Drive. Setiap fold selesai menyimpan bobot EMA terbaik,
+prediksi validasi/latih, riwayat, config dan complete.json dengan hash. Refit dan prediksi
+final juga tersimpan di Drive. Setelah reconnect: buka notebook yang sama, mount Drive,
+RunAll berurutan; fit/prediksi selesai dimuat dan dilewati otomatis. Fold yang terputus
+sebelum complete.json akan diulang, bukan seluruh fold. Jangan ganti konfigurasi saat resume.
+Ini checkpoint per fold selesai, bukan optimizer/RNG tengah epoch. Tidak menjaminQWKnaik.
 Proposal §3.5–3.6 menjadi konteks; empathead/modulattention/LMF dan data aktual ini
 merupakan pengembangan yang perlu ditulis dalam revisi metode.
 """
@@ -285,7 +326,14 @@ merupakan pengembangan yang perlu ditulis dalam revisi metode.
         (ROOT / "skripsi_final/notebook" / NAMES[variant]).write_text(
             json.dumps(book, ensure_ascii=False, indent=1) + "\n"
         )
-        runtime = rewrite(source, variant) + "\n\n" + extra
+        runtime = (
+            rewrite(source, variant)
+            + "\n\n"
+            + extra
+            + "\n\n"
+            + helpers["prepare_run_folder"]
+            + "\n"
+        )
         assert not any(
             isinstance(n, ast.Call)
             and (getattr(n.func, "attr", "").lower() == "sigmoid")
