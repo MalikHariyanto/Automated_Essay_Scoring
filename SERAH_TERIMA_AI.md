@@ -1,3 +1,36 @@
+## Buku HTML Spider Colab empat trait selesai, hasil menyusul · 7 Desember 2026
+
+Pengguna meminta HTML Spiderman dari Colab terbaru dengan format **sama persis seperti `Paket_Belajar_E48_Dua_HTML/02_Penjelasan_Kode_E48.html`**, penjelasan lengkap arsitektur, fitur/label/parameter/hyperparameter/argumen fungsi, serta sticky note baris penting. Hasil penelitian diminta menyusul. User mengotorisasi unggah GitHub dan kirim tautan; tidak perlu meminta izin lagi atau membuka preview otomatis.
+
+Template asli ditemukan dari serah terima, lalu branch `codex/study-visual-lessons` di-fetch tanpa mengganti checkout. Acuan template commit `86450878517f3a3bb418915094bfa60b19133830`, file `downloads/Belajar_Kode_E48_MultiTrait.html`, yang identik dengan HTML02 dalam paket lama. **Seluruh CSS template dipertahankan byte-identik**; SVG Spider, animasi, layout buku, kanvas kode/sticky note, dua mode catatan, modal layar penuh, pencarian dan navigasi proses E48 tetap. Isi kurikulum, diagram, statistik program dan source diganti untuk notebook terbaru; tidak mengubah HTML E48 lama atau resep training.
+
+Source tunggal dipin ke **commit `977e8f671d5696f0e52fac566dab919f763df7e4`**, `skripsi_final/notebook/AES_Final_Empat_Trait_Laporan_Sederhana.ipynb`, yaitu versi permanen setelah perbaikan template RobertaTokenizerFast. Semua **14 code cell / 2883 baris** dipertahankan persis, urut, tidak dipotong. Buku mempunyai **14 bab, 21 proses, 238 sticky note ber-anchor, 28 istilah kamus, 45 baris konfigurasi efektif/metadata**. Setiap fungsi/class/method, termasuk helper bersarang, harus mempunyai penjelasan terkurasi; semua argumen diberi arti dan signature/return dapat dibuka. Catatan operasi Linear/Norm/Dropout menjelaskan parameter; Linear literal juga memuat shape/count weight+bias. Tidak mengklaim menguraikan setiap elemen bobot backbone satu per satu.
+
+### Isi utama
+
+X mentah dibedakan dari ID token, mask/mapping dan fitur embedding. Y empat skor guru serta subtotal turunan tidak dimasukkan encoder. Parameter model dibedakan dari hyperparameter dan parameter/argumen fungsi Python; BGE frozen tetap memiliki parameter pretrained yang tidak diperbarui. Tabel membedakan BASE_CONFIG dari configure_scenario efektif dan menandai key skenario lain yang tidak aktif. Nilai dasar weight_decay0.01/dropout0.2/loss0.5 tidak disebut resep aktif; efektif0.03/0.30/0.25. Seed42, skor0normal, semua2690, split2130/560, lima fold1700/430 atau1710/420 ditulis eksplisit.
+
+Arsitektur: S1 RoBERTa768/meanCLS/norm/MLP768→256→5; S2 BGE1024frozen/meanCLS+L2/norm/MLP1024→256→5; S3 satuRoBERTa/ScalarMixpertrait4logit+gamma (20parameter)/norm768 + BGEprojection256 → concat1024 → empathead64/promptattention3trait kecualiOrganisasi/intertraitattention/kelas5,3,3,3/expectedscore dan auxiliarysubtotal. Catatan menjelaskan head Sequential awal yang diganti PromptAwareHeads, classifier dasar64→1 yang diganti kategori, serta fork_rng. Semua X termasukrubrik dibaca encoder sesuai skenario; tidak ada jalur encoding rubrik terpisah.
+
+Loop forward/loss/backward/akumulasi/AMP/clip/AdamW/scheduler/EMA dijelaskan; gradien hanya TRAIN. Loss subtotal0.25 tetap memengaruhi pembelajaran, tetapi bestepoch/earlystop memakai pooledNRMSE4. Macro rata-rataRMSEtrait dibedakan dari pooledRMSEseleksi. OOF, refit, TRAINonline, TRAINfinal danTEST dibedakan; refit ceilmedianbestepoch danTEST setelah resep terkunci. Batas cache completedfit dibedakan dari checkpoint progres tengah epoch; tidak memberi janji resume optimizer/RNG yang tidak diimplementasikan. Window510konten+2special dan perbaikanbackend0vswrapper2 dijelaskan, serta batas attention antarwindow.
+
+Panel keluaran menjelaskan enam Excelper-skenario, Ringkasan_Penelitian, grafik/JSON/NPZ, bobot dan satuZIPotomatis. **Tidak memuat metrik hasil penelitian**, logfold1 atau hasil E48 lama sebagai hasil baru. `metrics=[]`, nativeoutputs kosong, privatepayload kosong. Konstanta BASELINE_HISTORY yang masih ada dalam source asli diberi catatan bahwa itu warisan yang tidak diekspor dan bukan hasil run terbaru. Tidak menyertakan teks/ID/nilai siswa atau deskriptor rubrik asli; hanya source publik dan statistik skema. HTML tidak menjalankan training/model inference atau mengunduh dataset saat dibuka.
+
+### Artefak dan cara pakai
+
+- HTML mandiri: [Belajar_Kode_AES_Empat_Trait.html](docs/Belajar_Kode_AES_Empat_Trait.html).
+- **Unduhan utama:** [Paket_Belajar_AES_Empat_Trait.zip](downloads/Paket_Belajar_AES_Empat_Trait.zip), sekitar263KB. Berisi `02_Penjelasan_Kode_AES_Empat_Trait.html`, ipynbsumber persis dan `BUKA_DULU.txt`. Ekstrak dahulu, lalu bukaHTML diChrome/Edge/Firefox. Tidak adaMD di dalamZIP.
+- HTML juga menyediakan unduhnotebooksumber dari bytebase64 yang terembed, diverifikasi sama dengan sourcepin. Materi/animasi/catatan bekerjaoffline; tautansumberColab/GitHub memerlukaninternet.
+- Builder `scripts/build_readable_aes_learning.py`, kurikulum `scripts/readable_aes_learning_content.py`, renderer tambahan `scripts/readable_aes_learning.js`, checker `scripts/check_readable_aes_learning.py`.
+
+HTMLSHA `3ef5ff35fcacd5152c7026670a9677bc91a0a50bdfa3bb71aeea6c0f608c55bd`; ZIPSHA `fc04c84d8802b4f9cae2190b7b25e9ed80c7ca75874ce09b42abdc52d21e0fe1`. Jangan menimpa bukuE48lama, notebooktraining, data, hasil, atau branchchatlain untuk memperbarui buku ini. Jika source berubah, revisi pin/kurikulum dan periksa lagi kesesuaian note-anchor serta nilai efektif.
+
+### Verifikasi
+
+Command `python -u scripts/check_readable_aes_learning.py`, cwd `/workspace/Automated_Essay_Scoring`, exit0; logprivat `/tmp/aes-four-trait-guide-check.log`. Builder deterministik untukHTML+ZIP, sumber14cell/hash/syntaxhighlightreadback/2883barissekali/238anchor, seluruhparameterkonfigdibandingkan dengan fungsi configure_scenario aktual, kategori/hasilpending, CSSbyte-identiktemplate, zipCRC dan byteHTML/ipynb, NodeJSsyntax lulus. Tidak menjalankanGPU/trainingulang.
+
+HeadlessChromiumoffline denganPlaywright:14bab/kode/notes, kamuspopup, diagramlompatkode, unduhnotebooksumber,21proses/dropdown/prevnext/manualkanvas/find, modecatatansejajar/satu, layar-penuh/Esc/keluarmasuk, tampilan320/390/768/1024/1440 tanpaoverflowhalaman; tidak adaJSerror atauHTTPrequest. BrowserkebijakanCloudmenolak file://, maka QA merender **byteHTML miliksendiri via set_content**, bukan mengunjungi layananpengguna. Screenshotdesktop/HP danoverviewdibacavisual: `/tmp/aes-four-trait-guide-qa`. Tidak ada deploymentSites atau preview yang dibuka tanpa permintaan. Publikasi hanya file baru di atas dan prepend serahterima, tanpa forcepush.
+
 ## Riset QWK dilanjutkan: bukti independen dan syarat penilai AC2 · 7 Desember 2026
 
 Pengguna meminta melanjutkan pencarian paper setelah pemulihan kode S1. Tujuan semula: bukti selain Albatarni/Elsayed2026 tentang keterbatasan QWK, serta apakah AC2 memerlukan lebih dari satu rater. Jawaban harus membedakan sensitivitas metrik terhadap kondisi evaluasi dari klaim model tidak stabil, dan tidak membenarkan memilih AC2 hanya karena nilainya lebih tinggi.
