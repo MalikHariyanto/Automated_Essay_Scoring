@@ -1,3 +1,31 @@
+## Rubrik bersama jawaban sesuai encoder S1/S2/S3, format learnable · 7 Desember 2026
+
+Pengguna memilih teks rubrik digabung dengan jawaban, lalu menegaskan soal/kunci/rubrik/jawaban harus divektorisasi menurut skenario. Notebook baru [AES_Final_Rubrik_Input_Gabungan_S1S2S3.ipynb](skripsi_final/notebook/AES_Final_Rubrik_Input_Gabungan_S1S2S3.ipynb) selesai. Induk Standard LR commit `5d28925d37778c7f2c771de682b552595775ea64` dan notebook lama dipertahankan. Tidak menjalankan HPO atau mengklaim hasil penelitian baru.
+
+### Alur input dan model
+
+Urutan satu teks adalah soal → kunci jawaban → empat teks rubrik guru → jawaban siswa. S1 hanya tokenizer/encoder RoBERTa; S2 hanya tokenizer/encoder BGE-M3 frozen; S3 menjalankan kedua jalur secara independen lalu concat fitur RoBERTa 768 + proyeksi BGE 256. Fusion menggabungkan fitur, bukan tokenizer/encoder ketiga. BGE baru diekstrak pada section S2/S3 setelah S1 selesai. Nilai guru hanya target, tidak masuk teks atau cache fitur.
+
+Jalur encoding/attention/modulasi rubrik terpisah diganti oleh teks gabungan. Empat head trait S3, ScalarMix empat layer + gamma, proyeksi/norm, prompt/intertrait attention dan subtotal tetap. S1/S2 memakai model dasar SingleEncoderJoint induk. Parameter bersama dan RNG inisialisasinya cocok dengan induk. Fungsi training/loss/EMA/selection/metrik/split dan ScalarMix identik AST induk. Mask pooling S3 sekarang mencakup semua konten gabungan.
+
+Teks utuh ditokenisasi memakai fast tokenizer masing-masing encoder dan offset. Sliding window tetap RoBERTa 512/overlap 128 dan BGE 1024/overlap 128; seluruh token soal/kunci/rubrik/jawaban harus tercakup. Budget konteks lama 192 dan batas soal 64 dilepas sebagai konsekuensi penggunaan satu urutan penuh. Pada window tanpa soal, prompt attention S3 memakai CLS sebagai query konteks; mean antarwindow tetap. Token di window berbeda tidak mempunyai attention global bersama. Keputusan ini ditulis di pembuka notebook, bukan diklaim sebagai hyperparameter optimum.
+
+LR RoBERTa S1/S3 5e-6; head/projection/ScalarMix/norm/subtotal 1e-4. BGE tetap frozen. Tidak ada kelompok LR modul rubrik tersendiri karena modulnya sudah diganti. Hyperparameter aktif selain LR mengikuti induk Standard LR/HP Transfer: weight decay 0.03, dropout head 0.30, warmup 0.10, bobot loss subtotal 0.25, rasio loss Organisasi 1:1, maksimal 25 epoch, patience 5, batch efektif 8/microbatch 1, seed 44, EMA. LR ini pilihan sebelum run, belum terbukti terbaik untuk input baru.
+
+### Format belajar dan hasil
+
+Mengikuti permintaan learnable terbaru: 14 cell kode native per proses. Urutannya setup/config, validasi data/rubrik, split, tokenisasi/window, fungsi encoder, model, training/loss/EMA/metrik, fungsi laporan, konfigurasi skenario, S1 lengkap, S2 lengkap, S3 lengkap, perbandingan/paket/download, dan prediksi baru. Fungsi terlihat di cell terkait, tanpa exec/eval atau hidden worker; komentar singkat dan penjelasan Markdown. Satu skenario menjalankan 5CV → refit → TRAIN final → TEST → ekspor, lalu melanjutkan skenario berikutnya.
+
+Dataset sumber tetap 2690 termasuk dua nol; analisis 2688, development 2148/TEST 540, exact split SHA `180c76f3773c7f2a2201ab9c4d797a0b6de16252af45cd90b9853c2f8e7fc9fc`. Teks rubrik diambil dari file guru yang dikunci hash. Root baru `/content/AES_Final_Rubrik_Input_Gabungan`; cache identitas baru juga memasukkan teks/hash rubrik. Tidak melanjutkan bobot notebook lama karena input/model berubah. Audit `joint_input_encoding.json` menggantikan ekspor vektor rubrik terpisah. Excel, perbandingan, laporan dan paket bobot tetap tersedia.
+
+Builder/helper/runtime/checker adalah `scripts/build_combined_rubric_input.py`, `scripts/combined_rubric_input_sections.py`, `scripts/final_combined_rubric_input.py`, `scripts/check_combined_rubric_input.py`. Notebook codeSHA `6d82998e9b20b379f7e3588ad4d6e1d59629f4569b0e03dced597ffea749125a`; fileSHA `8dd8a0f8dfd82d0447a2253b73c089a47bb7c74a31c166d87ba603bf611f5635`.
+
+### Verifikasi dan batas
+
+`/tmp/aes-standard-lr-qa/bin/python -u scripts/check_combined_rubric_input.py` exit 0; log `/tmp/aes-combined-input-check.log`. Torch 2.6 CPU, Transformers 4.48.3, Tokenizers 0.21.4. Schema/fingerprint/globals 14 cell, rebuild deterministik, syntax, kesetaraan fungsi induk, optimizer coverage/LR, parameter bersama/RNG, tidak ada forward rubrik terpisah, seluruh token/window dan kedua arah padding, cache rubrik berubah tetapi label guru tidak memengaruhi fitur, dan isolasi encoder S1/S2/S3 lulus. Semua 14 cell berjalan dengan encoder/tokenizer/label sintetis: 15CV + 3 refit + 3 TEST, Excel/perbandingan/ZIP CRC dan batas 30 MB, reuse completed CV/refit/TRAIN/TEST, inferensi S1 tanpa BGE, rekonstruksi semua tensor S3 termasuk ScalarMix/head lulus. Setelah pembuka Markdown dan whitespace dirapikan, rebuild/schema/fingerprint/kompilasi 14 cell diperiksa kembali; AST runtime identik di luar nilai fingerprint.
+
+Ini QA sintetis CPU, bukan training pretrained GPU atau bukti QWK varian baru. Percobaan mengunduh tokenizer asli dari Hugging Face terhalang proxy Cloud HTTP 403, sehingga tokenizer/pretrained asli belum diuji pada sesi ini. Jalankan pada runtime GPU Colab baru; hasil historis tidak boleh disebut hasil varian input gabungan. Holdout historis telah dipakai berulang, interpretasi penelitian tetap eksploratif.
+
 ## LR sederhana untuk S1/S2/S3 multi-trait · 7 Desember 2026
 
 Pengguna meminta S1/S2 juga memakai LR sederhana, serta menanyakan dasar ilmiah penempatan rubrik. Varian baru [AES_Final_Dual_Rubrik_S1S2S3_Standard_LR.ipynb](skripsi_final/notebook/AES_Final_Dual_Rubrik_S1S2S3_Standard_LR.ipynb) dibuat dari HP Transfer. Builder/runtime/checker memakai nama `final_dual_standard_lr`.
