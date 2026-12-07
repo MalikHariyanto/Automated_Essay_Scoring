@@ -1,3 +1,11 @@
+## PDF QWK dan Gwet AC2 dengan highlight untuk pembahasan sidang · 7 Desember 2026
+
+Pengguna mengunggah paper *Quadratic Weighted Kappa Is Not Enough for Evaluating Automated Essay Scoring Models* dan meminta penjelasan sederhana serta highlight. Setelah tautan lokal gagal diunduh, pengguna meminta PDF highlight diunggah ke GitHub.
+
+Artefak tersedia di [PDF highlight dan catatan Bahasa Indonesia](docs/skripsi/referensi/QWK_Is_Not_Enough_Highlight_dan_Catatan.pdf). PDF 10 halaman memuat 22 anotasi. Kuning menandai temuan/rekomendasi, biru metode, oranye batas interpretasi. Bagian utama halaman PDF 2, 3, 5, dan 8. Halaman PDF 1–10 setara halaman cetak 4447–4456.
+
+Paper membandingkan kestabilan ranking sistem sintetis dengan Kendall tau. Rekomendasi mencakup AC2 linear/kuadratik dan pelaporan beberapa metrik. Accuracy tinggi perlu dibaca bersama distribusi kategori. Nilai QWK dan AC2 S3 yang disebut pengguna belum diaudit dari prediksi pada sesi ini. Anotasi menjelaskan cakupan holistik, ukuran data evaluasi, serta perbedaan Kendall tau dengan koefisien agreement. Kode model dan hasil training tidak diubah oleh publikasi artefak ini.
+
 ## Log S1: refit dan TEST selesai; gagal hanya ekspor Excel · 7 Desember 2026
 
 Pengguna mengunggah log S1 setelah reconnect dan mengira refit yang merah.
