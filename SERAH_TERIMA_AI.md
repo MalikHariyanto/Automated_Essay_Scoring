@@ -1,3 +1,15 @@
+## LR sederhana untuk S1/S2/S3 multi-trait · 7 Desember 2026
+
+Pengguna meminta S1/S2 juga memakai LR sederhana, serta menanyakan dasar ilmiah penempatan rubrik. Varian baru [AES_Final_Dual_Rubrik_S1S2S3_Standard_LR.ipynb](skripsi_final/notebook/AES_Final_Dual_Rubrik_S1S2S3_Standard_LR.ipynb) dibuat dari HP Transfer. Builder/runtime/checker memakai nama `final_dual_standard_lr`.
+
+LR RoBERTa S1/S3 5e-6; head, projection, ScalarMix/norm dan subtotal 1e-4; modul rubrik 3e-5. BGE S2/S3 tetap frozen. S1/S2 sekarang memiliki kelompok optimizer rubrik tersendiri agar rubric_lr3e-5 benar-benar berlaku. Seluruh parameter trainable tercakup tepat satu kali. LR tetap ini dipilih sebelum run; klaim optimum untuk varian baru belum tersedia.
+
+Pengaturan non-LR mengikuti HP Transfer, termasuk weight decay0.03, warmup0.10, dropout head0.30, bobot subtotal0.25 dan rasio loss Organisasi1:1. Arsitektur, forward, loss function, EMA, split, sampler, selection, metrics dan laporan tetap. Root baru `/content/AES_Final_Dual_Standard_LR`, codeSHA `b718580d869ade75a27ea4e34e5bd45df0673cb039c672b9fc4219f015ecfc84`;14cell. Notebook induk dipertahankan.
+
+Diskusi rubrik menjelaskan pilihan mempertahankan encoding per trait dan interaksi dengan jawaban. S1/S3 memakai attention rubrik terhadap token jawaban, S2 memakai modulasi fitur esai/rubrik. TRATES2025 mendukung fitur spesifik trait dari rubrik; ProTACT2023 mendukung representasi jawaban yang dikondisikan pada prompt dan relasi trait. README penulis dibaca sesi ini. Keduanya mendukung prinsip pemanfaatan informasi acuan; perbandingan langsung rubric-as-text versus desain lokal belum dijalankan. Tidak menyatakan desain lokal unggul secara empiris atau mereplikasi TRATES.
+
+Verifikasi `/tmp/aes-standard-lr-qa/bin/python -u scripts/check_final_dual_standard_lr.py`, exit0, log `/tmp/aes-standard-lr-check.log`. Torch2.6CPU/Transformers4.48.3/Tokenizers0.21.4. Builder deterministik, schema/globals/fingerprint14cell, AST operasi model/training/metrics, LR aktual dan optimizer coverage S1/S2/S3, checksum input2690→2688 dan exactsplit, seluruh14nativecell dengan encoder/labelsintetis15CV+3refit+3TEST, Excel/ZIP≤30MB/rekonstruksi bobot/inferensi S1 lulus. Ini QA sintetis; hasil pretrained GPU dan keunggulan QWK varian baru belum tersedia.
+
 ## Pemulihan ekspor S1 notebook AES_Dual_Rubrik_S1S2S3 lama · 7 Desember 2026
 
 Pengguna mengunggah log error lalu menegaskan notebooknya
