@@ -1,3 +1,67 @@
+## AES Final multi-trait: transfer hyperparameter S1/S2 ke S3 · 7 Desember 2026
+
+Pengguna meminta kode sama seperti AES dual S1/S2/S3, tetapi hyperparameter S1/S2
+diterapkan ke S3, dengan ScalarMix dan komponen S3 lain dipertahankan. Setelah
+klarifikasi, pengguna memilih **AES Final Dual Rubrik multi-trait**, bukan ST3
+single-score dari laporan ZIP terakhir. Jangan menggunakan hasil ST3 sebagai
+hasil multi-trait atau mengubah target menjadi satu subtotal.
+
+Varian selesai, tanpa menimpa notebook asal commit0dbf35a. Code commit `4851f0e777f89539fa334aa913c021c9cfcd91a6`,
+branch `codex/final-rubric-per-scenario`.
+[Colab](https://colab.research.google.com/github/MalikHariyanto/Automated_Essay_Scoring/blob/4851f0e777f89539fa334aa913c021c9cfcd91a6/skripsi_final/notebook/AES_Final_Dual_Rubrik_S1S2S3_HP_Transfer.ipynb) ·
+[Download notebook](https://github.com/MalikHariyanto/Automated_Essay_Scoring/raw/4851f0e777f89539fa334aa913c021c9cfcd91a6/skripsi_final/notebook/AES_Final_Dual_Rubrik_S1S2S3_HP_Transfer.ipynb).
+Panduan `skripsi_final/FINAL_DUAL_HP_TRANSFER.md`; builder/runtime/checker
+`scripts/build_final_dual_hp_transfer.py`, `scripts/final_dual_hp_transfer.py`,
+`scripts/check_final_dual_hp_transfer.py`.
+
+### Perubahan dan pemetaan aktual
+
+**S1/S2 persis konfigurasi sebelumnya.** S3 mengambil LR encoder S1
+1.640743321580258e-5 dan LR modul S2 3.345252006826264e-5 untuk projection,
+head trait, ScalarMix/norm, rubric queries/residual dan head subtotal.
+Weight decay0.03; warmup0.10 (sudah sama); dropout head trait/subtotal0.30;
+bobot loss subtotal0.25; rasio loss Organisasi1:1 (sebelumnya1.2:1).
+Dropout rubric attention tetap0.10, dropout pretrained encoder tetap.
+Nilai dasar BASE_CONFIG masih resep asal; configure_scenario pada section09
+menghasilkan konfigurasi aktual dan menampilkannya sebelum training.
+Sheet Parameter Skenario menyimpan angka LR/loss aktual, termasuk kelompok tambahan.
+
+Ini transfer **paket training**, termasuk bobot loss, bukan HPO baru atau bukti
+satu hyperparameter paling berpengaruh. Asal angka tetap transfer Trial60 historis;
+dimensi hidden baseline tidak dipaksakan ke S3. Model S3, forward, loss function,
+optimizer grouping, EMA, selection, metrics dan report operations tetap AST sama
+(selain nama ZIP backup dan tabel konfigurasi). Konfigurasi loss baru mengubah
+kontribusi subtotal/Organisasi melalui fungsi loss lama; jangan mengklaim loss identik.
+
+### Arsitektur/protokol tetap
+
+S1/RubricSingleEncoderJoint: RoBERTa esai+empat rubrik; S2/class sama: BGE-M3
+frozen esai+empat rubrik. S3/FusionJoint: kedua encoder terpisah, esai768+BGEprojection256
+concat1024, rubrik768+1024 concat1792/query64. Vektor BGE tidak masuk encoderRoBERTa.
+ScalarMix4+gamma, LayerNorm, concat, prompt/rubric/intertrait attention, head kategori,
+subtotal dan EMA tetap; LR ScalarMix berubah bersama modul non-encoder.
+Empat trait+head subtotal; mean empat metrik trait adalah hasil utama, subtotal/total
+siswa terpisah. RMSE skor0–1 rentang aktif3/1/1/1; Pearson/QWK/AC2 tetap asli.
+
+14 cell kode per proses, max25/patience5/batch8micro1/seed44, input GitHub otomatis
+dua file; sumber2690 termasuk2nol utuh→validasi2688/split2148dev540TEST tetap.
+Fresh15CV+3refit+3TEST, tanpa HPO. Root baru `/content/AES_Final_Dual_HP_Transfer`;
+hash kode/folder baru mencegah cache lama tertukar. S1/S2 diminta tersedia penuh,
+bukan mekanisme impor report ST3. Excel04/05/grafik/JSON/NPZ/ZIP laporan utuh dan
+bobot terpisah tetap. Output privat tidak diunggah publik.
+
+### Verifikasi dan batas
+
+Notebook codeSHA `5928c3fd978659832f8d84f8605342e65d4ac9e2b2c9c6dc8496318a2f9282d2`;
+builder deterministik,14 cell dan globals/fingerprint lolos. Checker exit0, log
+`/tmp/final-dual-hp-transfer-check.log`: equality konfigurasi S1/S2; whitelist perubahan
+S3; enam optimizer group/LR aktual termasuk ScalarMix; dropout terpakai;
+AST seluruh definisi arsitektur/training/metrics tidak berubah. GitHub input SHA asli,
+2690→2688, exact split; semua14cell dengan encoder/label **sintetis** menyelesaikan
+15CV+3refit+3TEST, Excel pengecualian/perbandingan, ZIP CRC≤30MB, rekonstruksi tensor,
+inferensi S1 tanpa BGE dan pemisahan jalur encoder. Tidak ada pretrained GPU run
+atau hasil QWK baru. TEST historis sudah diamati berulang, klaim berikutnya eksploratif.
+
 ## PDF QWK dan Gwet AC2 dengan highlight untuk pembahasan sidang · 7 Desember 2026
 
 Pengguna mengunggah paper *Quadratic Weighted Kappa Is Not Enough for Evaluating Automated Essay Scoring Models* dan meminta penjelasan sederhana serta highlight. Setelah tautan lokal gagal diunduh, pengguna meminta PDF highlight diunggah ke GitHub.
