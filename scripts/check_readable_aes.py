@@ -115,7 +115,94 @@ def check_readable_style():
     )
 
 
+def check_roberta_window_template():
+    from transformers import (
+        RobertaTokenizerFast,
+        XLMRobertaTokenizerFast,
+        RobertaConfig,
+        RobertaModel,
+    )
+
+    torch.set_num_threads(2)
+    vocab = {"<s>": 0, "<pad>": 1, "</s>": 2, "<unk>": 3, "<mask>": 4, "word": 5}
+    cfg = {**m.BASE_CONFIG, "rubric_texts": {name: "word " * 10 for name, *_ in m.TRAITS}}
+    for cls, limit in [(RobertaTokenizerFast, 512), (XLMRobertaTokenizerFast, 1024)]:
+        for with_processor in [False, True]:
+            backend = Tokenizer(models.WordLevel(vocab, unk_token="<unk>"))
+            backend.pre_tokenizer = pre_tokenizers.Whitespace()
+            if with_processor:
+                backend.post_processor = processors.RobertaProcessing(("</s>", 2), ("<s>", 0))
+            tok = cls(
+                tokenizer_object=backend,
+                bos_token="<s>",
+                cls_token="<s>",
+                eos_token="</s>",
+                sep_token="</s>",
+                pad_token="<pad>",
+                unk_token="<unk>",
+                mask_token="<mask>",
+                model_max_length=100000,
+            )
+            backend_count = tok.num_special_tokens_to_add(False)
+            wrapper_count = len(tok.build_inputs_with_special_tokens([]))
+            assert wrapper_count == 2
+            if not with_processor:
+                assert backend_count == 0
+                try:
+                    parent.pair_content_windows(
+                        "word " * 1200, ("word " * 5, "word " * 5), tok, limit, 128, cfg
+                    )
+                except ValueError as error:
+                    assert str(error) == "Template tokenizer tidak konsisten."
+                else:
+                    raise AssertionError("Old bug not reproduced")
+            chunks, detail = m.pair_content_windows(
+                "word " * 1200, ("word " * 5, "word " * 5), tok, limit, 128, cfg
+            )
+            assert detail["capacity"] == limit - 2 and detail["all_tokens_uncovered"] == 0
+            assert all(len(c["input_ids"]) <= limit for c in chunks)
+            assert all(c["input_ids"][0] == 0 and c["input_ids"][-1] == 2 for c in chunks)
+            ids = []
+            for start, chunk, positions in zip(
+                detail["starts"], chunks, detail["all_content_positions"]
+            ):
+                content = [chunk["input_ids"][i] for i in positions]
+                if not ids:
+                    ids = content
+                else:
+                    assert ids[start : start + 128] == content[:128]
+                    ids.extend(content[128:])
+            assert len(ids) == detail["content_tokens"]
+            if cls is RobertaTokenizerFast:
+                small = RobertaModel(
+                    RobertaConfig(
+                        vocab_size=6,
+                        hidden_size=16,
+                        num_hidden_layers=1,
+                        num_attention_heads=2,
+                        intermediate_size=32,
+                        max_position_embeddings=514,
+                        pad_token_id=1,
+                        bos_token_id=0,
+                        eos_token_id=2,
+                    ),
+                    add_pooling_layer=False,
+                )
+                values = torch.tensor([chunks[0]["input_ids"]])
+                result = small(
+                    input_ids=values, attention_mask=torch.ones_like(values)
+                ).last_hidden_state
+                result.square().mean().backward()
+                assert any(p.grad is not None for p in small.parameters())
+                del small
+    print(
+        "PASS old failure reproduced; actual RobertaTokenizerFast/XLMRobertaTokenizerFast wrappers, both backend templates, full coverage and random RoBERTa forward/backward",
+        flush=True,
+    )
+
+
 def main():
+    check_roberta_window_template()
     check_readable_style()
     torch.set_num_threads(2)
     notebook_path = ROOT / "skripsi_final/notebook/AES_Final_Empat_Trait_Laporan_Sederhana.ipynb"

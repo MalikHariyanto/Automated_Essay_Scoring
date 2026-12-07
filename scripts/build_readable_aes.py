@@ -45,6 +45,12 @@ def build():
     reader = reader.replace("(2690, 2688, 269, 2)", "(2690, 2690, 269, 0)")
     helpers["read_joint_data"] = reader
     helpers["make_joint_split"] = original_defs["make_joint_split"].replace("seed=2026", "seed=42")
+    helpers["pair_content_windows"] = original_defs["pair_content_windows"].replace(
+        "    capacity = maximum - tokenizer.num_special_tokens_to_add(pair=False)",
+        "    # Hitung token khusus dari template yang benar-benar dipakai membentuk window.\n"
+        "    special_tokens = len(tokenizer.build_inputs_with_special_tokens([]))\n"
+        "    capacity = maximum - special_tokens",
+    )
     exporter = original_defs["export_report"]
     start = exporter.index("    guide = pd.DataFrame(")
     end = exporter.index("    online = np.load(", start)

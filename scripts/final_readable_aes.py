@@ -61,7 +61,7 @@ from collections import defaultdict
 import shutil
 from huggingface_hub import hf_hub_download
 
-CODE_SHA256 = "ab0c667d29ae2d67ba168b22dfb9dd3c13faca007a1b641473ac1263688dc5e5"
+CODE_SHA256 = "b105b61be81e124d14d203689eb7e6f3295b2c479e4216cc2eb113698f0dc499"
 TRAITS = (("isi", "Skor_Isi", 0, 4), ("organisasi", "Skor_Organisasi", 0, 2), ("kebahasaan", "Skor_Tata_Bahasa", 0, 2), ("mekanik", "Skor_Mekanik", 0, 2))
 OUTPUT_NAMES = ["isi", "organisasi", "kebahasaan", "mekanik", "subtotal"]
 JOINT_MIN = np.zeros(5, dtype=np.float32)
@@ -480,7 +480,9 @@ def pair_content_windows(text, context, tokenizer, maximum=512, overlap=128, cfg
         if not match:
             raise ValueError("Token tidak dapat dipetakan ke bagian input.")
         fields.append(match[-1])
-    capacity = maximum - tokenizer.num_special_tokens_to_add(pair=False)
+    # Hitung token khusus dari template yang benar-benar dipakai membentuk window.
+    special_tokens = len(tokenizer.build_inputs_with_special_tokens([]))
+    capacity = maximum - special_tokens
     if not 0 <= overlap < capacity:
         raise ValueError("Overlap harus lebih kecil daripada kapasitas window.")
     starts = [0]
