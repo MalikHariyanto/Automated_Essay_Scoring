@@ -1,3 +1,35 @@
+## Pemulihan ekspor S1 notebook AES_Dual_Rubrik_S1S2S3 lama · 7 Desember 2026
+
+Pengguna mengunggah log error lalu menegaskan notebooknya
+`AES_Dual_Rubrik_S1S2S3 (1).ipynb`, **bukan HP Transfer**.
+Log: seluruh5CV selesai bestepoch[8,10,7,4,4], refit7 selesai, TRAINfinal dan
+TEST selesai. MacroQWK OOF0.494496/TRAIN0.715791/TEST0.394091 dari konsol,
+belum dicocokkan ZIP. TEST trait QWK Isi0.541156/Organisasi0.171837/
+Kebahasaan0.372169/Mekanik0.491201. Jangan atribusikan ke ST3 atau HP Transfer.
+
+Error hanya `export_report`→`write_workbook`→KeyError isi_benar: runtime lama
+memeriksa Jawaban tetapi belum memastikan kolom prediksi lengkap, sehingga sheet
+pengecualian label ikut diperlakukan sebagai sheet prediksi. Source GitHub sejak
+9d9e0ff sudah benar; runtime/copy lama tetap memuat definisi lama.
+
+Helper baru [Perbaiki_Ekspor_S1.py](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/007544edd75eba0afcf94852145cae29772fad72/skripsi_final/perbaikan/Perbaiki_Ekspor_S1.py)
+ditambahkan. Jalankan di cell baru SETELAH error pada notebook/runtime yang sama:
+unduh helper lewat rawGitHub commit `007544edd75eba0afcf94852145cae29772fad72`, exec di globals.
+Helper mengambil hanya AST fungsi formatter dari dual_three commit9d9e0ff,
+memverifikasi SHA256 source82539f6a64d59fbea2deb4c6eeda4fed0201c9add49c7ff46481a9555e1e5291,
+memastikan variabel hasil masih tersedia, lalu memanggil export_report memakai
+cfg/result/refit/train/test S1 yang sudah ada. ARCHIVES/RESULTS S1 diisi dan entri
+skenario lain dipertahankan. Tidak memuat keseluruhan runtime remote, tidak mengganti
+CODE_SHA256/config/seed, tidak menjalankan CV/refit/TEST ulang. Lanjut S2 lalu S3;
+jangan Run all atau ulang sectionS1. Bila variabel hilang karena runtime ter-reset,
+helper berhenti dengan pesan jelas, tidak menyuruh training otomatis.
+
+Uji memakai source pinned asli: SHA cocok, ekspor sheet pengecualian tanpa prediksi
+lulus, highlight prediksi salah tetap, pemanggilan ekspor tepat1kali dengan argumen
+hasil yang sama, skenario lain/identitas kode tetap, missing-runtime guard lulus.
+Data uji sintetis. Tidak mengubah model atau hasil penelitian. Hanya helper dan MD
+dipublikasikan, tanpa data siswa/bobot.
+
 ## AES Final multi-trait: transfer hyperparameter S1/S2 ke S3 · 7 Desember 2026
 
 Pengguna meminta kode sama seperti AES dual S1/S2/S3, tetapi hyperparameter S1/S2
