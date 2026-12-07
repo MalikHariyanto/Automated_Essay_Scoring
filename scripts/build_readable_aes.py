@@ -142,6 +142,11 @@ def build():
         source = source.replace("CV fold {f['fold']}", "Validasi fold {f['fold']}")
         source = source.replace('"seed": 44,', '"seed": 42,')
         source = source.replace('cfg["seed"] + number,', 'cfg["seed"],')
+        source = source.replace(
+            "cfg.update(simple_dropout=0.30, simple_hidden=256)",
+            "cfg.update(simple_dropout=0.30, simple_hidden=256,\n"
+            '                   single_encoder_architecture="four_independent_trait_mlps_v1")',
+        )
         source = source.replace('"selection_rule_unchanged": True,', '"epoch_selection_traits": 4,')
         source = source.replace(
             '"Soal + Jawaban referensi -> Jawaban siswa"',
@@ -192,6 +197,8 @@ download_final_result(final_archive)
 Input: soal → kunci jawaban → empat rubrik → jawaban siswa.
 S1 memakai RoBERTa; S2 memakai BGE frozen; S3 memproses input pada kedua encoder
 secara terpisah, kemudian menggabungkan fiturnya. Head per trait dan ScalarMix S3 tetap.
+S1 dan S2 memakai empat MLP terpisah, masing-masing untuk satu trait. Setiap MLP
+berukuran fitur encoder → 256 → 1. Head subtotal tetap menjadi cabang tambahan.
 
 Best epoch dan early stopping hanya memakai **RMSE normalisasi empat trait validasi**.
 Subtotal tidak ikut memilih epoch. Head subtotal masih menjadi tugas tambahan dengan

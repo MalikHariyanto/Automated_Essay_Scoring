@@ -61,7 +61,7 @@ from collections import defaultdict
 import shutil
 from huggingface_hub import hf_hub_download
 
-CODE_SHA256 = "b105b61be81e124d14d203689eb7e6f3295b2c479e4216cc2eb113698f0dc499"
+CODE_SHA256 = "f55d5be76e7de5cae9cdac292c9d1f47e84182a20776534db872978f0c424899"
 TRAITS = (("isi", "Skor_Isi", 0, 4), ("organisasi", "Skor_Organisasi", 0, 2), ("kebahasaan", "Skor_Tata_Bahasa", 0, 2), ("mekanik", "Skor_Mekanik", 0, 2))
 OUTPUT_NAMES = ["isi", "organisasi", "kebahasaan", "mekanik", "subtotal"]
 JOINT_MIN = np.zeros(5, dtype=np.float32)
@@ -1128,17 +1128,28 @@ class JointEngine:
 
 
 class SingleEncoderJoint(nn.Module):
-
     def __init__(self, scenario, roberta, cfg):
         super().__init__()
-        self.scenario, self.roberta = (scenario, roberta)
+        self.scenario, self.roberta = scenario, roberta
         width = 768 if scenario == "S1" else 1024
         self.norm = nn.LayerNorm(width)
-        self.head = nn.Sequential(
+        self.trait_heads = nn.ModuleDict(
+            {
+                name: nn.Sequential(
+                    nn.Linear(width, cfg["simple_hidden"]),
+                    nn.GELU(),
+                    nn.Dropout(cfg["simple_dropout"]),
+                    nn.Linear(cfg["simple_hidden"], 1),
+                )
+                for name, *_ in TRAITS
+            }
+        )
+        # Subtotal tetap tugas tambahan, terpisah dari empat MLP trait.
+        self.total_head = nn.Sequential(
             nn.Linear(width, cfg["simple_hidden"]),
             nn.GELU(),
             nn.Dropout(cfg["simple_dropout"]),
-            nn.Linear(cfg["simple_hidden"], 5),
+            nn.Linear(cfg["simple_hidden"], 1),
         )
 
     def forward(self, windows=None, mapping=None, n_essays=None, bge=None, **unused):
@@ -1147,7 +1158,9 @@ class SingleEncoderJoint(nn.Module):
             features = mean_by_essay(hidden[:, 0], mapping, n_essays)
         else:
             features = bge
-        return self.head(self.norm(features)).sigmoid()
+        features = self.norm(features)
+        traits = torch.cat([self.trait_heads[name](features) for name, *_ in TRAITS], dim=1)
+        return torch.cat([traits, self.total_head(features)], dim=1).sigmoid()
 
 
 
@@ -2262,7 +2275,8 @@ def configure_scenario(shared, scenario):
         training_parameter_source="fixed_encoder_5e-6_head_1e-4",
     )
     if scenario in ("S1", "S2"):
-        cfg.update(simple_dropout=0.30, simple_hidden=256)
+        cfg.update(simple_dropout=0.30, simple_hidden=256,
+                   single_encoder_architecture="four_independent_trait_mlps_v1")
     else:
         cfg.update(s3_mlp_dropout=0.30)
     return cfg
@@ -2273,13 +2287,13 @@ def scenario_settings_table(shared):
         [
             {
                 "Skenario": "S1",
-                "Arsitektur": "RoBERTa → rata-rata CLS → MLP 768–256–5",
+                "Arsitektur": "RoBERTa → rata-rata CLS → empat MLP trait 768–256–1; subtotal terpisah",
                 "Encoder dilatih": "RoBERTa",
                 "Input": "Soal, kunci, empat rubrik, jawaban",
             },
             {
                 "Skenario": "S2",
-                "Arsitektur": "BGE frozen → rata-rata CLS + L2 → MLP 1024–256–5",
+                "Arsitektur": "BGE frozen → rata-rata CLS + L2 → empat MLP trait 1024–256–1; subtotal terpisah",
                 "Encoder dilatih": "Tidak ada; MLP dilatih",
                 "Input": "Soal, kunci, empat rubrik, jawaban",
             },

@@ -1,6 +1,42 @@
 """Tabel hasil yang mudah dibaca dan satu paket unduhan untuk penelitian AES."""
 
 
+class SingleEncoderJoint(nn.Module):
+    def __init__(self, scenario, roberta, cfg):
+        super().__init__()
+        self.scenario, self.roberta = scenario, roberta
+        width = 768 if scenario == "S1" else 1024
+        self.norm = nn.LayerNorm(width)
+        self.trait_heads = nn.ModuleDict(
+            {
+                name: nn.Sequential(
+                    nn.Linear(width, cfg["simple_hidden"]),
+                    nn.GELU(),
+                    nn.Dropout(cfg["simple_dropout"]),
+                    nn.Linear(cfg["simple_hidden"], 1),
+                )
+                for name, *_ in TRAITS
+            }
+        )
+        # Subtotal tetap tugas tambahan, terpisah dari empat MLP trait.
+        self.total_head = nn.Sequential(
+            nn.Linear(width, cfg["simple_hidden"]),
+            nn.GELU(),
+            nn.Dropout(cfg["simple_dropout"]),
+            nn.Linear(cfg["simple_hidden"], 1),
+        )
+
+    def forward(self, windows=None, mapping=None, n_essays=None, bge=None, **unused):
+        if self.scenario == "S1":
+            hidden = self.roberta(**windows, return_dict=True).last_hidden_state
+            features = mean_by_essay(hidden[:, 0], mapping, n_essays)
+        else:
+            features = bge
+        features = self.norm(features)
+        traits = torch.cat([self.trait_heads[name](features) for name, *_ in TRAITS], dim=1)
+        return torch.cat([traits, self.total_head(features)], dim=1).sigmoid()
+
+
 def selection_score(actual, predicted):
     actual, predicted = np.asarray(actual), np.asarray(predicted)
     if actual.shape != predicted.shape or actual.ndim != 2 or actual.shape[1] < 4:
@@ -347,13 +383,13 @@ def scenario_settings_table(shared):
         [
             {
                 "Skenario": "S1",
-                "Arsitektur": "RoBERTa → rata-rata CLS → MLP 768–256–5",
+                "Arsitektur": "RoBERTa → rata-rata CLS → empat MLP trait 768–256–1; subtotal terpisah",
                 "Encoder dilatih": "RoBERTa",
                 "Input": "Soal, kunci, empat rubrik, jawaban",
             },
             {
                 "Skenario": "S2",
-                "Arsitektur": "BGE frozen → rata-rata CLS + L2 → MLP 1024–256–5",
+                "Arsitektur": "BGE frozen → rata-rata CLS + L2 → empat MLP trait 1024–256–1; subtotal terpisah",
                 "Encoder dilatih": "Tidak ada; MLP dilatih",
                 "Input": "Soal, kunci, empat rubrik, jawaban",
             },

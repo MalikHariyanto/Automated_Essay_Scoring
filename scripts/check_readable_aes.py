@@ -260,7 +260,6 @@ def main():
         "four_metrics",
         "WeightEMA",
         "ScalarMix",
-        "SingleEncoderJoint",
         "MultiTraitModel",
         "PromptAwareHeads",
         "FusionJoint",
@@ -480,12 +479,72 @@ def main():
             previous_rng = torch.get_rng_state()
             torch.manual_seed(42)
             model = m.make_joint_model(sc, None)
-            assert torch.equal(previous_rng, torch.get_rng_state())
+            if scenario == "S3":
+                assert torch.equal(previous_rng, torch.get_rng_state())
             for key, value in model.state_dict().items():
-                assert key in previous.state_dict() and torch.equal(
-                    value, previous.state_dict()[key]
-                ), key
+                if scenario == "S3" or key.startswith(("roberta.", "norm.")):
+                    assert key in previous.state_dict() and torch.equal(
+                        value, previous.state_dict()[key]
+                    ), key
+            if scenario != "S3":
+                assert sc["single_encoder_architecture"] == "four_independent_trait_mlps_v1"
+                assert list(model.trait_heads) == [name for name, *_ in m.TRAITS]
+                branches = [set(map(id, head.parameters())) for head in model.trait_heads.values()]
+                assert all(not a & b for i, a in enumerate(branches) for b in branches[i + 1 :])
+                assert not set.union(*branches) & set(map(id, model.total_head.parameters()))
+                for head in model.trait_heads.values():
+                    layers = [module for module in head if isinstance(module, torch.nn.Linear)]
+                    assert [(layer.in_features, layer.out_features) for layer in layers] == [
+                        (768 if scenario == "S1" else 1024, 256),
+                        (256, 1),
+                    ]
+                model.eval()
+                isolated = m.JointEngine(model, bundle, frozen, sc)
+                for index, (name, *_) in enumerate(m.TRAITS):
+                    model.zero_grad(set_to_none=True)
+                    isolated.forward([0])[:, index].sum().backward()
+                    assert any(
+                        p.grad is not None and torch.count_nonzero(p.grad)
+                        for p in model.trait_heads[name].parameters()
+                    )
+                    for other, head in model.trait_heads.items():
+                        if other != name:
+                            assert all(
+                                p.grad is None or not torch.count_nonzero(p.grad)
+                                for p in head.parameters()
+                            )
+                    assert all(
+                        p.grad is None or not torch.count_nonzero(p.grad)
+                        for p in model.total_head.parameters()
+                    )
+                model.zero_grad(set_to_none=True)
+                print(
+                    "PASS four disjoint trait MLPs, preserved dimensions and isolated per-trait gradients",
+                    scenario,
+                    flush=True,
+                )
+            else:
+                heads = list(model.head.heads.values())
+                assert [head[3].out_features for head in heads] == [5, 3, 3, 3]
+                assert all(head[0].in_features == 1024 and head[0].out_features == 64 for head in heads)
+                head_ids = [set(map(id, head.parameters())) for head in heads]
+                assert all(not a & b for i, a in enumerate(head_ids) for b in head_ids[i + 1 :])
+                assert sum(p.numel() for p in model.scalar_mix.parameters()) == 20
+                assert all(p.requires_grad for p in model.roberta.parameters())
+                # A trained residual must let one trait depend on the other three.
+                states = [torch.randn(2, 64, requires_grad=True) for _ in range(4)]
+                with torch.no_grad():
+                    model.head.trait_residual.weight.copy_(torch.eye(64))
+                model.head.finish(states)[:, 0].sum().backward()
+                assert all(state.grad is not None and torch.count_nonzero(state.grad) for state in states)
+                print("PASS S3 four separate categorical heads, 20 ScalarMix parameters and cross-trait gradient path", flush=True)
             groups = m.joint_optimizer_groups(model, sc)
+            grouped = [id(p) for group in groups for p in group["params"]]
+            assert len(grouped) == len(set(grouped))
+            assert set(grouped) == {id(p) for p in model.parameters() if p.requires_grad}
+            decoder_count = sum(p.numel() for name, p in model.named_parameters() if not name.startswith("roberta."))
+            assert decoder_count == {"S1": 987141, "S2": 1315333, "S3": 892451}[scenario]
+            print("PASS complete optimizer coverage and non-encoder parameter count", scenario, decoder_count, flush=True)
             assert all(group["name"] != "rubric" for group in groups)
             if scenario == "S2":
                 assert model.roberta is None
