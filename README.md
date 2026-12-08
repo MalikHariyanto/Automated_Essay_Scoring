@@ -10,6 +10,8 @@ riwayat. Baca serah terima sebelum memilih kode atau melanjutkan penelitian.
 Hasil Kode 1 concat S1/S2/S3 sudah diaudit dari workbook pengguna; lihat
 [ringkasan audit dan batas interpretasinya](SERAH_TERIMA_AI.md#audit-hasil-pengguna-kode-1-concat-s1s2s3-lengkap--8-desember-2026).
 
+Panduan unduh ulang ZIP LMF setelah download batal tersedia pada bagian terbaru serah terima.
+
 [Konteks penelitian dan naskah skripsi terbaru](docs/skripsi/README.md)
 
 Eksperimen dipisahkan menjadi tiga kelompok. Buka folder kelompok untuk notebook Colab, source code, dan hasilnya.
