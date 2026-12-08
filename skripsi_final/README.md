@@ -1,3 +1,12 @@
+## Buku HTML Spider · kode linear terbaru
+
+[Unduh satu paket duaHTML + dua notebook](../downloads/Paket_Belajar_AES_Empat_Trait.zip).
+EkstrakseluruhZIP, buka Belajar_Kode_AES_Empat_Trait.html untukconcat atau
+Belajar_Kode_AES_Residual_LMF.html untukresidualLMF. FormatSpider/stickynote/fullscreen
+mengikuti bukuE48; source mengikuti notebookcheckpointDrive commit7287f04.
+Keduabuku menjelaskan empatheadlinear, tanpaencoderRubrik/headtotal, macro4trait,
+LMF dan cara reconnectDrive. Hasilpenelitian menyusul. HTML bekerjaoffline.
+
 ## Checkpoint Google Drive · versi terbaru 8 Desember 2026
 
 Kedua notebook linear di bawah sekarang menyimpan bobot terbaik, prediksi, riwayat

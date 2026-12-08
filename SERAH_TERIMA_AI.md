@@ -1,3 +1,23 @@
+## HTML Spider diperbarui untuk dua kode linear concat/LMF dan checkpoint Drive · 8 Desember 2026
+
+Pengguna meminta “update hmtlnya jadi code yang terbaru itu”. Buku diperbarui untuk **kedua notebook linear terbaru**, sourcepin `7287f040fe2fcad48f3d1e5b0e9b757a6822c89d`; bukan lagi empatheadsigmoid atau S3kategori/headsubtotal. Tidak mengubah notebooktraining/model/config/data atau menjalankantrainingulang.
+
+Artefak:
+- `docs/Belajar_Kode_AES_Empat_Trait.html`: kode1concat, menggantikan halamanutama lama agar tautanbranch terbarunya mengikuti sourcebaru.
+- `docs/Belajar_Kode_AES_Residual_LMF.html`: kode2concat+alpha×LMF.
+- **Satu** `downloads/Paket_Belajar_AES_Empat_Trait.zip`: duaHTML + duaipynbDriveyangpersis + BUKA_DULU.txt. Ekstraksemua, bukaHTMLutama; tombol pindahkode bekerjaoffline jika keduafilebersama. HTMLtidakmelatih/mountDrive/menjalankaninferensi.
+- Builder `scripts/build_linear_aes_learning.py`; kurikulum `scripts/linear_aes_learning_content.py`; renderer `scripts/linear_aes_learning.js`; checker `scripts/check_linear_aes_learning.py`.
+
+TemplateCSSSpiderE48 dipertahankanbyte-identik (pin8645087). SVGSpider, navigasi21proses,14bab, fullscreen/find, duamodestickynote, glossarypopup tetap. Setiapbuku mempunyai **14nativecodecell/2747barisutuh/180stickynote**; semua class/function/method besertaargumen/signature/return dijelaskan. Tokenhighlight source di-readback samaexact; notebookbase64download sama byte sourcepin. Konfigurasi efektif dievaluasi dari pureconfigure_scenario trustedsource lalu dibandingkanchecker; tabel menyembunyikan keyjalurtidakaktif/LMFkode1. Tidak menampilkanHPO/hasilfiktif atau dataprivatsiswa.
+
+Materi disesuaikan: Xsoal+kunci+jawaban, rubrikhanyaacuankategori, Yempatlabelguru; S1RoBERTa768finetuned/S2BGE1024frozen/S3duajalur(proyeksiBGE256). ScalarMix4+gamma/query-key64/promptattentionsemuatraittermasukOrganisasi/meanwindow;empatMLP256GELUlinear/intertrait256;tanpasigmoid/headlossTotal. Kode1concat, kode2concat+alphaLMFrank4/output1024;alpha0/skalaL2×32/forkRNG. Fitur/label/parameter/hyperparameter/argumenPython dibedakan, frozenBGEdi luarEMA dijelaskan.
+
+RMSEpoin vsnormalisasi, macroQWKmean4trait vsmetriktotal/flatten, OOFpertrait vsCVmeanSD, bestepochpoolednorm4/refitceilmedian5, linearoutofrange untukRMSE/Pearson/raw vsclippembulatansalinanuntukQWK/AC2 dijelaskan. Totalhanya jumlah4skor. Panelhasilmasihkosong/menungguhasilpengguna, tidak menggunakan outputfixturesebagaibukti.
+
+BabDrive merinci rootMyDrive/AES_Empat_Trait_Linear/namanotebook, model_fold_terbaik.pt/validation.npz/train_online_last/completeSHA, penulisanpending/rename, kontrak/hash/reuse. Recovery: kalaucellerrorruntimehidup ulangiskenario; kalaukernelhilang notebookversisama→GPU→mountDriveakunsama→RunAll, fitcomplete dilewati, foldterputusdiulang. Jika trainingmasihjalan setelahreconnect, janganRunAlllagi. Tidak menjanjikan Colab tetapaktif saat offline atau resumeoptimizer tengahepoch.
+
+QA `python -u scripts/check_linear_aes_learning.py`, logprivat `/tmp/aes-linear-html-check.log`: deterministicduaHTML+ZIP,14bab21proses/180anchor/2747barissekali,semuaargumen/configaktual/sourcehash/ZIPCRC+byteipynb/CSSidentik/JSsyntax. HeadlessChromiumoffline menguji keduaHTML:14chaptercode/notes, glossary, source-downloadbyte, diagramjumptocode,21processdropdown/prevnext/find/fullscreen/Esc/reentry/duanotemode, viewport320/390/768/1024/1440tanpaoverflow, tanpanetwork/JSerror. Screenshots `/tmp/aes-linear-guide-qa/{1,2}/` dibacavisual; mobilecode/sticky terbaca. Cloudbrowserfile://policy memblokir sehingga QA memakai set_content byteartifactmiliksendiri. Tidak adaservicedeployment/previewdibuka. Publikasi pathscopedlatestremote/nonforce, notebooklama/teman/pekerjaanchatlain tidakdisentuh.
+
 ## Checkpoint tiap fold langsung ke Google Drive; reconnect diuji pada kernel baru · 8 Desember 2026
 
 Pengguna menambahkan permintaan: setiap satu fold selesai, checkpoint disimpan di GoogleDrive supaya setelaherror dapat dipanggil ulang. **Dua notebooklinearconcat/residualLMF sudah diperbarui**; tidak mengubah arsitektur/angkaHP/label/split/metrik. Entryini menggantikan lokasi sementara/nonDrive dari versi0b5467b di bawah, bukan menambahkan resume optimizer tengah epoch.
