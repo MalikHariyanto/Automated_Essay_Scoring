@@ -2,10 +2,13 @@
 
 ## Baca dahulu: status lintas chat
 
-[**SERAH_TERIMA_AI.md — konteks AI terbaru, 4 Desember 2026**](SERAH_TERIMA_AI.md)
+[**SERAH_TERIMA_AI.md — konteks AI terbaru, 8 Desember 2026**](SERAH_TERIMA_AI.md)
 memuat hasil E50, kode E51/E52, modul belajar visual, aturan pengguna, dan tautan
 ke branch yang tepat. Status “terbaru” pada catatan lama di bawah merupakan
 riwayat. Baca serah terima sebelum memilih kode atau melanjutkan penelitian.
+
+Hasil Kode 1 concat S1/S2/S3 sudah diaudit dari workbook pengguna; lihat
+[ringkasan audit dan batas interpretasinya](SERAH_TERIMA_AI.md#audit-hasil-pengguna-kode-1-concat-s1s2s3-lengkap--8-desember-2026).
 
 [Konteks penelitian dan naskah skripsi terbaru](docs/skripsi/README.md)
 

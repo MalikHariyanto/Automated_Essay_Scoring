@@ -1,3 +1,48 @@
+## Audit hasil pengguna: Kode 1 concat, S1/S2/S3 lengkap · 8 Desember 2026
+
+Pengguna mengunggah satu Ringkasan_Penelitian.xlsx, tiga pasangan Excel04/05 dan tiga configuration.json setelah menanyakan bagian mana dari ZIP5,7GB yang perlu dikirim. Semua file cocok dengan **Kode 1 concat**, bukan Kode 2 residual LMF. Tidak ada permintaan mengubah model/HP, menjalankan training ulang atau mempublikasikan workbook privat. Audit dilakukan dari file lokal; tidak mengunggah teks, identitas, prediksi individual, rubrik atau workbook pengguna.
+
+Metadata tiga run: codeSHA `ba8f0a9147536efdba1e01de487a39fde6af19c941ba65ffbdc72420dab9b17c` (notebookDrive7287f04), seed42, splitSHA `3de74b74c7fecbedf4a551ff7fb92559b16bd7b976b9b2ea7d406a24ba3f828d`, datasetSHA `9889f3e4046a87af89a2477648016fbf1ccb41051054cde45e55b152d4b341ad`. JSON sama dengan konfigurasi dalam Excel; rubric_input=reference_only/rubric_in_encoder=false, empat head linear, GELU, ScalarMix/prompt/intertrait attention, RoBERTa fine-tuned/BGE frozen dan S3 concat mengikuti source. Metadata/source cocok; tanpa bobot tidak mengklaim audit numerik parameter atau gradien run GPU pengguna.
+
+Semua 2690 ID dan label guru cocok dengan sumber asli; 2130 OOF +560TEST, 264 kelompok terhubung/269 siswa, tidak ada tumpang tindih siswa/kelompok development–test. Recreated GroupShuffleSplit/partisi CV seed42 dari kelompok Excel cocok; 5CV lengkap per skenario. Semua Jawaban persis gabungan OOF dan TEST, bukan prediksi latih. Skor nol dipertahankan: dua baris nol berada di TEST, tidak ada contoh label0 di development. Ini keterbatasan belajar kategori0 pada split ini, bukan bukti bahwa kategori0 menyebabkan penurunan umum.
+
+### Metrik dihitung ulang
+
+RMSE dari skor kontinu asli, Pearson scipy; QWK dihitung lewat tabel observasi/ekspektasi dan dicocokkan sklearn; AC2 kuadratik lewat tabel agreement dan marginal gabungan dengan kategori lengkap Isi0–4/lain0–2. Kategori nearest/lower-tie setelah clip salinan, raw tetap untuk RMSE/Pearson. Semua metrik pertrait dan macro36baris cocok Excel04; Ringkasan, Metrik per Trait, Benar dan Salah, Ringkasan Pelatihan master cocok tiga workbook. Makro ialah mean aritmetik4metrik pertrait, bukan QWK total/flatten. Hasil utama RMSE dalam poin; jangan bandingkan langsung dengan RMSE normalisasi run lama.
+
+| Tahap | Skenario | Mean RMSE poin | Mean Pearson | Macro QWK | Macro AC2 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| OOF2130 | S1 | 0.338440 | 0.581673 | 0.489311 | 0.964811 |
+| OOF2130 | S2 | 0.343989 | 0.558348 | 0.428048 | 0.964102 |
+| OOF2130 | S3 | 0.338361 | 0.581244 | 0.470056 | 0.964779 |
+| TEST560 | S1 | 0.319284 | 0.532944 | 0.440886 | 0.970824 |
+| TEST560 | S2 | 0.324105 | 0.499745 | 0.352356 | 0.969096 |
+| TEST560 | S3 | 0.321987 | 0.520730 | 0.422512 | 0.969729 |
+
+QWK TEST urutan Isi/Organisasi/Kebahasaan/Mekanik:
+- S1: 0.556923 /0.231968 /0.316406 /0.658246.
+- S2: 0.504003 /0.265734 /0.280374 /0.359312.
+- S3: 0.507474 /0.231968 /0.294466 /0.656140.
+
+Seluruh QWK final trait OOF/TEST positif; bukan berarti tidak ada nilai0/negatif pada epoch awal. S1 unggul nominal pada seluruh4meanmetrik TEST; S3 unggul sangat tipis atas S1 untuk mean RMSE OOF (0.000079poin), tetapi QWK/Pearson OOF masih sedikit di bawah. S3 belum mendukung klaim fusion meningkatkan seluruh hasil. Tidak ada uji signifikansi, tidak menyebut selisih signifikan atau bukti penyebab arsitektur. ResidualLMF belum ada hasil unggahan. TEST historis pernah diamati untuk eksperimen lain; jangan menganggap perbandingan berikutnya konfirmasi independen baru.
+
+### Distribusi dan pembanding
+
+Baseline selalu modus dari development (4/2/2/2) pada TEST: RMSEmean0.434390, QWK0, AC2mean0.964399; tepat1850/2240seltrait=82.5893%, seluruh4trait tepat295/560=52.6786%. Model S1:1922/2240=85.8036%, all4=330/560=58.9286%; S2:1899/2240=84.7768%, all4=313/560=55.8929%; S3:1907/2240=85.1339%, all4=320/560=57.1429%. Ketiganya membaik atas pembanding menurut angka ini; AC2≈0.97 tidak berarti97%prediksi tepat. Baseline CV per fold juga diverifikasi dari labelTRAINfold saja, bukan validasi.
+
+Label TEST Organisasi:0=2/1=29/2=529; Kebahasaan:0=2/1=36/2=522; Mekanik:0=2/1=70/2=488. S3 tepat hanya4/31Organisasi nonmodus,9/38Kebahasaan,44/72Mekanik. S1=4/31,10/38,46/72; S2=3/31,6/38,19/72. Organisasi masih lemah mendeteksi skor rendah meski AC2tinggi. Jangan menyimpulkan QWK bermasalah hanya dari AC2tinggi. Model bukan lagi prediksi satu kategori pada seluruhtrait; jumlah kategori final telah dicek.
+
+Prediksi linear di luar batas memang ada, seluruhnya melewati batas atas pada TEST (tidak ada di bawah0): S1 pertrait4/251/240/137; S2=7/140/116/65; S3=9/193/234/215. Maksimum TEST S3≈4.1296/2.0928/2.1049/2.1393. Kategori dievaluasi dari salinanclip; RMSE/Pearson menyertakan overshoot mentah. Ini bukan bug perhitungan, tetapi keterbatasan kalibrasi outputlinear; jangan mengubah clipping raw atau ambang setelah melihat TEST demi menaikkan hasil tanpa eksperimen baru.
+
+### Best epoch dan durasi
+
+Minimum RMSE validasi EMA normalisasi pooled4trait tiapfold cocok dengan RMSE yang dihitung kembali dari subsetOOF terpilih; ukuranfold/riwayat/earlystop juga cocok. Refit=ceilmedian5bestepoch:
+- S1:5/5/4/7/4 →refit5; fitCV+refit173.19menit.
+- S2:7/13/15/8/10 →refit10; fit296.08menit.
+- S3:5/5/3/4/4 →refit4; fit327.48menit.
+
+Tidak ada langkahAMP terlewati yang dilaporkan. Durasi ini penjumlahan fit di history, tidak termasuk seluruhunduhan/persiapan/ekspor. Script dan hasil audit privat `/tmp/audit_aes_uploaded_run.py`, `/tmp/aes_uploaded_run_audit.json`, `/tmp/aes_uploaded_run_audit.log`; 915 assertions lulus ditambah12 pencocokan sheetmaster terpisah, Pythonenv `/tmp/aes-standard-lr-qa/bin/python`. Dua kegagalan pertama pada script audit adalah asumsi display label TEST/boolean (Excel memakai Uji dan Ya/Tidak), sudah diperbaiki; bukan temuan bug notebook. Tidak menjalankan training/encoder atau mengubah kode produksi/HTML pada audit ini. PanelhasilHTML belum diisi; pengguna belum meminta pembaruan hasilHTML pada unggahan ini.
+
 ## HTML Spider diperbarui untuk dua kode linear concat/LMF dan checkpoint Drive · 8 Desember 2026
 
 Pengguna meminta “update hmtlnya jadi code yang terbaru itu”. Buku diperbarui untuk **kedua notebook linear terbaru**, sourcepin `7287f040fe2fcad48f3d1e5b0e9b757a6822c89d`; bukan lagi empatheadsigmoid atau S3kategori/headsubtotal. Tidak mengubah notebooktraining/model/config/data atau menjalankantrainingulang.
