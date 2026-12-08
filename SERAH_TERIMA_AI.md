@@ -1,3 +1,62 @@
+## Audit hasil pengguna: Kode 2 residual LMF dan perbandingan concat · 8 Desember 2026
+
+Pengguna mengunggah satu Ringkasan_Penelitian.xlsx, tiga Excel04, tiga Excel05 dan tiga configuration.json setelah masalah download. File berhasil dibaca dan dipetakan lewat konfigurasi serta ringkasan, bukan urutan/nama file yang berulang. Ini hasil **Kode 2 concat + residual LMF**, bukan unggahan ulang Kode1. Tidak ada instruksi mengubah model/hyperparameter atau melatih ulang. Workbook/identitas/teks/prediksi individual tetap privat; publikasi hanya catatan agregat ini.
+
+### Identitas dan pemeriksaan
+
+CodeSHA ketiga skenario `fa7f6245b26e59627a7bd6f0bbf1add77fd4c47fd231709d256f0e4968a88b98`, cocok notebookDrive kode2 commit7287f04. architecture_variant2, s3_fusion=concat_plus_residual_lmf; modul LMF dibuat hanya pada S3, bukan S1/S2. Seed42, splitSHA `3de74b74c7fecbedf4a551ff7fb92559b16bd7b976b9b2ea7d406a24ba3f828d`, datasetSHA `9889f3e4046a87af89a2477648016fbf1ccb41051054cde45e55b152d4b341ad`. JSON cocok persis dengan cfgExcel. Rubrik reference_only/tidak diencoder; empat head linear/GELU, no total loss; LR RoBERTa5e-6/modul1e-4, BGEfrozen, EMA mengikuti source.
+
+Script privat `/tmp/audit_aes_lmf_run.py`, log `/tmp/aes_lmf_run_audit.log`, hasil `/tmp/aes_lmf_run_audit.json`, manifestpath `/tmp/aes_lmf_audit_paths.json`; env `/tmp/aes-standard-lr-qa/bin/python`. 915 assertion lulus: label sumber2690 tetap, semua skor finite, kategori nearestclip/lower-tie, flagbenar, metrik pertrait/macro, sourcecode/split/config, pembanding TRAIN perCVfold, OOF2130/TEST560 tanpa duplikasi atau tumpang tindih siswa/kelompok, splitgroupseed42 recreated, selectedOOF RMSE cocok minimumEMAhistory/earlystop/refitmedian. Tambahan12sheetmaster cocok, sembilansheetprediksi old/new memiliki ID/labelguru sama. QWK dihitung dengan tabel quadratic disagreement lalu dicocokkan sklearn, Pearson scipy, AC2kuadratik dari marginaltabel, RMSE kontinu raw. Tidak loadbobot atau menjalankanGPUtraining; metadata dan laporan tidak membuktikan gradien checkpoint aktual. Dua baris label0 tetap diTEST dan tidak ada contoh0 di development, sama seperti concat.
+
+### Hasil per skenario kode2
+
+Mean aritmetik empat metrik pertrait, bukan metrik skorjumlah/flatten. RMSE poinrubrik asli; normalisasi dipakai seleksi epoch dan kolom tambahan.
+
+| Tahap | Skenario | Mean RMSE poin | Mean Pearson | Macro QWK | Macro AC2 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| OOF2130 | S1 | 0.338637 | 0.581036 | 0.488568 | 0.964602 |
+| OOF2130 | S2 | 0.343989 | 0.558348 | 0.428048 | 0.964102 |
+| OOF2130 | S3 LMF | 0.337788 | 0.584619 | 0.475004 | 0.964194 |
+| TEST560 | S1 | 0.319198 | 0.533283 | 0.440312 | 0.970763 |
+| TEST560 | S2 | 0.324105 | 0.499745 | 0.352356 | 0.969096 |
+| TEST560 | S3 LMF | 0.319913 | 0.524900 | 0.441157 | 0.970685 |
+
+QWK TEST urutan Isi/Organisasi/Kebahasaan/Mekanik:
+- S1 baru:0.554630 /0.231968 /0.316406 /0.658246.
+- S2 baru:0.504003 /0.265734 /0.280374 /0.359312.
+- S3LMF:0.519753 /0.260806 /0.334008 /0.650061.
+
+Seluruh QWK finaltraitOOF/TEST positif. S3LMF unggul nominal sangat tipis atas S1baru untuk macroQWK TEST (delta0.000844414), sedangkan S1baru unggul meanRMSE/Pearson/AC2 dan ketepatan kategori. Pada OOF S1baru unggul macroQWK; S3LMF unggul meanRMSE/Pearson. Jangan mengklaim fusion unggul konsisten, signifikan atau terbukti lebih baik secara umum dari satu seed/split. TESThistoris telah diamati lintas eksperimen; pemilihan desain setelah melihatnya bersifat eksploratif.
+
+### S3 LMF dibanding S3 concat kode1 yang sudah diaudit
+
+Data/split/ID/label sama. Concat→LMF TEST: RMSE0.321987→0.319913; Pearson0.520730→0.524900; QWK0.422512→0.441157; AC2 0.969729→0.970685. QWKpertrait concat→LMF: Isi0.507474→0.519753; Organisasi0.231968→0.260806; Kebahasaan0.294466→0.334008; Mekanik0.656140→0.650061 (turun). All4tepat320→324/560; penilaiantraittepat1907→1914/2240. Ini peningkatan nominal runLMF atas concat pada TEST, bukan perbaikan setiaptrait/metrik/tahap.
+
+OOF concat→LMF: RMSEmean0.338361→0.337788, Pearson0.581244→0.584619, QWK0.470056→0.475004, AC2 0.964779→0.964194; all4tepat1101→1092/2130 dan seltraittepat7097→7082/8520 justru turun. Skor agreementberbobot/kesalahan kontinu tidak sama dengan hitungan kategori persis.
+
+S2 prediksi kontinu pada OOF/TEST/TRAIN identik **persis** dengan kode1. S1 arsitektur/resep sama tetapi prediksi runulang sedikit berbeda (maksimumselisihTEST≈0.015758); QWKTEST lama0.440886 vsbaru0.440312 dan ketepatan sel1922 vs1921. Jangan menggabungkan metrik S1lama dengan hitungan S1baru. Penyebab variasi antarGPUrun tidak diaudit dari Excel; tidak memastikan determinisme seluruh CUDA hanya karena seed42. Inisialisasi dan modul LMF memang dibatasi S3 sesuai source; S1 tidak memakai LMF.
+
+### Jumlah tepat, jangan mencampur penyebut
+
+Benar di sini kecocokan kategori hasilpembulatan dengan guru, bukan jawaban objektifbenar/salah.
+
+| Cakupan | Skenario | Seltrait tepat | Persen seltrait | Semua4trait tepat | Persen semua4 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| TEST560 | S1 baru | 1921/2240 | 85.7589% | 330/560 | 58.9286% |
+| TEST560 | S2 baru | 1899/2240 | 84.7768% | 313/560 | 55.8929% |
+| TEST560 | S3 LMF | 1914/2240 | 85.4464% | 324/560 | 57.8571% |
+| OOF+TEST2690 | S1 baru | 9023/10760 | 83.8569% | 1439/2690 | 53.4944% |
+| OOF+TEST2690 | S2 baru | 8989/10760 | 83.5409% | 1431/2690 | 53.1970% |
+| OOF+TEST2690 | S3 LMF | 8996/10760 | 83.6059% | 1416/2690 | 52.6394% |
+
+Baseline modus TRAINdevelopment4/2/2/2 pada TEST: QWK0/AC2mean0.964399, seltrait1850/2240=82.5893%, all4=295/560=52.6786%, RMSEmean0.434390. TinggiAC2≈0.97 tidak berarti97%prediksi tepat. OrganisasiTESTguru0=2,1=29,2=529; S3LMF tepat5/31nonmodus (concat4/31), Kebahasaan10/38(concat9/38), Mekanik44/72(sama concat). Organisasi masih lemah untuk kategori rendah.
+
+### LMF dan riwayat
+
+Alpha LMF EMA terpilih fold1–5: -0.0001966551 /-0.0000864685 /-0.0000750467 /-0.0001550278 /-0.0000514741; refitEMA -0.0000988588. Riwayat online berubah sepanjang epoch; kolom selectedalpha adalah bobotEMA, tidak harus sama dengan lastonline. Alpha awal0 dan unconstrained, negatif sah sebagai pengurang interaksi. Di source residual dinormalisasi norm32 sebelumalpha; selectedalpha sangat dekatnol berarti skala langsung cabangtambahan kecil. Jangan menyebut alpha sebagai persenakurasi, mengklaim LMF tidakbelajar atau menyimpulkan penyebab selisihmetrik tanpa intervensi/inspeksi bobot. Tidak ada izin menaikkanalpha/LR atau memaksa fusion mendominasi setelah melihat TEST.
+
+Bestepoch S1=5/5/4/7/4→refit5; S2=7/13/15/8/10→refit10; S3LMF=5/5/4/4/4→refit4. FitCV+refit S1≈179.74menit/S2≈297.00/S3≈330.96; bukan totalwalltime unduhan/ekspor. AMPskips dilaporkan0. Prediksi S3LMF TEST melewati batasatas pertrait3/161/187/174; raw tetap masukRMSE/Pearson, salinanclip untuk kategori; bukan bug formula. Tidak mengubah notebook, input, outputprivat atau HTML; hasilHTML belum diperbarui pada audit ini.
+
 ## Unduh ulang ZIP LMF setelah unduhan batal · 8 Desember 2026
 
 Pengguna melaporkan unduhan outputLMF batal karena memori/penyimpanan perangkat penuh dan meminta cell untuk memanggil atau mengunduh ulang, bukan trainingulang. Source notebookDrive kode2 diperiksa: prepare_run_folder memakai MyDrive/AES_Empat_Trait_Linear/AES_Kode_2_Residual_LMF_Empat_Head_Linear; package_all_results menyimpan Hasil_AES_S1_S2_S3.zip secara atomic sebelum download_final_result→google.colab.files.download. Jika hanya unduhan dibatalkan, ZIP yang sudah dibuat seharusnya tetap di Drive. Tidak mengklaim memeriksa Driveakun pengguna.
