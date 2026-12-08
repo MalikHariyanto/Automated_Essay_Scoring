@@ -1,6 +1,34 @@
 # Konteks penelitian AES multi-trait
 
-[Naskah skripsi terbaru yang diserahkan penulis](PROPOSAL-MALIK-HARIYANTO-TANPA-NRMSE.docx) menjadi rujukan untuk rumusan masalah, hipotesis, dan rancangan awal penelitian. Naskah disimpan sesuai berkas kiriman. Gunakan catatan berikut saat membaca bagian metode yang masih menggambarkan rencana sebelumnya.
+## Acuan percakapan final · 8 Desember 2026
+
+Pengguna memilih **Kode 2 residual LMF** sebagai model final. Revisi naskah
+terbaru bersumber dari unggahan privat `Skripsi-Malik-Revisi (1).docx` dan
+`PANDUAN SKRIPSI REAL.pdf`; dokumen revisi tetap privat dan tersedia dalam
+paket yang diberikan di chat. Jangan menyebut proposal lama di bawah sebagai
+deskripsi implementasi atau hasil final terbaru.
+
+- Data final: 2.690 jawaban dari 269 siswa pada empat sekolah; 2.130 development,
+  560 uji; 264 kelompok terhubung. Seed 42 dan indeks sama pada S1/S2/S3.
+- Rubrik hanya acuan kategori, tidak dienkode. Isi 0–4 dan tiga trait lain 0–2;
+  skor nol sah. Masukan encoder: soal, kunci, jawaban sesuai jalur masing-masing.
+- Semua skenario: ScalarMix dan attention, mean antarjendela, empat MLP hidden
+  256/GELU/dropout 0,30/output linear dan attention antardimensi. S3 menambah
+  proyeksi BGE 256 serta concat + alpha LMF rank 4. Tidak ada head/loss total.
+- Final TEST S3: mean RMSE 0,319913; Pearson 0,524900; QWK 0,441157; AC2
+  0,970685; 324/560 jawaban dengan seluruh trait tepat. Keunggulan atas S1
+  tidak konsisten pada seluruh metrik. Satu seed dan riwayat penggunaan TEST
+  membatasi klaim konfirmasi.
+- **Streamlit adalah luaran lanjutan yang diminta, belum diimplementasikan.**
+  Rancangan terdapat pada Bab III dan status bukti pada Bab IV. Gunakan model
+  refit EMA S3 serta konfigurasi yang cocok; jangan melatih ulang atau membuat
+  screenshot/hasil uji aplikasi fiktif. Saat aplikasi selesai, lengkapi bukti nyata.
+
+[Rincian sumber, revisi, pemeriksaan, dan batas akses Instagram](../../SERAH_TERIMA_AI.md).
+Bagian berikut dipertahankan sebagai riwayat konteks proposal dan eksperimen lama.
+
+
+[Naskah proposal historis yang diserahkan penulis](PROPOSAL-MALIK-HARIYANTO-TANPA-NRMSE.docx) menjadi rujukan untuk rumusan masalah, hipotesis, dan rancangan awal penelitian. Naskah disimpan sesuai berkas kiriman. Gunakan catatan berikut saat membaca bagian metode yang masih menggambarkan rencana sebelumnya.
 
 ## Rumusan penelitian
 

@@ -1,3 +1,49 @@
+## Naskah skripsi direvisi ke LMF final; Streamlit menjadi luaran lanjutan · 8 Desember 2026
+
+**Keputusan pengguna:** memilih Kode2 residual LMF sebagai model final dan meminta seluruh naskah, arsitektur, hasil, flowchart serta format diperbarui. Bentuk/susunan gambar lama harus dipertahankan. Pengguna menyetujui memperbaiki ketidaksesuaian yang ditemukan. Kemudian pengguna memberi contoh skripsi AES dan menyatakan **nanti akan membangun Streamlit karena luaran diwajibkan berbentuk Streamlit**. Ini menambahkan rancangan prototipe pada revisi naskah, **bukan instruksi mengklaim aplikasi sudah dibuat/diuji atau menjalankan deployment sekarang**.
+
+### Berkas privat dan hasil revisi
+
+Sumber: unggahan `Skripsi-Malik-Revisi (1).docx`, `PANDUAN SKRIPSI REAL.pdf`, dan contoh `Screenshot 2026-11-24 210615.pdf`. Dokumen asli tidak ditimpa. Naskah asli masih memakai dataset1340, satu sekolah, split1070/270, seed/loss/head/attention lama, checkpointA/B dan S3belumtest. Contoh AES merupakan83halamanPDFscan tanpa layerteks, beberapa berupa spread dalam urutan terbalik. Ditinjau pada abstrak, daftarisi/gambar, GUIhalcetak113–116, lingkunganuji danhasil; OCR7spread relevan tersimpanprivat. Metode contohTF-IDF/Word2Vec/GLSA danhasil/identitas/screenshot tidak disalin sebagai penelitianpengguna. Contoh memakai sitasinumerik, tetapi **pedoman pengguna menetapkanAPA**, sehingga APA tetapdipakai.
+
+Hasil **privat**, tidak dipush:
+- `/workspace/hasil_skripsi_lmf/Skripsi_Malik_LMF_Rencana_Streamlit.docx`.
+- PDFpratinjau dengan basename sama.
+- `/workspace/hasil_skripsi_lmf/Paket_Skripsi_Malik_LMF_Streamlit.zip`: satuZIP4.511.769byte,11anggota: DOCX+PDF+BACA_DULU.txt+empatdiagramSVG/PNG. SHA256 `a3cb0487ffe962d76f2f77ad04c7e7ed30d232b7dfecc3d35743e85a47edd2ed`. CRC dan byte seluruhanggota diverifikasi.
+- Builder/editornaskah privat `/tmp/skripsi_lmf/build_thesis.py`, narasi`thesis_content.py`, `write_methods.py`, `write_results.py`, `write_streamlit.py`, `format_apa.py`; diagram`build_diagrams.py`; fieldhalaman`update_index_pages.py`; checker`check_thesis.py`; bukti`qa.json`,`structure.json`,`index_pages.json`,PDFproofPNG. Jangan menganggap berkas ini sourceaplikasiStreamlit; belum ada aplikasi.
+
+DOCXSHA `2be03db0ac6d182619c78d47a6a8e493e1ea1115d9ae755c7c0ada4b7bf70fd3`, PDFSHA `3b41c1116aa4539ae522a52efa4bdef55c993ac5ab05b4717e59c96769129b70`. **107halamanPDF,85halamanBabI–V,36tabel,5gambarisi+2logo,22persamaanWordeditable**. Latarbelakang1045kata; abstrakID/ENmasing-masing<200kata. Bagian administratif yang datanya belum diberikan (penguji/tanggal/tandatangan/riwayathidup) berupa kolomkosong, bukan dokumen yang sudah disahkan. Judul diperluas ke jawaban esai BahasaIndonesia tanpa klaimkelasXI karena kolomkelas tidak tersedia pada sumberfinal; kecocokan judulterdaftar tetap masukcatatanadministratif di BACA_DULU.
+
+### Konteks data yang dikoreksi
+
+Dataset final2690jawaban/269siswa, **empat sekolah**, bukanSMA Negeri1Bangkalan: SMAN1Porong210jawaban/21siswa; SMAN3Pamekasan1030/103; SMKKrian1Sidoarjo1350/135; SMKN55Jakarta100/10. 264kelompokterhubung, development2130/211kelompok danTEST560/53kelompok. Sekolah/ID tidak menjadi fitur. Label sumberdipertahankan; nollegalIsi0–4/lain0–2; dua baris0diTEST/tidakadacontoh0development. Prosedur skoracuan mengikuti dokumentasisumberpenelitian; validasidomain tidak disebut uji reliabilitasguru.
+
+Model/rendahnyaalpha/hasilnumerik tetap sama dengan auditLMF tepatdi bawah. CodeSHA`fa7f6245b26e59627a7bd6f0bbf1add77fd4c47fd231709d256f0e4968a88b98`, sourcepin7287f04. Tidak mengubah notebook, HP, data atau model. Tiga teks soal→kunci→jawaban ditokenisasi pada encoderjalurmasing-masing; **seluruhurutan gabungan** diwindow512/1024,overlap128; tidak memakai konteks192/soal64 atau mengulangsoal setiapwindow. Segmentmaskjawaban mencakup penanda segmen, bukan hanya katajawaban; fallbackCLS pada windowtanpasoal dan konteksnol bila tanpaanswer. Rubrik reference_only, bukanencoding/query. Semua skenario ScalarMix4pertraitperencoder/promptattention/meanantarwindow/empatMLP256GELUdropout.30linear/intertraitattention. S3concat+alphaLMFrank4; BGEfrozen di luarEMA. Seed42, lossMSEuniform4, wd.03(kecualialpha0), EMAsemuaskenario, bestepochpoolednormalizedRMSE4/refit5/10/4, tanpa head/loss/metrik total.
+
+BabIV menggunakan hasil **run kode2** (S1QWK0.440312/S2 .352356/S3 .441157); tidak mencampur S1lama. S3TESTmeanRMSE.319913/Pearson.524900/AC2.970685; 324/560all4=57.86%,1914/2240seltrait=85.45%. Selisih sangat tipis atas S1padaQWK tetapi S1lebihbaik RMSE/Pearson/AC2 dan ketepatan. Kesimpulan tidak menyatakan LMF unggul konsisten/signifikan; riwayat pemakaianTEST, satu seed, kelas timpang, label0absenlatih, reliabilitasgurubelumdiukur tetapdinyatakan.
+
+### Format, diagram dan QA
+
+PedomanBabVI: A4, margin4kiri/3lain, TNR12/judul14tebal, spasi1.5(abstract1), captiontabeldiatas/gambardibawah, tabel12/headerulang, numberingWord, persamaanOMMLeditable, romawiawal/ArabicBabI/firstchapterfootercenter dan headerkananhalamanlanjutan, APAalfabetis. Pedomanpenelitian mensyaratkaninti≥70halaman; naskah85inti. Referensiasalmetodeklasik dipertahankan bersama jurnal/prosidingmutakhir danbuku; tidak menganggap semua paperklasik berumur≤5tahun. ReferensiLMFLiu2018ACL/P18-1209 diperiksa melalui XMLmetadataresmiACLdiGitHub, bukan metadatarekaan. SumberStreamlit adalahrepositori resmi yang dibaca; tanggalpublikasitidakdipastikan sehingga(t.t.).
+
+Empatdiagramdirekonstruksi sebagaigambarilmiahSVGresolusiPNG3000px denganbentuk/warna/arah/susunannodelama: G2.2BGE danhiddenstatesAES; G3.1lima tahapCRISP-DM; G3.2INPUT/PROSES/OUTPUTdanduaencoder (kiri4blokRoBERTa/kanan5blokBGE sepertiasal); G3.3duaencoder→fusion→empathead→output. DiagramCRISP-DMteoritis danlogouniversitas tetap. Tidak membuat screenshotStreamlitfiktif.
+
+QA`python /tmp/skripsi_lmf/check_thesis.py`exit0:1791assertionsstruktural/numerik (banyak merupakan pemeriksaanpertablecell, **bukan1791ujipenelitian**). MetrikOOF/TEST12trait danmacro/counts/confusionscocokdenganaudit; teksmetodelama dibersihkan; semua margin/font/tablewidth;**154 PAGEREF field** cocoklayout. Native numbering diulangmulai1setiaplist (startOverrideexplicit untukWord/LibreOffice); tidak meneruskan14padaKesimpulan. DOCXCRC/22OMML/7gambar/bookmarkpasang/tanpamacro/commentlama. LibreOfficeheadlessPDF107halaman, nomorTOC/daftartabel/gambar/lampiran diisi dari posisi render, kemudianrenderulang dan stabil. Screenshotproofcover/abstrak/TOC/methods/figures/results/Streamlitstatus/conclusion/bibliog/annex dibaca; tidak adabodytextkeluarmargin/halamankosong.
+
+**BatasfontPDF:** DOCXmenetapkanTimesNewRoman. Lingkungan tidak mempunyai fontMicrosofttersebut; PDFpratinjau memakaiLiberationSerif. BACA_DULU menjelaskan bukaDOCXdiWordyangpunyaTNR→Ctrl+A,F9→eksporPDFcetak; paginasi dapatberubah. Jangan mengklaimPDFmengembedTNRatau administrasisudahdisahkan. Dokumenriwayatoriginal/berkascontoh/pedoman/workbook/bobot tidak dimasukkanZIPdan tidakdipublishGitHub.
+
+### Streamlit: belum dibangun, kebutuhan untuk tahap berikutnya
+
+Usermenyatakan“nanti kita bakal bikin streamlit karena outputnya katanya harus dalam bentuk streamlit”. Rancangan dimasukkan dalamtujuan/batasan/sistematika/teori2.1.24, subbab3.10dan4.3,abstrak serta kesimpulan/saran. Scope lama“aplikasi/deployment di luar penelitian”diperbaiki menjadi **prototipeStreamlitluaranlanjutan;modelselesai,implementasi/ujifungsional/screenshot/wakturesponsbelumada**. JanganmembuatGUIhasilpalsu atau menyebutsemualuaranselesai.
+
+Spesifikasiyangditulis: tigatekswajib, S3LMFdefault, empatrawscore+categorysesuairubrik, rubrikuntukdibaca bukaninputencoder; skoracuanopsionalhanyadibandingkan setelahprediksi. JanganmenghitungQWK/Pearson/AC2dariempattraityangdiflattenpadasatujawaban. MuatS3/refit/model_final_refit.ptjenisEMA+configuration.json/code2yangcocok; frozenBGEbackbonedanown-tokenizer/revisiontetapdibutuhkan karena tidakikutstate_dicttrainable. Tidakperlutrainulang. TabelrencanaujimenyatakanseluruhstatusDirencanakan;4.3memisahkanartefakmodelterlatihdariaplikasi belum dibuat. UImemerlukanvalidasiteks, kesepadananinferensidengannotebook, strictcheckpoint/range/tiepolicy, cachesumberdayamodeltanpamenyimpantextsiswasecaraglobal/pemisahansesi. Kebutuhanmemory/hostingharusdiujinyata; janganmenjanjikanhostinggratiscukup.
+
+Langkahlanjutsaatuserbenar-benarmemintaimplementasi: ekstrakmodulinferensiminimalyangpersisarsitekturcode2tanpamenjalankantrainingcell;siapkancheckpointfinaldanconfigprivat; bangunStreamlitdanukurfungsi/forward/reload/paritas/latensi; baruisi4.3denganscreenshotdanhasilactual. Jangan mengganti model/alpha/LRsesudahmelihatTEST. Userbelummemintadeploymentnow.
+
+### Instagram
+
+Pengguna meminta membaca akun publikdarmalaksana. Tidakadatoolpencariansosialyangtersedia, aksesHTTPSnormalkeURLyangdiberikanditolakproxy“Tunnel connection failed:403Forbidden”. Kontenpostingtidakdibaca/tidakdikutip; tidakmengklaimloginatauaksesakunberhasil,tidakmengakaliaksesdenganproxy. Penolakanmerupakanbatasjaringan,bukanbuktiakunprivatatauartikelnyaapa. Perbaikan naskah tetapberdasarkanpedoman/model/hasilterverifikasi. Pengguna sudah diberitahubatasini.
+
 ## Audit hasil pengguna: Kode 2 residual LMF dan perbandingan concat · 8 Desember 2026
 
 Pengguna mengunggah satu Ringkasan_Penelitian.xlsx, tiga Excel04, tiga Excel05 dan tiga configuration.json setelah masalah download. File berhasil dibaca dan dipetakan lewat konfigurasi serta ringkasan, bukan urutan/nama file yang berulang. Ini hasil **Kode 2 concat + residual LMF**, bukan unggahan ulang Kode1. Tidak ada instruksi mengubah model/hyperparameter atau melatih ulang. Workbook/identitas/teks/prediksi individual tetap privat; publikasi hanya catatan agregat ini.

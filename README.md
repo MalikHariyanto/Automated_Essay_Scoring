@@ -14,6 +14,8 @@ Panduan unduh ulang ZIP LMF setelah download batal tersedia pada bagian terbaru 
 
 [Audit hasil residual LMF dan perbandingan concat](SERAH_TERIMA_AI.md#audit-hasil-pengguna-kode-2-residual-lmf-dan-perbandingan-concat--8-desember-2026) sudah tersedia dalam serah terima.
 
+[Revisi naskah ke LMF final dan rencana luaran Streamlit](SERAH_TERIMA_AI.md#naskah-skripsi-direvisi-ke-lmf-final-streamlit-menjadi-luaran-lanjutan--8-desember-2026) dicatat pada serah terima. Naskah dan berkas hasil siswa tetap privat.
+
 [Konteks penelitian dan naskah skripsi terbaru](docs/skripsi/README.md)
 
 Eksperimen dipisahkan menjadi tiga kelompok. Buka folder kelompok untuk notebook Colab, source code, dan hasilnya.
