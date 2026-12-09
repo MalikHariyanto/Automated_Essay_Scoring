@@ -1,3 +1,98 @@
+## Implementasi aplikasi Streamlit di repo terpisah · 9 Desember 2026
+
+**Pembaruan status penting:** pada 8 Desember, Streamlit masih dicatat sebagai luaran lanjutan yang belum dibangun. Sejak 9 Desember, source code aplikasi awal sudah dibuat dan dikomit pada repository terpisah **[MalikHariyanto/Aplikasi-AES](https://github.com/MalikHariyanto/Aplikasi-AES)**. Catatan 8 Desember di bawah tetap dipertahankan sebagai riwayat sesuai tanggalnya; status implementasi terkini mengikuti bagian ini.
+
+### Lokasi source dan dokumentasi
+
+- Repository penelitian dan eksperimen: [Automated_Essay_Scoring](https://github.com/MalikHariyanto/Automated_Essay_Scoring).
+- Repository aplikasi Streamlit: [Aplikasi-AES](https://github.com/MalikHariyanto/Aplikasi-AES).
+- Serah terima teknis aplikasi: [Aplikasi-AES/SERAH_TERIMA_AI.md](https://github.com/MalikHariyanto/Aplikasi-AES/blob/main/SERAH_TERIMA_AI.md).
+- README aplikasi: [Aplikasi-AES/README.md](https://github.com/MalikHariyanto/Aplikasi-AES/blob/main/README.md).
+- Model privat: Hugging Face repository \`Mahasena/AES-LMF\`.
+
+Pembagian tanggung jawab: repository ini tetap menjadi sumber kebenaran penelitian, eksperimen, data dan hasil evaluasi; Aplikasi-AES menjadi source implementasi antarmuka dan inferensi. Model tetap di-host terpisah pada Hugging Face Model Hub privat.
+
+### Implementasi yang sudah masuk source aplikasi
+
+Aplikasi Streamlit pada branch \`main\` memiliki:
+
+1. Dashboard, Penilaian Esai, Riwayat Penilaian, dan Informasi Model.
+2. Input manual untuk soal, jawaban acuan, dan jawaban siswa.
+3. Upload satu dokumen soal, satu dokumen jawaban acuan, serta satu atau beberapa jawaban siswa.
+4. Ekstraksi PDF digital, DOCX, dan TXT. PDF hasil scan/foto belum didukung karena OCR belum tersedia.
+5. Pemrosesan batch per jawaban siswa dengan soal dan acuan yang sama.
+6. Tampilan skor total maksimum 10, empat aspek rubrik, skor kontinu, dan rincian prediksi.
+7. Ekspor Excel dengan sheet Ringkasan dan Rincian Skor.
+8. Riwayat penilaian sementara selama sesi aplikasi, belum memakai database permanen.
+
+Batas upload yang tertulis di source: 20 MB per file dan 100 MB untuk keseluruhan batch. Keterangan lengkap implementasi dan batasan tersedia di README dan serah terima repository aplikasi.
+
+### Kesesuaian dengan model penelitian
+
+Aplikasi dirancang untuk menggunakan **S3 Residual LMF Kode 2** sebagai model inferensi final. Tidak ada training ulang yang dilakukan oleh aplikasi.
+
+Source aplikasi memuat:
+- Arsitektur empat head untuk Isi, Organisasi, Kebahasaan, dan Mekanik.
+- Indonesian RoBERTa serta BGE-M3; BGE-M3 dimuat terpisah dan dibekukan.
+- Residual low-rank fusion pada S3 dengan rank 4.
+- Tiga input teks wajib: soal, jawaban acuan, dan jawaban siswa.
+- Konversi empat prediksi kontinu ke kategori rubrik 0–4, 0–2, 0–2, dan 0–2; jumlah maksimum 10.
+- Validasi skenario S3, varian arsitektur/fusion, penanda bobot EMA, checksum checkpoint melalui complete.json, hash source Kode 2, dan pemuatan state dict secara strict.
+
+Hash source Kode 2 yang dipin pada modul inferensi aplikasi adalah \`fa7f6245b26e59627a7bd6f0bbf1add77fd4c47fd231709d256f0e4968a88b98\`. Artefak yang diminta dari Model Hub adalah configuration.json, complete.json, dan model_final_refit.pt. Encoder, tokenizer, serta revision mengikuti konfigurasi checkpoint. Detail implementasi teknis berada di Aplikasi-AES/inference.py dan Aplikasi-AES/model.py.
+
+Hasil penelitian tidak berubah karena implementasi UI ini. Model yang dipilih tetap Kode 2 residual LMF. Angka evaluasi tetap merujuk ke audit hasil Kode 2 pada bagian berikutnya; aplikasi belum menghasilkan evaluasi penelitian baru. Jangan mengklaim aplikasi meningkatkan metrik model.
+
+### Pembaruan desain antarmuka
+
+Pengguna meminta hasil akhir dan keseluruhan komposisi mengikuti konsep Claude yang sebelumnya dipilih, kemudian disesuaikan dengan tema AES. Arah tema saat ini **Emerald Sunset**: emerald/teal, latar off-white/mint, dan aksen warm orange/peach.
+
+Commit UI terakhir memperbarui navigasi sidebar, gaya tab Input Manual/Upload File, panel hasil, kartu skor total, grid empat aspek, rincian prediksi yang dapat dibuka, statistik batch, dan empty state. Ini adalah implementasi source terbaru yang menunggu tinjauan visual pengguna pada aplikasi yang sudah berjalan; belum dianggap sebagai persetujuan desain final.
+
+### Riwayat commit aplikasi yang relevan
+
+- \`472bf6ee\` — UI Emerald Sunset dengan input manual dan upload file.
+- \`83c7f2b5\` — dependensi ekstraksi PDF dan DOCX.
+- \`1c8526fc\` — pembacaan Hugging Face Secrets dari environment.
+- \`f0ff497f\` — Docker runtime untuk Hugging Face Spaces.
+- \`f3e77839\` — tema Streamlit Emerald Sunset.
+- \`3bd16e1d\` — perbaikan navigasi Dashboard ke Penilaian Esai.
+- \`dd1ffeea\` — penyesuaian palet dan aksen warm orange.
+- \`322ffa2e\` — redesain navigasi dan kartu hasil penilaian.
+
+Commit UI terbaru: [322ffa2e9ec25e34e3fd0d82cd70e3854a35ef5d](https://github.com/MalikHariyanto/Aplikasi-AES/commit/322ffa2e9ec25e34e3fd0d82cd70e3854a35ef5d).
+
+### Status verifikasi — jangan disamakan dengan status implementasi
+
+| Area | Status |
+|---|---|
+| Source aplikasi dan alur UI | Sudah dikomit |
+| Source integrasi model dan pemeriksaan checkpoint | Sudah tersedia |
+| Model privat dan konfigurasi aplikasi | Identitas repo/artefak dirujuk source; pemuatan runtime belum dibuktikan |
+| Pengujian end-to-end | Belum terverifikasi |
+| Parity prediksi dengan notebook Kode 2 | Belum terverifikasi |
+| Pengujian PDF/DOCX/TXT dan batch | Belum terverifikasi |
+| Ekspor Excel dengan data uji nyata | Belum terverifikasi |
+| Pengukuran RAM, cold start, dan latensi | Belum terverifikasi |
+| Deployment aktif dan URL publik | Belum terverifikasi |
+| Persetujuan visual UI terbaru | Menunggu screenshot/tinjauan pengguna |
+
+Repository aplikasi menyediakan instruksi Streamlit Community Cloud serta Dockerfile untuk runtime Hugging Face Spaces. Keberadaan konfigurasi tersebut tidak membuktikan deployment sudah berhasil. Token Hugging Face harus dimasukkan melalui Secrets dan tidak boleh disimpan di GitHub.
+
+### Tindak lanjut lintas repository
+
+1. Konfigurasikan HF_REPO_ID dan HF_TOKEN pada lingkungan hosting, lalu buktikan checkpoint dapat dimuat dan seluruh validasi lolos.
+2. Lakukan smoke test dan parity test dengan soal, jawaban acuan, dan jawaban siswa yang sama persis dengan notebook Kode 2. Simpan empat skor kontinu, empat skor kategori, versi library, dan device untuk pembandingan.
+3. Uji input manual, PDF digital, DOCX, TXT, batch, file rusak, ukuran file, dokumen gagal, serta ekspor Excel.
+4. Ukur cold start, RAM puncak, latensi inferensi, dan stabilitas batch pada runtime target.
+5. Tinjau screenshot UI terbaru terhadap konsep Claude dan tema Emerald Sunset; revisi hanya berdasarkan tampilan aktual.
+6. Catat URL dan status deployment hanya setelah aplikasi benar-benar berjalan.
+7. Setelah perubahan preprocessing atau arsitektur inferensi, sinkronkan source dengan Kode 2 dan ulangi parity test. Jangan mengubah checkpoint, alpha, atau hyperparameter hanya untuk menyesuaikan hasil aplikasi.
+
+**Batas klaim:** pembuatan source aplikasi adalah progres implementasi luaran, bukan bukti aplikasi sudah tervalidasi atau model penelitian telah berubah. Tidak ada teks jawaban siswa, identitas siswa, workbook privat, token, atau bobot model privat yang ditambahkan ke dokumentasi publik ini.
+
+---
+
 ## Naskah skripsi direvisi ke LMF final; Streamlit menjadi luaran lanjutan · 8 Desember 2026
 
 **Keputusan pengguna:** memilih Kode2 residual LMF sebagai model final dan meminta seluruh naskah, arsitektur, hasil, flowchart serta format diperbarui. Bentuk/susunan gambar lama harus dipertahankan. Pengguna menyetujui memperbaiki ketidaksesuaian yang ditemukan. Kemudian pengguna memberi contoh skripsi AES dan menyatakan **nanti akan membangun Streamlit karena luaran diwajibkan berbentuk Streamlit**. Ini menambahkan rancangan prototipe pada revisi naskah, **bukan instruksi mengklaim aplikasi sudah dibuat/diuji atau menjalankan deployment sekarang**.
