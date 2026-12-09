@@ -1,3 +1,5 @@
+Pembaruan aplikasi 9 Desember: [UI sesuai referensi dan hasil diagram donat](https://github.com/MalikHariyanto/Aplikasi-AES/commit/9390192); 7 tes UI teknis lulus, verifikasi model privat masih terpisah.
+
 # Automated Essay Scoring
 
 ## Baca dahulu: status lintas chat

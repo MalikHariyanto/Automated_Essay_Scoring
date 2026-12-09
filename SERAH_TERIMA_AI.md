@@ -1,3 +1,11 @@
+## Streamlit diselaraskan dengan gambar dan HTML pengguna · 9 Desember 2026
+
+Perubahan tampilan aplikasi sudah dipush ke [Aplikasi-AES/main, commit9390192](https://github.com/MalikHariyanto/Aplikasi-AES/commit/9390192). Layout mengikuti referensi terang pengguna (sidebar mint/menu emerald, dua panel membulat, tab manual/upload, aksi oranye). Panel hasil memakai SVG donat bersegmen empat aspek, legenda, empat kartu dan tabel rentang/kontinu/kategori. Segmen menunjukkan kategori per aspek sebagai bagian dari maksimum10; abu-abu sisa. Jumlah kontinu terpisah; tidak ada head total baru. Tidak menyalin heuristik/demo evidence dari HTML unggahan. Inferensi/model/tokenizer/checkpoint tidak diubah.
+
+7 tes teknis UI lulus. Browser headless desktop1536×1024 dan HP390×844 memverifikasi empty state dan fixture hasil (4segmen/kartu/baris), tanpa overflow halaman/errorJS. Screenshot diperiksa lokal; fixture bukan hasil model penelitian dan tidak tersedia sebagai mode produksi. Akses model privat/parity notebook/end-to-end/deployment tidak diuji pada pekerjaan UI ini. Detail ada di serah terima aplikasi; persetujuan visual akhir tetap pengguna. Tidak ada data siswa, token, HTML unggahan atau bobot privat dipublikasikan.
+
+---
+
 ## Implementasi aplikasi Streamlit di repo terpisah · 9 Desember 2026
 
 **Pembaruan status penting:** pada 8 Desember, Streamlit masih dicatat sebagai luaran lanjutan yang belum dibangun. Sejak 9 Desember, source code aplikasi awal sudah dibuat dan dikomit pada repository terpisah **[MalikHariyanto/Aplikasi-AES](https://github.com/MalikHariyanto/Aplikasi-AES)**. Catatan 8 Desember di bawah tetap dipertahankan sebagai riwayat sesuai tanggalnya; status implementasi terkini mengikuti bagian ini.
