@@ -1,3 +1,9 @@
+## Status luaran Streamlit terbaru · 9 Desember 2026
+
+Prototipe awal aplikasi Streamlit kini sudah diimplementasikan pada repository terpisah [Aplikasi-AES](https://github.com/MalikHariyanto/Aplikasi-AES). Aplikasi menggunakan source inferensi S3 Residual LMF Kode 2 dan menyediakan input manual, upload dokumen, hasil empat aspek, riwayat sesi, serta ekspor Excel. Status ini memperbarui rencana pada catatan 8 Desember di bawah: **source aplikasi sudah dibuat, tetapi pengujian end-to-end, parity terhadap notebook, benchmark runtime, dan deployment belum terverifikasi**.
+
+Lihat [serah terima teknis aplikasi](https://github.com/MalikHariyanto/Aplikasi-AES/blob/main/SERAH_TERIMA_AI.md) dan [serah terima lintas proyek](../../SERAH_TERIMA_AI.md).
+
 # Konteks penelitian AES multi-trait
 
 ## Acuan percakapan final · 8 Desember 2026
