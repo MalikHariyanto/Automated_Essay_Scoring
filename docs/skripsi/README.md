@@ -1,3 +1,5 @@
+Pembaruan naskah 9 Desember 2026: revisi multi-trait/LMF dan implementasi UI Streamlit selesai dalam paket privat DOCX/PDF. [Rincian dan batas verifikasi](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/aes-learning/SERAH_TERIMA_AI.md). Model penelitian tetap; integrasi bobot privat/parity belum terverifikasi.
+
 ## Status luaran Streamlit terbaru · 9 Desember 2026
 
 Prototipe awal aplikasi Streamlit kini sudah diimplementasikan pada repository terpisah [Aplikasi-AES](https://github.com/MalikHariyanto/Aplikasi-AES). Aplikasi menggunakan source inferensi S3 Residual LMF Kode 2 dan menyediakan input manual, upload dokumen, hasil empat aspek, riwayat sesi, serta ekspor Excel. Status ini memperbarui rencana pada catatan 8 Desember di bawah: **source aplikasi sudah dibuat, tetapi pengujian end-to-end, parity terhadap notebook, benchmark runtime, dan deployment belum terverifikasi**.

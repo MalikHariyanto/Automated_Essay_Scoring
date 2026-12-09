@@ -1,3 +1,25 @@
+## Naskah multi-trait dan implementasi Streamlit diperbarui · 9 Desember 2026
+
+Pengguna meminta melanjutkan revisi skripsi mengikuti contoh AES sebagai acuan penyajian, tetapi tetap memakai format/pedoman dan sitasi sendiri. PDF contoh unggahan terbaru byte-identik dengan contoh sebelumnya (SHA2562351c5b93c96d0d0914787962c8751c581aab59e2a0d756422ded76f9133a394). Naskah tidak menyalin metode GLSA/TF-IDF, hasil, screenshot, identitas, atau gaya sitasi numerik contoh. APA nama-tahun tetap mengikuti pedoman pengguna.
+
+### Hasil privat, tidak diunggah ke GitHub
+
+Folder `/workspace/hasil_skripsi_lmf_9Desember/` berisi `Skripsi_Malik_Multi_Trait_LMF_Streamlit_9Desember.docx`, PDF pratinjau basename sama, CATATAN_REVISI.txt, dan diagram. Paket tunggal `Paket_Skripsi_Multi_Trait_LMF_Streamlit_9Desember.zip` berukuran6.740.730byte; SHA256b01031ac9066bb912329c960b65c155c2c2d66c08e06d7407d40d0be410edf7b. Builder privat terpisah `/tmp/skripsi_lmf_9des/`; keluaran revisi8Desember tetap utuh. DOCXSHA d96da2f8cd04ab1b04921d45bc1676c3cd9439e95b8b1a18db1b9a4e4b306a00; PDFSHA19f364d8b92fb29b20a1b4db1837b486edec35c0e75633be211ad32ffced4fe2.
+
+### Isi yang diselaraskan
+
+Abstrak/tujuan/batasan/BabIII–V sekarang mencatat implementasi UI, bukan lagi aplikasi belum dibangun. BabII memperjelas empat target/head yang berbagi representasi dan konteks; ProTACT memakai trait-similarity loss/cross-prompt, sedangkan kode lokal tidak mengadopsi loss atau protokol tersebut. TRATES bukan bukti kode final mengenkode rubrik. LMF asli multimodal diadaptasi menjadi dua encoder teks dengan residual; tidak mengklaim gambar/audio. Tabel penelitian terdahulu menambah Doetal2023 dan menyesuaikan kaitan tiap sumber.38referensi, pasangan nama rujukan teks/tabel–daftar pustaka diperiksa; metadata ProTACT dari BibTeX repositori penulis dan metadata LMF ACL tersimpan. Tidak mengklaim seluruh sumber/DOI historis diverifikasi ulang.
+
+3.10 menjadi Perancangan dan Implementasi Prototipe Streamlit;4.3 menjadi Implementasi dan Pengujian Antarmuka Streamlit. Mencakup manual/uploadPDFdigital/DOCX/TXT,batch,sesi/Excel, privateModelHub,kontrakcheckpoint,donat+4baris/rinciantertutup. VersiUI3819877. Dua screenshot UI sendiri (manual/upload keadaanawal) ditambahkan; tidak menampilkan skorfixture sebagai hasil model.9tes teknis UI dan browser ditulis dengan batas bukti yang jelas. Pemuatan bobotprivat,paritynotebook,uji format/batch menyeluruh,kinerja/deployment tetap belumterverifikasi. Seluruh angka evaluasi LMF, label, arsitektur, hyperparameter, data dan notebook tidak diubah.
+
+### Format dan QA
+
+A4margin4kiri/3lain,TNR12/judul14,spasi1.5(abstract1),caption/APA/fieldWord dipertahankan. PDF112halaman/89intiBabI–V,38tabel,7gambarisi+2logo,22OMML,162PAGEREFstabil. AbstrakID184/EN191kata,latarbelakang1055kata. Checkerexit0:1.888assertionstruktural/numerik (bukan1888ujipenelitian). Metrik/count/confusion sumberLMF diverifikasi, perubahanstatusaplikasi diuji, sampelcover/abstract/TOC/metode/UI/tabelhasil/kesimpulan/bibliografiditinjauvisual. ZIPCRCdanbyteanggota sama denganberkasasal.
+
+**Batas font:** PDFpratinjau LiberationSerif/substitusisimbol; DOCXTNR. Untuk cetak bukaWorddenganTNR→perbaruifield→eksporulang; paginasi dapatberubah. Administrasitanggal/penguji/tandatangan tetapkosong. Tidak ada berkasprivat,siswadata,token,bobot yang dipush.
+
+---
+
 ## Panel hasil Streamlit ringkas tanpa label prediksi kontinu · 9 Desember 2026
 
 Pengguna meminta hasil tidak memanjang/scroll dan menghilangkan tulisan prediksi kontinu. [Aplikasi-AES/main commit3819877](https://github.com/MalikHariyanto/Aplikasi-AES/commit/3819877) memakai donat kecil kiri + empat baris skor kategori kanan; tabel/kontinu di Lihat rincian tertutup default, tombol Excel langsung di bawah. Tidak ada head/transformasi skor baru, inferensi/model tidak diubah. Min-height790px dihapus; tidak membuat scrollbar internal.
