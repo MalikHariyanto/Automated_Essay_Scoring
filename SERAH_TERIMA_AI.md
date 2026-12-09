@@ -1,3 +1,11 @@
+## Panel hasil Streamlit ringkas tanpa label prediksi kontinu · 9 Desember 2026
+
+Pengguna meminta hasil tidak memanjang/scroll dan menghilangkan tulisan prediksi kontinu. [Aplikasi-AES/main commit3819877](https://github.com/MalikHariyanto/Aplikasi-AES/commit/3819877) memakai donat kecil kiri + empat baris skor kategori kanan; tabel/kontinu di Lihat rincian tertutup default, tombol Excel langsung di bawah. Tidak ada head/transformasi skor baru, inferensi/model tidak diubah. Min-height790px dihapus; tidak membuat scrollbar internal.
+
+9 tes teknis UI lulus. Browser fixture desktop1366×768/1536×864/1100×700 menunjukkan seluruh hasil utama dan tombol Excel muat viewport awal; HP390×844 tanpa overflow, rincian dapat ditoggle mouse/keyboard. Screenshot diperiksa. Mobile tetap vertikal dan rincian terbuka/input panjang dapat membutuhkan scroll. Tidak mengklaim uji bobot privat/parity/deployment. Detail ada di serah terima aplikasi.
+
+---
+
 ## Streamlit diselaraskan dengan gambar dan HTML pengguna · 9 Desember 2026
 
 Perubahan tampilan aplikasi sudah dipush ke [Aplikasi-AES/main, commit9390192](https://github.com/MalikHariyanto/Aplikasi-AES/commit/9390192). Layout mengikuti referensi terang pengguna (sidebar mint/menu emerald, dua panel membulat, tab manual/upload, aksi oranye). Panel hasil memakai SVG donat bersegmen empat aspek, legenda, empat kartu dan tabel rentang/kontinu/kategori. Segmen menunjukkan kategori per aspek sebagai bagian dari maksimum10; abu-abu sisa. Jumlah kontinu terpisah; tidak ada head total baru. Tidak menyalin heuristik/demo evidence dari HTML unggahan. Inferensi/model/tokenizer/checkpoint tidak diubah.
