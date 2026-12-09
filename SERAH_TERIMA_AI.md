@@ -1,3 +1,11 @@
+## Paket skripsi dipublikasikan atas permintaan pengguna · 9 Desember 2026
+
+Pengguna secara eksplisit meminta paket revisi diunggah ke repository **Automated_Essay_Scoring**, bukan Aplikasi-AES, dan meminta link download. Instruksi ini mengizinkan publikasi paket skripsi revisi yang sebelumnya disimpan privat. Catatan status privat pada entri historis dan CATATAN_REVISI.txt di dalam paket merujuk status saat paket dibuat; status terbaru mengikuti entri ini.
+
+[Unduh paket skripsi multi-trait LMF dan Streamlit](https://github.com/MalikHariyanto/Automated_Essay_Scoring/raw/refs/heads/codex/aes-learning/downloads/skripsi/Paket_Skripsi_Multi_Trait_LMF_Streamlit_9Desember.zip). Paket tunggal berisi DOCX, PDF pratinjau, catatan revisi, dan diagram; 13 anggota;6.740.730byte;SHA256b01031ac9066bb912329c960b65c155c2c2d66c08e06d7407d40d0be410edf7b. Tidak memasukkan dataset/workbook siswa, checkpoint/bobot, token, naskah asli unggahan, pedoman atau PDF skripsi contoh. Angka model/statusuji sama dengan revisi pada entri di bawah. TNR padaDOCX; PDFpratinjau memakai substitusi LiberationSerif. Pemuatan bobotprivat/parity belum terverifikasi.
+
+---
+
 ## Naskah multi-trait dan implementasi Streamlit diperbarui · 9 Desember 2026
 
 Pengguna meminta melanjutkan revisi skripsi mengikuti contoh AES sebagai acuan penyajian, tetapi tetap memakai format/pedoman dan sitasi sendiri. PDF contoh unggahan terbaru byte-identik dengan contoh sebelumnya (SHA2562351c5b93c96d0d0914787962c8751c581aab59e2a0d756422ded76f9133a394). Naskah tidak menyalin metode GLSA/TF-IDF, hasil, screenshot, identitas, atau gaya sitasi numerik contoh. APA nama-tahun tetap mengikuti pedoman pengguna.

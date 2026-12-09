@@ -1,3 +1,5 @@
+**[Download paket skripsi revisi 9 Desember: DOCX, PDF, dan gambar](https://github.com/MalikHariyanto/Automated_Essay_Scoring/raw/refs/heads/codex/aes-learning/downloads/skripsi/Paket_Skripsi_Multi_Trait_LMF_Streamlit_9Desember.zip)** — diunggah atas permintaan pengguna ke repo penelitian AES.
+
 Pembaruan naskah 9 Desember 2026: revisi multi-trait/LMF dan implementasi UI Streamlit selesai dalam paket privat DOCX/PDF. [Rincian dan batas verifikasi](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/aes-learning/SERAH_TERIMA_AI.md). Model penelitian tetap; integrasi bobot privat/parity belum terverifikasi.
 
 ## Status luaran Streamlit terbaru · 9 Desember 2026
