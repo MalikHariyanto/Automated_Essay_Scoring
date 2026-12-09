@@ -1,3 +1,13 @@
+## Isi Dashboard diperbarui; sidebar dan halaman lain tetap · 9 Desember 2026
+
+Pengguna menyetujui preview06 lalu menegaskan hanya Dashboard, karena bar kiri lama sudah cocok. [Source aplikasi diperbarui](https://github.com/MalikHariyanto/Aplikasi-AES/commit/4800cc23e36f7046781f836b3350d5d5433c9a1a). Perubahan dibatasi ke konten kanan Dashboard: dua pilihan input, ilustrasi dokumen, hasil sukses terakhir+dialog/Excel, tiga statistik bergariswarna, dan lima aktivitas terbaru. Data berasal dari sesi, tanpa angka contoh dalam produksi. Statistik riwayat maksimum100; skor0 sah dan kegagalan tidak masuk rata-rata. Fallback hasil sukses sebelumnya tetap tersedia saat run terbaru gagal.
+
+**Scope:** sidebar byte-identik dengan3819877; sharedtheme/panelhasil/konfigtema/inferensi/model tidakdiubah. DashboardCSS hanya dimuat pada halaman Dashboard dan dilepas saat pindah halaman. Satu default tab untuk pintasan manual/upload, minimumStreamlit1.51. Tidak mengubah bobot/HP/metrik/model penelitian atau naskah skripsi pada tugas ini.
+
+15tespytestlulus (1warningreloadNumPy pada harnessisolasiAppTest). Browserheadlessdesktop1440×900/1366×768 danHP390×844 memeriksaempty/fixture,4trait,dialog,tabinputtepat,tanpaoverflowhorizontal/errorJS,serta pelepasangaya setelahpindahhalaman. Screenshotlokal diperiksa;fixture hanya di /tmp dan tests. Ujibobotprivat/parity/deploymenttetap belumdiverifikasi. Detailserahterima ada direpoaplikasi.
+
+---
+
 ## Paket skripsi dipublikasikan atas permintaan pengguna · 9 Desember 2026
 
 Pengguna secara eksplisit meminta paket revisi diunggah ke repository **Automated_Essay_Scoring**, bukan Aplikasi-AES, dan meminta link download. Instruksi ini mengizinkan publikasi paket skripsi revisi yang sebelumnya disimpan privat. Catatan status privat pada entri historis dan CATATAN_REVISI.txt di dalam paket merujuk status saat paket dibuat; status terbaru mengikuti entri ini.
