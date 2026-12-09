@@ -1,3 +1,32 @@
+## Revisi DOCX Motto: Bab IV fokus data, 10 grafik aktual dan cell Colab instan · 9 Desember 2026
+
+Pengguna meminta memperbaiki BabIV yang terlalu menekankan aplikasi, menambahkan grafik/kurva dari output aktual atau kode Colab tanpa training, memakai screenshot Streamlit terbaru, menjaga struktur/Motto/pedoman skripsi, serta menyediakan daftar paper untuk sitasi. Basis adalah unggahan **Skripsi_Malik_Multi_Trait_LMF_Streamlit_9Desember_Motto.docx**, bukan membangun ulang dari naskah awal. Notebook unggahan memuat codeSHAfa7f6245b26e59627a7bd6f0bbf1add77fd4c47fd231709d256f0e4968a88b98. Ringkasan_Penelitian.xlsx terbaru seluruhsheet/sel identik dengan runLMF yang telah diaudit. Tidak ada training/inferensi/evaluasiTEST baru atau perubahan hasil.
+
+### Hasil yang tersedia
+
+- [Paket lengkap revisi Motto, DOCX/PDF/grafik/rujukan](https://github.com/MalikHariyanto/Automated_Essay_Scoring/raw/refs/heads/codex/aes-learning/downloads/skripsi/Paket_Skripsi_Fokus_Data_Motto_Grafik_LMF.zip). 11,526,460byte;52anggota;SHA256ece083b72d7f2a9991b14bf8544760c4fba4d4f7675a8052a3d5656b46dda6db.
+- [Colab satu cell tanpa training](https://colab.research.google.com/github/MalikHariyanto/Automated_Essay_Scoring/blob/codex/aes-learning/skripsi_final/notebook/Grafik_AES_Instan_Tanpa_Training.ipynb); source scripts/grafik_aes_tanpa_training.py. Notebook publik tidak menyimpan output/data siswa.
+- Daftar nama/nomor gambar dan sumbersheet: docs/skripsi/Daftar_Gambar_dan_Sumber.xlsx.
+- Daftar38rujukan dan kegunaan: docs/skripsi/Daftar_Rujukan_dan_Kegunaan_Sitasi.xlsx; versiDOCX dalamZIP. Paper/preprint/skripsi,buku,dan dokumentasi dipisah.9jurnal/prosiding2022–2026 dan8buku; sumberklasik tidak dianggap paper5tahunterakhir/tahunnya tidakdiubah.
+
+Publikasi paket mengikuti otorisasi pengguna yang sebelumnya meminta berkas skripsi diunggah ke repo penelitianAES, bukan Aplikasi-AES. Dataset/workbook asli, bobot, token, PDFcontoh/pedoman dan executed notebook unggahan tidak dipublikasikan. Grafik/CSV hanya memuat agregat kategori/per-epoch, tanpa teks/identitas/prediksi individual siswa.
+
+### Revisi isi dan format
+
+BabIV mempertahankan4.1/4.2 dan seluruhtabel/headinganalisisdata, menambah10grafikaktual. Tiga tabel ujiUI/statusintegrasi lama dihapus;4.3dipadatkan menjadi penyajian model (dua screenshot keadaanawal sourceaplikasi terbaru4800cc2, tanpa fixture/nilai siswa). Keterbatasanilmiah tetap. Motto/Persembahan dan BabI–III beserta diagram asli dibuktikan tidakberubah melalui pemeriksaanXML, selain jangkarbookmark untukdaftarisi.19section,22persamaanWordtetap;36tabel;17gambarisi+2logo.122halamanPDF/98inti;168PAGEREF diperbarui danstabil.
+
+A4margin4kiri/3lain,TNR12/judul14,spasi1.5,keteranganbawahgambar/judultabeldiatas,APAdipertahankan. PDFpratinjau memakai substitusiLiberationSerif karenaTNRtidaktersedia; bukaDOCXdiWordTNR→perbaruifield→eksporPDFcetak. Administrasi tidak direkayasa. DOCXSHA4b108dead7f483c96edcbdb60a84b12c62fe172be490dccf84591649b93aa391;PDFSHAad78e485532f7eb10ed50e01af09f9f8c49bdf62a92fc2073ec180eab99af212.
+
+### Grafik dan code instan
+
+Notebook model asal tidak mengekspor PNG grafik; data ada di **Excel05/Riwayat CV dan Riwayat Refit**, Excel04/SemuaJawaban kolomskor, sertaRingkasan.10gambar:distribusiskoracuan,lossMSECVi5foldS1/S2/S3,kurvaCVmasing-masingS1/S2/S3,refit, QWKpertrait,empatmetrikmakro,matrikskesalahanS3,distribusiacuanvsS3. Kurva memisahkan latihonline dari validasiEMA; refit tidak dibuatkan validasi palsu. Gambar PNG300dpi+SVG danCSVagregat tersedia dalamZIP.
+
+Cell memeriksa skenario/arsitektur/dataset dan mencocokkan riwayat/bestepoch/refit denganringkasan; Excel04 dipetakan berdasarkan metrik, bukan urutanunggah. Bisa membaca folderDriveasli atauZIPbesartanpamengekstrakbobot/cache; hasiljadi satuZIPunduhotomatis. Defaultfolder mengikuti prepare_run_folder notebookpengguna. CPUcukup, tidakmemuatTorch/Transformers. Cellpersisyangdikirim diujiCPUlokal16.65detik,10gambar; waktujaringanDrive/installpaketbisa berbeda.494pemeriksaanstruktural/numerikdokumen/grafik lulus, bukan494eksperimenmodel. ProofvisualMotto/TOC/kurva/matriks/UI/bibliografidiperiksa.
+
+Builder/editor/QAprivat `/tmp/aes_thesis_data_revision/`; hasil `/workspace/hasil_skripsi_fokus_data/`. Dokumen inputMotto dan hasilsebelumnya tidak ditimpa. Modelprivat/parity/deploymenttidak diuji dalamtugasdokumenini.
+
+---
+
 ## Isi Dashboard diperbarui; sidebar dan halaman lain tetap · 9 Desember 2026
 
 Pengguna menyetujui preview06 lalu menegaskan hanya Dashboard, karena bar kiri lama sudah cocok. [Source aplikasi diperbarui](https://github.com/MalikHariyanto/Aplikasi-AES/commit/4800cc23e36f7046781f836b3350d5d5433c9a1a). Perubahan dibatasi ke konten kanan Dashboard: dua pilihan input, ilustrasi dokumen, hasil sukses terakhir+dialog/Excel, tiga statistik bergariswarna, dan lima aktivitas terbaru. Data berasal dari sesi, tanpa angka contoh dalam produksi. Statistik riwayat maksimum100; skor0 sah dan kegagalan tidak masuk rata-rata. Fallback hasil sukses sebelumnya tetap tersedia saat run terbaru gagal.
