@@ -3292,3 +3292,18 @@ perbarui pintumasuk defaultbranch ini agar link tetap menuju konteks terbaru.
 > Pertahankan aturan paper, input GitHub otomatis, dan modul belajar visual.
 > Gunakan NRMSE/NMAE untuk membandingkan error antartrait dan cek register
 > sebelum mengusulkan hipotesis baru.
+## Paket audit sitasi skripsi · 9 Desember 2026
+
+Paket audit sitasi terbaru sudah ditambahkan untuk naskah `Skripsi_Malik_Motto_Fokus_Data_Grafik_LMF.docx`.
+
+- [Unduh paket revisi sitasi](downloads/skripsi/Paket_Revisi_Sitasi_Tahap_Audit.zip)
+- [DOCX revisi sitasi](downloads/skripsi/Skripsi_Malik_Revisi_Sitasi_Tahap_Audit.docx)
+- [Audit sitasi dan indeks](docs/skripsi/Audit_Sitasi_dan_Indeks.xlsx)
+- [Catatan pekerjaan sitasi](docs/skripsi/Catatan_Revisi_dan_Pekerjaan_Tersisa.txt)
+
+Perubahan mencakup penambahan Sugiyono (2019), pemisahan paper utama dari buku/dokumentasi/prosiding, serta penghapusan pemakaian Landis–Koch (1977) dan Nadeau–Bengio (2003) dari teks karena melewati batas teori 20 tahun. Paket memuat sembilan buku dalam rentang 2006–2026.
+
+Label Q1–Q3 atau SINTA1–S2 belum ditetapkan tanpa bukti indeks yang dapat diverifikasi. Akses SCImago dan Crossref pada sesi audit terblokir, sehingga prosiding ACL, preprint, dan skripsi tidak dihitung otomatis sebagai jurnal berkuartil. Excel audit mencatat status ini per sumber. DOCX belum diekspor ulang ke PDF; setelah dibuka di Word, perbarui field daftar isi dan ekspor ulang dengan Times New Roman.
+
+---
+

@@ -1,0 +1,19 @@
+REVISI SITASI — 9 Desember 2026
+
+Status: revisi tahap audit. Syarat indeks paper utama belum dapat disahkan.
+
+Yang diperbaiki:
+- Menghapus Landis–Koch (1977) dan Nadeau–Bengio (2003) dari teks dan daftar pustaka karena melewati batas teori 20 tahun.
+- Mengganti tabel kategori kappa dengan pedoman pembacaan matematis dan batas interpretasi, dengan Gwet (2014). Tidak memindahkan ambang Landis ke Gwet.
+- Menambahkan Sugiyono (2019) pada penjelasan pendekatan kuantitatif dan daftar pustaka. Detail edisi/cetakan perlu dicocokkan dengan buku yang benar-benar dimiliki penulis; tidak disertakan nomor halaman yang belum diperiksa.
+- Terdapat 9 buku dalam rentang tahun 2006–2026. Buku dimasukkan sesuai bidangnya, tidak digunakan sebagai bukti performa AES.
+- Paper utama ditargetkan tahun kalender 2022–2026. Paper 2006–2021 dipertahankan hanya sebagai sumber asal teknologi/teori dalam batas 20 tahun.
+
+Audit belum selesai:
+- Q1/Q2/Q3 harus dibuktikan dengan sumber, tahun penilaian, kategori bidang dan cakupan indeks. Kuartil SJR berbeda dari CiteScore; jangan menyebut keduanya setara tanpa keterangan.
+- Prosiding ACL/LREC, preprint dan skripsi tidak diberi label kuartil jurnal. Sumber ini relevan untuk ProTACT, TRATES, BGE-M3, ScalarMix, dan LMF, tetapi tidak otomatis memenuhi syarat paper utama berjurnal Q1–Q3/SINTA1–2.
+- Akses SCImago gagal HTTP403 termasuk setelah percobaan akses dengan izin. Crossref juga tidak dapat diakses. Tidak dibuat label indeks berdasarkan dugaan.
+- MD Darmalaksana dibaca sebagai masukan penyusunan yang diunggah pengguna. Atribusi seluruh postingan Instagram dalam MD tidak diverifikasi dan tidak dimasukkan sebagai bukti ilmiah AES.
+- Struktur, gambar, field Word dan metrik model dipertahankan. Setelah revisi, perbarui daftar isi/daftar tabel dengan Ctrl+A lalu F9 di Word; paginasi lama perlu diperbarui. DOCX ini belum dirender ulang menjadi PDF.
+
+File Audit_Sitasi_dan_Indeks.xlsx mencantumkan setiap sumber dan statusnya. Naskah ini belum boleh diklaim seluruh referensinya memenuhi standar indeks pengguna.
