@@ -2,9 +2,33 @@
 
 ## Baca dahulu: status lintas chat
 
-[**SERAH_TERIMA_AI.md — status lintas chat, diperbarui 9 Desember 2026**](SERAH_TERIMA_AI.md) memuat riwayat penelitian, keputusan model final, audit hasil, revisi skripsi, serta progres aplikasi Streamlit lintas repository.
+[**SERAH_TERIMA_AI.md — status lintas chat, diperbarui 9 Desember 2026**](SERAH_TERIMA_AI.md)
+memuat hasil E50, kode E51/E52, modul belajar visual, aturan pengguna, dan tautan
+ke branch yang tepat. Status “terbaru” pada catatan lama di bawah merupakan
+riwayat. Baca serah terima sebelum memilih kode atau melanjutkan penelitian.
+
 
 **Aplikasi Streamlit:** [MalikHariyanto/Aplikasi-AES](https://github.com/MalikHariyanto/Aplikasi-AES) · [Serah terima teknis aplikasi](https://github.com/MalikHariyanto/Aplikasi-AES/blob/main/SERAH_TERIMA_AI.md). Source aplikasi sudah dikomit; pengujian end-to-end, parity notebook, dan deployment masih perlu diverifikasi.
+
+
+Hasil Kode 1 concat S1/S2/S3 sudah diaudit dari workbook pengguna; lihat
+[ringkasan audit dan batas interpretasinya](SERAH_TERIMA_AI.md#audit-hasil-pengguna-kode-1-concat-s1s2s3-lengkap--8-desember-2026).
+
+Panduan unduh ulang ZIP LMF setelah download batal tersedia pada bagian terbaru serah terima.
+
+[Audit hasil residual LMF dan perbandingan concat](SERAH_TERIMA_AI.md#audit-hasil-pengguna-kode-2-residual-lmf-dan-perbandingan-concat--8-desember-2026) sudah tersedia dalam serah terima.
+
+[Revisi naskah ke LMF final dan rencana luaran Streamlit](SERAH_TERIMA_AI.md#naskah-skripsi-direvisi-ke-lmf-final-streamlit-menjadi-luaran-lanjutan--8-desember-2026) dicatat pada serah terima. Naskah dan berkas hasil siswa tetap privat.
+
+[Konteks penelitian dan naskah skripsi terbaru](docs/skripsi/README.md)
+
+Eksperimen dipisahkan menjadi tiga kelompok. Buka folder kelompok untuk notebook Colab, source code, dan hasilnya.
+
+| Kelompok | Buka |
+| --- | --- |
+| 1 variabel · eksperimen awal | [Notebook, source dan HTML](eksperimen/01_satu_variabel/README.md) |
+| 3 variabel · single-trait | [Notebook, source dan HTML](eksperimen/02_tiga_input_single_trait/README.md) |
+| 3 variabel · multi-trait | [Eksperimen reset, E16–E17C, source dan progres](eksperimen/03_tiga_input_multi_trait/README.md) |
 
 ## Status eksperimen multi-trait · 24 November 2026
 
