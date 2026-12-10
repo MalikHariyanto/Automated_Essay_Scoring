@@ -1,3 +1,28 @@
+## Koreksi: Ruang Belajar AES asli diperbarui ke LMF · 10 Desember 2026
+
+Pengguna menjelaskan HTML belajar yang dimaksud adalah **Ruang Belajar · Skripsi
+AES**, bukan HTML baru Belajar_AES_LMF_dan_Sidang. Pembaruan yang benar sudah
+diterapkan pada branch codex/study-visual-lessons, commit
+9b77096bb032df05d5a943b0381b81ffc2adafb1.
+
+[Download Ruang Belajar AES yang benar](https://github.com/MalikHariyanto/Automated_Essay_Scoring/raw/9b77096bb032df05d5a943b0381b81ffc2adafb1/belajar/Paket-Belajar-Sidang-HTML.zip).
+Ekstrak lalu buka ruang-belajar-aes/index.html.14bab/42konteks penelitian dan
+78pertanyaan (35fondasi lama+43adaptasi MD2) terintegrasi dalam ruang belajar
+dan bab terkait. Pembahasan memakai data2690/2130development/560test,seed42,
+empat MLP256/GELU/outputlinear, ScalarMix/attention dan residualLMFrank4.
+Lab NRMSE rentang4/2, peta kode, konfigurasi dan hasil audit telah diselaraskan.
+Tidak ada pembanding S3Concat; concat internal LMF tetap dijelaskan.
+
+Layouttemplate/CSS byte-identik; sidebar, timer, catatan, modebaca dan navigasi
+tetap. QA offline14bab, konsep/step, filter78pertanyaan, catatan persisten,
+timer/tema, pustaka, desktop1440/mobile390 dan ZIP lulus. ZIP remote dibaca
+ulang byte-identik. MD2 menjadi pola latihan, atribusi Instagram belum
+diverifikasi. Tidak mengubah buku kode Spider, DOCX, Canva, aplikasi atau
+source training. Entry sebelumnya tentang HTML belajar terpisah bukan target
+yang dimaksud pengguna; untuk belajar gunakan paket Ruang Belajar di atas.
+
+---
+
 ## HTML Spider kode LMF dan belajar sidang data SI · 10 Desember 2026
 
 Pengguna meminta HTML kode Spiderman dan HTML belajar diperbarui berdasarkan

@@ -2,6 +2,8 @@
 
 [Belajar LMF final: kode Spider dan sidang data Sistem Informasi](https://github.com/MalikHariyanto/Automated_Essay_Scoring/raw/refs/heads/codex/aes-learning/downloads/Paket_Belajar_AES_LMF_Final.zip) · 2 HTML offline, 180 sticky note dan 43 pertanyaan sidang. Ekstrak ZIP sebelum membuka HTML.
 
+[Ruang Belajar AES asli — pembaruan LMF dan sidang data SI](https://github.com/MalikHariyanto/Automated_Essay_Scoring/raw/9b77096bb032df05d5a943b0381b81ffc2adafb1/belajar/Paket-Belajar-Sidang-HTML.zip).14bab/78pertanyaan terintegrasi; tampilan, timer dan catatan tetap. Ini target HTML belajar yang diklarifikasi pengguna.
+
 Pembaruan aplikasi: [isi Dashboard versi06 diterapkan](https://github.com/MalikHariyanto/Aplikasi-AES/commit/4800cc23e36f7046781f836b3350d5d5433c9a1a); bar kiri dan halaman lain tetap.
 
 **[Download paket skripsi revisi 9 Desember: DOCX, PDF, dan gambar](https://github.com/MalikHariyanto/Automated_Essay_Scoring/raw/refs/heads/codex/aes-learning/downloads/skripsi/Paket_Skripsi_Multi_Trait_LMF_Streamlit_9Desember.zip)** — diunggah atas permintaan pengguna ke repo penelitian AES.
