@@ -1,5 +1,7 @@
 **[Revisi skripsi Motto dengan grafik hasil aktual](https://github.com/MalikHariyanto/Automated_Essay_Scoring/raw/refs/heads/codex/aes-learning/downloads/skripsi/Paket_Skripsi_Fokus_Data_Motto_Grafik_LMF.zip)** · [Colab grafik satu cell tanpa training](https://colab.research.google.com/github/MalikHariyanto/Automated_Essay_Scoring/blob/codex/aes-learning/skripsi_final/notebook/Grafik_AES_Instan_Tanpa_Training.ipynb) · [Nama gambar dan sumber](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/aes-learning/skripsi_final/GRAFIK_FOKUS_DATA.md).
 
+[Belajar LMF final: kode Spider dan sidang data Sistem Informasi](https://github.com/MalikHariyanto/Automated_Essay_Scoring/raw/refs/heads/codex/aes-learning/downloads/Paket_Belajar_AES_LMF_Final.zip) · 2 HTML offline, 180 sticky note dan 43 pertanyaan sidang. Ekstrak ZIP sebelum membuka HTML.
+
 Pembaruan aplikasi: [isi Dashboard versi06 diterapkan](https://github.com/MalikHariyanto/Aplikasi-AES/commit/4800cc23e36f7046781f836b3350d5d5433c9a1a); bar kiri dan halaman lain tetap.
 
 **[Download paket skripsi revisi 9 Desember: DOCX, PDF, dan gambar](https://github.com/MalikHariyanto/Automated_Essay_Scoring/raw/refs/heads/codex/aes-learning/downloads/skripsi/Paket_Skripsi_Multi_Trait_LMF_Streamlit_9Desember.zip)** — diunggah atas permintaan pengguna ke repo penelitian AES.

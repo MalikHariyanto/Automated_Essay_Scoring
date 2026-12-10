@@ -1,3 +1,39 @@
+## HTML Spider kode LMF dan belajar sidang data SI · 10 Desember 2026
+
+Pengguna meminta HTML kode Spiderman dan HTML belajar diperbarui berdasarkan
+Kode2 LMF serta MD2 pertanyaan sidang. [Paket dua HTML dan notebook final](downloads/Paket_Belajar_AES_LMF_Final.zip).
+Penjelasan: docs/Belajar_Kode_AES_Residual_LMF.html. Belajar:
+docs/Belajar_AES_LMF_dan_Sidang.html. Keduanya bekerja offline setelah ekstraksi.
+
+Source terpin commit7287f040fe2fcad48f3d1e5b0e9b757a6822c89d, codeSHA
+fa7f6245b26e59627a7bd6f0bbf1add77fd4c47fd231709d256f0e4968a88b98.
+14cell/21proses/2747baris utuh dan180sticky note. Source model tidak diubah
+atau dijalankan. Template Spider, navigasi, fullscreen dan catatan dipertahankan.
+
+12topik belajar dan43pertanyaan/jawaban dilengkapi petunjuk bukti, pencarian dan
+latihan acak. Fokus: kualitas data, fitur/label, split kelompok, kebocoran data,
+provenance, evaluasi empat trait dan informasi penilaian untuk peninjauan guru.
+Streamlit pendukung. Tidak menyajikan pembanding S3 Concat; concat internal LMF
+tetap dijelaskan. Tidak mengubah DOCX, Canva atau aplikasi.
+
+Ringkasan hasil dari audit run Kode2 menggantikan status hasil menyusul: S3 test
+QWK0,441157/RMSE0,319913/Pearson0,524900/AC2 0,970685; 324/560 keempat trait
+benar dan1914/2240 keputusan trait benar. Tidak ada identitas/teks siswa atau
+klaim signifikansi. AC2 dibedakan dari akurasi dan reliabilitas antar-guru.
+
+MD2 dipakai sebagai pola latihan pengguna; atribusi postingan Instagram di MD
+belum diverifikasi. Durasi/administrasi sidang mengikuti kampus. Jawaban tentang
+AI, indeks referensi, deployment dan parity tetap dibatasi bukti aktual.
+
+Builder scripts/build_lmf_final_learning.py; konten scripts/lmf_sidang_content.py;
+QA scripts/check_lmf_final_learning.py. QA lulus: exact source/base64, anchor180
+catatan,14bab, fullscreen2747baris, pencarian/acak43pertanyaan, panel hasil,
+offline desktop1440/mobile390 tanpa overflow/errorJS dan ZIP CRC. Paket lama
+downloads/Paket_Belajar_AES_Empat_Trait.zip kini berisi dua HTML LMF yang sama;
+HTML concat historis tetap ada.
+
+---
+
 ## Pembaruan lintas-chat terbaru · 10 Desember 2026
 
 Catatan ini menggabungkan status dari percakapan lanjutan aplikasi Streamlit (9–10 Desember) dan percakapan skripsi/presentasi (10 Desember). Bagian historis di bawah tetap dipertahankan; pembaruan ini adalah acuan terbaru. Perubahan pada 10 Desember ini hanya memperbarui dokumentasi serah terima; tidak ada source aplikasi, source eksperimen, checkpoint, bobot, atau hasil model yang diubah.
