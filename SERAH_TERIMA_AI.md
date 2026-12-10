@@ -1,6 +1,6 @@
 ## Pembaruan lintas-chat terbaru · 10 Desember 2026
 
-Catatan ini menggabungkan status dari percakapan lanjutan aplikasi Streamlit (9–10 Desember) dan percakapan skripsi/presentasi (10 Desember). Bagian historis di bawah tetap dipertahankan; pembaruan ini adalah acuan terbaru.
+Catatan ini menggabungkan status dari percakapan lanjutan aplikasi Streamlit (9–10 Desember) dan percakapan skripsi/presentasi (10 Desember). Bagian historis di bawah tetap dipertahankan; pembaruan ini adalah acuan terbaru. Perubahan pada 10 Desember ini hanya memperbarui dokumentasi serah terima; tidak ada source aplikasi, source eksperimen, checkpoint, bobot, atau hasil model yang diubah.
 
 ### 1. Keputusan terbaru tentang perbandingan S3 Concat
 
@@ -23,8 +23,8 @@ Pengguna memutuskan menghilangkan **perbandingan S3 Residual LMF dengan varian S
 
 ### 3. Status aplikasi Streamlit lintas-repository
 
-- Aplikasi: [MalikHariyanto/Aplikasi-AES](https://github.com/MalikHariyanto/Aplikasi-AES), branch `main`, HEAD terverifikasi `4800cc23e36f7046781f836b3350d5d5433c9a1a` (9 Desember 2026).
-- Penelitian/eksperimen: [MalikHariyanto/Automated_Essay_Scoring](https://github.com/MalikHariyanto/Automated_Essay_Scoring), branch `codex/aes-learning`, HEAD terverifikasi `e1509b5b15dbc8892ad8c81e642096ab0069708d`.
+- Aplikasi: [MalikHariyanto/Aplikasi-AES](https://github.com/MalikHariyanto/Aplikasi-AES), branch `main`, commit kode aplikasi terakhir sebelum pembaruan dokumen serah terima `4800cc23e36f7046781f836b3350d5d5433c9a1a` (9 Desember 2026).
+- Penelitian/eksperimen: [MalikHariyanto/Automated_Essay_Scoring](https://github.com/MalikHariyanto/Automated_Essay_Scoring), branch `codex/aes-learning`, commit penelitian terakhir sebelum pembaruan dokumen serah terima `e1509b5b15dbc8892ad8c81e642096ab0069708d`.
 - Aplikasi berisi Dashboard, Penilaian Esai, Riwayat Penilaian, Informasi Model; input manual dan upload PDF digital/DOCX/TXT; pemrosesan batch; hasil empat dimensi; riwayat sesi; dan ekspor Excel.
 - Skala rubrik: Isi 0–4; Organisasi 0–2; Kebahasaan 0–2; Mekanik 0–2; total maksimum 10.
 - Model inferensi yang dituju adalah S3 Residual LMF Kode 2. Model privat: Hugging Face `Mahasena/AES-LMF`; konfigurasi `HF_REPO_ID` dan `HF_TOKEN` hanya melalui Secrets. Jangan pernah menulis token ke source, issue, commit, atau chat.
