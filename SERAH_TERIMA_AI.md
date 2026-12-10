@@ -1,5 +1,36 @@
 # Mulai di sini — konteks AI penelitian AES
 
+## Ruang Belajar AES asli diselaraskan dengan LMF · 10 Desember 2026
+
+Koreksi pengguna: HTML belajar yang dimaksud ialah Ruang Belajar · Skripsi AES
+pada templates/aes_study dan belajar/sidang-7-hari/index.html, bukan HTML Spider
+berjudul Belajar_AES_LMF_dan_Sidang. Pembaruan diterapkan pada ruang belajar asli.
+CSS dan template layout tetap byte-identik; sidebar, timer, catatan, modebaca,
+peta konsep, roadmap dan format interaktif dipertahankan. Konten14bab/42konteks
+diubah dari E48 menjadi Kode2 LMF final.78pertanyaan menggabungkan35pertanyaan
+fondasi lama yang masih sesuai dan43adaptasi MD2; pertanyaan terkait juga tampil
+di bab masing-masing dengan jawaban/bukti. Bentuk jawaban berfokus data dalam SI.
+
+Materi memakai2690jawaban/269siswa,2130development/560test,seed42, rubrik0–4/0–2,
+empat MLP256/GELU/outputlinear, ScalarMix/attention, meanwindow dan residualLMF
+rank4. Rubrik tidak dienkode; tanpa head/loss total. Lab NRMSE diperbaiki memakai
+rentang4/2. Data hasil/hyperparameter/peta kode/pustaka diperbarui sesuai runfinal.
+Tidak mengadakan training atau menambah perbandingan varianS3Concat.
+
+MD2 dipakai sebagai pola latihan yang diunggah pengguna, bukan atribusi isi
+Instagram yang telah diverifikasi. Status indeks, parity modelprivat/deployment,
+signifikansi dan generalisasi tetap sesuai batas bukti. Source model, DOCX,
+Canva, aplikasi dan buku kode Spider tidak diubah pada koreksi ini.
+
+Paket yang benar: [Ruang Belajar AES](belajar/Paket-Belajar-Sidang-HTML.zip).
+Ekstrak lalu buka ruang-belajar-aes/index.html. Source konten Markdown/JSON dan
+renderer diperbarui; script update_study_room_lmf.py mereproduksi migrasi dari
+pin8645087, build_aes_study_site.py membangun HTML/ZIP. QA khusus
+check_study_room_lmf.py memeriksa14bab/42konsep/78pertanyaan, accordion sidang,
+lab, offline, tampilan1440/390, timer/catatan/tema, pustaka dan ZIP.
+
+---
+
 ## All code E48 dibagi per proses · 4 Desember 2026
 
 Permintaan terbaru: All code layar penuh harus dibagi berdasarkan proses

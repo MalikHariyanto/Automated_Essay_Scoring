@@ -70,7 +70,7 @@
         "gap"
       ],
       "use": "Membedakan konsistensi penilai otomatis dari kesepakatannya dengan penilai manusia. Ini memberi dasar menyusun indikator manfaat dan menghindari menyimpulkan objektivitas hanya dari error model.",
-      "limit": "Skor holistik 119 esai skala 1–6; konteks validitas/reliabilitas, bukan tabel empat trait E48.",
+      "limit": "Skor holistik 119 esai skala 1–6; konteks validitas/reliabilitas, bukan tabel empat trait Kode2 LMF.",
       "evidence": "Catatan pembacaan PDF p12 dalam koleksi repo; bagian metode/hasil diparafrase.",
       "finding": "GPT-4 memiliki konsistensi pengulangan tertinggi di antara empat LLM yang diuji. Konsistensi pengulangan yang meningkat tidak otomatis berarti kesepakatan dengan manusia meningkat.",
       "index": {
@@ -139,7 +139,7 @@
         "hyper",
         "evaluation"
       ],
-      "use": "Attention pada prompt dan hubungan antartrait mendukung alasan mempertimbangkan konteks soal serta target terkait pada E48.",
+      "use": "Attention pada prompt dan hubungan antartrait mendukung alasan mempertimbangkan konteks soal serta target terkait pada Kode2 LMF.",
       "limit": "ASAP/ASAP++ cross-prompt. Protokol berbeda dari split kelompok siswa proyek.",
       "evidence": "Sangat relevan dengan AES multi-trait; bukti venue sesuai syarat belum ada",
       "finding": "Menggabungkan informasi soal, relasi antarskor, dan objective kemiripan trait. Workbook literatur mencatat macro QWK 0,575 pada protokol penulis.",
@@ -159,7 +159,7 @@
         "hyper",
         "evaluation"
       ],
-      "use": "Rubrik diubah menjadi pertanyaan sub-trait dan fitur untuk scorer. Ini membantu menjelaskan peran rubrik; implementasi E48 memakai embedding rubrik dan attention dengan mekanisme yang berbeda.",
+      "use": "Rubrik diubah menjadi pertanyaan sub-trait dan fitur untuk scorer. Ini membantu menjelaskan peran rubrik; kode final tidak mengenkode deskriptor rubrik; rubrik hanya acuan kategori.",
       "limit": "Tabel 1 dan 3 pada catatan PDF p20; baris rata-rata tidak menggantikan hasil masing-masing trait.",
       "evidence": "AES multi-trait langsung; kandidat teknologi lanjutan",
       "finding": "Model bahasa menjawab subkriteria rubrik; fitur masuk ke scorer tiap trait. Workbook mencatat QWK rata-rata 0,595 pada ASAP/ASAP++ untuk konfigurasi Starling.",
@@ -198,7 +198,7 @@
         "hyper",
         "evaluation"
       ],
-      "use": "ArTS memodelkan keterkaitan skor sebagai urutan token. Ini pembanding alternatif terhadap empat classifier expected-score E48.",
+      "use": "ArTS memodelkan keterkaitan skor sebagai urutan token. Ini pembanding alternatif terhadap empat MLP output linear Kode2 LMF.",
       "limit": "Parameter dari launch script; tabel hasil lengkap belum ditelaah pada koleksi ini.",
       "evidence": "KodeT5/Seq2SeqTrainer dibacaulang;CEtoken menurut Transformersv4.31.0",
       "finding": "AESmulti-trait sebagai generasideretskor",
@@ -271,7 +271,7 @@
       "roles": [
         "hyper"
       ],
-      "use": "Asal encoder RoBERTa. Nama checkpoint Indonesia dan revision berasal dari konfigurasi E48.",
+      "use": "Asal encoder RoBERTa. Nama checkpoint Indonesia dan revision berasal dari konfigurasi Kode2 LMF.",
       "limit": "2019 di luar jendela lima tahun, dicatat sebagai fondasi backbone.",
       "evidence": "Asal backbone dan kartu checkpoint Indonesia",
       "finding": "Membandingkan resep pretraining BERT yang dioptimalkan. Kartu model menyediakan checkpoint bahasa Indonesia.",
@@ -289,8 +289,8 @@
       "roles": [
         "hyper"
       ],
-      "use": "Landasan gagasan campuran representasi layer. Empat layer dan gamma pada E48 adalah adaptasi implementasi.",
-      "limit": "2018 di luar lima tahun; source E48 menentukan ukuran dan bentuk campuran.",
+      "use": "Landasan gagasan campuran representasi layer. Empat layer dan gamma pada Kode2 LMF adalah adaptasi implementasi.",
+      "limit": "2018 di luar lima tahun; source Kode2 LMF menentukan ukuran dan bentuk campuran.",
       "evidence": "Asal gagasan campuran layer terlatih dan faktor skala",
       "finding": "Memakai campuran representasi kontekstual yang ditimbang untuk tugas hilir.",
       "index": null,
@@ -307,8 +307,8 @@
       "roles": [
         "hyper"
       ],
-      "use": "Landasan attention. Query dimensi 64, satu head rubrik dan jalur antartrait E48 adalah keputusan implementasi.",
-      "limit": "2017 di luar lima tahun; teori attention tidak menetapkan hyperparameter optimum E48.",
+      "use": "Landasan attention. Query dimensi 64, satu head rubrik dan jalur antartrait Kode2 LMF adalah keputusan implementasi.",
+      "limit": "2017 di luar lima tahun; teori attention tidak menetapkan hyperparameter optimum Kode2 LMF.",
       "evidence": "Sumber primer attention umum",
       "finding": "Mendefinisikan scaled dot-product attention.",
       "index": null,
@@ -325,7 +325,7 @@
       "roles": [
         "hyper"
       ],
-      "use": "Asal AdamW untuk pembaruan bobot. LR per kelompok, weight decay 0,01 dan warmup 10% mengikuti resep E48 terpilih.",
+      "use": "Asal AdamW untuk pembaruan bobot. LR per kelompok, weight decay 0,01 dan warmup 10% mengikuti resep Kode2 LMF terpilih.",
       "limit": "2019 di luar lima tahun; angka lokal tidak diklaim rekomendasi paper.",
       "evidence": "Sumber primer optimizer umum",
       "finding": "Memisahkan weight decay dari update gradien pada optimizer adaptif.",
@@ -361,7 +361,7 @@
       "roles": [
         "hyper"
       ],
-      "use": "Landasan prosedur pemilihan ruang hyperparameter dan evaluasi kandidat di development. Delapan konfigurasi dan nilai pemenang E48 adalah hasil run lokal.",
+      "use": "Landasan prosedur pemilihan ruang hyperparameter dan evaluasi kandidat di development. Delapan konfigurasi dan nilai pemenang Kode2 LMF adalah hasil run lokal.",
       "limit": "Jurnal Q1 dan metodologi ML umum; tidak menetapkan LR atau hidden terbaik untuk AES ini.",
       "evidence": "Venue lolos; metodologi ML umum",
       "finding": "Membahas definisi ruang pencarian, proses evaluasi, optimasi, dan cara menghindari bias evaluasi HPO.",
@@ -386,7 +386,7 @@
       "roles": [
         "hyper"
       ],
-      "use": "Landasan sensitivitas hasil terhadap konfigurasi dan pengacakan. Seed 44 mencatat identitas run E48.",
+      "use": "Landasan sensitivitas hasil terhadap konfigurasi dan pengacakan. Seed 44 mencatat identitas run Kode2 LMF.",
       "limit": "Jurnal Q1 dan metodologi umum; satu seed tidak mengukur variansi lintas seed.",
       "evidence": "Venue lolos; metodologi ML umum",
       "finding": "Fit yang tampak setara menurut evaluasi standar bisa berperilaku berbeda pada pemeriksaan bermakna, termasuk akibat pengacakan pelatihan.",
@@ -449,422 +449,128 @@
   "hyperparameters": [
     {
       "key": "seed",
-      "value": 44,
+      "value": 42,
       "group": "Reproduksi",
-      "meaning": "Seed training identitas run",
-      "paper": "DAM",
-      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
-      "usage": "Dibaca konfigurasi pada pipeline"
-    },
-    {
-      "key": "split_seed",
-      "value": 2026,
-      "group": "Reproduksi",
-      "meaning": "Seed pemisahan grup",
+      "meaning": "Split dan inisialisasi",
       "paper": "HPO",
-      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
-      "usage": "Dibaca konfigurasi pada pipeline"
+      "origin": "Konfigurasi aktual Kode2, bukan klaim optimum universal dari paper.",
+      "usage": "Sesuai forward/optimizer kode final"
     },
     {
       "key": "folds",
       "value": 5,
       "group": "Evaluasi",
-      "meaning": "Bagian development bergantian untuk validasi",
+      "meaning": "CV development saja",
       "paper": "HPO",
-      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
-      "usage": "Dibaca konfigurasi pada pipeline"
+      "origin": "Konfigurasi aktual Kode2, bukan klaim optimum universal dari paper.",
+      "usage": "Sesuai forward/optimizer kode final"
     },
     {
-      "key": "epochs",
-      "value": 25,
+      "key": "encoder_lr",
+      "value": 5e-06,
       "group": "Training",
-      "meaning": "Batas maksimum setiap fit CV",
+      "meaning": "RoBERTa saja",
       "paper": "HPO",
-      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
-      "usage": "Dibaca konfigurasi pada pipeline"
+      "origin": "Konfigurasi aktual Kode2, bukan klaim optimum universal dari paper.",
+      "usage": "Sesuai forward/optimizer kode final"
     },
     {
-      "key": "early_stopping_patience",
-      "value": 5,
+      "key": "head_lr",
+      "value": 0.0001,
       "group": "Training",
-      "meaning": "Jumlah epoch tanpa perbaikan sebelum berhenti",
+      "meaning": "Modul trainable selain backboneRoBERTa",
       "paper": "HPO",
-      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
-      "usage": "Dibaca konfigurasi pada pipeline"
+      "origin": "Konfigurasi aktual Kode2, bukan klaim optimum universal dari paper.",
+      "usage": "Sesuai forward/optimizer kode final"
+    },
+    {
+      "key": "trait_hidden",
+      "value": 256,
+      "group": "Arsitektur",
+      "meaning": "Empat MLP masing-masing",
+      "paper": "HPO",
+      "origin": "Konfigurasi aktual Kode2, bukan klaim optimum universal dari paper.",
+      "usage": "Sesuai forward/optimizer kode final"
+    },
+    {
+      "key": "dropout",
+      "value": 0.3,
+      "group": "Training",
+      "meaning": "Dropout MLP",
+      "paper": "HPO",
+      "origin": "Konfigurasi aktual Kode2, bukan klaim optimum universal dari paper.",
+      "usage": "Sesuai forward/optimizer kode final"
+    },
+    {
+      "key": "lmf_rank",
+      "value": 4,
+      "group": "Arsitektur",
+      "meaning": "Faktor residualS3",
+      "paper": "HPO",
+      "origin": "Konfigurasi aktual Kode2, bukan klaim optimum universal dari paper.",
+      "usage": "Sesuai forward/optimizer kode final"
+    },
+    {
+      "key": "lmf_alpha_initial",
+      "value": 0,
+      "group": "Arsitektur",
+      "meaning": "Alpha trainable tanpa batas sigmoid",
+      "paper": "HPO",
+      "origin": "Konfigurasi aktual Kode2, bukan klaim optimum universal dari paper.",
+      "usage": "Sesuai forward/optimizer kode final"
+    },
+    {
+      "key": "weight_decay",
+      "value": 0.03,
+      "group": "Training",
+      "meaning": "Alpha memakai0",
+      "paper": "HPO",
+      "origin": "Konfigurasi aktual Kode2, bukan klaim optimum universal dari paper.",
+      "usage": "Sesuai forward/optimizer kode final"
+    },
+    {
+      "key": "warmup_ratio",
+      "value": 0.1,
+      "group": "Training",
+      "meaning": "Proporsi warmup",
+      "paper": "HPO",
+      "origin": "Konfigurasi aktual Kode2, bukan klaim optimum universal dari paper.",
+      "usage": "Sesuai forward/optimizer kode final"
     },
     {
       "key": "effective_batch",
       "value": 8,
       "group": "Training",
-      "meaning": "Jawaban pada satu pembaruan optimizer",
-      "paper": "ADW",
-      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
-      "usage": "Dibaca konfigurasi pada pipeline"
+      "meaning": "Microbatch1",
+      "paper": "HPO",
+      "origin": "Konfigurasi aktual Kode2, bukan klaim optimum universal dari paper.",
+      "usage": "Sesuai forward/optimizer kode final"
     },
     {
-      "key": "micro_batch",
-      "value": 1,
+      "key": "max_epochs",
+      "value": 25,
       "group": "Training",
-      "meaning": "Jawaban per forward untuk mengatur memori",
-      "paper": "ADW",
-      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
-      "usage": "Dibaca konfigurasi pada pipeline"
-    },
-    {
-      "key": "s3_encoder_lr",
-      "value": 5e-06,
-      "group": "Optimizer",
-      "meaning": "LR encoder RoBERTa yang dilatih",
-      "paper": "ADW",
-      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
-      "usage": "Dibaca konfigurasi pada pipeline"
-    },
-    {
-      "key": "projection_lr",
-      "value": 0.0001,
-      "group": "Optimizer",
-      "meaning": "LR proyeksi BGE trainable",
-      "paper": "ADW",
-      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
-      "usage": "Dibaca konfigurasi pada pipeline"
-    },
-    {
-      "key": "s3_mlp_lr",
-      "value": 0.0001,
-      "group": "Optimizer",
-      "meaning": "LR head MLP S3",
-      "paper": "ADW",
-      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
-      "usage": "Dibaca konfigurasi pada pipeline"
-    },
-    {
-      "key": "s3_layers_lr",
-      "value": 0.0001,
-      "group": "Optimizer",
-      "meaning": "LR komponen representasi S3",
-      "paper": "ADW",
-      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
-      "usage": "Dibaca konfigurasi pada pipeline"
-    },
-    {
-      "key": "total_head_lr",
-      "value": 0.0001,
-      "group": "Optimizer",
-      "meaning": "LR head subtotal",
-      "paper": "ADW",
-      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
-      "usage": "Dibaca konfigurasi pada pipeline"
-    },
-    {
-      "key": "rubric_lr",
-      "value": 3e-05,
-      "group": "Optimizer",
-      "meaning": "LR jalur perhatian rubrik",
-      "paper": "PRO",
-      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
-      "usage": "Dibaca konfigurasi pada pipeline"
-    },
-    {
-      "key": "weight_decay",
-      "value": 0.01,
-      "group": "Optimizer",
-      "meaning": "Regularisasi bobot AdamW",
-      "paper": "ADW",
-      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
-      "usage": "Dibaca konfigurasi pada pipeline"
-    },
-    {
-      "key": "warmup_ratio",
-      "value": 0.1,
-      "group": "Optimizer",
-      "meaning": "Proporsi langkah peningkatan LR awal",
-      "paper": "ADW",
-      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
-      "usage": "Dibaca konfigurasi pada pipeline"
-    },
-    {
-      "key": "gradient_clip",
-      "value": 1,
-      "group": "Optimizer",
-      "meaning": "Batas norma gradien",
-      "paper": "ADW",
-      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
-      "usage": "Dibaca konfigurasi pada pipeline"
-    },
-    {
-      "key": "s3_mlp_dropout",
-      "value": 0.2,
-      "group": "Arsitektur",
-      "meaning": "Dropout MLP S3",
-      "paper": "PRO",
-      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
-      "usage": "Dibaca konfigurasi pada pipeline"
-    },
-    {
-      "key": "rubric_dropout",
-      "value": 0.1,
-      "group": "Arsitektur",
-      "meaning": "Source memakai nn.Dropout(0.1) pada jalur rubrik, bukan cfg[rubric_dropout].",
-      "paper": "PRO",
-      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
-      "usage": "Konstanta literal pada source"
-    },
-    {
-      "key": "dropout",
-      "value": 0.1,
-      "group": "Arsitektur",
-      "meaning": "Divalidasi sebagai pengaturan dasar, tetapi jalur S3 memakai s3_mlp_dropout=0,20 dan dropout rubrik literal 0,10. Nilai ini bukan pengatur dropout aktif S3.",
-      "paper": "PRO",
-      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
-      "usage": "Metadata / tidak mengatur S3 terpilih"
-    },
-    {
-      "key": "roberta_max_length",
-      "value": 512,
-      "group": "Input",
-      "meaning": "Batas token input termasuk konteks/special",
-      "paper": "ROB",
-      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
-      "usage": "Dibaca konfigurasi pada pipeline"
-    },
-    {
-      "key": "roberta_overlap",
-      "value": 128,
-      "group": "Input",
-      "meaning": "Overlap antarwindow jawaban",
-      "paper": "ROB",
-      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
-      "usage": "Dibaca konfigurasi pada pipeline"
-    },
-    {
-      "key": "bge_max_length",
-      "value": 1024,
-      "group": "Input",
-      "meaning": "Batas token BGE pada pipeline",
-      "paper": "BGE",
-      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
-      "usage": "Dibaca konfigurasi pada pipeline"
-    },
-    {
-      "key": "bge_overlap",
-      "value": 128,
-      "group": "Input",
-      "meaning": "Overlap BGE",
-      "paper": "BGE",
-      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
-      "usage": "Dibaca konfigurasi pada pipeline"
-    },
-    {
-      "key": "bge_batch",
-      "value": 4,
-      "group": "Input",
-      "meaning": "Batch ekstraksi BGE frozen",
-      "paper": "BGE",
-      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
-      "usage": "Dibaca konfigurasi pada pipeline"
-    },
-    {
-      "key": "context_max_tokens",
-      "value": 192,
-      "group": "Input",
-      "meaning": "Anggaran token konteks",
-      "paper": "ROB",
-      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
-      "usage": "Dibaca konfigurasi pada pipeline"
-    },
-    {
-      "key": "question_max_tokens",
-      "value": 64,
-      "group": "Input",
-      "meaning": "Anggaran token soal",
-      "paper": "ROB",
-      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
-      "usage": "Dibaca konfigurasi pada pipeline"
-    },
-    {
-      "key": "scalar_mix_layers",
-      "value": 4,
-      "group": "Arsitektur",
-      "meaning": "Empat hidden layer terakhir dicampur per trait",
-      "paper": "ELMO",
-      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
-      "usage": "Dibaca konfigurasi pada pipeline"
-    },
-    {
-      "key": "scalar_mix_gamma_initial",
-      "value": 1,
-      "group": "Arsitektur",
-      "meaning": "Skala awal campuran layer",
-      "paper": "ELMO",
-      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
-      "usage": "Dibaca konfigurasi pada pipeline"
-    },
-    {
-      "key": "trait_hidden",
-      "value": 64,
-      "group": "Arsitektur",
-      "meaning": "Source membentuk head/state dengan dimensi literal 64; key arsip ini tidak dibaca untuk mengubah arsitektur.",
-      "paper": "PRO",
-      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
-      "usage": "Konstanta literal pada source"
-    },
-    {
-      "key": "simple_hidden",
-      "value": 256,
-      "group": "Arsitektur",
-      "meaning": "Dipakai SingleEncoderJoint S1/S2. E48_00_control memakai FusionJoint S3, sehingga nilai ini tidak mengatur head S3.",
-      "paper": "PRO",
-      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
-      "usage": "Metadata / tidak mengatur S3 terpilih"
-    },
-    {
-      "key": "rubric_query_dim",
-      "value": 64,
-      "group": "Arsitektur",
-      "meaning": "Linear proyeksi query dan key memakai dimensi literal 64. Key arsip ini tidak menjadi argumen pengatur dimensi.",
-      "paper": "PRO",
-      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
-      "usage": "Konstanta literal pada source"
-    },
-    {
-      "key": "rubric_heads",
-      "value": 1,
-      "group": "Arsitektur",
-      "meaning": "Metadata arsip bernilai satu. Source membentuk satu attention query-key per trait secara eksplisit, bukan membaca cfg[rubric_heads] atau membuat modul MultiheadAttention.",
-      "paper": "PRO",
-      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
-      "usage": "Metadata / tidak mengatur S3 terpilih"
+      "meaning": "Patience5",
+      "paper": "HPO",
+      "origin": "Konfigurasi aktual Kode2, bukan klaim optimum universal dari paper.",
+      "usage": "Sesuai forward/optimizer kode final"
     },
     {
       "key": "ema_maximum_decay",
       "value": 0.99,
       "group": "Training",
-      "meaning": "Batas decay EMA",
-      "paper": "EMA",
-      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
-      "usage": "Dibaca konfigurasi pada pipeline"
-    },
-    {
-      "key": "ema_offset",
-      "value": 10,
-      "group": "Training",
-      "meaning": "Offset warmup decay EMA",
-      "paper": "EMA",
-      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
-      "usage": "Dibaca konfigurasi pada pipeline"
-    },
-    {
-      "key": "organization_loss_ratio",
-      "value": 1.2,
-      "group": "Loss",
-      "meaning": "Rasio kelas skor rendah organisasi",
+      "meaning": "Offset10/updateberhasil",
       "paper": "HPO",
-      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
-      "usage": "Dibaca konfigurasi pada pipeline"
-    },
-    {
-      "key": "isi_loss_ratio",
-      "value": 1,
-      "group": "Loss",
-      "meaning": "Tercatat satu, tetapi joint_loss tidak membaca key ini. Bobot Isi berasal dari tensor ones_like; hanya Organisasi diberi bobot kelas khusus.",
-      "paper": "HPO",
-      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
-      "usage": "Metadata / tidak mengatur S3 terpilih"
-    },
-    {
-      "key": "total_loss_weight",
-      "value": 0.5,
-      "group": "Loss",
-      "meaning": "Bobot MSE subtotal dalam objective training",
-      "paper": "HPO",
-      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
-      "usage": "Dibaca konfigurasi pada pipeline"
-    },
-    {
-      "key": "distribution_ce_weight",
-      "value": 0,
-      "group": "Loss",
-      "meaning": "Tercatat nol; joint_loss E48 tidak memiliki suku cross-entropy dan tidak membaca key ini. Distribusi kategori tetap dipakai untuk expected score yang dilatih dengan MSE.",
-      "paper": "HPO",
-      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
-      "usage": "Metadata / tidak mengatur S3 terpilih"
-    },
-    {
-      "key": "trait_relation_weight",
-      "value": 0,
-      "group": "Loss",
-      "meaning": "Tercatat nol; joint_loss tidak membaca key ini dan tidak menambahkan loss relasi. Attention antartrait pada PromptAwareHeads.finish tetap aktif; nol ini tidak mematikan attention tersebut.",
-      "paper": "PRO",
-      "origin": "Konfigurasi E48_00_control; nilai lokal atau diwarisi resep. Paper mendasari mekanisme/prosedur dan tidak memvalidasi angka ini sebagai optimum universal.",
-      "usage": "Metadata / tidak mengatur S3 terpilih"
+      "origin": "Konfigurasi aktual Kode2, bukan klaim optimum universal dari paper.",
+      "usage": "Sesuai forward/optimizer kode final"
     }
   ],
   "selected_recipe": {
-    "candidate": "E48_00_control",
+    "candidate": "Kode2 Residual LMF",
     "refit_epochs": 4,
-    "objective": 0.2282247543334961
+    "criterion": "Minimum RMSE normalisasi validasi empat trait; ceil median bestepoch5CV"
   },
   "metrics": [
-    {
-      "paper": "E48",
-      "variant": "S3 terpilih",
-      "dataset": "Bahasa Indonesia · empat sekolah",
-      "protocol": "540 jawaban test; split grup siswa/duplikat",
-      "trait": "isi",
-      "scale": "1–4",
-      "RMSE": 0.5321474075317383,
-      "NRMSE": 0.1773824691772461,
-      "Pearson": 0.5552081102665378,
-      "QWK": 0.5223463687150838,
-      "AC2": 0.9101580711661222,
-      "evidence": "Arsip E48, Metrik OOF dan Test",
-      "status": "project"
-    },
-    {
-      "paper": "E48",
-      "variant": "S3 terpilih",
-      "dataset": "Bahasa Indonesia · empat sekolah",
-      "protocol": "540 jawaban test; split grup siswa/duplikat",
-      "trait": "organisasi",
-      "scale": "1–2",
-      "RMSE": 0.2474142014980316,
-      "NRMSE": 0.2474142014980316,
-      "Pearson": 0.3370057749550804,
-      "QWK": 0.3098239702550398,
-      "AC2": 0.9076176552925441,
-      "evidence": "Arsip E48, Metrik OOF dan Test",
-      "status": "project"
-    },
-    {
-      "paper": "E48",
-      "variant": "S3 terpilih",
-      "dataset": "Bahasa Indonesia · empat sekolah",
-      "protocol": "540 jawaban test; split grup siswa/duplikat",
-      "trait": "kebahasaan",
-      "scale": "1–2",
-      "RMSE": 0.2766814827919006,
-      "NRMSE": 0.2766814827919006,
-      "Pearson": 0.4393984327020565,
-      "QWK": 0.3775672730321067,
-      "AC2": 0.8782410131003651,
-      "evidence": "Arsip E48, Metrik OOF dan Test",
-      "status": "project"
-    },
-    {
-      "paper": "E48",
-      "variant": "S3 terpilih",
-      "dataset": "Bahasa Indonesia · empat sekolah",
-      "protocol": "540 jawaban test; split grup siswa/duplikat",
-      "trait": "mekanik",
-      "scale": "1–2",
-      "RMSE": 0.2832479774951935,
-      "NRMSE": 0.2832479774951935,
-      "Pearson": 0.556234128684844,
-      "QWK": 0.5284816155458183,
-      "AC2": 0.8700926628598422,
-      "evidence": "Arsip E48, Metrik OOF dan Test",
-      "status": "project"
-    },
     {
       "paper": "PRO",
       "variant": "ProTACT",
@@ -984,6 +690,48 @@
       "AC2": null,
       "evidence": "Tabel 3 TRATES; catatan PDF p20 hlm.9",
       "status": "pending_index"
+    },
+    {
+      "paper": "LMF",
+      "variant": "S1",
+      "dataset": "Bahasa Indonesia · empat sekolah",
+      "protocol": "560jawaban test; seed42; kelompok siswa+duplikat",
+      "trait": "Macro empat trait",
+      "scale": "Isi0–4/lain0–2; RMSEmeanpoin",
+      "RMSE": 0.3191976,
+      "Pearson": 0.5332833,
+      "QWK": 0.44031247,
+      "AC2": 0.97076261,
+      "evidence": "Audit Ringkasan_Penelitian.xlsx Kode2 dan Excel04/05",
+      "status": "project"
+    },
+    {
+      "paper": "LMF",
+      "variant": "S2",
+      "dataset": "Bahasa Indonesia · empat sekolah",
+      "protocol": "560jawaban test; seed42; kelompok siswa+duplikat",
+      "trait": "Macro empat trait",
+      "scale": "Isi0–4/lain0–2; RMSEmeanpoin",
+      "RMSE": 0.3241048,
+      "Pearson": 0.4997452,
+      "QWK": 0.3523557,
+      "AC2": 0.9690964,
+      "evidence": "Audit Ringkasan_Penelitian.xlsx Kode2 dan Excel04/05",
+      "status": "project"
+    },
+    {
+      "paper": "LMF",
+      "variant": "S3",
+      "dataset": "Bahasa Indonesia · empat sekolah",
+      "protocol": "560jawaban test; seed42; kelompok siswa+duplikat",
+      "trait": "Macro empat trait",
+      "scale": "Isi0–4/lain0–2; RMSEmeanpoin",
+      "RMSE": 0.3199125384,
+      "Pearson": 0.5249002814,
+      "QWK": 0.4411568799,
+      "AC2": 0.9706854349,
+      "evidence": "Audit Ringkasan_Penelitian.xlsx Kode2 dan Excel04/05",
+      "status": "project"
     }
   ],
   "gap_chain": [

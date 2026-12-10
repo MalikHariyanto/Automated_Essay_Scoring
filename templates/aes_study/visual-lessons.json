@@ -7,54 +7,44 @@
         "term": "Masalah",
         "meaning": "Kondisi yang memerlukan perbaikan dan menjadi alasan penelitian dilakukan. Dari masalah dan gap, peneliti merumuskan pertanyaan yang bisa diuji.",
         "research": [
-          "Masalah yang melatarbelakangi penelitianmu adalah penilaian esai Bahasa Indonesia yang masih dilakukan secara manual. Guru membaca jawaban dan menafsirkan rubrik untuk menilai Isi, Organisasi, Kebahasaan, dan Mekanik. Proses tersebut berpotensi subjektif, misalnya interpretasi kualitas jawaban dapat berbeda antarpenilai atau antarwaktu.",
-          "Masalah itu mendorong kebutuhan alat bantu penilaian yang mengacu pada kriteria per dimensi. Rubrik guru tetap menjadi dasar penilaian dan skor guru menjadi acuan untuk melatih serta menguji model. Potensi subjektivitas adalah alasan penelitian; besar subjektivitas pada guru dalam data ini perlu pengukuran tersendiri jika hendak dinyatakan sebagai hasil.",
-          "Research gap menjelaskan bagian yang belum terjawab oleh penelitian terdahulu. Gap yang diajukan naskahmu ialah evaluasi gabungan RoBERTa Indonesia dan BGE-M3 untuk memprediksi empat skor analitik jawaban Bahasa Indonesia dengan konteks soal dan referensi. Dasarnya perlu dijelaskan lewat perbandingan tugas, data, metode dan hasil paper yang ditinjau.",
-          "Solusi yang kamu tawarkan adalah AES dengan tiga rancangan pembanding. S1 memakai RoBERTa yang di-fine-tuning, S2 memakai embedding BGE-M3 frozen dengan head terlatih, dan S3 menggabungkan keduanya. Struktur S3 dalam bahan belajar ini mengacu pada E48_00_control.",
-          "Pertanyaan pengujiannya adalah bagaimana kinerja S1, S2 dan S3 dalam mengikuti skor guru pada empat dimensi, serta bagaimana pola kesalahan tiap dimensi. Jawabannya diperoleh lewat pelatihan dan evaluasi pada data yang sepadan."
+          "Fokus SI adalah kualitas informasi penilaian yang dihasilkan dari data jawaban dan skor acuan; subjektivitas guru belum diukur langsung."
         ]
       },
       {
         "term": "Metode",
         "meaning": "Cara memperoleh jawaban: data, rancangan pembanding, pelatihan, dan evaluasi.",
         "research": [
-          "Metode penelitianmu adalah eksperimen kuantitatif dengan supervised learning. Alur kerja CRISP-DM sampai evaluasi dimulai dari kebutuhan membantu penilaian manual, dilanjutkan pemahaman data skor guru, persiapan data, pemodelan solusi S1/S2/S3, dan evaluasi. E48 menjadi acuan implementasi model gabungan S3 di modul ini.",
-          "Data dan cara memperoleh data. Menurut keterangan penulis dan naskah, jawaban dikumpulkan melalui Google Form berisi soal dan kolom jawaban, kemudian guru Bahasa Indonesia memberi empat skor berdasarkan rubrik. Setiap siswa mengerjakan sepuluh soal. Versi E48 memakai workbook gabungan empat sekolah berisi 2.690 jawaban dari 269 siswa. Dokumentasi penggabungan mencatat 259 siswa dari sumber baru dan sepuluh siswa SMKN 55 Jakarta dari workbook sebelumnya. Rincian tanggal pengambilan dan jumlah penilai setiap sekolah perlu mengikuti dokumentasi lapangan.",
-          "Rancangan pembanding. S1, S2 dan S3 menguji pilihan representasi untuk solusi AES yang ditawarkan. Perbandingan sistem memerlukan rubrik, pembagian data, dan pelaporan metrik yang sepadan. Di dalam pengembangan S3, E48 membandingkan satu kontrol dengan tujuh kandidat hyperparameter TPE pada development. Pencarian hyperparameter dan perbandingan ketiga sistem mempunyai tujuan berbeda. Resep E48_00_control terpilih sebagai acuan belajar.",
-          "Pelatihan. Dari 2.688 jawaban valid, 2.148 masuk development dan 540 masuk test menurut grup siswa serta duplikasi teks. Tiap fit CV melatih empat bagian dan memvalidasi satu bagian. Encoder RoBERTa dilatih, encoder BGE dibekukan, sedangkan proyeksi dan head dilatih. AdamW memakai LR RoBERTa 0,000005 dan LR proyeksi serta head 0,0001. Refit resep terpilih berlangsung empat epoch pada seluruh development.",
-          "Evaluasi. Prediksi kontinu dibandingkan dengan skor guru untuk RMSE, NRMSE, MAE dan Pearson. Kategori terdekat dipakai untuk QWK dan AC2. E48 memilih resep melalui minimum RMSE ternormalisasi lima output OOF. Saat menjelaskan hasil utama skripsi, tampilkan empat trait per jawaban dan pisahkan subtotal tambahan. Test E48 menghasilkan macro QWK 0,434555 dan NRMSE empat trait 0,249730."
+          "Pendekatan kuantitatif membandingkan S 1, S 2 dan S 3 pada split yang sama. CRISP-DM menata pemahaman masalah, data, persiapan, modeling, evaluasi dan penyajian."
         ]
       },
       {
         "term": "Kontribusi",
         "meaning": "Pengetahuan atau artefak yang dihasilkan penelitian dan dapat ditunjukkan buktinya. Manfaat yang diharapkan perlu dibedakan dari manfaat yang sudah diukur.",
         "research": [
-          "Kontribusi yang kamu tunjukkan adalah rancangan serta evaluasi solusi AES multi-trait untuk membantu penilaian esai Bahasa Indonesia. Empat skor mempertahankan informasi tentang aspek Isi, Organisasi, Kebahasaan, dan Mekanik yang dinilai guru.",
-          "Bukti yang tersedia dari E48 mencakup konfigurasi model, prediksi terhadap skor guru dan analisis kesalahan per dimensi. Contohnya QWK test Isi 0,5223 dan Organisasi 0,3098. Distribusi kelas dan recall juga dibaca untuk memahami perbedaan kesepakatan tersebut.",
-          "Manfaat yang diharapkan ialah membantu konsistensi penilaian dan mengurangi beban pemeriksaan manual. Untuk menyatakan besarnya manfaat itu sebagai hasil, diperlukan pengukuran konsistensi, waktu kerja, atau penggunaan oleh guru. Evaluasi E48 saat ini mengukur kinerja prediksi terhadap skor guru."
+          "Kontribusi lokal adalah evaluasi empat trait dengan error, hubungan dan agreement yang dapat ditelusuri. Keberhasilan UI tidak menggantikan validitas prediksi."
         ]
       }
     ],
     "steps": [
       {
-        "title": "Masalah & gap",
-        "explanation": "Penilaian esai masih manual dan berpotensi subjektif. Tinjauan pustaka memetakan keterbatasan pendekatan sebelumnya dan memberi alasan menguji solusi AES empat dimensi pada konteks penelitianmu."
+        "title": "Kenali objek",
+        "explanation": "Fokus SI adalah kualitas informasi penilaian yang dihasilkan dari data jawaban dan skor acuan; subjektivitas guru belum diukur langsung."
       },
       {
-        "title": "Solusi & pertanyaan",
-        "explanation": "Usulkan S1 RoBERTa, S2 BGE-M3 dan S3 gabungan. Rumuskan pertanyaan tentang kinerja masing-masing sistem dan pola kesalahan per dimensi. Struktur S3 yang dipelajari mengacu E48."
+        "title": "Ikuti mekanisme",
+        "explanation": "Pendekatan kuantitatif membandingkan S 1, S 2 dan S 3 pada split yang sama. CRISP-DM menata pemahaman masalah, data, persiapan, modeling, evaluasi dan penyajian."
       },
       {
-        "title": "Metode pengujian",
-        "explanation": "Gunakan jawaban siswa dan skor rubrik guru, split grup, pelatihan, validasi, serta evaluasi. Perbandingan sistem memakai data dan protokol yang sepadan. Pencarian hyperparameter E48 memilih resep S3 di development."
+        "title": "Baca hasil dan batas",
+        "explanation": "Kontribusi lokal adalah evaluasi empat trait dengan error, hubungan dan agreement yang dapat ditelusuri. Keberhasilan UI tidak menggantikan validitas prediksi."
       },
       {
-        "title": "Hasil & simpulan",
-        "explanation": "Baca prediksi terhadap skor guru dengan error, korelasi dan kesepakatan per trait. Gunakan hasil untuk menjawab pertanyaan pengujian. Pengaruh solusi terhadap subjektivitas atau waktu kerja guru perlu bukti penggunaan tersendiri."
+        "title": "Tunjukkan bukti",
+        "explanation": "Buka fungsi, tabel atau manifest sesuai topik. Jelaskan dengan kata sendiri dan nyatakan bagian yang belum diverifikasi."
       }
     ],
-    "example": "Masalah: penilaian esai manual berpotensi subjektif. Gap: tinjauan pustaka menyisakan pertanyaan tentang solusi AES empat dimensi dalam konteks data dan bahasa penelitianmu. Solusi: S1, S2 dan S3. Pertanyaan: bagaimana kinerja ketiga sistem? Metode: eksperimen dengan data serta skor guru. Hasil: metrik dan pola kesalahan dari pengujian.",
-    "trap": "Kesalahan penalaran terjadi saat rancangan S1/S2/S3 disebut sebagai masalah awal, atau saat kenaikan metrik dianggap sudah membuktikan subjektivitas guru berkurang.",
+    "example": "Pendekatan kuantitatif membandingkan S 1, S 2 dan S 3 pada split yang sama. CRISP-DM menata pemahaman masalah, data, persiapan, modeling, evaluasi dan penyajian.",
+    "trap": "Jangan menyamakan fitur dengan label, error dengan persentase salah, atau QA antarmuka dengan validasi model. Kontribusi lokal adalah evaluasi empat trait dengan error, hubungan dan agreement yang dapat ditelusuri. Keberhasilan UI tidak menggantikan validitas prediksi.",
     "quiz": {
       "question": "Dalam penelitianmu, apa peran S1, S2 dan S3?",
       "options": [
@@ -67,46 +57,29 @@
     },
     "sources": [
       {
-        "label": "Konfigurasi dan hasil E48",
-        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/eksperimen/03_tiga_input_multi_trait/output/checkpoints/E48.json"
+        "label": "Kode 2 LMF final",
+        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/7287f040fe2fcad48f3d1e5b0e9b757a6822c89d/skripsi_final/notebook/AES_Kode_2_Residual_LMF_Empat_Head_Linear.ipynb"
       },
       {
-        "label": "Notebook E48",
-        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/notebooks/multitrait_reset/AES_Reset_E48_S3_Bayesian_MultiTrait_Total_GPU.ipynb"
-      },
-      {
-        "label": "Asal data empat sekolah",
-        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/datasets/penelitian/README.md"
-      },
-      {
-        "label": "Naskah untuk konteks gap dan pengumpulan data",
-        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/study-visual-lessons/docs/skripsi/Skripsi-Malik-Revisi.docx"
+        "label": "Serah terima dan hasil audit",
+        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/aes-learning/SERAH_TERIMA_AI.md"
       }
     ],
-    "research_chain": [
+    "defense": [
       {
-        "term": "Masalah",
-        "explanation": "Penilaian esai masih manual dan berpotensi subjektif dalam penerapan rubrik."
+        "question": "Mengapa penelitian ini termasuk Sistem Informasi?",
+        "answer": "Saya meneliti pengolahan data jawaban dan skor acuan menjadi informasi penilaian empat aspek. Kualitas data, pemisahan data, keterlacakan proses dan kualitas informasi hasil menjadi fokusnya. Model mendukung proses penilaian pendidikan; Streamlit menyajikan keluaran agar dapat ditinjau pengguna.",
+        "evidence": "Bab I: tujuan dan manfaat; Bab III: data; Bab IV: evaluasi."
       },
       {
-        "term": "Research gap",
-        "explanation": "Tinjauan studi terdahulu memberi dasar perlunya pengujian solusi AES empat dimensi pada konteks Bahasa Indonesia, soal dan referensi penelitianmu."
+        "question": "Apa masalah utama penelitian Anda?",
+        "answer": "Fokus saya adalah mengukur kesesuaian prediksi skor analitik dengan skor acuan guru pada data yang tersedia. Empat aspek dapat memiliki distribusi dan tingkat kesulitan berbeda, sehingga satu skor agregat belum menjelaskan kemampuan model per aspek. Saya tidak mengklaim inkonsistensi guru atau penghematan waktu telah terbukti tanpa pengukuran langsung.",
+        "evidence": "Rumusan masalah dan empat metrik per trait."
       },
       {
-        "term": "Solusi",
-        "explanation": "S1 RoBERTa, S2 BGE-M3 dan S3 gabungan menjadi rancangan yang ditawarkan."
-      },
-      {
-        "term": "Pertanyaan pengujian",
-        "explanation": "Bagaimana kinerja ketiga sistem dan bagaimana pola kesalahan tiap dimensi?"
-      },
-      {
-        "term": "Metode",
-        "explanation": "Kumpulkan jawaban dan skor guru, siapkan data, latih model lalu evaluasi pada partisi yang ditentukan."
-      },
-      {
-        "term": "Hasil dan simpulan",
-        "explanation": "Gunakan metrik dan analisis per trait untuk menjawab pertanyaan pengujian. Nilai manfaat terhadap penilaian manual melalui indikator penggunaan yang sesuai."
+        "question": "Apa gap dan kontribusinya?",
+        "answer": "Kontribusi lokalnya adalah evaluasi tiga skenario encoder pada data esai Bahasa Indonesia dengan empat target dan pembagian kelompok yang sama. Hasil memperlihatkan aspek yang lebih sulit, khususnya Organisasi, serta perlunya membaca agreement bersama error dan distribusi kategori. Klaim kebaruan universal memerlukan telaah literatur yang lebih luas.",
+        "evidence": "S1/S2/S3; tabel metrik per trait; distribusi skor."
       }
     ]
   },
@@ -118,67 +91,94 @@
         "term": "Input X",
         "meaning": "Pertanyaan, kunci jawaban, dan jawaban siswa; informasi yang tersedia saat model memprediksi.",
         "research": [
-          "Pada satu baris E48, X berisi Pertanyaan, Kunci_Jawaban, dan Jawaban. Pertanyaan memberi tuntutan soal, referensi memberi acuan isi, dan jawaban siswa menjadi objek yang dinilai. ID siswa serta sekolah dipakai untuk penelusuran data."
+          "X adalah tiga teks: soal→kunci→jawaban siswa. ID dan sekolah dipakai untuk pengelolaan, bukan fitur encoder."
         ]
       },
       {
         "term": "Target y",
         "meaning": "Skor guru untuk Isi, Organisasi, Kebahasaan dan Mekanik; digunakan saat training dan evaluasi.",
         "research": [
-          "y adalah empat skor guru. Isi memiliki kategori 1–4, sedangkan Organisasi, Kebahasaan dan Mekanik 1–2. Subtotal adalah jumlah empat skor. Saat training E48, label diubah ke 0–1 memakai batas tetap rubrik agar error antartarget mempunyai skala sebanding.",
-          "Skor guru berperan sebagai skor acuan dalam eksperimen. Kesepakatan model dengan skor acuan mengukur kemampuan mengikuti penilaian tersebut. Reliabilitas penilai manusia membutuhkan dokumentasi atau pengujian antarpenilai."
+          "Y terdiri atas Isi 0–4 dan Organisasi/Kebahasaan/Mekanik 0–2. Semua 2690 jawaban termasuk dua nol sah dipertahankan; nol bukan missing."
         ]
       },
       {
         "term": "Kelompok",
         "meaning": "Siswa serta hubungan duplikasi teks yang dipakai untuk menjaga pemisahan split, bukan fitur pemberi nilai.",
         "research": [
-          "E48 menyatukan jawaban siswa yang sama dalam grup. Teks identik yang menghubungkan siswa berbeda juga disatukan. Data valid berisi 264 grup, dengan 211 grup development dan 53 grup test. Pengelompokan ini membantu mencegah informasi jawaban terkait melintasi partisi."
+          "269 siswa menyumbang 2690 jawaban.264 kelompok terhubung dari siswa+duplikat menjaga jawaban terkait di partisi yang sama. Development 2130, test 560."
         ]
       }
     ],
     "steps": [
       {
-        "title": "Sumber",
-        "explanation": "Workbook penuh: 2.690 jawaban, 269 siswa. Tiap siswa semula memiliki 10 jawaban."
+        "title": "Kenali objek",
+        "explanation": "X adalah tiga teks: soal→kunci→jawaban siswa. ID dan sekolah dipakai untuk pengelolaan, bukan fitur encoder."
       },
       {
-        "title": "Validasi",
-        "explanation": "Periksa teks kosong, kategori rubrik, kunci siswa-soal dan duplikasi. Jangan memperbaiki label dengan menebak."
+        "title": "Ikuti mekanisme",
+        "explanation": "Y terdiri atas Isi 0–4 dan Organisasi/Kebahasaan/Mekanik 0–2. Semua 2690 jawaban termasuk dua nol sah dipertahankan; nol bukan missing."
       },
       {
-        "title": "Eksklusi",
-        "explanation": "Dua jawaban dengan seluruh skor 0 dikecualikan sesuai keputusan penulis. Sumber tetap utuh; data model 2.688 jawaban."
+        "title": "Baca hasil dan batas",
+        "explanation": "269 siswa menyumbang 2690 jawaban.264 kelompok terhubung dari siswa+duplikat menjaga jawaban terkait di partisi yang sama. Development 2130, test 560."
       },
       {
-        "title": "Pisahkan",
-        "explanation": "Buat development 2.148 dan test 540 pada split kelompok yang dikunci. Dua siswa memiliki 9 jawaban valid."
+        "title": "Tunjukkan bukti",
+        "explanation": "Buka fungsi, tabel atau manifest sesuai topik. Jelaskan dengan kata sendiri dan nyatakan bagian yang belum diverifikasi."
       }
     ],
-    "example": "Ilustrasi satu baris: siswa S001, soal 3, tiga teks, lalu empat label. S001 dapat muncul sepuluh kali, sehingga jumlah baris bukan jumlah siswa. Tidak ada teks atau identitas siswa asli di latihan ini.",
-    "trap": "Menganggap semua jawaban independen dapat membuat jawaban satu siswa muncul di training dan test.",
+    "example": "Y terdiri atas Isi 0–4 dan Organisasi/Kebahasaan/Mekanik 0–2. Semua 2690 jawaban termasuk dua nol sah dipertahankan; nol bukan missing.",
+    "trap": "Jangan menyamakan fitur dengan label, error dengan persentase salah, atau QA antarmuka dengan validasi model. 269 siswa menyumbang 2690 jawaban.264 kelompok terhubung dari siswa+duplikat menjaga jawaban terkait di partisi yang sama. Development 2130, test 560.",
     "quiz": {
-      "question": "Apa unit satu baris pada dataset ini?",
+      "question": "Pernyataan mana yang sesuai kode/hasil final?",
       "options": [
-        "Satu sekolah",
-        "Satu jawaban untuk satu soal",
-        "Satu model"
+        "Nol sah dibaca sebagai label",
+        "Semua nol dibuang",
+        "Nol diubah menjadi satu"
       ],
-      "answer": 1,
-      "explanation": "Satu siswa menyumbang beberapa jawaban. Identitas siswa diperlukan untuk pengelompokan, tetapi bukan input skor."
+      "answer": 0,
+      "explanation": "Y terdiri atas Isi 0–4 dan Organisasi/Kebahasaan/Mekanik 0–2. Semua 2690 jawaban termasuk dua nol sah dipertahankan; nol bukan missing."
     },
     "sources": [
       {
-        "label": "Konfigurasi dan hasil E48",
-        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/eksperimen/03_tiga_input_multi_trait/output/checkpoints/E48.json"
+        "label": "Kode 2 LMF final",
+        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/7287f040fe2fcad48f3d1e5b0e9b757a6822c89d/skripsi_final/notebook/AES_Kode_2_Residual_LMF_Empat_Head_Linear.ipynb"
       },
       {
-        "label": "Notebook E48",
-        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/notebooks/multitrait_reset/AES_Reset_E48_S3_Bayesian_MultiTrait_Total_GPU.ipynb"
+        "label": "Serah terima dan hasil audit",
+        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/aes-learning/SERAH_TERIMA_AI.md"
+      }
+    ],
+    "defense": [
+      {
+        "question": "Apa unit analisis dan jumlah datanya?",
+        "answer": "Unit analisis model adalah satu jawaban esai dengan empat skor acuan. Sumber berisi 2.690 jawaban dari 269 siswa; pembagian mengelompokkan siswa dan teks duplikat agar keterkaitan jawaban tidak melintasi partisi. Banyak jawaban tidak sama dengan banyak siswa independen.",
+        "evidence": "Bundle; split manifest; 2.130 development dan 560 test."
       },
       {
-        "label": "Asal data empat sekolah",
-        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/datasets/penelitian/README.md"
+        "question": "Mana fitur, label, parameter, dan hyperparameter?",
+        "answer": "X mentah adalah soal, kunci, dan jawaban siswa; tokenizer lalu encoder membentuk fitur numerik. Y adalah empat skor guru untuk loss dan evaluasi. Bobot layer, ScalarMix dan alpha adalah parameter yang dipelajari; LR, dropout, rank dan seed adalah hyperparameter yang ditetapkan sebelum fit.",
+        "evidence": "pair_content_windows; Bundle.y; CommonAttentionModel; configure_scenario."
+      },
+      {
+        "question": "Mengapa nilai nol dipertahankan?",
+        "answer": "Kategori nol sah menurut rubrik yang dipakai, sehingga bukan otomatis data hilang atau kesalahan label. Semua 2.690 jawaban dipertahankan dan divalidasi terhadap domain rubrik. Dua jawaban seluruh trait nol berada pada test; dukungan nol di development tidak tersedia dan membatasi pembelajaran kategori itu.",
+        "evidence": "Rubrik 0–4 / 0–2 dan distribusi label per partisi."
+      },
+      {
+        "question": "Apakah rubrik diberikan ke encoder?",
+        "answer": "Deskriptor rubrik tidak dimasukkan ke encoder pada kode final. Rubrik menetapkan kategori, domain label, dan interpretasi skor. Guru memberi label empat trait yang dipakai sebagai target training.",
+        "evidence": "rubric_input=reference_only; raw_joint_targets."
+      },
+      {
+        "question": "Bagaimana mencegah kebocoran data?",
+        "answer": "Jawaban siswa yang sama dan teks duplikat yang terhubung ditempatkan dalam kelompok sebelum pembagian. Label guru hanya dipakai pada loss atau evaluasi, bukan input forward. Ini mengurangi kebocoran yang ditangani oleh aturan tersebut; tidak membuktikan seluruh bias atau kemiripan semantik telah dihilangkan.",
+        "evidence": "read_joint_data; split manifest; JointEngine.forward."
+      },
+      {
+        "question": "Apakah skor guru pasti benar?",
+        "answer": "Skor guru adalah acuan empiris penelitian ini. Validasi rentang dan checksum hanya memeriksa skema serta identitas versi, bukan membuktikan validitas seluruh penilaian. Reliabilitas antar-guru belum diukur, sehingga harus dicatat sebagai keterbatasan.",
+        "evidence": "Validasi label dan batas penelitian."
       }
     ]
   },
@@ -190,44 +190,44 @@
         "term": "Primary key",
         "meaning": "Nilai unik dan tidak kosong yang mengidentifikasi satu baris.",
         "research": [
-          "Satu ID_Siswa muncul berulang karena seorang siswa mengerjakan sepuluh soal. Identitas baris jawaban dibedakan lewat ID_Jawaban atau pasangan ID_Siswa dan No_Soal yang diperiksa unik dalam workbook E48."
+          "Satu baris adalah jawaban terhadap soal; ID siswa saja tidak cukup menjadi kunci jawaban. Skema database adalah ilustrasi untuk integritas, bukan DBMS yang diimplementasikan."
         ]
       },
       {
         "term": "Foreign key",
         "meaning": "Kolom yang merujuk kunci pada tabel lain untuk menjaga hubungan.",
         "research": [
-          "Dalam skema relasional untuk belajar, tabel Jawaban mempunyai kolom yang merujuk ID pada tabel Siswa dan Soal. Itulah peran foreign key. E48 membaca workbook datar dan memvalidasi hubungan melalui Python. Jika nomor soal dapat berbeda redaksi antarversi, rancangan tabel perlu menyimpan identitas atau versi soal agar rujukannya jelas."
+          "Relasi jawaban–siswa–soal membantu penelusuran asal label dan teks. Kelompok split dapat menyambungkan siswa melalui duplikat; kelompok bukan fitur."
         ]
       },
       {
         "term": "Constraint",
         "meaning": "Aturan integritas, misalnya UNIQUE(siswa, soal). Validasi Python tidak otomatis menjadi constraint DBMS.",
         "research": [
-          "read_joint_data memeriksa label integer, batas rubrik, teks yang tersedia, keunikan pasangan siswa-soal, dan kesesuaian subtotal. Ini penerapan aturan integritas di Python. E48 memakai workbook dan cache berkas untuk eksperimen; SQLite Optuna menyimpan studi pencarian hyperparameter."
+          "Cek rentang/integer/finite label dan versi berkas. Constraint dan checksum tidak membuktikan semua skor guru benar atau reliabilitas antar-guru."
         ]
       }
     ],
     "steps": [
       {
-        "title": "Siswa",
-        "explanation": "Tabel ilustrasi Siswa: satu ID unik per siswa; sekolah menjadi atribut atau relasi."
+        "title": "Kenali objek",
+        "explanation": "Satu baris adalah jawaban terhadap soal; ID siswa saja tidak cukup menjadi kunci jawaban. Skema database adalah ilustrasi untuk integritas, bukan DBMS yang diimplementasikan."
       },
       {
-        "title": "Soal",
-        "explanation": "Tabel ilustrasi Soal: satu ID unik per pertanyaan dan referensinya."
+        "title": "Ikuti mekanisme",
+        "explanation": "Relasi jawaban–siswa–soal membantu penelusuran asal label dan teks. Kelompok split dapat menyambungkan siswa melalui duplikat; kelompok bukan fitur."
       },
       {
-        "title": "Jawaban",
-        "explanation": "Satu baris merujuk siswa dan soal. Pasangan siswa-soal harus unik pada versi data penelitian."
+        "title": "Baca hasil dan batas",
+        "explanation": "Cek rentang/integer/finite label dan versi berkas. Constraint dan checksum tidak membuktikan semua skor guru benar atau reliabilitas antar-guru."
       },
       {
-        "title": "Skor trait",
-        "explanation": "Label dapat disimpan empat kolom atau tabel analitik terpisah; jelaskan pilihan dan validasinya."
+        "title": "Tunjukkan bukti",
+        "explanation": "Buka fungsi, tabel atau manifest sesuai topik. Jelaskan dengan kata sendiri dan nyatakan bagian yang belum diverifikasi."
       }
     ],
-    "example": "Skema ini usulan untuk menjelaskan relasi, bukan database yang sudah dijalankan. Implementasi eksperimen memakai workbook, DataFrame, JSON, NPZ dan bobot model. SQLite study Optuna menyimpan pencarian, bukan seluruh database siswa.",
-    "trap": "ID_Siswa berulang per soal, jadi tidak cocok menjadi primary key tunggal tabel jawaban.",
+    "example": "Relasi jawaban–siswa–soal membantu penelusuran asal label dan teks. Kelompok split dapat menyambungkan siswa melalui duplikat; kelompok bukan fitur.",
+    "trap": "Jangan menyamakan fitur dengan label, error dengan persentase salah, atau QA antarmuka dengan validasi model. Cek rentang/integer/finite label dan versi berkas. Constraint dan checksum tidak membuktikan semua skor guru benar atau reliabilitas antar-guru.",
     "quiz": {
       "question": "Siswa S001 menjawab soal 1 dan soal 2. Kunci mana dapat membedakannya?",
       "options": [
@@ -240,12 +240,29 @@
     },
     "sources": [
       {
-        "label": "Konfigurasi dan hasil E48",
-        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/eksperimen/03_tiga_input_multi_trait/output/checkpoints/E48.json"
+        "label": "Kode 2 LMF final",
+        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/7287f040fe2fcad48f3d1e5b0e9b757a6822c89d/skripsi_final/notebook/AES_Kode_2_Residual_LMF_Empat_Head_Linear.ipynb"
       },
       {
-        "label": "Notebook E48",
-        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/notebooks/multitrait_reset/AES_Reset_E48_S3_Bayesian_MultiTrait_Total_GPU.ipynb"
+        "label": "Serah terima dan hasil audit",
+        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/aes-learning/SERAH_TERIMA_AI.md"
+      }
+    ],
+    "defense": [
+      {
+        "question": "Apa unit analisis dan jumlah datanya?",
+        "answer": "Unit analisis model adalah satu jawaban esai dengan empat skor acuan. Sumber berisi 2.690 jawaban dari 269 siswa; pembagian mengelompokkan siswa dan teks duplikat agar keterkaitan jawaban tidak melintasi partisi. Banyak jawaban tidak sama dengan banyak siswa independen.",
+        "evidence": "Bundle; split manifest; 2.130 development dan 560 test."
+      },
+      {
+        "question": "Bagaimana mencegah kebocoran data?",
+        "answer": "Jawaban siswa yang sama dan teks duplikat yang terhubung ditempatkan dalam kelompok sebelum pembagian. Label guru hanya dipakai pada loss atau evaluasi, bukan input forward. Ini mengurangi kebocoran yang ditangani oleh aturan tersebut; tidak membuktikan seluruh bias atau kemiripan semantik telah dihilangkan.",
+        "evidence": "read_joint_data; split manifest; JointEngine.forward."
+      },
+      {
+        "question": "Apakah skor guru pasti benar?",
+        "answer": "Skor guru adalah acuan empiris penelitian ini. Validasi rentang dan checksum hanya memeriksa skema serta identitas versi, bukan membuktikan validitas seluruh penilaian. Reliabilitas antar-guru belum diukur, sehingga harus dicatat sebagai keterbatasan.",
+        "evidence": "Validasi label dan batas penelitian."
       }
     ]
   },
@@ -257,45 +274,44 @@
         "term": "Parameter",
         "meaning": "Bobot model yang diperbarui optimizer, misalnya matriks Linear.",
         "research": [
-          "Parameter yang dipelajari E48 meliputi bobot RoBERTa, empat ScalarMix, proyeksi BGE dan head. Encoder BGE tetap frozen. Gradien memperbarui parameter trainable agar prediksi mendekati empat skor guru dan subtotal."
+          "Bobot Linear, attention, ScalarMix/gamma dan alpha LMF merupakan parameter trainable. Backbone BGE frozen, RoBERTa S 1/S 3 fine-tuned."
         ]
       },
       {
         "term": "Hyperparameter",
         "meaning": "Pengaturan seperti learning rate, dropout dan batch; ditentukan atau dicari melalui development.",
         "research": [
-          "Resep terpilih E48 memakai seed 44, lima fold, maksimal 25 epoch, patience 5, batch efektif 8 dan microbatch 1. LR encoder 5e-6, proyeksi/head 1e-4, rubric attention 3e-5, weight decay 0,01 dan warmup 10%. Dropout MLP S3 0,20. Angka ini dibaca dari konfigurasi kandidat terpilih."
+          "Seed 42, rank 4, hidden 256, dropout 0,30, LRencoder 5 e−6/modul 1 e−4 dan aturan epoch adalah hyperparameter sebelum fit; ini bukan tensor bobot."
         ]
       },
       {
         "term": "Generalisasi",
         "meaning": "Kinerja pada kondisi yang belum dipakai mengoptimalkan model; harus dijelaskan sesuai protokol.",
         "research": [
-          "Test berisi 540 jawaban dari 54 siswa, di luar 2.148 jawaban development. Setelah hasil holdout dibaca berulang dalam pengembangan, klaimnya bersifat eksploratif. Untuk menyatakan kinerja pada siswa baru secara independen, perlu evaluasi yang belum memengaruhi pemilihan model.",
-          "Pemisahan berdasarkan siswa/duplikat menguji jawaban dari grup yang berbeda. Generalisasi ke soal baru atau sekolah baru memerlukan rancangan pemisahan khusus untuk pertanyaan tersebut."
+          "Generalisasi dinilai pada data yang tidak dipakai melatih contoh terkait. Test historis pernah diamati, satu seed, dan belum ada validasi sekolah/prompt baru."
         ]
       }
     ],
     "steps": [
       {
-        "title": "Deskripsikan",
-        "explanation": "Baca support kelas, rata-rata, variasi dan ketidakseimbangan. Rata-rata saja dapat menyembunyikan kelas rendah."
+        "title": "Kenali objek",
+        "explanation": "Bobot Linear, attention, ScalarMix/gamma dan alpha LMF merupakan parameter trainable. Backbone BGE frozen, RoBERTa S 1/S 3 fine-tuned."
       },
       {
-        "title": "Latih",
-        "explanation": "Gunakan training untuk memperbarui bobot dan menghitung statistik preprocessing yang perlu di-fit."
+        "title": "Ikuti mekanisme",
+        "explanation": "Seed 42, rank 4, hidden 256, dropout 0,30, LRencoder 5 e−6/modul 1 e−4 dan aturan epoch adalah hyperparameter sebelum fit; ini bukan tensor bobot."
       },
       {
-        "title": "Validasi",
-        "explanation": "Pilih epoch dan resep dari validation atau OOF. Hasil seleksi bukan bukti independen bebas optimasi."
+        "title": "Baca hasil dan batas",
+        "explanation": "Generalisasi dinilai pada data yang tidak dipakai melatih contoh terkait. Test historis pernah diamati, satu seed, dan belum ada validasi sekolah/prompt baru."
       },
       {
-        "title": "Evaluasi",
-        "explanation": "Baca test yang dipisahkan. Holdout proyek yang telah berulang kali ditinjau harus disebut eksploratif."
+        "title": "Tunjukkan bukti",
+        "explanation": "Buka fungsi, tabel atau manifest sesuai topik. Jelaskan dengan kata sendiri dan nyatakan bagian yang belum diverifikasi."
       }
     ],
-    "example": "Ilustrasi: training membaik sementara validation memburuk dapat mengindikasikan overfitting. Satu perubahan kecil metrik belum membuktikan metode lebih stabil. Periksa variasi fold, seed dan kualitas pembanding.",
-    "trap": "Tidak ada nilai QWK 0,9 yang menjadi standar kelulusan universal untuk semua penelitian AES.",
+    "example": "Seed 42, rank 4, hidden 256, dropout 0,30, LRencoder 5 e−6/modul 1 e−4 dan aturan epoch adalah hyperparameter sebelum fit; ini bukan tensor bobot.",
+    "trap": "Jangan menyamakan fitur dengan label, error dengan persentase salah, atau QA antarmuka dengan validasi model. Generalisasi dinilai pada data yang tidak dipakai melatih contoh terkait. Test historis pernah diamati, satu seed, dan belum ada validasi sekolah/prompt baru.",
     "quiz": {
       "question": "Mana yang merupakan hyperparameter?",
       "options": [
@@ -308,12 +324,24 @@
     },
     "sources": [
       {
-        "label": "Konfigurasi dan hasil E48",
-        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/eksperimen/03_tiga_input_multi_trait/output/checkpoints/E48.json"
+        "label": "Kode 2 LMF final",
+        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/7287f040fe2fcad48f3d1e5b0e9b757a6822c89d/skripsi_final/notebook/AES_Kode_2_Residual_LMF_Empat_Head_Linear.ipynb"
       },
       {
-        "label": "Notebook E48",
-        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/notebooks/multitrait_reset/AES_Reset_E48_S3_Bayesian_MultiTrait_Total_GPU.ipynb"
+        "label": "Serah terima dan hasil audit",
+        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/aes-learning/SERAH_TERIMA_AI.md"
+      }
+    ],
+    "defense": [
+      {
+        "question": "Mana fitur, label, parameter, dan hyperparameter?",
+        "answer": "X mentah adalah soal, kunci, dan jawaban siswa; tokenizer lalu encoder membentuk fitur numerik. Y adalah empat skor guru untuk loss dan evaluasi. Bobot layer, ScalarMix dan alpha adalah parameter yang dipelajari; LR, dropout, rank dan seed adalah hyperparameter yang ditetapkan sebelum fit.",
+        "evidence": "pair_content_windows; Bundle.y; CommonAttentionModel; configure_scenario."
+      },
+      {
+        "question": "Kalau penelitian diulang, apakah hasil sama?",
+        "answer": "Source, split, seed, konfigurasi, revision encoder dan checksum membantu reproduksi. GPU, library dan operasi numerik tetap dapat menyebabkan variasi. Saya menyediakan identitas run dan checkpoint, tetapi belum mengukur variasi banyak seed.",
+        "evidence": "configuration.json; split; complete.json."
       }
     ]
   },
@@ -325,63 +353,79 @@
         "term": "Shape",
         "meaning": "Ukuran setiap sumbu; [B,4] berarti B jawaban dengan empat keluaran.",
         "research": [
-          "Pada satu microbatch E48, fitur RoBERTa per trait berukuran [1,768], proyeksi BGE [1,256], dan concat [1,1024]. Setelah empat head menghasilkan skor dan head tambahan menghasilkan subtotal, target training memiliki lima kolom.",
-          "Batch efektif 8 dibentuk dari akumulasi gradien microbatch berukuran 1. Karena itu jumlah jawaban pada satu forward penelitian ini biasanya 1, sementara angka 8 pada diagram tensor adalah contoh bentuk batch."
+          "Target/prediksi berbentuk[N,4]. FiturS 1[N,4,768], S 2[N,4,1024], S 3[N,4,1024]; dimensi 4 adalah trait, bukan empat siswa."
         ]
       },
       {
         "term": "Linear",
         "meaning": "Transformasi y = xW + b; ukuran input dan output menentukan bentuk matriks bobot.",
         "research": [
-          "Proyeksi Linear1024→256 mengubah fitur BGE. Head trait memakai hidden 64, lalu classifier memberikan empat logit Isi atau dua logit untuk setiap trait biner. Bobot Linear dilatih memakai gradien loss E48."
+          "Setiap trait mempunyai MLP: fitur→Linear 256→GELU→dropout 0,30→Linear 1. Bobot empat MLP berbeda; pola hidden/output sama, lebar input mengikuti fitur."
         ]
       },
       {
         "term": "Aktivasi",
         "meaning": "Fungsi nonlinier seperti GELU; memungkinkan model mempelajari hubungan di luar satu transformasi linear.",
         "research": [
-          "GELU pada MLP memberi transformasi nonlinear. Softmax pada classifier mengubah logit menjadi peluang kelas. E48 menghitung expected score dari peluang tersebut sehingga prediksi bisa kontinu, misalnya 1,7 pada trait berskala 1–2."
+          "GELU dipakai pada hidden; output regresi linear tanpa sigmoid. Loss memakai skor normalisasi, lalu inferensi dikembalikan ke skala rubrik."
         ]
       }
     ],
     "steps": [
       {
-        "title": "Bentuk input",
-        "explanation": "Vektor gabungan S3 memiliki 1.024 fitur per jawaban/trait. Dimensi fitur bukan jumlah kata."
+        "title": "Kenali objek",
+        "explanation": "Target/prediksi berbentuk[N,4]. FiturS 1[N,4,768], S 2[N,4,1024], S 3[N,4,1024]; dimensi 4 adalah trait, bukan empat siswa."
       },
       {
-        "title": "Hitung hidden",
-        "explanation": "Lapisan Linear memetakan fitur ke hidden. Head trait memakai hidden 64 pada arsitektur ini."
+        "title": "Ikuti mekanisme",
+        "explanation": "Setiap trait mempunyai MLP: fitur→Linear 256→GELU→dropout 0,30→Linear 1. Bobot empat MLP berbeda; pola hidden/output sama, lebar input mengikuti fitur."
       },
       {
-        "title": "Bentuk keluaran",
-        "explanation": "Head distribusi memberi peluang kategori: empat untuk Isi, dua untuk masing-masing trait lain."
+        "title": "Baca hasil dan batas",
+        "explanation": "GELU dipakai pada hidden; output regresi linear tanpa sigmoid. Loss memakai skor normalisasi, lalu inferensi dikembalikan ke skala rubrik."
       },
       {
-        "title": "Periksa shape",
-        "explanation": "Expected score dibentuk dari peluang kategori. Pastikan shape target sama agar broadcasting tidak membuat loss salah."
+        "title": "Tunjukkan bukti",
+        "explanation": "Buka fungsi, tabel atau manifest sesuai topik. Jelaskan dengan kata sendiri dan nyatakan bagian yang belum diverifikasi."
       }
     ],
-    "example": "Ilustrasi bukan data penelitian: masukan [8,1024] diteruskan Linear1024→64 menjadi [8,64]. Angka 8 adalah banyak contoh dalam batch, bukan banyak neuron atau trait.",
-    "trap": "Gradient accumulation menggabungkan gradien beberapa microbatch; tidak otomatis menggabungkan semua aktivasi sebagai satu batch besar.",
+    "example": "Setiap trait mempunyai MLP: fitur→Linear 256→GELU→dropout 0,30→Linear 1. Bobot empat MLP berbeda; pola hidden/output sama, lebar input mengikuti fitur.",
+    "trap": "Jangan menyamakan fitur dengan label, error dengan persentase salah, atau QA antarmuka dengan validasi model. GELU dipakai pada hidden; output regresi linear tanpa sigmoid. Loss memakai skor normalisasi, lalu inferensi dikembalikan ke skala rubrik.",
     "quiz": {
-      "question": "Shape [8,4] berarti apa?",
+      "question": "Pernyataan mana yang sesuai kode/hasil final?",
       "options": [
-        "8 jawaban × 4 keluaran",
-        "8 epoch × 4 GPU",
-        "4 jawaban × 8 fold"
+        "Empat skor linear",
+        "Lima skor dengan subtotal",
+        "Empat sigmoid"
       ],
       "answer": 0,
-      "explanation": "Sumbu batch menghitung jawaban dan sumbu keluaran menghitung target. Nama sumbu harus jelas sebelum menghitung loss."
+      "explanation": "Setiap trait mempunyai MLP: fitur→Linear 256→GELU→dropout 0,30→Linear 1. Bobot empat MLP berbeda; pola hidden/output sama, lebar input mengikuti fitur."
     },
     "sources": [
       {
-        "label": "Konfigurasi dan hasil E48",
-        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/eksperimen/03_tiga_input_multi_trait/output/checkpoints/E48.json"
+        "label": "Kode 2 LMF final",
+        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/7287f040fe2fcad48f3d1e5b0e9b757a6822c89d/skripsi_final/notebook/AES_Kode_2_Residual_LMF_Empat_Head_Linear.ipynb"
       },
       {
-        "label": "Notebook E48",
-        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/notebooks/multitrait_reset/AES_Reset_E48_S3_Bayesian_MultiTrait_Total_GPU.ipynb"
+        "label": "Serah terima dan hasil audit",
+        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/aes-learning/SERAH_TERIMA_AI.md"
+      }
+    ],
+    "defense": [
+      {
+        "question": "Mana fitur, label, parameter, dan hyperparameter?",
+        "answer": "X mentah adalah soal, kunci, dan jawaban siswa; tokenizer lalu encoder membentuk fitur numerik. Y adalah empat skor guru untuk loss dan evaluasi. Bobot layer, ScalarMix dan alpha adalah parameter yang dipelajari; LR, dropout, rank dan seed adalah hyperparameter yang ditetapkan sebelum fit.",
+        "evidence": "pair_content_windows; Bundle.y; CommonAttentionModel; configure_scenario."
+      },
+      {
+        "question": "Mengapa empat MLP dan tanpa sigmoid?",
+        "answer": "Setiap trait memiliki bobot MLP sendiri: fitur→256→GELU→dropout→Linear1. Output linear digunakan untuk regresi empat target; GELU adalah aktivasi hidden, bukan pengganti fungsi output. Skor kontinu di luar domain tetap dihitung pada RMSE/Pearson; salinannya dipotong untuk kategorisasi.",
+        "evidence": "CommonAttentionModel.forward; four_metrics."
+      },
+      {
+        "question": "Bagaimana label memengaruhi pembelajaran?",
+        "answer": "Empat skor guru dinormalisasi menurut rentang rubrik dan dibandingkan dengan empat prediksi melalui MSE. Backward menghitung gradien dan AdamW memperbarui parameter trainable. Nilai guru tidak disisipkan sebagai petunjuk pada input inferensi.",
+        "evidence": "raw_joint_targets; joint_loss; loss.backward."
       }
     ]
   },
@@ -393,44 +437,44 @@
         "term": "Token",
         "meaning": "Unit tokenizer: bisa kata, bagian kata, tanda baca atau simbol; bukan selalu satu kata.",
         "research": [
-          "Tokenizer E48 mengubah tiga teks ke ID token yang cocok dengan checkpoint. RoBERTa memakai batas panjang 512 dan overlap 128. BGE memakai batas 1.024 dan overlap 128. Jumlah token dapat berbeda dari jumlah kata karena satu kata bisa dipecah menjadi beberapa subword."
+          "S 1 tokenizer RoBERTa saja; S 2 BGE saja; S 3 kedua jalur masing-masing. Window 512/1024 termasuk specialtoken, overlap 128; tiga teks dibaca sebagai satu urutan."
         ]
       },
       {
         "term": "Attention mask",
         "meaning": "Penanda token yang boleh diperhatikan, termasuk pembedaan padding dan isi untuk operasi terkait.",
         "research": [
-          "Attention mask tokenizer E48 membedakan token nyata dari padding. Kode juga membentuk question_mask dan answer_mask untuk menandai posisi konteks soal dan jawaban. Mask khusus itu mengatur bagian teks yang dibaca modul perhatian. Ketiga mask ini memiliki peran yang berbeda."
+          "attention_mask membuang padding dari komputasi yang relevan; mask soal untuk query dan mask jawaban untuk key/value berbeda dari label guru."
         ]
       },
       {
         "term": "Encoder",
         "meaning": "Jaringan yang mengubah urutan token menjadi vektor. RoBERTa dan BGE sama-sama encoder teks kontekstual.",
         "research": [
-          "E48 memakai flax-community/indonesian-roberta-base dan BAAI/bge-m3. RoBERTa menyesuaikan representasi selama training. BGE menghasilkan embedding frozen yang dipakai ulang, lalu proyeksi 1.024→256 tetap dilatih. Kedua jalur menerima informasi tiga teks sesuai penyusunan input kode."
+          "RoBERTa menghasilkan 768 fitur/token; BGE 1024. BGEbackbone frozen, tetapi ScalarMix dan attention di atas hidden states BGE tetap dilatih; teks rubrik tidak dienkode."
         ]
       }
     ],
     "steps": [
       {
-        "title": "Susun teks",
-        "explanation": "Soal dan referensi membentuk konteks; jawaban siswa menjadi teks yang dinilai. Skor guru tidak masuk token input."
+        "title": "Kenali objek",
+        "explanation": "S 1 tokenizer RoBERTa saja; S 2 BGE saja; S 3 kedua jalur masing-masing. Window 512/1024 termasuk specialtoken, overlap 128; tiga teks dibaca sebagai satu urutan."
       },
       {
-        "title": "Tokenisasi",
-        "explanation": "Gunakan tokenizer yang sesuai dengan checkpoint. ID token harus cocok dengan vocabulary model."
+        "title": "Ikuti mekanisme",
+        "explanation": "attention_mask membuang padding dari komputasi yang relevan; mask soal untuk query dan mask jawaban untuk key/value berbeda dari label guru."
       },
       {
-        "title": "Bagi window",
-        "explanation": "Jika jawaban panjang, gunakan window dan overlap sesuai kode. Hindari mengklaim semua teks tercakup tanpa pemeriksaan."
+        "title": "Baca hasil dan batas",
+        "explanation": "RoBERTa menghasilkan 768 fitur/token; BGE 1024. BGEbackbone frozen, tetapi ScalarMix dan attention di atas hidden states BGE tetap dilatih; teks rubrik tidak dienkode."
       },
       {
-        "title": "Encode",
-        "explanation": "RoBERTa di-fine-tune; BGE frozen menghasilkan fitur. Pooling mengubah representasi beberapa token/window menjadi fitur jawaban."
+        "title": "Tunjukkan bukti",
+        "explanation": "Buka fungsi, tabel atau manifest sesuai topik. Jelaskan dengan kata sendiri dan nyatakan bagian yang belum diverifikasi."
       }
     ],
-    "example": "Projection BGE1024→256 mengurangi dimensi fitur, bukan memotong 768 token. RoBERTa tidak hanya “kontekstual” dan BGE tidak hanya “semantik”; kemungkinan saling melengkapi merupakan hipotesis yang diuji.",
-    "trap": "Fine-tuning berarti memperbarui bobot pretrained, bukan melatih seluruh pengetahuan model dari nol.",
+    "example": "attention_mask membuang padding dari komputasi yang relevan; mask soal untuk query dan mask jawaban untuk key/value berbeda dari label guru.",
+    "trap": "Jangan menyamakan fitur dengan label, error dengan persentase salah, atau QA antarmuka dengan validasi model. RoBERTa menghasilkan 768 fitur/token; BGE 1024. BGEbackbone frozen, tetapi ScalarMix dan attention di atas hidden states BGE tetap dilatih; teks rubrik tidak dienkode.",
     "quiz": {
       "question": "Apa yang berubah pada projection 1024→256?",
       "options": [
@@ -443,12 +487,24 @@
     },
     "sources": [
       {
-        "label": "Konfigurasi dan hasil E48",
-        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/eksperimen/03_tiga_input_multi_trait/output/checkpoints/E48.json"
+        "label": "Kode 2 LMF final",
+        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/7287f040fe2fcad48f3d1e5b0e9b757a6822c89d/skripsi_final/notebook/AES_Kode_2_Residual_LMF_Empat_Head_Linear.ipynb"
       },
       {
-        "label": "Notebook E48",
-        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/notebooks/multitrait_reset/AES_Reset_E48_S3_Bayesian_MultiTrait_Total_GPU.ipynb"
+        "label": "Serah terima dan hasil audit",
+        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/aes-learning/SERAH_TERIMA_AI.md"
+      }
+    ],
+    "defense": [
+      {
+        "question": "Apa perbedaan tiga skenario?",
+        "answer": "S1 menggunakan tokenizer dan encoder Indonesian RoBERTa; S2 menggunakan BGE-M3 frozen; S3 menjalankan kedua jalur kemudian residual LMF. Ketiganya memakai ScalarMix, prompt attention, pooling rata-rata dan empat MLP dengan output linear. Lebar input MLP mengikuti dimensi fitur tiap skenario.",
+        "evidence": "JointEngine; LayerTokenPooling; CommonAttentionModel."
+      },
+      {
+        "question": "Bagaimana tokenisasi esai panjang?",
+        "answer": "Tiga teks digabung berurutan soal→kunci→jawaban, lalu tiap jalur memakai tokenizer sendiri. Window RoBERTa maksimal 512 dan BGE 1.024 token, overlap 128, termasuk special token. Mean antarwindow menggabungkan fitur; ini tidak memberi attention global langsung ke seluruh esai.",
+        "evidence": "pair_content_windows; pooled_role."
       }
     ]
   },
@@ -460,63 +516,99 @@
         "term": "ScalarMix",
         "meaning": "Campuran beberapa hidden layer Transformer dengan bobot yang dipelajari; berbeda dari multi-head attention.",
         "research": [
-          "E48 memiliki empat ScalarMix, satu per trait, yang mencampur empat hidden layer terakhir dari encoder RoBERTa yang sama. Masing-masing campuran mempunyai bobot layer dan gamma terlatih sehingga aspek Isi bisa memilih komposisi representasi berbeda dari Mekanik."
+          "ScalarMix per trait mempelajari empat bobot layer terakhir dan gamma:20 parameter per encoder,40 pada S 3. Promptattention query/key 64 aktif pada semua trait termasuk Organisasi."
         ]
       },
       {
         "term": "Fusion",
-        "meaning": "Operator untuk menggabungkan dua representasi teks. Concat mempertahankan keduanya pada koordinat terpisah.",
+        "meaning": "Penggabungan fitur melalui concat internal ditambah residual low-rank LMF.",
         "research": [
-          "Fusion E48 adalah concat biasa. Vektor RoBERTa 768 disambungkan dengan proyeksi BGE 256 sehingga menjadi 1.024 fitur. Normalisasi cabang memakai LayerNorm. Ukuran ini adalah jumlah fitur numerik yang diteruskan ke head."
+          "S 3: concat(R 768,Bprojection 256)+alpha×LMF(rank 4). Interaksi 1024 dinormalisasiL 2×32. Alphaawal 0 trainable tanpa batas sigmoid; concat adalah operasi internal model final."
         ]
       },
       {
         "term": "Head trait",
-        "meaning": "Lapisan penilai per aspek. Head subtotal tambahan memprediksi target yang diturunkan dari jumlah empat label.",
+        "meaning": "Empat MLP beroutput linear, masing-masing untuk satu trait.",
         "research": [
-          "E48 membentuk hidden 64 per trait melalui perhatian berbasis soal dan rubrik. Hubungan antardimensi bekerja pada hidden trait, kemudian classifier menghasilkan distribusi kategori. Expected score memberi empat nilai kontinu. Head subtotal terpisah membaca rata-rata fitur concat empat trait.",
-          "Bobot perhatian merupakan pembobotan komputasi internal. Untuk menjadikannya penjelasan skor yang berguna bagi guru, diperlukan evaluasi penjelasan atau feedback yang terpisah dari evaluasi prediksi nilai."
+          "Mean CLS dan konteks antarwindow → empat hidden 256/GELU → residual prompt dan intertrait attention tiga trait lain → empat Linear 1. Tidak ada head/loss subtotal."
         ]
       }
     ],
     "steps": [
       {
-        "title": "RoBERTa",
-        "explanation": "Empat ScalarMix per trait membaca layer encoder yang sama. Pooling dan normalisasi menghasilkan vektor 768."
+        "title": "Kenali objek",
+        "explanation": "ScalarMix per trait mempelajari empat bobot layer terakhir dan gamma:20 parameter per encoder,40 pada S 3. Promptattention query/key 64 aktif pada semua trait termasuk Organisasi."
       },
       {
-        "title": "BGE",
-        "explanation": "Encoder frozen memberi vektor 1.024; proyeksi trainable dan LayerNorm menghasilkan vektor 256."
+        "title": "Ikuti mekanisme",
+        "explanation": "S 3: concat(R 768,Bprojection 256)+alpha×LMF(rank 4). Interaksi 1024 dinormalisasiL 2×32. Alphaawal 0 trainable tanpa batas sigmoid; concat adalah operasi internal model final."
       },
       {
-        "title": "Gabungkan",
-        "explanation": "Concat 768+256 menjadi 1.024. Attention soal, rubrik dan antartrait mempunyai fungsi berbeda dari fusion encoder."
+        "title": "Baca hasil dan batas",
+        "explanation": "Mean CLS dan konteks antarwindow → empat hidden 256/GELU → residual prompt dan intertrait attention tiga trait lain → empat Linear 1. Tidak ada head/loss subtotal."
       },
       {
-        "title": "Keluarkan skor",
-        "explanation": "Head distribusi per trait menghasilkan expected score. Head subtotal tambahan tidak menggantikan empat penilaian utama."
+        "title": "Tunjukkan bukti",
+        "explanation": "Buka fungsi, tabel atau manifest sesuai topik. Jelaskan dengan kata sendiri dan nyatakan bagian yang belum diverifikasi."
       }
     ],
-    "example": "E48 menyambung 768 fitur RoBERTa dengan 256 fitur BGE. Vektor 1.024 itu dibentuk untuk setiap trait. Nilai guru dipakai pada loss saat training, sementara jawaban baru cukup menyediakan tiga teks.",
-    "trap": "Bobot gate yang besar bukan bukti kontribusi kausal encoder terhadap skor atau bukti model memahami rubrik secara sempurna.",
+    "example": "S 3: concat(R 768,Bprojection 256)+alpha×LMF(rank 4). Interaksi 1024 dinormalisasiL 2×32. Alphaawal 0 trainable tanpa batas sigmoid; concat adalah operasi internal model final.",
+    "trap": "Jangan menyamakan fitur dengan label, error dengan persentase salah, atau QA antarmuka dengan validasi model. Mean CLS dan konteks antarwindow → empat hidden 256/GELU → residual prompt dan intertrait attention tiga trait lain → empat Linear 1. Tidak ada head/loss subtotal.",
     "quiz": {
-      "question": "Apakah S3 wajib mengungguli S1 dan S2?",
+      "question": "Pernyataan mana yang sesuai kode/hasil final?",
       "options": [
-        "Ya, karena parameternya lebih banyak",
-        "Tidak, itu pertanyaan empiris",
-        "Ya, karena BGE selalu lebih baik"
+        "Concat internal + alpha × LMF",
+        "Encoder ketiga",
+        "Voting skor guru"
       ],
-      "answer": 1,
-      "explanation": "Gabungan bisa membantu atau menambah overfitting. Pembanding dan hasil per trait menentukan kesimpulan."
+      "answer": 0,
+      "explanation": "S 3: concat(R 768,Bprojection 256)+alpha×LMF(rank 4). Interaksi 1024 dinormalisasiL 2×32. Alphaawal 0 trainable tanpa batas sigmoid; concat adalah operasi internal model final."
     },
     "sources": [
       {
-        "label": "Konfigurasi dan hasil E48",
-        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/eksperimen/03_tiga_input_multi_trait/output/checkpoints/E48.json"
+        "label": "Kode 2 LMF final",
+        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/7287f040fe2fcad48f3d1e5b0e9b757a6822c89d/skripsi_final/notebook/AES_Kode_2_Residual_LMF_Empat_Head_Linear.ipynb"
       },
       {
-        "label": "Notebook E48",
-        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/notebooks/multitrait_reset/AES_Reset_E48_S3_Bayesian_MultiTrait_Total_GPU.ipynb"
+        "label": "Serah terima dan hasil audit",
+        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/aes-learning/SERAH_TERIMA_AI.md"
+      }
+    ],
+    "defense": [
+      {
+        "question": "Apakah ada tiga encoder atau model penilai ketiga?",
+        "answer": "Ada dua jenis encoder pada S3: RoBERTa dan BGE-M3. LMF bekerja setelah fitur terbentuk dan bukan tokenizer atau encoder ketiga. Empat head memetakan fitur menjadi empat skor.",
+        "evidence": "Fusion setelah proyeksi BGE 1024→256 dan RoBERTa 768."
+      },
+      {
+        "question": "Bagaimana rumus residual LMF?",
+        "answer": "Fitur dasar dibentuk concat(R768,B256). Faktor low-rank mempelajari interaksi kedua fitur dengan rank 4, menghasilkan 1.024 dimensi yang dinormalisasi L2 dan dikali 32. Hasil akhirnya concat ditambah alpha kali interaksi; alpha merupakan skalar trainable awal nol.",
+        "evidence": "ResidualLowRankFusion.forward."
+      },
+      {
+        "question": "Mengapa concat masih ada?",
+        "answer": "Concatenation merupakan operasi internal fitur dasar pada residual LMF final. Menjelaskan operasi tersebut diperlukan untuk membaca forward. Penelitian yang disajikan tetap tiga skenario S1/S2/S3, tanpa analisis varian pembanding keempat.",
+        "evidence": "ResidualLowRankFusion.forward; keputusan naskah 10 Desember."
+      },
+      {
+        "question": "Apa fungsi alpha dan berapa hasilnya?",
+        "answer": "Alpha mengalikan kontribusi residual LMF dan ikut dilatih, tanpa batas sigmoid. Nilai EMA refit S3 yang diaudit sekitar −0,0000988588; tanda negatif sah pada rumus residual. Besarnya alpha saja tidak menjadi ukuran kausal kepentingan encoder.",
+        "evidence": "Konfigurasi dan bobot agregat run; tidak mengubah alpha memakai test."
+      },
+      {
+        "question": "Mengapa empat MLP dan tanpa sigmoid?",
+        "answer": "Setiap trait memiliki bobot MLP sendiri: fitur→256→GELU→dropout→Linear1. Output linear digunakan untuk regresi empat target; GELU adalah aktivasi hidden, bukan pengganti fungsi output. Skor kontinu di luar domain tetap dihitung pada RMSE/Pearson; salinannya dipotong untuk kategorisasi.",
+        "evidence": "CommonAttentionModel.forward; four_metrics."
+      },
+      {
+        "question": "Apa yang dilatih jika BGE frozen?",
+        "answer": "Bobot backbone BGE tidak diperbarui. ScalarMix, attention, proyeksi, normalisasi dan MLP di atas representasinya tetap menerima pembaruan loss. Pada S3, RoBERTa juga di-fine-tune.",
+        "evidence": "Optimizer groups dan requires_grad."
+      },
+      {
+        "question": "Apa ScalarMix, prompt attention dan intertrait attention?",
+        "answer": "ScalarMix mempelajari bobot empat layer terakhir per trait. Prompt attention menggunakan representasi soal untuk membobot token jawaban. Intertrait attention menghubungkan hidden tiap trait dengan tiga trait lain sebelum output; ketiganya berbeda fungsi.",
+        "evidence": "LayerTokenPooling.forward dan CommonAttentionModel.forward."
       }
     ]
   },
@@ -528,62 +620,84 @@
         "term": "Loss",
         "meaning": "Fungsi yang diminimalkan; berbeda dari semua metrik yang sekadar dilaporkan.",
         "research": [
-          "Loss E48 menggabungkan MSE empat trait dan MSE subtotal berbobot 0,50, lalu dibagi 1,50. Isi dinormalisasi dengan (skor−1)/3, tiga trait biner dengan skor−1, dan subtotal dengan (skor−4)/6. Rasio bobot loss Organisasi 1,20 dan Isi 1,00 tercatat pada resep terpilih."
+          "Loss adalah mean squared error empat target normalisasi 0–1: Isi/4, trait lain/2. Skor guru dipakai sesudah forward; tidak masuk input encoder."
         ]
       },
       {
         "term": "Learning rate",
         "meaning": "Ukuran langkah pembaruan; warmup dan scheduler mengubahnya sepanjang training.",
         "research": [
-          "AdamW memperbarui RoBERTa dengan LR 5e-6, proyeksi dan head dengan 1e-4, dan jalur rubrik dengan 3e-5. Jadwal linear memakai warmup 10% langkah training. Delapan jawaban membentuk batch efektif melalui microbatch satu jawaban dan akumulasi gradien."
+          "AdamW: RoBERTa 5 e−6, modul 1 e−4, weightdecay 0,03 (alpha 0), batch 8/micro 1, warmup 0,10, clip 1; max 25/patience 5."
         ]
       },
       {
         "term": "EMA",
         "meaning": "Rata-rata bergerak bobot untuk evaluasi/inferensi; bukan menambah contoh atau mengubah label.",
         "research": [
-          "E48 menyimpan salinan EMA yang dipakai untuk evaluasi dan inferensi. Update pertama menyalin bobot online, berikutnya memakai decay min(0,99,(1+t)/(10+t)). Refit empat epoch mempelajari development dengan resep terpilih dan menghasilkan bobot EMA untuk test."
+          "Online diupdate optimizer; EMA max 0,99/offset 10 pada update berhasil untuk validasi/inferensi. Bestepoch minimum RMSE normalisasi pooled 4 trait. Refit ceil median: aktualS 1=5,S 2=10,S 3=4."
         ]
       }
     ],
     "steps": [
       {
-        "title": "Forward",
-        "explanation": "Hitung prediksi dari teks. Normalisasi label memakai lebar rentang trait 3/1/1/1 agar skala target 0–1."
+        "title": "Kenali objek",
+        "explanation": "Loss adalah mean squared error empat target normalisasi 0–1: Isi/4, trait lain/2. Skor guru dipakai sesudah forward; tidak masuk input encoder."
       },
       {
-        "title": "Loss",
-        "explanation": "Hitung MSE guru, bobot kelas dari training fold, dan loss subtotal yang sudah ditetapkan."
+        "title": "Ikuti mekanisme",
+        "explanation": "AdamW: RoBERTa 5 e−6, modul 1 e−4, weightdecay 0,03 (alpha 0), batch 8/micro 1, warmup 0,10, clip 1; max 25/patience 5."
       },
       {
-        "title": "Backward & update",
-        "explanation": "Akumulasi microbatch, hitung gradien, clip, optimizer step. EMA diupdate pada langkah optimizer berhasil sesuai implementasi."
+        "title": "Baca hasil dan batas",
+        "explanation": "Online diupdate optimizer; EMA max 0,99/offset 10 pada update berhasil untuk validasi/inferensi. Bestepoch minimum RMSE normalisasi pooled 4 trait. Refit ceil median: aktualS 1=5,S 2=10,S 3=4."
       },
       {
-        "title": "Validation",
-        "explanation": "Evaluasi EMA pada validasi memilih checkpoint memakai kriteria E48. Setelah lima fold untuk setiap resep, objective OOF lima output ternormalisasi memilih resep. Kontrol terpilih direfit empat epoch sebelum test."
+        "title": "Tunjukkan bukti",
+        "explanation": "Buka fungsi, tabel atau manifest sesuai topik. Jelaskan dengan kata sendiri dan nyatakan bagian yang belum diverifikasi."
       }
     ],
-    "example": "Ilustrasi normalisasi target Isi guru 3 menjadi (3−1)/3=0,6667. Organisasi guru 2 menjadi 2−1=1. E48 menghitung MSE pada skala 0–1 agar rentang Isi yang lebih besar diperhitungkan.",
-    "trap": "Menampilkan QWK di log tidak berarti optimizer langsung meminimalkan 1−QWK. Periksa fungsi loss dan aturan pemilihan checkpoint.",
+    "example": "AdamW: RoBERTa 5 e−6, modul 1 e−4, weightdecay 0,03 (alpha 0), batch 8/micro 1, warmup 0,10, clip 1; max 25/patience 5.",
+    "trap": "Jangan menyamakan fitur dengan label, error dengan persentase salah, atau QA antarmuka dengan validasi model. Online diupdate optimizer; EMA max 0,99/offset 10 pada update berhasil untuk validasi/inferensi. Bestepoch minimum RMSE normalisasi pooled 4 trait. Refit ceil median: aktualS 1=5,S 2=10,S 3=4.",
     "quiz": {
-      "question": "Apakah validation boleh menjalankan backward untuk memperbaiki model?",
+      "question": "Pernyataan mana yang sesuai kode/hasil final?",
       "options": [
-        "Boleh setelah setiap epoch",
-        "Tidak dalam protokol validation ini",
-        "Boleh jika QWK rendah"
+        "MSE empat target normalisasi",
+        "Loss subtotal memilih epoch",
+        "Test memilih epoch"
       ],
-      "answer": 1,
-      "explanation": "Jika label validation dipakai memperbarui bobot, perannya telah berubah menjadi data training dan evaluasinya tidak lagi setara."
+      "answer": 0,
+      "explanation": "AdamW: RoBERTa 5 e−6, modul 1 e−4, weightdecay 0,03 (alpha 0), batch 8/micro 1, warmup 0,10, clip 1; max 25/patience 5."
     },
     "sources": [
       {
-        "label": "Konfigurasi dan hasil E48",
-        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/eksperimen/03_tiga_input_multi_trait/output/checkpoints/E48.json"
+        "label": "Kode 2 LMF final",
+        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/7287f040fe2fcad48f3d1e5b0e9b757a6822c89d/skripsi_final/notebook/AES_Kode_2_Residual_LMF_Empat_Head_Linear.ipynb"
       },
       {
-        "label": "Notebook E48",
-        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/notebooks/multitrait_reset/AES_Reset_E48_S3_Bayesian_MultiTrait_Total_GPU.ipynb"
+        "label": "Serah terima dan hasil audit",
+        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/aes-learning/SERAH_TERIMA_AI.md"
+      }
+    ],
+    "defense": [
+      {
+        "question": "Apa beda CV, OOF, refit dan test?",
+        "answer": "Lima CV melatih dan memvalidasi model pada development; setiap jawaban menjadi validasi sekali sehingga membentuk prediksi OOF. Best epoch lima fold menentukan jumlah epoch refit pada seluruh development. Model refit lalu menghasilkan prediksi test terpisah.",
+        "evidence": "train_joint; run_cross_validation; selection_score."
+      },
+      {
+        "question": "Mengapa split bukan tepat 80:20?",
+        "answer": "Pembagian dilakukan atas kelompok terkait, bukan tiap baris secara bebas. Karena ukuran kelompok berbeda, hasilnya 2.130 development dan 560 test. Tujuannya menjaga pemisahan kelompok, bukan memaksakan jumlah baris tepat 80:20.",
+        "evidence": "split manifest seed 42."
+      },
+      {
+        "question": "Bagaimana label memengaruhi pembelajaran?",
+        "answer": "Empat skor guru dinormalisasi menurut rentang rubrik dan dibandingkan dengan empat prediksi melalui MSE. Backward menghitung gradien dan AdamW memperbarui parameter trainable. Nilai guru tidak disisipkan sebagai petunjuk pada input inferensi.",
+        "evidence": "raw_joint_targets; joint_loss; loss.backward."
+      },
+      {
+        "question": "Apa fungsi EMA dan best epoch?",
+        "answer": "Online menerima pembaruan optimizer, sedangkan EMA merata-ratakan bobot pada update berhasil. Validasi EMA memilih best epoch berdasarkan RMSE normalisasi gabungan empat trait. Jumlah epoch refit adalah ceil median best epoch lima fold; aktual S1=5, S2=10 dan S3=4.",
+        "evidence": "train_joint; EMA; pemilihan epoch."
       }
     ]
   },
@@ -595,63 +709,89 @@
         "term": "RMSE / NRMSE",
         "meaning": "RMSE dalam poin rubrik; NRMSE = RMSE / (maks−min). Nilai kecil lebih baik.",
         "research": [
-          "RMSE test Isi E48 adalah 0,5321 pada rentang 3 sehingga NRMSE 0,1774. Organisasi 0,2474, Kebahasaan 0,2767 dan Mekanik 0,2832 memakai rentang 1 sehingga NRMSE-nya sama dengan RMSE mentah. Untuk membandingkan besar error antartrait, lihat angka relatif ini.",
-          "Normalisasi rentang membantu membaca error antartrait dalam dataset yang sama. Perbandingan antarpenelitian tetap perlu memperhatikan perbedaan bahasa, data, rubrik dan protokol meskipun skala error sudah dinormalisasi."
+          "RMSE poin rubrik dan NRMSE=RMSE/rentang adalah ukuran error kontinu. RentangIsi 4 dan lainnya 2. RMSE gabungan normalisasi untuk pemilihan epoch berbeda dari mean empat RMSE."
         ]
       },
       {
         "term": "Pearson",
         "meaning": "Hubungan linear dua deret skor. Korelasi tinggi tidak menjamin prediksi tepat pada skala yang sama.",
         "research": [
-          "Pearson test E48 adalah sekitar 0,5552 untuk Isi, 0,3370 untuk Organisasi, 0,4394 untuk Kebahasaan dan 0,5562 untuk Mekanik. Angka ini menunjukkan hubungan linear skor prediksi dengan skor guru. Periksa juga error dan kesepakatan kategori untuk memahami ketepatan nilai."
+          "Pearson memakai prediksi kontinu tanpa clip dan mengukur hubungan linear, bukan persentase benar. Korelasi tinggi dapat tetap disertai bias skala."
         ]
       },
       {
         "term": "QWK / AC2",
         "meaning": "Koefisien agreement, bukan persentase jawaban benar; dipengaruhi kategori dan distribusi dengan cara berbeda.",
         "research": [
-          "QWK test E48 adalah 0,5223 untuk Isi, 0,3098 untuk Organisasi, 0,3776 untuk Kebahasaan dan 0,5285 untuk Mekanik. Rata-ratanya 0,4346. AC2 juga dihitung dari kategori rubrik dengan koreksi peluang yang berbeda. Keduanya dibaca bersama support dan recall setiap kelas."
+          "QWK/AC 2 memakai kategori terdekat setelahclip salinan, tieskebawah. Macro adalah mean empat koefisien pertrait. AC 2 model–guru tidak membuktikan reliabilitas antar-guru."
         ]
       }
     ],
     "steps": [
       {
-        "title": "Simpan mentah",
-        "explanation": "Prediksi kontinu dipakai untuk RMSE/MAE/Pearson. Jangan menggantinya dengan hasil pembulatan."
+        "title": "Kenali objek",
+        "explanation": "RMSE poin rubrik dan NRMSE=RMSE/rentang adalah ukuran error kontinu. RentangIsi 4 dan lainnya 2. RMSE gabungan normalisasi untuk pemilihan epoch berbeda dari mean empat RMSE."
       },
       {
-        "title": "Bentuk kategori",
-        "explanation": "Untuk agreement/accuracy, gunakan kategori rubrik terdekat; implementasi proyek memakai tie ke bawah."
+        "title": "Ikuti mekanisme",
+        "explanation": "Pearson memakai prediksi kontinu tanpa clip dan mengukur hubungan linear, bukan persentase benar. Korelasi tinggi dapat tetap disertai bias skala."
       },
       {
-        "title": "Baca kelas",
-        "explanation": "Hitung support, recall, confusion dan baseline. Accuracy tinggi dapat didominasi kelas 2."
+        "title": "Baca hasil dan batas",
+        "explanation": "QWK/AC 2 memakai kategori terdekat setelahclip salinan, tieskebawah. Macro adalah mean empat koefisien pertrait. AC 2 model–guru tidak membuktikan reliabilitas antar-guru."
       },
       {
-        "title": "Gabungkan hati-hati",
-        "explanation": "Macro QWK empat trait adalah mean empat QWK; NRMSE empat trait adalah akar mean kuadrat error ternormalisasi, bukan 1−accuracy."
+        "title": "Tunjukkan bukti",
+        "explanation": "Buka fungsi, tabel atau manifest sesuai topik. Jelaskan dengan kata sendiri dan nyatakan bagian yang belum diverifikasi."
       }
     ],
-    "example": "Ilustrasi: RMSE Isi 0,60 dibagi rentang 3 menjadi 0,20. RMSE Organisasi 0,30 dibagi 1 tetap 0,30. Isi lebih besar dalam poin, tetapi lebih kecil secara relatif. Ini tidak menentukan QWK mana yang lebih tinggi.",
-    "trap": "AC2 tinggi tidak “menutup” QWK rendah. Laporkan keduanya dan jelaskan pola kelas serta besarnya error.",
+    "example": "Pearson memakai prediksi kontinu tanpa clip dan mengukur hubungan linear, bukan persentase benar. Korelasi tinggi dapat tetap disertai bias skala.",
+    "trap": "Jangan menyamakan fitur dengan label, error dengan persentase salah, atau QA antarmuka dengan validasi model. QWK/AC 2 memakai kategori terdekat setelahclip salinan, tieskebawah. Macro adalah mean empat koefisien pertrait. AC 2 model–guru tidak membuktikan reliabilitas antar-guru.",
     "quiz": {
-      "question": "QWK0,80 berarti 80% prediksi tepat?",
+      "question": "Pernyataan mana yang sesuai kode/hasil final?",
       "options": [
-        "Ya",
-        "Tidak; itu koefisien agreement",
-        "Sama dengan RMSE0,20"
+        "Isi 4 dan lainnya 2",
+        "Isi 3 dan lainnya 1",
+        "Semua dibagi 100"
       ],
-      "answer": 1,
-      "explanation": "Persentase tepat dihitung langsung dari jumlah kategori benar. Koefisien agreement tidak dapat diperlakukan sebagai accuracy."
+      "answer": 0,
+      "explanation": "RMSE poin rubrik dan NRMSE=RMSE/rentang adalah ukuran error kontinu. RentangIsi 4 dan lainnya 2. RMSE gabungan normalisasi untuk pemilihan epoch berbeda dari mean empat RMSE."
     },
     "sources": [
       {
-        "label": "Konfigurasi dan hasil E48",
-        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/eksperimen/03_tiga_input_multi_trait/output/checkpoints/E48.json"
+        "label": "Kode 2 LMF final",
+        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/7287f040fe2fcad48f3d1e5b0e9b757a6822c89d/skripsi_final/notebook/AES_Kode_2_Residual_LMF_Empat_Head_Linear.ipynb"
       },
       {
-        "label": "Notebook E48",
-        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/notebooks/multitrait_reset/AES_Reset_E48_S3_Bayesian_MultiTrait_Total_GPU.ipynb"
+        "label": "Serah terima dan hasil audit",
+        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/aes-learning/SERAH_TERIMA_AI.md"
+      }
+    ],
+    "defense": [
+      {
+        "question": "Mengapa AC2 tinggi tetapi QWK lebih rendah?",
+        "answer": "Keduanya mengoreksi peluang kesepakatan dengan cara berbeda sehingga sensitif terhadap distribusi kategori secara berbeda. Dominasi kategori mayoritas dapat menghasilkan banyak tebakan benar dengan diskriminasi kategori minoritas rendah. Saya melihat baseline, distribusi prediksi, confusion matrix dan error sebelum menyimpulkan.",
+        "evidence": "Baseline, distribusi, QWK dan AC2 per trait."
+      },
+      {
+        "question": "Apa makna QWK nol?",
+        "answer": "QWK nol berarti ketidaksepakatan berbobot setara dengan harapan berdasarkan marginalnya. Model yang selalu memilih satu kategori dapat memperoleh QWK nol walaupun kategori mayoritas sering benar. Periksa variasi kategori prediksi sebelum menyimpulkan penyebabnya.",
+        "evidence": "Definisi QWK dan confusion matrix."
+      },
+      {
+        "question": "Apakah AC2 memerlukan dua guru?",
+        "answer": "Perhitungan agreement memerlukan sedikitnya dua rangkaian penilaian pada objek yang sama. Pada evaluasi model, rangkaian skor guru dan kategori prediksi model dapat dibandingkan. Ini tidak mengukur reliabilitas antar-guru jika hanya satu rangkaian skor acuan manusia tersedia.",
+        "evidence": "Pasangan kategori guru–model pada Excel04."
+      },
+      {
+        "question": "Berapa prediksi yang benar?",
+        "answer": "S3 test: 324 dari 560 jawaban memiliki seluruh empat kategori benar sekaligus, sekitar 57,86%. Jika setiap trait dihitung sebagai satu keputusan, 1.914 dari 2.240 keputusan benar, sekitar 85,45%. Penyebut dan definisinya berbeda; keduanya bukan nilai QWK.",
+        "evidence": "Exact-category accuracy TEST saja."
+      },
+      {
+        "question": "Mengapa metrik total tidak dipakai?",
+        "answer": "Tujuannya penilaian multi-trait, sehingga tiap aspek dievaluasi pada domain rubrik masing-masing. Ringkasan QWK adalah rata-rata QWK empat trait, bukan QWK atas penjumlahan skor atau label yang diratakan. Jumlah skor hanya informasi tambahan dan tidak memiliki head/loss sendiri.",
+        "evidence": "four_metrics dan macro."
       }
     ]
   },
@@ -663,62 +803,94 @@
         "term": "OOF",
         "meaning": "Prediksi validation yang digabung dari fold; tiap jawaban diprediksi model yang tidak melatihnya pada fold tersebut.",
         "research": [
-          "E48 menghasilkan prediksi OOF untuk 2.148 jawaban development. Setiap jawaban diprediksi oleh checkpoint fold yang tidak melatih jawaban itu. Kumpulan OOF dipakai untuk membandingkan kontrol dengan tujuh kandidat TPE."
+          "OOF 2130 adalah prediksi validasi gabungan dari lima model yang tidak melatih contoh terkait. TRAINfinal insample tidak setara dengan OOF/test 560."
         ]
       },
       {
         "term": "Post-selection",
         "meaning": "OOF yang dipakai memilih resep sudah terlibat seleksi; jangan menyebutnya validasi independen bebas optimasi.",
         "research": [
-          "Karena OOF juga dipakai memilih resep E48, nilai pemenang OOF mengandung pengaruh seleksi. Kontrol memperoleh objective 0,228224754 pada lima output ternormalisasi dan tetap terpilih. Setelah itu satu refit empat epoch dilakukan sebelum evaluasi test."
+          "TestS 3: macroRMSE 0,319913/Pearson 0,524900/QWK 0,441157/AC 2 0,970685. S 1 QWK 0,440312,S 2 QWK 0,352356. Satu seed tidak membuktikan keunggulan signifikan."
         ]
       },
       {
         "term": "Trade-off",
         "meaning": "Peningkatan satu metrik atau kelas dapat disertai penurunan yang lain.",
         "research": [
-          "Pada test E48, 1.824 dari 2.160 skor trait tepat, sekitar 84,44%. Kelas mayoritas dapat mendominasi akurasi. Karena itu penilaian Organisasi perlu dibaca lewat QWK 0,3098, recall skor 1 dan confusion kelas 1/2 sebelum menyimpulkan kualitas model."
+          "S 3 semua 4 traitbenar 324/560=57,86%; keputusantraitbenar 1914/2240=85,45%. QWKOrg 0,260806,Isi 0,519753,Bahasa 0,334008,Mekanik 0,650061; dukungan kelas perlu diperiksa."
         ]
       }
     ],
     "steps": [
       {
-        "title": "Identifikasi",
-        "explanation": "Arsip E48 mencatat delapan konfigurasi. Resep E48_00_control terpilih dengan objective OOF lima output 0,228224754 dan refit empat epoch."
+        "title": "Kenali objek",
+        "explanation": "OOF 2130 adalah prediksi validasi gabungan dari lima model yang tidak melatih contoh terkait. TRAINfinal insample tidak setara dengan OOF/test 560."
       },
       {
-        "title": "Periksa kontrol",
-        "explanation": "E48 test mencakup 540 jawaban. Macro QWK empat trait 0,434555, NRMSE empat trait 0,249730 dan 1.824 dari 2.160 skor trait tepat."
+        "title": "Ikuti mekanisme",
+        "explanation": "TestS 3: macroRMSE 0,319913/Pearson 0,524900/QWK 0,441157/AC 2 0,970685. S 1 QWK 0,440312,S 2 QWK 0,352356. Satu seed tidak membuktikan keunggulan signifikan."
       },
       {
-        "title": "Baca test",
-        "explanation": "Baca NRMSE, QWK dan recall setiap trait E48. Kesepakatan pada kategori rendah memberi informasi tambahan ketika mayoritas skor berada pada kategori tinggi."
+        "title": "Baca hasil dan batas",
+        "explanation": "S 3 semua 4 traitbenar 324/560=57,86%; keputusantraitbenar 1914/2240=85,45%. QWKOrg 0,260806,Isi 0,519753,Bahasa 0,334008,Mekanik 0,650061; dukungan kelas perlu diperiksa."
       },
       {
-        "title": "Batasi klaim",
-        "explanation": "Hasil E48 berasal dari satu seed dan data empat sekolah. Holdout telah ditinjau dalam pengembangan sehingga klaim generalisasi perlu disesuaikan dengan riwayat pemakaiannya."
+        "title": "Tunjukkan bukti",
+        "explanation": "Buka fungsi, tabel atau manifest sesuai topik. Jelaskan dengan kata sendiri dan nyatakan bagian yang belum diverifikasi."
       }
     ],
-    "example": "Hasil test E48_00_control mencakup 540 jawaban. Macro QWK empat trait 0,434555, NRMSE empat trait 0,249730, dan kategori tepat 1.824 dari 2.160. Refit berlangsung empat epoch pada 2.148 jawaban development.",
-    "trap": "Memilih trait dari beberapa eksperimen setelah melihat test lalu menamainya satu model terbaik berisiko bias seleksi.",
+    "example": "TestS 3: macroRMSE 0,319913/Pearson 0,524900/QWK 0,441157/AC 2 0,970685. S 1 QWK 0,440312,S 2 QWK 0,352356. Satu seed tidak membuktikan keunggulan signifikan.",
+    "trap": "Jangan menyamakan fitur dengan label, error dengan persentase salah, atau QA antarmuka dengan validasi model. S 3 semua 4 traitbenar 324/560=57,86%; keputusantraitbenar 1914/2240=85,45%. QWKOrg 0,260806,Isi 0,519753,Bahasa 0,334008,Mekanik 0,650061; dukungan kelas perlu diperiksa.",
     "quiz": {
-      "question": "Apa arti kontrol E48 memperoleh objective OOF terendah dalam pencarian?",
+      "question": "Pernyataan mana yang sesuai kode/hasil final?",
       "options": [
-        "Model sudah menghilangkan subjektivitas guru",
-        "Resep itu terpilih dari delapan konfigurasi berdasarkan kriteria development",
-        "Seluruh pendekatan AES lain pasti lebih buruk"
+        "0,441157 adalah macro QWK",
+        "0,970685 adalah accuracy97%",
+        "85,45% berarti semua trait benar"
       ],
-      "answer": 1,
-      "explanation": "Pemilihan resep menjawab hasil pencarian pada development E48. Hasil test dan evaluasi per trait diperlukan untuk membaca kinerjanya. Pengukuran subjektivitas guru memerlukan rancangan tersendiri."
+      "answer": 0,
+      "explanation": "TestS 3: macroRMSE 0,319913/Pearson 0,524900/QWK 0,441157/AC 2 0,970685. S 1 QWK 0,440312,S 2 QWK 0,352356. Satu seed tidak membuktikan keunggulan signifikan."
     },
     "sources": [
       {
-        "label": "Konfigurasi dan hasil E48",
-        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/eksperimen/03_tiga_input_multi_trait/output/checkpoints/E48.json"
+        "label": "Kode 2 LMF final",
+        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/7287f040fe2fcad48f3d1e5b0e9b757a6822c89d/skripsi_final/notebook/AES_Kode_2_Residual_LMF_Empat_Head_Linear.ipynb"
       },
       {
-        "label": "Notebook E48",
-        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/notebooks/multitrait_reset/AES_Reset_E48_S3_Bayesian_MultiTrait_Total_GPU.ipynb"
+        "label": "Serah terima dan hasil audit",
+        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/aes-learning/SERAH_TERIMA_AI.md"
+      }
+    ],
+    "defense": [
+      {
+        "question": "Apa hasil utama S3?",
+        "answer": "Pada 560 jawaban test, macro QWK S3 sekitar 0,441157; RMSE 0,319913 poin rubrik; Pearson 0,524900; AC2 0,970685. Masing-masing macro adalah rata-rata empat metrik trait. Angka itu harus dibaca bersama dukungan kategori dan error, bukan disebut 97% akurasi.",
+        "evidence": "Ringkasan_Penelitian.xlsx dan Excel04 S3."
+      },
+      {
+        "question": "Apakah S3 pasti paling bagus?",
+        "answer": "S3 mempunyai QWK nominal 0,441157, sangat dekat dengan S1 0,440312; S2 0,352356. S1 memiliki RMSE sedikit lebih kecil. Satu seed tanpa uji inferensial tidak mendukung klaim keunggulan konsisten atau signifikan.",
+        "evidence": "Metrik test S1/S2/S3."
+      },
+      {
+        "question": "Berapa prediksi yang benar?",
+        "answer": "S3 test: 324 dari 560 jawaban memiliki seluruh empat kategori benar sekaligus, sekitar 57,86%. Jika setiap trait dihitung sebagai satu keputusan, 1.914 dari 2.240 keputusan benar, sekitar 85,45%. Penyebut dan definisinya berbeda; keduanya bukan nilai QWK.",
+        "evidence": "Exact-category accuracy TEST saja."
+      },
+      {
+        "question": "Mengapa Organisasi paling sulit?",
+        "answer": "QWK Organisasi S3 sekitar 0,260806, lebih rendah dari Isi 0,519753, Kebahasaan 0,334008 dan Mekanik 0,650061. Distribusi label dan pemisahan kategori perlu diperiksa untuk menjelaskan pola itu. Saya belum menyimpulkan penyebab kausal atau menyalahkan encoder tanpa eksperimen pendukung.",
+        "evidence": "Metrik per trait dan confusion matrix S3."
+      },
+      {
+        "question": "Apa nilai signifikan dari penelitian?",
+        "answer": "Secara substantif, penelitian menunjukkan kualitas prediksi berbeda menurut trait dan metrik, sehingga persentase kategori benar saja belum cukup. Saya tidak menyatakan signifikansi statistik karena belum melakukan uji yang mendukung klaim itu. Manfaatnya adalah evaluasi yang lebih dapat ditelusuri untuk penggunaan penilaian.",
+        "evidence": "Temuan dan batas klaim Bab IV–V."
+      },
+      {
+        "question": "Apakah hasil bisa digeneralisasi ke sekolah atau prompt baru?",
+        "answer": "Belum dapat disimpulkan. Evaluasi ini memakai pembagian kelompok pada dataset yang tersedia, bukan rancangan khusus leave-one-school-out atau cross-prompt. Pengujian eksternal diperlukan untuk klaim konteks baru.",
+        "evidence": "Desain split dan keterbatasan."
       }
     ]
   },
@@ -730,45 +902,44 @@
         "term": "Klaim",
         "meaning": "Pernyataan spesifik yang menjawab pertanyaan penguji.",
         "research": [
-          "Contoh klaim yang bisa kamu pertanggungjawabkan adalah 'model gabungan E48 mencapai macro QWK test 0,4346 pada data empat sekolah'. Sebut tahap test, model dan dataset setiap kali memakai angka hasil."
+          "Mulai jawaban dari klaim yang memang dapat dibuktikan: unit analisis, split, arsitektur atau temuan numerik. Hindari klaim otomatisasi menghilangkan subjektivitas."
         ]
       },
       {
         "term": "Alasan",
         "meaning": "Penjelasan mengapa keputusan metode sesuai tujuan dan batas data.",
         "research": [
-          "Alasan mengembangkan solusi AES adalah membantu penilaian manual yang berpotensi subjektif. Gap dari kajian penelitian terdahulu memberi alasan memilih representasi RoBERTa, BGE-M3 dan gabungannya untuk empat dimensi.",
-          "RoBERTa yang dilatih pada tugas skor guru dan embedding BGE frozen adalah pilihan desain solusi. Hipotesis bahwa gabungannya saling melengkapi diuji dengan pembanding. Manfaat praktis untuk guru dinilai lewat indikator penggunaan yang sesuai."
+          "Berikan alasan sesuai objek: data skor numerik memerlukan evaluasi kuantitatif; representasi teks dan LMF adalah pilihan model yang harus diuji."
         ]
       },
       {
         "term": "Bukti & batas",
         "meaning": "Artefak atau hasil pendukung, berikut hal yang belum dapat disimpulkan.",
         "research": [
-          "Tunjukkan kandidat E48_00_control, konfigurasi terpilih, prediksi test dan perhitungan metrik sebagai bukti. Batasnya mencakup data empat sekolah, satu seed dan holdout yang sudah ditinjau. Jumlah penilai serta reliabilitas antarpenilai mengikuti bukti lapangan yang tersedia."
+          "Buka tabel metrik/manifest/fungsi yang relevan, lalu nyatakan batas. Bila bukti belum ada, sampaikan belum dievaluasi; jangan mengarang jawaban."
         ]
       }
     ],
     "steps": [
       {
-        "title": "Dengarkan",
-        "explanation": "Pastikan inti pertanyaan. Jika ambigu, minta penjelasan singkat sebelum menjawab."
+        "title": "Kenali objek",
+        "explanation": "Mulai jawaban dari klaim yang memang dapat dibuktikan: unit analisis, split, arsitektur atau temuan numerik. Hindari klaim otomatisasi menghilangkan subjektivitas."
       },
       {
-        "title": "Jawab inti",
-        "explanation": "Mulai satu kalimat langsung. Contoh: label guru adalah target, bukan fitur input."
+        "title": "Ikuti mekanisme",
+        "explanation": "Berikan alasan sesuai objek: data skor numerik memerlukan evaluasi kuantitatif; representasi teks dan LMF adalah pilihan model yang harus diuji."
+      },
+      {
+        "title": "Baca hasil dan batas",
+        "explanation": "Buka tabel metrik/manifest/fungsi yang relevan, lalu nyatakan batas. Bila bukti belum ada, sampaikan belum dievaluasi; jangan mengarang jawaban."
       },
       {
         "title": "Tunjukkan bukti",
-        "explanation": "Tunjuk kolom input, fungsi loss, manifest atau tabel metrik yang sesuai pertanyaan."
-      },
-      {
-        "title": "Nyatakan batas",
-        "explanation": "Bila belum menguji, katakan belum diuji. Catat saran tanpa mengarang hasil atau menyetujui kesimpulan yang keliru."
+        "explanation": "Buka fungsi, tabel atau manifest sesuai topik. Jelaskan dengan kata sendiri dan nyatakan bagian yang belum diverifikasi."
       }
     ],
-    "example": "Penguji bertanya “apa masalah penelitianmu?” Jawaban: “Penilaian esai masih dilakukan manual dan berpotensi subjektif karena guru menafsirkan rubrik pada jawaban yang bervariasi. Berdasarkan kajian gap, saya menawarkan AES empat dimensi dengan S1 RoBERTa, S2 BGE-M3 dan S3 gabungan. Saya menguji kinerja prediksinya terhadap skor guru.”",
-    "trap": "Menghafal paragraf tanpa tahu artefak pendukung membuat jawaban sulit dipertahankan saat pertanyaan diperdalam.",
+    "example": "Berikan alasan sesuai objek: data skor numerik memerlukan evaluasi kuantitatif; representasi teks dan LMF adalah pilihan model yang harus diuji.",
+    "trap": "Jangan menyamakan fitur dengan label, error dengan persentase salah, atau QA antarmuka dengan validasi model. Buka tabel metrik/manifest/fungsi yang relevan, lalu nyatakan batas. Bila bukti belum ada, sampaikan belum dievaluasi; jangan mengarang jawaban.",
     "quiz": {
       "question": "Jika belum punya bukti untuk satu klaim, apa tindakan tepat?",
       "options": [
@@ -781,12 +952,44 @@
     },
     "sources": [
       {
-        "label": "Konfigurasi dan hasil E48",
-        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/eksperimen/03_tiga_input_multi_trait/output/checkpoints/E48.json"
+        "label": "Kode 2 LMF final",
+        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/7287f040fe2fcad48f3d1e5b0e9b757a6822c89d/skripsi_final/notebook/AES_Kode_2_Residual_LMF_Empat_Head_Linear.ipynb"
       },
       {
-        "label": "Notebook E48",
-        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/notebooks/multitrait_reset/AES_Reset_E48_S3_Bayesian_MultiTrait_Total_GPU.ipynb"
+        "label": "Serah terima dan hasil audit",
+        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/aes-learning/SERAH_TERIMA_AI.md"
+      }
+    ],
+    "defense": [
+      {
+        "question": "Mengapa teori yang dipakai tidak semuanya?",
+        "answer": "Saya memilih teori sesuai fungsi: encoder untuk representasi teks, LMF untuk interaksi fitur, dan teori evaluasi untuk membaca kualitas prediksi. Literatur LLM atau lintas prompt memberi konteks, tetapi metode tersebut tidak otomatis menjadi operasi di kode saya. Setiap klaim harus merujuk teori yang memang mendukungnya.",
+        "evidence": "Bab II dan asal teknologi di lampiran."
+      },
+      {
+        "question": "Mengapa metode ini, bukan metode lain?",
+        "answer": "Pilihan dua representasi dan residual LMF adalah rancangan untuk mempelajari interaksi fitur pada tugas empat trait. Kelayakannya dinilai dari eksperimen, bukan hanya karena metode berbeda dari penelitian lain. Hasil yang ada belum membuktikan LMF unggul konsisten atas semua alternatif.",
+        "evidence": "Arsitektur final dan hasil S1/S2/S3."
+      },
+      {
+        "question": "Apa nilai signifikan dari penelitian?",
+        "answer": "Secara substantif, penelitian menunjukkan kualitas prediksi berbeda menurut trait dan metrik, sehingga persentase kategori benar saja belum cukup. Saya tidak menyatakan signifikansi statistik karena belum melakukan uji yang mendukung klaim itu. Manfaatnya adalah evaluasi yang lebih dapat ditelusuri untuk penggunaan penilaian.",
+        "evidence": "Temuan dan batas klaim Bab IV–V."
+      },
+      {
+        "question": "Referensi mana yang paling relevan?",
+        "answer": "Sumber multi-trait menjelaskan penilaian analitik dan relasi trait; LMF menjelaskan prinsip faktorisasi interaksi; sumber evaluasi menjelaskan agreement dan error. Saya harus membedakan adaptasi lokal dari metode asli paper. Status tahun dan indeks jurnal dicocokkan dengan audit sitasi yang masih memerlukan bukti kuartil.",
+        "evidence": "Daftar pustaka dan audit indeks; jangan menyebut semua telah terverifikasi."
+      },
+      {
+        "question": "Bagian mana AI digunakan?",
+        "answer": "Jelaskan penggunaan yang benar-benar dilakukan: bantuan kode, penyusunan materi belajar, perapian naskah atau pencarian awal referensi jika memang digunakan. Tunjukkan pemeriksaan source, hasil dan referensi yang sudah dilakukan. Jangan mengaku seluruh analisis ditulis sendiri atau seluruh sitasi diverifikasi bila bukti belum ada.",
+        "evidence": "Riwayat penggunaan alat dan verifikasi aktual penulis."
+      },
+      {
+        "question": "Bagaimana menjawab saat tidak tahu?",
+        "answer": "Minta pertanyaan diperjelas, lalu nyatakan bagian yang didukung data. Contoh: Untuk pengaruh kausal LMF terhadap Organisasi saya belum memiliki bukti terisolasi; yang dapat saya tunjukkan adalah metrik dan distribusi prediksi pada evaluasi ini. Catat saran penguji untuk revisi yang dapat dibuktikan.",
+        "evidence": "Tunjukkan tabel/fungsi, jangan mengarang."
       }
     ]
   },
@@ -798,44 +1001,44 @@
         "term": "Alur sistem",
         "meaning": "Bagaimana data diproses menjadi prediksi; bedakan training dan inferensi.",
         "research": [
-          "Pada slide metode, jelaskan tiga teks→tokenizer/window→RoBERTa768 serta BGE1024→proyeksi256→concat1024→empat head trait dan satu subtotal. Lanjutkan dengan split kelompok, lima fold dan refit empat epoch. Gunakan satu diagram E48 ini selama presentasi."
+          "Cerita presentasi: kebutuhan informasi penilaian→data/label→split→S 1/S 2/S 3→metrik→temuan/batas. Streamlit hanya penyajian pendukung."
         ]
       },
       {
         "term": "Slide hasil",
         "meaning": "Tabel/grafik dengan kandidat, stage, unit dan metrik yang dinyatakan jelas.",
         "research": [
-          "Pada slide hasil, tampilkan empat baris trait E48 dengan NRMSE, Pearson, QWK dan AC2 test. Isi memiliki NRMSE 0,1774 sementara Mekanik 0,2832. Bedakan evaluasi empat trait dari Total100 yang menjumlahkan sepuluh jawaban siswa."
+          "Utamakan 560 test dan hasil empattrait. Perlihatkan confusion dan baseline agar accuracy 85,45% tidak dibaca terlepas dari ketimpangan kategori."
         ]
       },
       {
         "term": "Lampiran bukti",
         "meaning": "Rubrik, manifest, kode, contoh sintetis, dan hasil agregat untuk menjawab pertanyaan lanjutan.",
         "research": [
-          "Siapkan konfigurasi kandidat E48 terpilih, checksum dataset/rubrik, indeks split, riwayat CV/refit dan metrik agregat sebagai lampiran. Paket hasil Excel 04/05 menyediakan jejak pemeriksaan. Contoh individual untuk belajar sebaiknya memakai ilustrasi agar data siswa tetap privat."
+          "Siapkan rumus, checksum, riwayatCV/refit, kamusdata dan sumber referensi. Naskah terbaru direvisi pengguna sendiri; jangan merujuk nomorhalaman versiAI lama."
         ]
       }
     ],
     "steps": [
       {
-        "title": "Pembuka",
-        "explanation": "Buka dengan masalah penilaian manual dan potensi subjektivitas, lalu jelaskan gap berdasarkan literatur. Perkenalkan solusi S1/S2/S3, pertanyaan pengujian serta empat dimensi yang akan diprediksi."
+        "title": "Kenali objek",
+        "explanation": "Cerita presentasi: kebutuhan informasi penilaian→data/label→split→S 1/S 2/S 3→metrik→temuan/batas. Streamlit hanya penyajian pendukung."
       },
       {
-        "title": "Metode",
-        "explanation": "Tampilkan sumber data, split kelompok, arsitektur, loss dan evaluasi. Skor guru panahnya menuju loss, bukan input prediksi."
+        "title": "Ikuti mekanisme",
+        "explanation": "Utamakan 560 test dan hasil empattrait. Perlihatkan confusion dan baseline agar accuracy 85,45% tidak dibaca terlepas dari ketimpangan kategori."
       },
       {
-        "title": "Hasil & diskusi",
-        "explanation": "Tunjukkan tabel utama empat trait dan trade-off kelas. Pisahkan hasil jumlah trait/total 100 sebagai tambahan."
+        "title": "Baca hasil dan batas",
+        "explanation": "Siapkan rumus, checksum, riwayatCV/refit, kamusdata dan sumber referensi. Naskah terbaru direvisi pengguna sendiri; jangan merujuk nomorhalaman versiAI lama."
       },
       {
-        "title": "Penutup",
-        "explanation": "Jawab tujuan, sebutkan batas dan saran berdasarkan temuan. Siapkan referensi/lampiran saat diminta."
+        "title": "Tunjukkan bukti",
+        "explanation": "Buka fungsi, tabel atau manifest sesuai topik. Jelaskan dengan kata sendiri dan nyatakan bagian yang belum diverifikasi."
       }
     ],
-    "example": "Gambar pertanyaan sidang yang dikirim penulis memuat urutan: abstrak, pendahuluan, tinjauan pustaka, metode, hasil, Diskusi/simpulan, referensi, lampiran. Gunakan sebagai checklist topik, bukan ketentuan resmi kampus atau atribusi akun tertentu.",
-    "trap": "Slide penuh kode kecil atau tabel tanpa identitas stage menyulitkan audiens memeriksa argumen.",
+    "example": "Utamakan 560 test dan hasil empattrait. Perlihatkan confusion dan baseline agar accuracy 85,45% tidak dibaca terlepas dari ketimpangan kategori.",
+    "trap": "Jangan menyamakan fitur dengan label, error dengan persentase salah, atau QA antarmuka dengan validasi model. Siapkan rumus, checksum, riwayatCV/refit, kamusdata dan sumber referensi. Naskah terbaru direvisi pengguna sendiri; jangan merujuk nomorhalaman versiAI lama.",
     "quiz": {
       "question": "Apa yang paling perlu terlihat di slide hasil?",
       "options": [
@@ -848,12 +1051,39 @@
     },
     "sources": [
       {
-        "label": "Konfigurasi dan hasil E48",
-        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/eksperimen/03_tiga_input_multi_trait/output/checkpoints/E48.json"
+        "label": "Kode 2 LMF final",
+        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/7287f040fe2fcad48f3d1e5b0e9b757a6822c89d/skripsi_final/notebook/AES_Kode_2_Residual_LMF_Empat_Head_Linear.ipynb"
       },
       {
-        "label": "Notebook E48",
-        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/notebooks/multitrait_reset/AES_Reset_E48_S3_Bayesian_MultiTrait_Total_GPU.ipynb"
+        "label": "Serah terima dan hasil audit",
+        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/aes-learning/SERAH_TERIMA_AI.md"
+      }
+    ],
+    "defense": [
+      {
+        "question": "Apa masalah utama penelitian Anda?",
+        "answer": "Fokus saya adalah mengukur kesesuaian prediksi skor analitik dengan skor acuan guru pada data yang tersedia. Empat aspek dapat memiliki distribusi dan tingkat kesulitan berbeda, sehingga satu skor agregat belum menjelaskan kemampuan model per aspek. Saya tidak mengklaim inkonsistensi guru atau penghematan waktu telah terbukti tanpa pengukuran langsung.",
+        "evidence": "Rumusan masalah dan empat metrik per trait."
+      },
+      {
+        "question": "Apa gap dan kontribusinya?",
+        "answer": "Kontribusi lokalnya adalah evaluasi tiga skenario encoder pada data esai Bahasa Indonesia dengan empat target dan pembagian kelompok yang sama. Hasil memperlihatkan aspek yang lebih sulit, khususnya Organisasi, serta perlunya membaca agreement bersama error dan distribusi kategori. Klaim kebaruan universal memerlukan telaah literatur yang lebih luas.",
+        "evidence": "S1/S2/S3; tabel metrik per trait; distribusi skor."
+      },
+      {
+        "question": "Apa hasil utama S3?",
+        "answer": "Pada 560 jawaban test, macro QWK S3 sekitar 0,441157; RMSE 0,319913 poin rubrik; Pearson 0,524900; AC2 0,970685. Masing-masing macro adalah rata-rata empat metrik trait. Angka itu harus dibaca bersama dukungan kategori dan error, bukan disebut 97% akurasi.",
+        "evidence": "Ringkasan_Penelitian.xlsx dan Excel04 S3."
+      },
+      {
+        "question": "Apakah S3 pasti paling bagus?",
+        "answer": "S3 mempunyai QWK nominal 0,441157, sangat dekat dengan S1 0,440312; S2 0,352356. S1 memiliki RMSE sedikit lebih kecil. Satu seed tanpa uji inferensial tidak mendukung klaim keunggulan konsisten atau signifikan.",
+        "evidence": "Metrik test S1/S2/S3."
+      },
+      {
+        "question": "Apakah aplikasi sudah terintegrasi penuh?",
+        "answer": "Source UI dan kontrak loader tersedia serta UI sudah diuji secara teknis. Pemuatan checkpoint privat, parity empat skor dengan notebook dan deployment aktif belum terverifikasi dalam catatan yang tersedia. Saya membatasi klaim aplikasi pada bukti yang sudah diuji.",
+        "evidence": "SERAH_TERIMA_AI.md 10 Desember 2026."
       }
     ]
   },
@@ -865,46 +1095,44 @@
         "term": "Teori",
         "meaning": "Kerangka untuk menjelaskan konsep dan hubungan; tidak sama dengan daftar teknologi.",
         "research": [
-          "Landasan teori menjelaskan konsep AES, penilaian analitik dan rubrik, supervised learning serta representasi teks. Konsep Transformer, ScalarMix, attention, MSE, AdamW dan EMA kemudian menerangkan implementasi solusi E48. Teori membantu menjelaskan mekanisme dan asumsi rancangan."
+          "Teori dipilih menurut fungsi: NLP/encoder untuk fitur; LMF untuk interaksi; evaluasi untuk error/agreement. Adaptasi dua encoder teks bukan bukti resep multimodal asli disalin utuh."
         ]
       },
       {
         "term": "Studi terdahulu",
         "meaning": "Penelitian beserta data, metode, protokol, hasil dan batasnya.",
         "research": [
-          "Studi terdahulu menjelaskan apa yang sudah diuji untuk mengatasi masalah penilaian esai. Bandingkan tujuan penilaian, bahasa, skor holistik atau analitik, konteks soal, data, model, metode evaluasi dan keterbatasannya.",
-          "Naskah mengajukan gap tentang evaluasi gabungan RoBERTa Indonesia dan BGE-M3 untuk empat skor analitik dengan konteks soal dan referensi. Ringkasan literatur harus menunjukkan sumber pendukung gap ini. Dari gap tersebut kamu menurunkan alasan solusi S1/S2/S3, kemudian pertanyaan dan hipotesis pengujiannya.",
-          "Filter penulis mencakup rentang lima tahun dan Scopus Q1–Q3 atau SINTA 1–2, dengan relevansi langsung pada multi-trait. Rekam bagian paper yang benar-benar diperiksa agar gap bisa dipertanggungjawabkan."
+          "ProTACT dan TRATES relevan pada multi-trait tetapi loss/protokol/rubrik mereka tidak otomatis dipakai. Tidak menyajikan varian S 3 Concat sebagai eksperimen tambahan."
         ]
       },
       {
         "term": "Provenance",
         "meaning": "Jejak asal angka, metode dan keputusan lokal sehingga pembaca dapat memeriksanya.",
         "research": [
-          "Untuk E48, bedakan komponen yang merujuk paper dengan setelan lokal. ScalarMix empat layer, hidden 64, LR, seed 44 dan bobot subtotal 0,50 adalah resep implementasi yang perlu ditopang bukti run. Arsip kandidat terpilih menjadi rujukan nilai yang benar-benar dijalankan."
+          "Paperutama ditargetkan 2022–2026/SINTA 1–2 atau ScopusQ 1–Q 3; teori≤20 tahun, minimal 5 buku termasukSugiyono. Kuartil belum semua terverifikasi; modelcard/prosiding/preprint diberi jenis sebenarnya."
         ]
       }
     ],
     "steps": [
       {
-        "title": "Temukan sumber",
-        "explanation": "Baca Excel acuan, lalu sumber primer yang relevan. Standar penulis: 5 tahun, Q1–Q3 atau SINTA 1–2 dan relevansi topik."
+        "title": "Kenali objek",
+        "explanation": "Teori dipilih menurut fungsi: NLP/encoder untuk fitur; LMF untuk interaksi; evaluasi untuk error/agreement. Adaptasi dua encoder teks bukan bukti resep multimodal asli disalin utuh."
       },
       {
-        "title": "Bandingkan konteks",
-        "explanation": "Bahasa, trait, skala rubrik, cross-prompt dan validation/test dapat berbeda. Jangan membandingkan angka tanpa batas itu."
+        "title": "Ikuti mekanisme",
+        "explanation": "ProTACT dan TRATES relevan pada multi-trait tetapi loss/protokol/rubrik mereka tidak otomatis dipakai. Tidak menyajikan varian S 3 Concat sebagai eksperimen tambahan."
       },
       {
-        "title": "Turunkan rancangan",
-        "explanation": "Sintesis keterbatasan dan perbedaan konteks studi menjadi research gap yang didukung sumber. Jelaskan bagaimana S1/S2/S3 menjawab gap, kemudian tetapkan hipotesis dan pilihan implementasi E48."
+        "title": "Baca hasil dan batas",
+        "explanation": "Paperutama ditargetkan 2022–2026/SINTA 1–2 atau ScopusQ 1–Q 3; teori≤20 tahun, minimal 5 buku termasukSugiyono. Kuartil belum semua terverifikasi; modelcard/prosiding/preprint diberi jenis sebenarnya."
       },
       {
-        "title": "Tulis dan sitasi",
-        "explanation": "Pastikan semua sumber yang dipakai disitasi, metadata benar dan klaim sesuai yang dibaca. Ikuti panduan kampus untuk struktur dan format."
+        "title": "Tunjukkan bukti",
+        "explanation": "Buka fungsi, tabel atau manifest sesuai topik. Jelaskan dengan kata sendiri dan nyatakan bagian yang belum diverifikasi."
       }
     ],
-    "example": "ProTACT/TRATES relevan untuk multi-trait, tetapi kuartil prosiding belum terverifikasi sesuai filter penulis. Fondasi lama seperti attention/AdamW dapat dijelaskan sebagai asal metode, bukan dipalsukan menjadi paper baru lima tahun.",
-    "trap": "README penulis, abstrak, kode, dan full paper memberikan kedalaman bukti berbeda; jangan mengaku membaca full paper bila hanya membuka README.",
+    "example": "ProTACT dan TRATES relevan pada multi-trait tetapi loss/protokol/rubrik mereka tidak otomatis dipakai. Tidak menyajikan varian S 3 Concat sebagai eksperimen tambahan.",
+    "trap": "Jangan menyamakan fitur dengan label, error dengan persentase salah, atau QA antarmuka dengan validasi model. Paperutama ditargetkan 2022–2026/SINTA 1–2 atau ScopusQ 1–Q 3; teori≤20 tahun, minimal 5 buku termasukSugiyono. Kuartil belum semua terverifikasi; modelcard/prosiding/preprint diberi jenis sebenarnya.",
     "quiz": {
       "question": "Dari mana koefisien loss baru yang belum dikutip harus disebut berasal?",
       "options": [
@@ -917,12 +1145,29 @@
     },
     "sources": [
       {
-        "label": "Konfigurasi dan hasil E48",
-        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/eksperimen/03_tiga_input_multi_trait/output/checkpoints/E48.json"
+        "label": "Kode 2 LMF final",
+        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/7287f040fe2fcad48f3d1e5b0e9b757a6822c89d/skripsi_final/notebook/AES_Kode_2_Residual_LMF_Empat_Head_Linear.ipynb"
       },
       {
-        "label": "Notebook E48",
-        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/notebooks/multitrait_reset/AES_Reset_E48_S3_Bayesian_MultiTrait_Total_GPU.ipynb"
+        "label": "Serah terima dan hasil audit",
+        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/aes-learning/SERAH_TERIMA_AI.md"
+      }
+    ],
+    "defense": [
+      {
+        "question": "Mengapa teori yang dipakai tidak semuanya?",
+        "answer": "Saya memilih teori sesuai fungsi: encoder untuk representasi teks, LMF untuk interaksi fitur, dan teori evaluasi untuk membaca kualitas prediksi. Literatur LLM atau lintas prompt memberi konteks, tetapi metode tersebut tidak otomatis menjadi operasi di kode saya. Setiap klaim harus merujuk teori yang memang mendukungnya.",
+        "evidence": "Bab II dan asal teknologi di lampiran."
+      },
+      {
+        "question": "Mengapa metode ini, bukan metode lain?",
+        "answer": "Pilihan dua representasi dan residual LMF adalah rancangan untuk mempelajari interaksi fitur pada tugas empat trait. Kelayakannya dinilai dari eksperimen, bukan hanya karena metode berbeda dari penelitian lain. Hasil yang ada belum membuktikan LMF unggul konsisten atas semua alternatif.",
+        "evidence": "Arsitektur final dan hasil S1/S2/S3."
+      },
+      {
+        "question": "Referensi mana yang paling relevan?",
+        "answer": "Sumber multi-trait menjelaskan penilaian analitik dan relasi trait; LMF menjelaskan prinsip faktorisasi interaksi; sumber evaluasi menjelaskan agreement dan error. Saya harus membedakan adaptasi lokal dari metode asli paper. Status tahun dan indeks jurnal dicocokkan dengan audit sitasi yang masih memerlukan bukti kuartil.",
+        "evidence": "Daftar pustaka dan audit indeks; jangan menyebut semua telah terverifikasi."
       }
     ]
   },
@@ -934,45 +1179,44 @@
         "term": "Audit data",
         "meaning": "Periksa kunci siswa-soal, teks, rubrik dan kelompok sebelum memeriksa model.",
         "research": [
-          "Mulai dari satu jawaban dengan pertanyaan dan kunci yang sesuai. Periksa empat skor guru menurut rentang rubrik. E48 mengeluarkan dua jawaban dengan skor nol melalui keputusan eksklusi sehingga 2.688 jawaban dapat dipakai. Data sumber tetap terdokumentasi 2.690 jawaban."
+          "Audit dimulai dari identitasversi, pasanganfitur–label dan kategori nol yang sah. Teks/identitas siswa tetap privat."
         ]
       },
       {
         "term": "Audit kode",
         "meaning": "Telusuri fungsi yang benar-benar dijalankan; definisi diwarisi belum tentu aktif.",
         "research": [
-          "Ikuti read_joint_data→make_joint_split→run_joint_cv→train_joint→e48_seal→final_joint_test→e48_report pada source E48. Periksa tahap tokenisasi, model dan laporan pada pemanggil aktif. Model belajar di training; inferensi pada jawaban baru memakai forward dan bobot EMA."
+          "Cocokkan tokenizer/revision/forward, sourceSHA dan checkpoint. Sourcefinalfa 7 f 6245… adalah Kode 2, bukan E 48 lama."
         ]
       },
       {
         "term": "Audit klaim",
         "meaning": "Cocokkan angka presentasi ke kandidat, split, stage dan artefak aslinya.",
         "research": [
-          "Saat menyimpulkan, cocokkan angka dengan kandidat, tahap dan unit. Macro QWK 0,4346 mengacu empat trait pada 540 jawaban test E48. Jumlah benar kategori 1.824/2.160 mengacu skor trait, sedangkan Total100 menggunakan siswa yang memiliki sepuluh jawaban lengkap.",
-          "Audit juga memeriksa hubungan antarbagian. Masalah awal penilaian manual mengantar pada gap, solusi dan pertanyaan pengujian. Metrik E48 mendukung kesimpulan tentang prediksi skor. Klaim perbaikan konsistensi penilai manusia atau efisiensi perlu indikator yang diukur secara langsung."
+          "Tautkan simpulan ke metrikpertrait, unit dan batas. Integrasi modelprivat/parity/deployment aplikasi belum terbukti dari QA UI; hindari klaimoperasional."
         ]
       }
     ],
     "steps": [
       {
-        "title": "Satu baris",
-        "explanation": "Tunjukkan tiga teks sebagai X dan empat label sebagai y. Jelaskan ID untuk kelompok, bukan nilai input."
+        "title": "Kenali objek",
+        "explanation": "Audit dimulai dari identitasversi, pasanganfitur–label dan kategori nol yang sah. Teks/identitas siswa tetap privat."
       },
       {
-        "title": "Satu forward",
-        "explanation": "Token/window→encoder→pool/projection→fusion→head. Saat inferensi tidak ada label, loss, atau backward."
+        "title": "Ikuti mekanisme",
+        "explanation": "Cocokkan tokenizer/revision/forward, sourceSHA dan checkpoint. Sourcefinalfa 7 f 6245… adalah Kode 2, bukan E 48 lama."
       },
       {
-        "title": "Satu evaluasi",
-        "explanation": "Simpan mentah untuk RMSE/Pearson, buat kategori pada salinan terpisah untuk QWK/AC2/accuracy; jelaskan tie ke bawah."
+        "title": "Baca hasil dan batas",
+        "explanation": "Tautkan simpulan ke metrikpertrait, unit dan batas. Integrasi modelprivat/parity/deployment aplikasi belum terbukti dari QA UI; hindari klaimoperasional."
       },
       {
-        "title": "Satu argumen",
-        "explanation": "Sebut hasil dan batasnya dengan bukti. Pastikan naskah, dataset 2690/2688 dan tabel hasil sudah selaras."
+        "title": "Tunjukkan bukti",
+        "explanation": "Buka fungsi, tabel atau manifest sesuai topik. Jelaskan dengan kata sendiri dan nyatakan bagian yang belum diverifikasi."
       }
     ],
-    "example": "Latihan 10 menit: jelaskan alur kepada orang lain; 5 menit jeda. Setelah tiga blok, ambil jeda 20–30 menit sesuai preferensi penulis. Ini pengaturan belajar pribadi, bukan klaim ilmiah tentang persentase retensi.",
-    "trap": "Kecepatan menyebut istilah bukan pengganti kemampuan memberi contoh, menghitung, dan menunjukkan bukti.",
+    "example": "Cocokkan tokenizer/revision/forward, sourceSHA dan checkpoint. Sourcefinalfa 7 f 6245… adalah Kode 2, bukan E 48 lama.",
+    "trap": "Jangan menyamakan fitur dengan label, error dengan persentase salah, atau QA antarmuka dengan validasi model. Tautkan simpulan ke metrikpertrait, unit dan batas. Integrasi modelprivat/parity/deployment aplikasi belum terbukti dari QA UI; hindari klaimoperasional.",
     "quiz": {
       "question": "Saat memprediksi jawaban baru, apakah nilai guru diperlukan?",
       "options": [
@@ -985,12 +1229,34 @@
     },
     "sources": [
       {
-        "label": "Konfigurasi dan hasil E48",
-        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/eksperimen/03_tiga_input_multi_trait/output/checkpoints/E48.json"
+        "label": "Kode 2 LMF final",
+        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/7287f040fe2fcad48f3d1e5b0e9b757a6822c89d/skripsi_final/notebook/AES_Kode_2_Residual_LMF_Empat_Head_Linear.ipynb"
       },
       {
-        "label": "Notebook E48",
-        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/e48-s3-bayesian/notebooks/multitrait_reset/AES_Reset_E48_S3_Bayesian_MultiTrait_Total_GPU.ipynb"
+        "label": "Serah terima dan hasil audit",
+        "url": "https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/aes-learning/SERAH_TERIMA_AI.md"
+      }
+    ],
+    "defense": [
+      {
+        "question": "Bagian mana AI digunakan?",
+        "answer": "Jelaskan penggunaan yang benar-benar dilakukan: bantuan kode, penyusunan materi belajar, perapian naskah atau pencarian awal referensi jika memang digunakan. Tunjukkan pemeriksaan source, hasil dan referensi yang sudah dilakukan. Jangan mengaku seluruh analisis ditulis sendiri atau seluruh sitasi diverifikasi bila bukti belum ada.",
+        "evidence": "Riwayat penggunaan alat dan verifikasi aktual penulis."
+      },
+      {
+        "question": "Kalau penelitian diulang, apakah hasil sama?",
+        "answer": "Source, split, seed, konfigurasi, revision encoder dan checksum membantu reproduksi. GPU, library dan operasi numerik tetap dapat menyebabkan variasi. Saya menyediakan identitas run dan checkpoint, tetapi belum mengukur variasi banyak seed.",
+        "evidence": "configuration.json; split; complete.json."
+      },
+      {
+        "question": "Apa yang diperbaiki jika ada waktu satu bulan?",
+        "answer": "Prioritasnya evaluasi eksternal yang belum sering diamati, pemeriksaan label bersama ahli, dan pengukuran variasi seed. Untuk aplikasi, perlu parity notebook, pengujian file nyata dan kinerja. Perubahan resep model harus dievaluasi pada development, bukan dipilih dari hasil test lama.",
+        "evidence": "Batas penelitian dan pekerjaan lanjutan."
+      },
+      {
+        "question": "Apakah aplikasi sudah terintegrasi penuh?",
+        "answer": "Source UI dan kontrak loader tersedia serta UI sudah diuji secara teknis. Pemuatan checkpoint privat, parity empat skor dengan notebook dan deployment aktif belum terverifikasi dalam catatan yang tersedia. Saya membatasi klaim aplikasi pada bukti yang sudah diuji.",
+        "evidence": "SERAH_TERIMA_AI.md 10 Desember 2026."
       }
     ]
   }
