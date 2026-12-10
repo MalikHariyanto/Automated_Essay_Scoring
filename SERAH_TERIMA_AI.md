@@ -1,3 +1,48 @@
+## Pembaruan lintas-chat terbaru · 10 Desember 2026
+
+Catatan ini menggabungkan status dari percakapan lanjutan aplikasi Streamlit (9–10 Desember) dan percakapan skripsi/presentasi (10 Desember). Bagian historis di bawah tetap dipertahankan; pembaruan ini adalah acuan terbaru.
+
+### 1. Keputusan terbaru tentang perbandingan S3 Concat
+
+Pengguna memutuskan menghilangkan **perbandingan S3 Residual LMF dengan varian S3 Concat** dari naskah, mulai Bab III dan seterusnya.
+
+- Bab III: hapus uraian eksperimen pembanding serta angka jumlah parameter varian S3 Concat yang digunakan untuk membandingkan kapasitas.
+- Bab IV: hapus Subbab 4.2.11 dan Tabel 4.22, berikut seluruh narasi yang menyatakan peningkatan/selisih S3 LMF terhadap Concat; sesuaikan nomor subbab, tabel, daftar isi, daftar tabel, dan rujukan silang.
+- Bab V: hapus klaim peningkatan S3 LMF dibanding S3 Concat.
+- **Pertahankan concatenation jika memang merupakan operasi internal arsitektur final S3** (penggabungan fitur sebelum residual LMF). Keputusan pengguna menghapus analisis pembanding, bukan mengubah arsitektur atau hasil eksperimen final.
+- Istilah metode pada naskah/kode adalah **LMF (Residual Low-Rank Multimodal Fusion)**. Jangan menyusun seolah ada skenario eksperimen keempat.
+- Pengguna memilih merevisi naskah sendiri. File AI `Skripsi_Malik_Revisi_Tanpa_Perbandingan_Concat.docx` telah dipindahkan ke Trash Library dan salinan lokalnya dihapus atas permintaan pengguna. Jangan jadikan file tersebut sebagai basis kerja. Naskah asli tidak diubah; tunggu DOCX terbaru dari pengguna sebelum audit lanjutan.
+
+### 2. Presentasi sidang — draft Canva 26 slide
+
+- Presentasi dikembangkan dari 12 menjadi 26 slide karena pemaparan hasil sebelumnya dinilai kurang lengkap.
+- Canva design ID `DAHdTUeyzu8`; transaction ID `6249269300400759150`; link percakapan: https://www.canva.com/d/43yYR7fV4R6-meI
+- Bagian hasil yang diperluas: dataset/partisi, distribusi label, CV/refit, pooled OOF, hasil per trait, hasil uji, grafik QWK, exact-category accuracy, empat confusion matrix, baseline dan AC2, analisis per soal/sekolah, serta kalibrasi/alpha.
+- Draft belum di-commit/final. Halaman “Residual LMF dibanding Varian Concat” dengan page ID `PBvvcB3lxRHGrlRd` masih ada dan perlu dihapus/diganti agar sesuai dengan keputusan terbaru. Periksa juga narasi lain yang membandingkan LMF dengan Concat.
+- Jangan finalisasi/commit sebelum pengguna memeriksa deck. Cocokkan seluruh angka dengan naskah terbaru milik pengguna, bukan file revisi AI yang sudah dihapus.
+
+### 3. Status aplikasi Streamlit lintas-repository
+
+- Aplikasi: [MalikHariyanto/Aplikasi-AES](https://github.com/MalikHariyanto/Aplikasi-AES), branch `main`, HEAD terverifikasi `4800cc23e36f7046781f836b3350d5d5433c9a1a` (9 Desember 2026).
+- Penelitian/eksperimen: [MalikHariyanto/Automated_Essay_Scoring](https://github.com/MalikHariyanto/Automated_Essay_Scoring), branch `codex/aes-learning`, HEAD terverifikasi `e1509b5b15dbc8892ad8c81e642096ab0069708d`.
+- Aplikasi berisi Dashboard, Penilaian Esai, Riwayat Penilaian, Informasi Model; input manual dan upload PDF digital/DOCX/TXT; pemrosesan batch; hasil empat dimensi; riwayat sesi; dan ekspor Excel.
+- Skala rubrik: Isi 0–4; Organisasi 0–2; Kebahasaan 0–2; Mekanik 0–2; total maksimum 10.
+- Model inferensi yang dituju adalah S3 Residual LMF Kode 2. Model privat: Hugging Face `Mahasena/AES-LMF`; konfigurasi `HF_REPO_ID` dan `HF_TOKEN` hanya melalui Secrets. Jangan pernah menulis token ke source, issue, commit, atau chat.
+- QA UI Dashboard terakhir: 15 tes pytest lulus, satu warning reload NumPy pada harness AppTest; browser headless desktop dan mobile 390×844 telah diperiksa. Ini tidak membuktikan model privat sudah berhasil dimuat atau prediksi sudah parity.
+- Belum terverifikasi: akses dan pemuatan model privat pada runtime, inferensi end-to-end, parity empat skor dengan notebook Kode 2, uji file/batch/Excel dengan model aktual, benchmark cold start/RAM/latensi, persetujuan visual final, dan deployment aktif.
+- Perintah lokal: `streamlit run app.py`. Repository aplikasi adalah source UI/inferensi; repository ini tetap sumber kebenaran eksperimen, data audit, metrik, dan metodologi.
+
+### 4. Prioritas tindak lanjut
+
+1. Lanjutkan pengembangan aplikasi dari commit/branch terverifikasi dan baca serah terima repository aplikasi sebelum mengubah kode.
+2. Tunggu naskah DOCX terbaru hasil revisi mandiri pengguna; jangan memakai file revisi AI yang sudah dihapus.
+3. Sinkronkan Canva 26 slide dengan keputusan menghapus pembanding Concat-vs-LMF, lalu validasi angka dari naskah final.
+4. Buktikan pemuatan bobot privat dan parity dengan notebook Kode 2 sebelum menyebut aplikasi terintegrasi.
+5. Uji input manual, PDF/DOCX/TXT, batch, Excel, kinerja, privasi, dan deployment; catat hasil aktual, bukan asumsi.
+6. Jangan mengubah arsitektur S3, checkpoint, tokenizer, preprocessing, alpha, hyperparameter, atau metrik penelitian tanpa permintaan dan pengujian yang sepadan.
+
+---
+
 ## Revisi DOCX Motto: Bab IV fokus data, 10 grafik aktual dan cell Colab instan · 9 Desember 2026
 
 Pengguna meminta memperbaiki BabIV yang terlalu menekankan aplikasi, menambahkan grafik/kurva dari output aktual atau kode Colab tanpa training, memakai screenshot Streamlit terbaru, menjaga struktur/Motto/pedoman skripsi, serta menyediakan daftar paper untuk sitasi. Basis adalah unggahan **Skripsi_Malik_Multi_Trait_LMF_Streamlit_9Desember_Motto.docx**, bukan membangun ulang dari naskah awal. Notebook unggahan memuat codeSHAfa7f6245b26e59627a7bd6f0bbf1add77fd4c47fd231709d256f0e4968a88b98. Ringkasan_Penelitian.xlsx terbaru seluruhsheet/sel identik dengan runLMF yang telah diaudit. Tidak ada training/inferensi/evaluasiTEST baru atau perubahan hasil.
