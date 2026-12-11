@@ -1,3 +1,37 @@
+## Rincian teori utuh dan contoh konkret tanya jawab · 11 Desember 2026
+
+Pengguna menunjukkan bahwa rincian teori terpotong menjadi accordion per
+paragraf, banyak heading kosong/duplikasi, dan jawaban teknis terlalu abstrak.
+Kedua keluhan diperbaiki dalam Ruang Belajar AES asli, branch
+codex/study-visual-lessons, commit7b3d6ce00564207e51b2a98341da248bc5c023a9.
+[Download paket terbaru](https://github.com/MalikHariyanto/Automated_Essay_Scoring/raw/7b3d6ce00564207e51b2a98341da248bc5c023a9/belajar/Paket-Belajar-Sidang-HTML.zip).
+
+Builder tidak lagi memecah setiap paragraf. Setiap bab mempunyai3topik utuh:
+definisi,mekanisme/rumus,contoh,source/lokasi naskah danbatas bukti.42panel
+total,35di antaranya berisi cuplikan source Python asli yang dicocokkan dengan
+cell/baris pada notebook terpin7287f040. Tabel hasil dibentuk dari JSON agregat
+auditKode2, bukan angkaacak. ZIP4anggota: index.html,Buka-Dulu.txt,
+Bukti_Agregat_LMF.json danBukti_Metrik_Uji_LMF.csv dalam ruang-belajar-aes.
+Tidak menyertakan teks/identitas/prediksi individual siswa.
+
+49dari81jawaban teknis diperkaya contoh tabel/kode/angka: N,D sebagai
+jawaban×fitur; MLP1024→256/GELU→1; arti fitur menjadi skor; forward/loss/
+backward/optimizer; aktivasi; parameter; normalisasi; encoder; fusion; attention;
+CV;metrik. Pertanyaan teknis perbab mendapat penjelasan sama. Contoh satu
+neuron dengan SGD memperlihatkan prediksi1→1,336 danloss1→0,440896; jelas
+ditandai ilustrasi, bukan forward penuhMLP/AdamW atau skorpenelitian. Cuplikan
+sourceasli dancontohmini tidak disamakan. Materi tetap AES sesuai DOCX terbaru.
+
+QA lulus:14bab,3accordion utuh perbab,35cuplikan exact source,81pertanyaan,
+49contoh,eksekusi contohPythonmurni,CSVvsJSON,confusion/support,offline,
+accordion/kode/tabel terbuka desktop1440/mobile390 tanpaoverflow,errorJS,
+timer,tema,catatan danZIPCRC. CSS/layout utama tetap; Q&A memakai kelasarticle
+lama agar contohkode rapi. Tidak mengubah model/aplikasi/DOCX/Canva atau
+menjalankan eksperimen baru. Untuk pembaruan materi baca script
+study_theory_units.py danstudy_question_examples.py pada branchbelajar.
+
+---
+
 ## Koreksi fokus Ruang Belajar: skripsi AES, SI hanya prodi · 11 Desember 2026
 
 Pengguna mengoreksi materi yang terlalu diarahkan pada Sistem Informasi.

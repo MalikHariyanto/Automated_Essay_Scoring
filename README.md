@@ -2,7 +2,7 @@
 
 [Buku kode Spider LMF](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/f7cbeb5b01f6d224ecee5ff9a570aaf237098747/docs/Belajar_Kode_AES_Residual_LMF.html) · penjelasan source dan sticky note. Untuk materi belajar gunakan Ruang Belajar AES terbaru di bawah.
 
-[Ruang Belajar Skripsi AES terbaru — model, rubrik, metode dan hasil](https://github.com/MalikHariyanto/Automated_Essay_Scoring/raw/e2a4527fba32f28727bffbd57b752aaa4efab6d0/belajar/Paket-Belajar-Sidang-HTML.zip).14bab/81pertanyaan mengikuti SKRIPSI MALIK HARIYANTO.docx terbaru; fokus AES multi-trait. Program studi hanya konteks. Tampilan, timer dan catatan tetap.
+[Ruang Belajar Skripsi AES terbaru — model, rubrik, metode dan hasil](https://github.com/MalikHariyanto/Automated_Essay_Scoring/raw/7b3d6ce00564207e51b2a98341da248bc5c023a9/belajar/Paket-Belajar-Sidang-HTML.zip).14bab/81pertanyaan mengikuti naskah terbaru. Kini42topik teori utuh dengan35cuplikan source asli,49jawaban teknis dengancontoh kode/tabel/angka, serta JSON/CSVagregat untuk mengecek hasil. Ekstrak seluruhZIP; tampilan,timer,catatan tetap.
 
 Pembaruan aplikasi: [isi Dashboard versi06 diterapkan](https://github.com/MalikHariyanto/Aplikasi-AES/commit/4800cc23e36f7046781f836b3350d5d5433c9a1a); bar kiri dan halaman lain tetap.
 
