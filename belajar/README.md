@@ -2,6 +2,11 @@
 
 ## Ruang belajar HTML terbaru
 
+Pembaruan11Desember2026 mengikuti **SKRIPSI MALIK HARIYANTO.docx** terbaru:
+AES multi-trait Bahasa Indonesia, perbandingan S1/S2/S3, residual LMF, empat
+rubrik, metode, hasil dan81pertanyaan sidang. Program studi hanya konteks akademik;
+materi tidak diarahkan menjadi pelajaran Sistem Informasi atau database umum.
+
 **[Unduh aplikasi belajar HTML (ZIP)](Paket-Belajar-Sidang-HTML.zip)** → ekstrak → buka `index.html`.
 Jangan membuka tampilan kode HTML di GitHub sebagai aplikasi. Buka file hasil ekstraksi di browser.
 

@@ -1,5 +1,39 @@
 # Mulai di sini — konteks AI penelitian AES
 
+## Koreksi fokus: materi tentang skripsi AES, bukan bidang prodi · 11 Desember 2026
+
+Pengguna mengoreksi penafsiran sebelumnya: **Sistem Informasi hanya konteks
+program studi**, bukan topik utama materi belajar. Acuan terbaru adalah unggahan
+SKRIPSI MALIK HARIYANTO.docx, dengan dua pertanyaan1.2.3: performa model gabungan
+dibanding encoder tunggal, serta performa/pola kesalahan tiap dimensi menurut
+guru. BabI/III/IV/V dan struktur judul diperiksa; naskah pengguna tidak diubah.
+
+Ruang Belajar asli tetap14bab,42konsep dan formatinteraktif yang sama. Bab1 kini
+masalah/rumusan/hipotesis AES; bab3 mengganti PK/FK/database dengan rubrik,
+holistikvs multi-trait, dan label guru; bab10 membahas hasil pertrait dan tradeoff
+S1/S2/S3. Bab11–12 adalah sidang/presentasiAES. Pertanyaan prodi/3NF/PK/FK umum
+dihapus/diganti.81pertanyaan mengikuti topikAES; pertanyaan sidang tetap dicampur
+ke bab terkait. Peta konsep, ilustrasi rubrik, roadmap, pencarian, rincian teori,
+README dan sumber sudah sesuai. Tidak ada SI/database sebagai topik pada payload
+materi/bankpertanyaan yang dikirim ke pembaca.
+
+Data2690/269siswa,2130development/560test,empatlabel0–4/0–2 dan hasil yang
+diaudit tetap. Teks dua pertanyaan penelitian serta rujukan subbab berasal dari
+naskah terbaru. Hipotesis gabungan unggul tidak dinyatakan terbukti menyeluruh;
+QWKIsi/MekanikterbaikS1,OrganisasiS2,KebahasaanS3 pada uji mengikuti4.2.3.
+Tidak menambah pembanding varianS3Concat. Sidebar/CSS/layout/timer/catatan tetap;
+tidak mengubah source model,aplikasi,DOCX atau Canva.
+
+Paket tetap belajar/Paket-Belajar-Sidang-HTML.zip. Ekstrak lalu buka
+ruang-belajar-aes/index.html. Generator update_study_room_lmf.py memanggil
+align_room_with_aes_thesis.py untuk menerapkan penyelarasan AES sebelum build.
+QA lulus14bab/42konsep/81pertanyaan,cekduaRumusan/diagramrubrik/bankpertanyaan
+tanpa topikSI/PK/FK,offline,labNRMSE,catatan,tema,timer,desktop/mobile danZIPCRC.
+Catatan sebelumnya tentang fokus dataSI adalah penafsiran yang sudah dikoreksi;
+gunakan entry ini dan naskah terakhir pengguna sebagai acuan.
+
+---
+
 ## Ruang Belajar AES asli diselaraskan dengan LMF · 10 Desember 2026
 
 Koreksi pengguna: HTML belajar yang dimaksud ialah Ruang Belajar · Skripsi AES

@@ -1,41 +1,49 @@
-# Materi inti — Ruang Belajar AES · LMF final
+# Materi skripsi Automated Essay Scoring — LMF
 
-Materi ini memperbarui isi ruang belajar yang sama. Data dan hasil mengacu run Kode2; sidebar, timer, catatan dan mode baca tetap.
-
-
-## Bab 1 — Dari masalah ke bukti
-
-Penelitian berangkat dari masalah nyata, memakai tinjauan pustaka untuk merumuskan gap, lalu menguji solusi melalui metode yang jelas. Kesimpulan menjawab pertanyaan berdasarkan hasil pengujian.
+Acuan naskah: SKRIPSI MALIK HARIYANTO.docx, unggahan11Desember2026. Fokus materi adalah AES multi-trait; program studi hanya konteks akademik. Naskah asli tidak diubah.
 
 
-### Masalah
+## Bab 1 — Apa yang diteliti dalam skripsi AES ini?
 
-Kondisi yang memerlukan perbaikan dan menjadi alasan penelitian dilakukan. Dari masalah dan gap, peneliti merumuskan pertanyaan yang bisa diuji.
+Skripsi ini membandingkan tiga model penilaian esai Bahasa Indonesia dan menganalisis kesalahan empat skor analitik terhadap skor guru. Pembahasan mengikuti dua pertanyaan penelitian pada Bab I, bukan teori umum program studi.
 
-Dalam penelitianmu: Fokus SI adalah kualitas informasi penilaian yang dihasilkan dari data jawaban dan skor acuan; subjektivitas guru belum diukur langsung.
+### Masalah AES
 
+Memprediksi skor kualitas jawaban esai menurut rubrik, bukan sekadar menentukan apakah kata pada jawaban sama dengan kunci.
 
-### Metode
+Masukan berupa soal, kunci jawaban, dan jawaban siswa. Skor guru sudah tersedia, tetapi kemampuan model gabungan mengikuti skor itu harus diuji terhadap encoder tunggal. Ketidakseimbangan kategori membuat kesalahan skor rendah perlu diperiksa; tidak cukup membaca satu angka agregat. Acuan: Bab I, Subbab 1.2.1.
 
-Cara memperoleh jawaban: data, rancangan pembanding, pelatihan, dan evaluasi.
+### Dua pertanyaan penelitian
 
-Dalam penelitianmu: Pendekatan kuantitatif membandingkan S 1, S 2 dan S 3 pada split yang sama. CRISP-DM menata pemahaman masalah, data, persiapan, modeling, evaluasi dan penyajian.
+Pertanyaan pertama membandingkan S1/S2/S3; pertanyaan kedua menelusuri performa dan kesalahan setiap trait.
 
+Bagaimana performa model gabungan BGE-M3 dan RoBERTa dibandingkan dengan RoBERTa yang di-fine-tuning dan BGE-M3 yang dibekukan dalam memprediksi skor esai per dimensi berdasarkan penilaian guru?
 
-### Kontribusi
+Bagaimana performa dan pola kesalahan model gabungan pada setiap dimensi penilaian esai berdasarkan rubrik guru?
 
-Pengetahuan atau artefak yang dihasilkan penelitian dan dapat ditunjukkan buktinya. Manfaat yang diharapkan perlu dibedakan dari manfaat yang sudah diukur.
+Tujuan pengujian adalah RMSE, Pearson, QWK dan AC2 pada empat dimensi. Implementasi Streamlit merupakan penyajian pendukung, bukan pengganti evaluasi model. Acuan: 1.2.3 dan1.3.1.
 
-Dalam penelitianmu: Kontribusi lokal adalah evaluasi empat trait dengan error, hubungan dan agreement yang dapat ditelusuri. Keberhasilan UI tidak menggantikan validitas prediksi.
+### Hipotesis dan kesimpulan
 
+Hipotesis model gabungan diuji menggunakan hasil, bukan dibenarkan karena LMF sudah dipilih sebagai rancangan final.
 
-### Hubungkan ke sidang
+Hipotesis: gabungan representasi dapat memperbaiki prediksi dibanding encoder tunggal. S3 memiliki macro QWK uji0,4412, sangat dekat S1 0,4403; S1 lebih baik dalam RMSE, Pearson dan AC2. Hipotesis keunggulan menyeluruh belum didukung secara konsisten. Acuan: 4.2.12 dan5.1.
 
-**Mengapa penelitian ini termasuk Sistem Informasi?**
+### Contoh
 
-Saya meneliti pengolahan data jawaban dan skor acuan menjadi informasi penilaian empat aspek. Kualitas data, pemisahan data, keterlacakan proses dan kualitas informasi hasil menjadi fokusnya. Model mendukung proses penilaian pendidikan; Streamlit menyajikan keluaran agar dapat ditinjau pengguna.
+Jika dua jawaban mendapat jumlah skor sama, kualitas per aspek tetap bisa berbeda. Label ilustratif [4,1,1,2] dan [2,2,2,2] sama-sama berjumlah8, tetapi masalah pembelajarannya berbeda. Angka ini ilustrasi, bukan data siswa.
 
-Bukti: Bab I: tujuan dan manfaat; Bab III: data; Bab IV: evaluasi.
+### Cara membaca dengan benar
+
+Model gabungan tidak otomatis menang, dan satu total yang tepat tidak menjamin keempat skor aspek tepat.
+
+### Latihan sidang terkait
+
+**Apa tugas AES dalam skripsi Anda?**
+
+Memprediksi empat skor analitik jawaban esai Bahasa Indonesia dari soal, kunci dan jawaban siswa, lalu membandingkan hasil S1/S2/S3 serta pola kesalahannya terhadap skor guru.
+
+Bukti: Bab I1.2.1–1.2.3
 
 **Apa masalah utama penelitian Anda?**
 
@@ -54,29 +62,33 @@ Bukti: S1/S2/S3; tabel metrik per trait; distribusi skor.
 
 Unit observasi proyek ini adalah satu jawaban siswa untuk satu soal. Targetnya empat skor rubrik, bukan identitas siswa.
 
-
 ### Input X
 
 Pertanyaan, kunci jawaban, dan jawaban siswa; informasi yang tersedia saat model memprediksi.
 
-Dalam penelitianmu: X adalah tiga teks: soal→kunci→jawaban siswa. ID dan sekolah dipakai untuk pengelolaan, bukan fitur encoder.
-
+X adalah tiga teks: soal→kunci→jawaban siswa. ID dan sekolah dipakai untuk pengelolaan, bukan fitur encoder.
 
 ### Target y
 
 Skor guru untuk Isi, Organisasi, Kebahasaan dan Mekanik; digunakan saat training dan evaluasi.
 
-Dalam penelitianmu: Y terdiri atas Isi 0–4 dan Organisasi/Kebahasaan/Mekanik 0–2. Semua 2690 jawaban termasuk dua nol sah dipertahankan; nol bukan missing.
-
+Y terdiri atas Isi 0–4 dan Organisasi/Kebahasaan/Mekanik 0–2. Semua 2690 jawaban termasuk dua nol sah dipertahankan; nol bukan missing.
 
 ### Kelompok
 
 Siswa serta hubungan duplikasi teks yang dipakai untuk menjaga pemisahan split, bukan fitur pemberi nilai.
 
-Dalam penelitianmu: 269 siswa menyumbang 2690 jawaban.264 kelompok terhubung dari siswa+duplikat menjaga jawaban terkait di partisi yang sama. Development 2130, test 560.
+269 siswa menyumbang 2690 jawaban.264 kelompok terhubung dari siswa+duplikat menjaga jawaban terkait di partisi yang sama. Development 2130, test 560.
 
+### Contoh
 
-### Hubungkan ke sidang
+Y terdiri atas Isi 0–4 dan Organisasi/Kebahasaan/Mekanik 0–2. Semua 2690 jawaban termasuk dua nol sah dipertahankan; nol bukan missing.
+
+### Cara membaca dengan benar
+
+Jangan menyamakan fitur dengan label, error dengan persentase salah, atau QA antarmuka dengan validasi model. 269 siswa menyumbang 2690 jawaban.264 kelompok terhubung dari siswa+duplikat menjaga jawaban terkait di partisi yang sama. Development 2130, test 560.
+
+### Latihan sidang terkait
 
 **Apa unit analisis dan jumlah datanya?**
 
@@ -115,80 +127,82 @@ Skor guru adalah acuan empiris penelitian ini. Validasi rentang dan checksum han
 Bukti: Validasi label dan batas penelitian.
 
 
-## Bab 3 — Peta relasi data
+## Bab 3 — Rubrik AES: mengapa empat skor?
 
-Database mengelola data dengan skema, integritas dan akses. Excel dan DataFrame adalah bentuk penyimpanan atau pengolahan, bukan otomatis DBMS.
+AES holistik memberi satu skor keseluruhan. AES multi-trait mempertahankan penilaian beberapa aspek agar perbedaan Isi, Organisasi, Kebahasaan dan Mekanik tetap terlihat.
 
+### Holistik dan multi-trait
 
-### Primary key
+Jumlah empat skor adalah ringkasan; skor analitik menjelaskan aspek yang berbeda.
 
-Nilai unik dan tidak kosong yang mengidentifikasi satu baris.
+Model final menghasilkan empat skor melalui empat MLP. Tidak ada head total atau loss total. Jumlah empat nilai boleh ditampilkan sebagai informasi tetapi tidak menggantikan evaluasi masing-masing dimensi. Acuan: 3.2.5 dan2.1.23.
 
-Dalam penelitianmu: Satu baris adalah jawaban terhadap soal; ID siswa saja tidak cukup menjadi kunci jawaban. Skema database adalah ilustrasi untuk integritas, bukan DBMS yang diimplementasikan.
+### Empat dimensi rubrik
 
+Isi berkaitan dengan substansi jawaban; Organisasi dengan susunan gagasan; Kebahasaan dengan penggunaan bahasa; Mekanik dengan ejaan, tanda baca dan kapitalisasi.
 
-### Foreign key
+Domain Isi adalah0–4; Organisasi, Kebahasaan dan Mekanik0–2. Deskriptor rubrik tetap acuan guru dan penafsiran label. Detail pemberian tiap kategori mengikuti Rubrik_AES.xlsx, bukan definisi yang dibuat ulang oleh model. Acuan: 3.2.4.
 
-Kolom yang merujuk kunci pada tabel lain untuk menjaga hubungan.
+### Target guru dan keluaran model
 
-Dalam penelitianmu: Relasi jawaban–siswa–soal membantu penelusuran asal label dan teks. Kelompok split dapat menyambungkan siswa melalui duplikat; kelompok bukan fitur.
+Label guru menjadi target supervised learning; model menghasilkan perkiraan empat skor dari teks.
 
+Nol sah dan semua2690jawaban dipertahankan. Deskriptor rubrik tidak dienkode. Nilai guru tidak dipakai sebagai token, query attention atau skor trait lain yang dibocorkan ke forward. Pada inferensi, skor guru tidak diperlukan. Acuan: 3.2.4–3.2.5.
 
-### Constraint
+### Contoh
 
-Aturan integritas, misalnya UNIQUE(siswa, soal). Validasi Python tidak otomatis menjadi constraint DBMS.
+Ilustrasi satu jawaban: guru[3,2,1,2], model kategori[3,1,2,2]. Total keduanya8, tetapi Organisasi dan Kebahasaan berbeda. Jadi total yang sama tidak membuktikan jawaban dinilai benar pada seluruh aspek.
 
-Dalam penelitianmu: Cek rentang/integer/finite label dan versi berkas. Constraint dan checksum tidak membuktikan semua skor guru benar atau reliabilitas antar-guru.
+### Cara membaca dengan benar
 
+Rubrik mengatur makna kategori; model tetap belajar dari pasangan teks dan label. Jangan mengklaim deskriptor rubrik dibaca encoder pada kode final.
 
-### Hubungkan ke sidang
+### Latihan sidang terkait
 
-**Apa unit analisis dan jumlah datanya?**
+**Mengapa tidak cukup satu skor total?**
 
-Unit analisis model adalah satu jawaban esai dengan empat skor acuan. Sumber berisi 2.690 jawaban dari 269 siswa; pembagian mengelompokkan siswa dan teks duplikat agar keterkaitan jawaban tidak melintasi partisi. Banyak jawaban tidak sama dengan banyak siswa independen.
+Ilustrasi satu jawaban: guru[3,2,1,2], model kategori[3,1,2,2]. Total keduanya8, tetapi Organisasi dan Kebahasaan berbeda. Jadi total yang sama tidak membuktikan jawaban dinilai benar pada seluruh aspek.
 
-Bukti: Bundle; split manifest; 2.130 development dan 560 test.
+Bukti: Bab II2.1.23 dan BabIII3.2.5
 
-**Bagaimana mencegah kebocoran data?**
+**Apakah model membaca teks rubrik?**
 
-Jawaban siswa yang sama dan teks duplikat yang terhubung ditempatkan dalam kelompok sebelum pembagian. Label guru hanya dipakai pada loss atau evaluasi, bukan input forward. Ini mengurangi kebocoran yang ditangani oleh aturan tersebut; tidak membuktikan seluruh bias atau kemiripan semantik telah dihilangkan.
+Nol sah dan semua2690jawaban dipertahankan. Deskriptor rubrik tidak dienkode. Nilai guru tidak dipakai sebagai token, query attention atau skor trait lain yang dibocorkan ke forward. Pada inferensi, skor guru tidak diperlukan. Acuan: 3.2.4–3.2.5.
 
-Bukti: read_joint_data; split manifest; JointEngine.forward.
-
-**Apakah skor guru pasti benar?**
-
-Skor guru adalah acuan empiris penelitian ini. Validasi rentang dan checksum hanya memeriksa skema serta identitas versi, bukan membuktikan validitas seluruh penilaian. Reliabilitas antar-guru belum diukur, sehingga harus dicatat sebagai keterbatasan.
-
-Bukti: Validasi label dan batas penelitian.
+Bukti: BabIII3.2.4–3.2.5
 
 
 ## Bab 4 — Belajar pola, lalu uji generalisasi
 
 Machine learning mempelajari parameter dari contoh. Generalisasi adalah kemampuan pada data yang tidak digunakan untuk menyesuaikan parameter atau memilih resep.
 
-
 ### Parameter
 
 Bobot model yang diperbarui optimizer, misalnya matriks Linear.
 
-Dalam penelitianmu: Bobot Linear, attention, ScalarMix/gamma dan alpha LMF merupakan parameter trainable. Backbone BGE frozen, RoBERTa S 1/S 3 fine-tuned.
-
+Bobot Linear, attention, ScalarMix/gamma dan alpha LMF merupakan parameter trainable. Backbone BGE frozen, RoBERTa S 1/S 3 fine-tuned.
 
 ### Hyperparameter
 
 Pengaturan seperti learning rate, dropout dan batch; ditentukan atau dicari melalui development.
 
-Dalam penelitianmu: Seed 42, rank 4, hidden 256, dropout 0,30, LRencoder 5 e−6/modul 1 e−4 dan aturan epoch adalah hyperparameter sebelum fit; ini bukan tensor bobot.
-
+Seed 42, rank 4, hidden 256, dropout 0,30, LRencoder 5 e−6/modul 1 e−4 dan aturan epoch adalah hyperparameter sebelum fit; ini bukan tensor bobot.
 
 ### Generalisasi
 
 Kinerja pada kondisi yang belum dipakai mengoptimalkan model; harus dijelaskan sesuai protokol.
 
-Dalam penelitianmu: Generalisasi dinilai pada data yang tidak dipakai melatih contoh terkait. Test historis pernah diamati, satu seed, dan belum ada validasi sekolah/prompt baru.
+Generalisasi dinilai pada data yang tidak dipakai melatih contoh terkait. Test historis pernah diamati, satu seed, dan belum ada validasi sekolah/prompt baru.
 
+### Contoh
 
-### Hubungkan ke sidang
+Seed 42, rank 4, hidden 256, dropout 0,30, LRencoder 5 e−6/modul 1 e−4 dan aturan epoch adalah hyperparameter sebelum fit; ini bukan tensor bobot.
+
+### Cara membaca dengan benar
+
+Jangan menyamakan fitur dengan label, error dengan persentase salah, atau QA antarmuka dengan validasi model. Generalisasi dinilai pada data yang tidak dipakai melatih contoh terkait. Test historis pernah diamati, satu seed, dan belum ada validasi sekolah/prompt baru.
+
+### Latihan sidang terkait
 
 **Mana fitur, label, parameter, dan hyperparameter?**
 
@@ -207,29 +221,33 @@ Bukti: configuration.json; split; complete.json.
 
 Tensor adalah array numerik dengan shape dan dtype. MLP mengubah fitur melalui lapisan Linear serta aktivasi untuk mempelajari hubungan dengan target.
 
-
 ### Shape
 
 Ukuran setiap sumbu; [B,4] berarti B jawaban dengan empat keluaran.
 
-Dalam penelitianmu: Target/prediksi berbentuk[N,4]. FiturS 1[N,4,768], S 2[N,4,1024], S 3[N,4,1024]; dimensi 4 adalah trait, bukan empat siswa.
-
+Target/prediksi berbentuk[N,4]. FiturS 1[N,4,768], S 2[N,4,1024], S 3[N,4,1024]; dimensi 4 adalah trait, bukan empat siswa.
 
 ### Linear
 
 Transformasi y = xW + b; ukuran input dan output menentukan bentuk matriks bobot.
 
-Dalam penelitianmu: Setiap trait mempunyai MLP: fitur→Linear 256→GELU→dropout 0,30→Linear 1. Bobot empat MLP berbeda; pola hidden/output sama, lebar input mengikuti fitur.
-
+Setiap trait mempunyai MLP: fitur→Linear 256→GELU→dropout 0,30→Linear 1. Bobot empat MLP berbeda; pola hidden/output sama, lebar input mengikuti fitur.
 
 ### Aktivasi
 
 Fungsi nonlinier seperti GELU; memungkinkan model mempelajari hubungan di luar satu transformasi linear.
 
-Dalam penelitianmu: GELU dipakai pada hidden; output regresi linear tanpa sigmoid. Loss memakai skor normalisasi, lalu inferensi dikembalikan ke skala rubrik.
+GELU dipakai pada hidden; output regresi linear tanpa sigmoid. Loss memakai skor normalisasi, lalu inferensi dikembalikan ke skala rubrik.
 
+### Contoh
 
-### Hubungkan ke sidang
+Setiap trait mempunyai MLP: fitur→Linear 256→GELU→dropout 0,30→Linear 1. Bobot empat MLP berbeda; pola hidden/output sama, lebar input mengikuti fitur.
+
+### Cara membaca dengan benar
+
+Jangan menyamakan fitur dengan label, error dengan persentase salah, atau QA antarmuka dengan validasi model. GELU dipakai pada hidden; output regresi linear tanpa sigmoid. Loss memakai skor normalisasi, lalu inferensi dikembalikan ke skala rubrik.
+
+### Latihan sidang terkait
 
 **Mana fitur, label, parameter, dan hyperparameter?**
 
@@ -254,29 +272,33 @@ Bukti: raw_joint_targets; joint_loss; loss.backward.
 
 Tokenizer mengubah teks menjadi ID token. Transformer menggunakan attention untuk mempelajari hubungan token dan menghasilkan representasi kontekstual.
 
-
 ### Token
 
 Unit tokenizer: bisa kata, bagian kata, tanda baca atau simbol; bukan selalu satu kata.
 
-Dalam penelitianmu: S 1 tokenizer RoBERTa saja; S 2 BGE saja; S 3 kedua jalur masing-masing. Window 512/1024 termasuk specialtoken, overlap 128; tiga teks dibaca sebagai satu urutan.
-
+S 1 tokenizer RoBERTa saja; S 2 BGE saja; S 3 kedua jalur masing-masing. Window 512/1024 termasuk specialtoken, overlap 128; tiga teks dibaca sebagai satu urutan.
 
 ### Attention mask
 
 Penanda token yang boleh diperhatikan, termasuk pembedaan padding dan isi untuk operasi terkait.
 
-Dalam penelitianmu: attention_mask membuang padding dari komputasi yang relevan; mask soal untuk query dan mask jawaban untuk key/value berbeda dari label guru.
-
+attention_mask membuang padding dari komputasi yang relevan; mask soal untuk query dan mask jawaban untuk key/value berbeda dari label guru.
 
 ### Encoder
 
 Jaringan yang mengubah urutan token menjadi vektor. RoBERTa dan BGE sama-sama encoder teks kontekstual.
 
-Dalam penelitianmu: RoBERTa menghasilkan 768 fitur/token; BGE 1024. BGEbackbone frozen, tetapi ScalarMix dan attention di atas hidden states BGE tetap dilatih; teks rubrik tidak dienkode.
+RoBERTa menghasilkan 768 fitur/token; BGE 1024. BGEbackbone frozen, tetapi ScalarMix dan attention di atas hidden states BGE tetap dilatih; teks rubrik tidak dienkode.
 
+### Contoh
 
-### Hubungkan ke sidang
+attention_mask membuang padding dari komputasi yang relevan; mask soal untuk query dan mask jawaban untuk key/value berbeda dari label guru.
+
+### Cara membaca dengan benar
+
+Jangan menyamakan fitur dengan label, error dengan persentase salah, atau QA antarmuka dengan validasi model. RoBERTa menghasilkan 768 fitur/token; BGE 1024. BGEbackbone frozen, tetapi ScalarMix dan attention di atas hidden states BGE tetap dilatih; teks rubrik tidak dienkode.
+
+### Latihan sidang terkait
 
 **Apa perbedaan tiga skenario?**
 
@@ -295,29 +317,33 @@ Bukti: pair_content_windows; pooled_role.
 
 S3 menggabungkan representasi RoBERTa dengan fitur BGE yang diproyeksikan. Jalur per trait mempelajari representasi untuk aspek rubrik yang berbeda.
 
-
 ### ScalarMix
 
 Campuran beberapa hidden layer Transformer dengan bobot yang dipelajari; berbeda dari multi-head attention.
 
-Dalam penelitianmu: ScalarMix per trait mempelajari empat bobot layer terakhir dan gamma:20 parameter per encoder,40 pada S 3. Promptattention query/key 64 aktif pada semua trait termasuk Organisasi.
-
+ScalarMix per trait mempelajari empat bobot layer terakhir dan gamma:20 parameter per encoder,40 pada S 3. Promptattention query/key 64 aktif pada semua trait termasuk Organisasi.
 
 ### Fusion
 
 Penggabungan fitur melalui concat internal ditambah residual low-rank LMF.
 
-Dalam penelitianmu: S 3: concat(R 768,Bprojection 256)+alpha×LMF(rank 4). Interaksi 1024 dinormalisasiL 2×32. Alphaawal 0 trainable tanpa batas sigmoid; concat adalah operasi internal model final.
-
+S 3: concat(R 768,Bprojection 256)+alpha×LMF(rank 4). Interaksi 1024 dinormalisasiL 2×32. Alphaawal 0 trainable tanpa batas sigmoid; concat adalah operasi internal model final.
 
 ### Head trait
 
 Empat MLP beroutput linear, masing-masing untuk satu trait.
 
-Dalam penelitianmu: Mean CLS dan konteks antarwindow → empat hidden 256/GELU → residual prompt dan intertrait attention tiga trait lain → empat Linear 1. Tidak ada head/loss subtotal.
+Mean CLS dan konteks antarwindow → empat hidden 256/GELU → residual prompt dan intertrait attention tiga trait lain → empat Linear 1. Tidak ada head/loss subtotal.
 
+### Contoh
 
-### Hubungkan ke sidang
+S 3: concat(R 768,Bprojection 256)+alpha×LMF(rank 4). Interaksi 1024 dinormalisasiL 2×32. Alphaawal 0 trainable tanpa batas sigmoid; concat adalah operasi internal model final.
+
+### Cara membaca dengan benar
+
+Jangan menyamakan fitur dengan label, error dengan persentase salah, atau QA antarmuka dengan validasi model. Mean CLS dan konteks antarwindow → empat hidden 256/GELU → residual prompt dan intertrait attention tiga trait lain → empat Linear 1. Tidak ada head/loss subtotal.
+
+### Latihan sidang terkait
 
 **Apakah ada tiga encoder atau model penilai ketiga?**
 
@@ -366,29 +392,33 @@ Bukti: LayerTokenPooling.forward dan CommonAttentionModel.forward.
 
 Loss mengukur tujuan optimasi; backward menghitung gradien; optimizer memperbarui parameter. Validation memilih checkpoint tanpa memperbarui bobot dari label validasinya.
 
-
 ### Loss
 
 Fungsi yang diminimalkan; berbeda dari semua metrik yang sekadar dilaporkan.
 
-Dalam penelitianmu: Loss adalah mean squared error empat target normalisasi 0–1: Isi/4, trait lain/2. Skor guru dipakai sesudah forward; tidak masuk input encoder.
-
+Loss adalah mean squared error empat target normalisasi 0–1: Isi/4, trait lain/2. Skor guru dipakai sesudah forward; tidak masuk input encoder.
 
 ### Learning rate
 
 Ukuran langkah pembaruan; warmup dan scheduler mengubahnya sepanjang training.
 
-Dalam penelitianmu: AdamW: RoBERTa 5 e−6, modul 1 e−4, weightdecay 0,03 (alpha 0), batch 8/micro 1, warmup 0,10, clip 1; max 25/patience 5.
-
+AdamW: RoBERTa 5 e−6, modul 1 e−4, weightdecay 0,03 (alpha 0), batch 8/micro 1, warmup 0,10, clip 1; max 25/patience 5.
 
 ### EMA
 
 Rata-rata bergerak bobot untuk evaluasi/inferensi; bukan menambah contoh atau mengubah label.
 
-Dalam penelitianmu: Online diupdate optimizer; EMA max 0,99/offset 10 pada update berhasil untuk validasi/inferensi. Bestepoch minimum RMSE normalisasi pooled 4 trait. Refit ceil median: aktualS 1=5,S 2=10,S 3=4.
+Online diupdate optimizer; EMA max 0,99/offset 10 pada update berhasil untuk validasi/inferensi. Bestepoch minimum RMSE normalisasi pooled 4 trait. Refit ceil median: aktualS 1=5,S 2=10,S 3=4.
 
+### Contoh
 
-### Hubungkan ke sidang
+AdamW: RoBERTa 5 e−6, modul 1 e−4, weightdecay 0,03 (alpha 0), batch 8/micro 1, warmup 0,10, clip 1; max 25/patience 5.
+
+### Cara membaca dengan benar
+
+Jangan menyamakan fitur dengan label, error dengan persentase salah, atau QA antarmuka dengan validasi model. Online diupdate optimizer; EMA max 0,99/offset 10 pada update berhasil untuk validasi/inferensi. Bestepoch minimum RMSE normalisasi pooled 4 trait. Refit ceil median: aktualS 1=5,S 2=10,S 3=4.
+
+### Latihan sidang terkait
 
 **Apa beda CV, OOF, refit dan test?**
 
@@ -419,29 +449,33 @@ Bukti: train_joint; EMA; pemilihan epoch.
 
 RMSE mengukur besar kesalahan kontinu. Pearson mengukur hubungan linear. QWK dan AC2 mengukur kesepakatan kategori dengan koreksi peluang yang berbeda.
 
-
 ### RMSE / NRMSE
 
 RMSE dalam poin rubrik; NRMSE = RMSE / (maks−min). Nilai kecil lebih baik.
 
-Dalam penelitianmu: RMSE poin rubrik dan NRMSE=RMSE/rentang adalah ukuran error kontinu. RentangIsi 4 dan lainnya 2. RMSE gabungan normalisasi untuk pemilihan epoch berbeda dari mean empat RMSE.
-
+RMSE poin rubrik dan NRMSE=RMSE/rentang adalah ukuran error kontinu. RentangIsi 4 dan lainnya 2. RMSE gabungan normalisasi untuk pemilihan epoch berbeda dari mean empat RMSE.
 
 ### Pearson
 
 Hubungan linear dua deret skor. Korelasi tinggi tidak menjamin prediksi tepat pada skala yang sama.
 
-Dalam penelitianmu: Pearson memakai prediksi kontinu tanpa clip dan mengukur hubungan linear, bukan persentase benar. Korelasi tinggi dapat tetap disertai bias skala.
-
+Pearson memakai prediksi kontinu tanpa clip dan mengukur hubungan linear, bukan persentase benar. Korelasi tinggi dapat tetap disertai bias skala.
 
 ### QWK / AC2
 
 Koefisien agreement, bukan persentase jawaban benar; dipengaruhi kategori dan distribusi dengan cara berbeda.
 
-Dalam penelitianmu: QWK/AC 2 memakai kategori terdekat setelahclip salinan, tieskebawah. Macro adalah mean empat koefisien pertrait. AC 2 model–guru tidak membuktikan reliabilitas antar-guru.
+QWK/AC 2 memakai kategori terdekat setelahclip salinan, tieskebawah. Macro adalah mean empat koefisien pertrait. AC 2 model–guru tidak membuktikan reliabilitas antar-guru.
 
+### Contoh
 
-### Hubungkan ke sidang
+Pearson memakai prediksi kontinu tanpa clip dan mengukur hubungan linear, bukan persentase benar. Korelasi tinggi dapat tetap disertai bias skala.
+
+### Cara membaca dengan benar
+
+Jangan menyamakan fitur dengan label, error dengan persentase salah, atau QA antarmuka dengan validasi model. QWK/AC 2 memakai kategori terdekat setelahclip salinan, tieskebawah. Macro adalah mean empat koefisien pertrait. AC 2 model–guru tidak membuktikan reliabilitas antar-guru.
+
+### Latihan sidang terkait
 
 **Mengapa AC2 tinggi tetapi QWK lebih rendah?**
 
@@ -474,33 +508,39 @@ Tujuannya penilaian multi-trait, sehingga tiap aspek dievaluasi pada domain rubr
 Bukti: four_metrics dan macro.
 
 
-## Bab 10 — Baca angka dengan identitasnya
+## Bab 10 — Hasil skripsimu: model mana unggul pada aspek apa?
 
-Satu angka baru bermakna jika dataset, kandidat, stage, unit evaluasi dan sumbernya jelas. OOF yang dipakai memilih kandidat berbeda dari test.
-
+Bab IV membandingkan OOF dan uji, lalu menelusuri kesalahan per trait. Perhatikan perubahan urutan model antarmetrik dan perbedaan kemampuan mengenali kategori rendah.
 
 ### OOF
 
 Prediksi validation yang digabung dari fold; tiap jawaban diprediksi model yang tidak melatihnya pada fold tersebut.
 
-Dalam penelitianmu: OOF 2130 adalah prediksi validasi gabungan dari lima model yang tidak melatih contoh terkait. TRAINfinal insample tidak setara dengan OOF/test 560.
-
+OOF 2130 adalah prediksi validasi gabungan dari lima model yang tidak melatih contoh terkait. TRAINfinal insample tidak setara dengan OOF/test 560.
 
 ### Post-selection
 
 OOF yang dipakai memilih resep sudah terlibat seleksi; jangan menyebutnya validasi independen bebas optimasi.
 
-Dalam penelitianmu: TestS 3: macroRMSE 0,319913/Pearson 0,524900/QWK 0,441157/AC 2 0,970685. S 1 QWK 0,440312,S 2 QWK 0,352356. Satu seed tidak membuktikan keunggulan signifikan.
-
+TestS 3: macroRMSE 0,319913/Pearson 0,524900/QWK 0,441157/AC 2 0,970685. S 1 QWK 0,440312,S 2 QWK 0,352356. Satu seed tidak membuktikan keunggulan signifikan.
 
 ### Trade-off
 
 Peningkatan satu metrik atau kelas dapat disertai penurunan yang lain.
 
-Dalam penelitianmu: S 3 semua 4 traitbenar 324/560=57,86%; keputusantraitbenar 1914/2240=85,45%. QWKOrg 0,260806,Isi 0,519753,Bahasa 0,334008,Mekanik 0,650061; dukungan kelas perlu diperiksa.
+S 3 semua 4 traitbenar 324/560=57,86%; keputusantraitbenar 1914/2240=85,45%. QWKOrg 0,260806,Isi 0,519753,Bahasa 0,334008,Mekanik 0,650061; dukungan kelas perlu diperiksa.
 
+Pada uji, QWK Isi dan Mekanik tertinggi pada S1, Organisasi tertinggi pada S2, dan Kebahasaan tertinggi pada S3. Macro QWK tertinggi S3 tidak berarti semua traitnya terbaik. Acuan:4.2.3.
 
-### Hubungkan ke sidang
+### Contoh
+
+TestS 3: macroRMSE 0,319913/Pearson 0,524900/QWK 0,441157/AC 2 0,970685. S 1 QWK 0,440312,S 2 QWK 0,352356. Satu seed tidak membuktikan keunggulan signifikan.
+
+### Cara membaca dengan benar
+
+Jangan menyamakan fitur dengan label, error dengan persentase salah, atau QA antarmuka dengan validasi model. S 3 semua 4 traitbenar 324/560=57,86%; keputusantraitbenar 1914/2240=85,45%. QWKOrg 0,260806,Isi 0,519753,Bahasa 0,334008,Mekanik 0,650061; dukungan kelas perlu diperiksa.
+
+### Latihan sidang terkait
 
 **Apa hasil utama S3?**
 
@@ -539,33 +579,37 @@ Belum dapat disimpulkan. Evaluasi ini memakai pembagian kelompok pada dataset ya
 Bukti: Desain split dan keterbatasan.
 
 
-## Bab 11 — Jawab sidang dengan bukti
+## Bab 11 — Menjawab sidang tentang penelitian AES
 
 Jawaban sidang yang kuat menghubungkan pertanyaan, alasan, keputusan penelitian, dan bukti yang benar-benar tersedia.
-
 
 ### Klaim
 
 Pernyataan spesifik yang menjawab pertanyaan penguji.
 
-Dalam penelitianmu: Mulai jawaban dari klaim yang memang dapat dibuktikan: unit analisis, split, arsitektur atau temuan numerik. Hindari klaim otomatisasi menghilangkan subjektivitas.
-
+Mulai jawaban dari klaim yang memang dapat dibuktikan: unit analisis, split, arsitektur atau temuan numerik. Hindari klaim otomatisasi menghilangkan subjektivitas.
 
 ### Alasan
 
 Penjelasan mengapa keputusan metode sesuai tujuan dan batas data.
 
-Dalam penelitianmu: Berikan alasan sesuai objek: data skor numerik memerlukan evaluasi kuantitatif; representasi teks dan LMF adalah pilihan model yang harus diuji.
-
+Berikan alasan sesuai objek: data skor numerik memerlukan evaluasi kuantitatif; representasi teks dan LMF adalah pilihan model yang harus diuji.
 
 ### Bukti & batas
 
 Artefak atau hasil pendukung, berikut hal yang belum dapat disimpulkan.
 
-Dalam penelitianmu: Buka tabel metrik/manifest/fungsi yang relevan, lalu nyatakan batas. Bila bukti belum ada, sampaikan belum dievaluasi; jangan mengarang jawaban.
+Buka tabel metrik/manifest/fungsi yang relevan, lalu nyatakan batas. Bila bukti belum ada, sampaikan belum dievaluasi; jangan mengarang jawaban.
 
+### Contoh
 
-### Hubungkan ke sidang
+Berikan alasan sesuai objek: data skor numerik memerlukan evaluasi kuantitatif; representasi teks dan LMF adalah pilihan model yang harus diuji.
+
+### Cara membaca dengan benar
+
+Jangan menyamakan fitur dengan label, error dengan persentase salah, atau QA antarmuka dengan validasi model. Buka tabel metrik/manifest/fungsi yang relevan, lalu nyatakan batas. Bila bukti belum ada, sampaikan belum dievaluasi; jangan mengarang jawaban.
+
+### Latihan sidang terkait
 
 **Mengapa teori yang dipakai tidak semuanya?**
 
@@ -604,33 +648,37 @@ Minta pertanyaan diperjelas, lalu nyatakan bagian yang didukung data. Contoh: Un
 Bukti: Tunjukkan tabel/fungsi, jangan mengarang.
 
 
-## Bab 12 — Bangun cerita presentasi
+## Bab 12 — Presentasikan masalah, metode dan hasil AES
 
 Presentasi menghubungkan masalah nyata, research gap, solusi yang diusulkan, pertanyaan pengujian, metode, hasil dan simpulan. Setiap bagian mempunyai fungsi dalam argumen penelitian.
-
 
 ### Alur sistem
 
 Bagaimana data diproses menjadi prediksi; bedakan training dan inferensi.
 
-Dalam penelitianmu: Cerita presentasi: kebutuhan informasi penilaian→data/label→split→S 1/S 2/S 3→metrik→temuan/batas. Streamlit hanya penyajian pendukung.
-
+Cerita presentasi: kebutuhan informasi penilaian→data/label→split→S 1/S 2/S 3→metrik→temuan/batas. Streamlit hanya penyajian pendukung.
 
 ### Slide hasil
 
 Tabel/grafik dengan kandidat, stage, unit dan metrik yang dinyatakan jelas.
 
-Dalam penelitianmu: Utamakan 560 test dan hasil empattrait. Perlihatkan confusion dan baseline agar accuracy 85,45% tidak dibaca terlepas dari ketimpangan kategori.
-
+Utamakan 560 test dan hasil empattrait. Perlihatkan confusion dan baseline agar accuracy 85,45% tidak dibaca terlepas dari ketimpangan kategori.
 
 ### Lampiran bukti
 
 Rubrik, manifest, kode, contoh sintetis, dan hasil agregat untuk menjawab pertanyaan lanjutan.
 
-Dalam penelitianmu: Siapkan rumus, checksum, riwayatCV/refit, kamusdata dan sumber referensi. Naskah terbaru direvisi pengguna sendiri; jangan merujuk nomorhalaman versiAI lama.
+Siapkan rumus, checksum, riwayatCV/refit, kamusdata dan sumber referensi. Naskah terbaru direvisi pengguna sendiri; jangan merujuk nomorhalaman versiAI lama.
 
+### Contoh
 
-### Hubungkan ke sidang
+Utamakan 560 test dan hasil empattrait. Perlihatkan confusion dan baseline agar accuracy 85,45% tidak dibaca terlepas dari ketimpangan kategori.
+
+### Cara membaca dengan benar
+
+Jangan menyamakan fitur dengan label, error dengan persentase salah, atau QA antarmuka dengan validasi model. Siapkan rumus, checksum, riwayatCV/refit, kamusdata dan sumber referensi. Naskah terbaru direvisi pengguna sendiri; jangan merujuk nomorhalaman versiAI lama.
+
+### Latihan sidang terkait
 
 **Apa masalah utama penelitian Anda?**
 
@@ -667,29 +715,33 @@ Bukti: SERAH_TERIMA_AI.md 10 Desember 2026.
 
 Tinjauan pustaka menyintesis apa yang diketahui, bagaimana buktinya diperoleh, dan bagian yang masih perlu diuji pada konteks penelitian.
 
-
 ### Teori
 
 Kerangka untuk menjelaskan konsep dan hubungan; tidak sama dengan daftar teknologi.
 
-Dalam penelitianmu: Teori dipilih menurut fungsi: NLP/encoder untuk fitur; LMF untuk interaksi; evaluasi untuk error/agreement. Adaptasi dua encoder teks bukan bukti resep multimodal asli disalin utuh.
-
+Teori dipilih menurut fungsi: NLP/encoder untuk fitur; LMF untuk interaksi; evaluasi untuk error/agreement. Adaptasi dua encoder teks bukan bukti resep multimodal asli disalin utuh.
 
 ### Studi terdahulu
 
 Penelitian beserta data, metode, protokol, hasil dan batasnya.
 
-Dalam penelitianmu: ProTACT dan TRATES relevan pada multi-trait tetapi loss/protokol/rubrik mereka tidak otomatis dipakai. Tidak menyajikan varian S 3 Concat sebagai eksperimen tambahan.
-
+ProTACT dan TRATES relevan pada multi-trait tetapi loss/protokol/rubrik mereka tidak otomatis dipakai. Tidak menyajikan varian S 3 Concat sebagai eksperimen tambahan.
 
 ### Provenance
 
 Jejak asal angka, metode dan keputusan lokal sehingga pembaca dapat memeriksanya.
 
-Dalam penelitianmu: Paperutama ditargetkan 2022–2026/SINTA 1–2 atau ScopusQ 1–Q 3; teori≤20 tahun, minimal 5 buku termasukSugiyono. Kuartil belum semua terverifikasi; modelcard/prosiding/preprint diberi jenis sebenarnya.
+Paperutama ditargetkan 2022–2026/SINTA 1–2 atau ScopusQ 1–Q 3; teori≤20 tahun, minimal 5 buku termasukSugiyono. Kuartil belum semua terverifikasi; modelcard/prosiding/preprint diberi jenis sebenarnya.
 
+### Contoh
 
-### Hubungkan ke sidang
+ProTACT dan TRATES relevan pada multi-trait tetapi loss/protokol/rubrik mereka tidak otomatis dipakai. Tidak menyajikan varian S 3 Concat sebagai eksperimen tambahan.
+
+### Cara membaca dengan benar
+
+Jangan menyamakan fitur dengan label, error dengan persentase salah, atau QA antarmuka dengan validasi model. Paperutama ditargetkan 2022–2026/SINTA 1–2 atau ScopusQ 1–Q 3; teori≤20 tahun, minimal 5 buku termasukSugiyono. Kuartil belum semua terverifikasi; modelcard/prosiding/preprint diberi jenis sebenarnya.
+
+### Latihan sidang terkait
 
 **Mengapa teori yang dipakai tidak semuanya?**
 
@@ -714,29 +766,33 @@ Bukti: Daftar pustaka dan audit indeks; jangan menyebut semua telah terverifikas
 
 Penguasaan terpadu berarti dapat menjelaskan data, perhitungan, kode dan hasil pada satu contoh tanpa mencampur target dengan input.
 
-
 ### Audit data
 
 Periksa kunci siswa-soal, teks, rubrik dan kelompok sebelum memeriksa model.
 
-Dalam penelitianmu: Audit dimulai dari identitasversi, pasanganfitur–label dan kategori nol yang sah. Teks/identitas siswa tetap privat.
-
+Audit dimulai dari identitasversi, pasanganfitur–label dan kategori nol yang sah. Teks/identitas siswa tetap privat.
 
 ### Audit kode
 
 Telusuri fungsi yang benar-benar dijalankan; definisi diwarisi belum tentu aktif.
 
-Dalam penelitianmu: Cocokkan tokenizer/revision/forward, sourceSHA dan checkpoint. Sourcefinalfa 7 f 6245… adalah Kode 2, bukan E 48 lama.
-
+Cocokkan tokenizer/revision/forward, sourceSHA dan checkpoint. Sourcefinalfa 7 f 6245… adalah Kode 2, bukan E 48 lama.
 
 ### Audit klaim
 
 Cocokkan angka presentasi ke kandidat, split, stage dan artefak aslinya.
 
-Dalam penelitianmu: Tautkan simpulan ke metrikpertrait, unit dan batas. Integrasi modelprivat/parity/deployment aplikasi belum terbukti dari QA UI; hindari klaimoperasional.
+Tautkan simpulan ke metrikpertrait, unit dan batas. Integrasi modelprivat/parity/deployment aplikasi belum terbukti dari QA UI; hindari klaimoperasional.
 
+### Contoh
 
-### Hubungkan ke sidang
+Cocokkan tokenizer/revision/forward, sourceSHA dan checkpoint. Sourcefinalfa 7 f 6245… adalah Kode 2, bukan E 48 lama.
+
+### Cara membaca dengan benar
+
+Jangan menyamakan fitur dengan label, error dengan persentase salah, atau QA antarmuka dengan validasi model. Tautkan simpulan ke metrikpertrait, unit dan batas. Integrasi modelprivat/parity/deployment aplikasi belum terbukti dari QA UI; hindari klaimoperasional.
+
+### Latihan sidang terkait
 
 **Bagian mana AI digunakan?**
 

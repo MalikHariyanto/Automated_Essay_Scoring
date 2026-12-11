@@ -105,3 +105,5 @@ lj=original(T/'literature.js').replace("r.paper==='E48'","r.paper==='LMF'").repl
 lj=re.sub(r'Resep E48_00_control dipilih.*?Konstanta literal ditandai terpisah\.', 'Kode2 final memakai empatheadlinear dan residualLMFrank4. Tidak ada HPO baru; refitS1=5,S2=10,S3=4epoch. Angka di bawah berasal dari konfigurasi final; paper mendasari mekanisme, bukan membuktikan angka hyperparameter optimum.',lj)
 lj=lj.replace('Run E48 mencatat nilainya','Run Kode2 mencatat nilainya').replace('parameter E48','hyperparameter LMF').replace('Acuan implementasi tetap E48','Acuan implementasi LMF final').replace('implementasi dengan E48','implementasi dengan LMF final')
 (T/'literature.js').write_text(lj)
+from align_room_with_aes_thesis import align
+align()

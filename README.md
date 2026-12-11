@@ -1,6 +1,6 @@
 # Automated Essay Scoring
 
-[Ruang Belajar AES — materi LMF dan sidang data Sistem Informasi](belajar/Paket-Belajar-Sidang-HTML.zip): ekstrak lalu buka `ruang-belajar-aes/index.html`. Ini pembaruan pada ruang belajar asli dengan14bab dan78pertanyaan, mempertahankan tampilan, timer dan catatan.
+[Ruang Belajar Skripsi AES — model LMF, rubrik, hasil dan sidang](belajar/Paket-Belajar-Sidang-HTML.zip): ekstrak lalu buka `ruang-belajar-aes/index.html`. Materi mengikuti naskah terbaru pengguna:14bab dan81pertanyaan tentang penelitian AES. Tampilan, timer dan catatan tetap.
 
 ## Baca dahulu: status lintas chat
 

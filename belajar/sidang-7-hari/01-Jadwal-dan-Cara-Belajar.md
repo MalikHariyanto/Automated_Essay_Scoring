@@ -29,7 +29,7 @@ Versi belajar: Kode2 LMF final,2690jawaban/269siswa. Gunakan DOCX terbaru hasil 
 
 Tanda siap: dapat menjawab masalah, tujuan dan kontribusi tanpa menyebut teknologi terlebih dahulu. Bagian yang belum terbukti diberi label, bukan diisi asumsi.
 
-## Hari 2 — 5 Desember: dataset, statistik dasar dan database
+## Hari 2 — 5 Desember: dataset, rubrik dan penilaian multi-trait
 
 Materi: Bab2–3 dan Bab14; bank kelompokB.
 
@@ -37,12 +37,12 @@ Materi: Bab2–3 dan Bab14; bank kelompokB.
 |---|---|---|---|
 | 1 | Satu baris dan satu siswa | Kolom fitur, label, ID | Jelaskan 269 siswa vs2690 jawaban |
 | 2 | Rubrik dan distribusi kategori | Dua jawaban nol dan eksklusi | Buat kamus data serta catatan pembersihan |
-| 3 | Primary key dan foreign key | Redundansi dan normalisasi database | Gambar skema relasional sebagai ilustrasi |
-| 4 | Group split siswa/duplikat | Sampel, populasi, imbalance, leakage | Jawab pertanyaan penguji database secara lisan |
+| 3 | Penskoran holistik dan multi-trait | Empat dimensi rubrik guru | Jelaskan contoh total sama, skor pertrait berbeda |
+| 4 | Group split siswa/duplikat | Sampel, populasi, imbalance, leakage | Jawab pertanyaan penguji tentang rubrik AES secara lisan |
 
 Keluaran: kamus data 11 kolom ringkas; kunci(ID_Siswa,No_Soal); tabel kategori dan jumlahnya yang dihitung dari workbook sendiri; diagram konseptual sekolah–siswa–jawaban–pertanyaan. Diagram adalah usulan penyimpanan, bukan implementasi SQL LMF final.
 
-Tanda siap: tahu mengapa ID_Siswa tidak unik di tabel jawaban; dapat menjelaskan perbedaan normalisasi database, fitur, target dan error.
+Tanda siap: tahu mengapa ID_Siswa tidak unik di tabel jawaban; dapat menjelaskan perbedaan normalisasi target, prediksi kontinu dan kategori.
 
 ## Hari 3 — 6 Desember: fondasi data science, Python, ML dan MLP
 
@@ -111,7 +111,7 @@ Materi: Bab11–12; bank kelompokG–H.
 | Putaran | Blok 1 | Blok 2 | Blok 3 dan keluaran |
 |---|---|---|---|
 | 1 | Outline presentasi | Masalah–metode–hasil–batas | Rekam presentasi 8–10 menit |
-| 2 | Tanya jawab metodologi | Tanya jawab database/kode | Latihan menjawab singkat lalu menunjukkan bukti |
+| 2 | Tanya jawab metodologi | Tanya jawab rubrik/encoder/LMF | Latihan menjawab singkat lalu menunjukkan bukti |
 | 3 | Pertanyaan novelty dan hasil lemah | Kenapa layak lulus dan integritas | Latih jawaban yang tidak defensif |
 | 4 | Konsistensi angka naskah/slides | Backup dan demo tanpa internet | Checklist akhir dan tiga kelemahan utama |
 
