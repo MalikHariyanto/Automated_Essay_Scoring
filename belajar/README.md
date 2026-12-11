@@ -2,6 +2,15 @@
 
 ## Ruang belajar HTML terbaru
 
+Rincian teori kini berupa42topik utuh: definisi,mekanisme/rumus,contohhitung,
+cuplikankode asli danrujukan. JSONagregat danCSVangka hasil ikutdiZIP untuk
+pengecekan. Ekstrak **seluruh isi** agar tautan bukti lokal dapat dibuka.
+
+49jawaban teknis juga dilengkapi contohkode,tabelukuran tensor danalurangka:
+N/D,MLP,forward/loss/backward/optimizer,aktivasi,normalisasi,encoder,LMFdan
+metrik. Contohmini adalah ilustrasibelajar;cuplikansourceasli danhasilrun
+tetap diberi penanda sumber yang berbeda.
+
 Pembaruan11Desember2026 mengikuti **SKRIPSI MALIK HARIYANTO.docx** terbaru:
 AES multi-trait Bahasa Indonesia, perbandingan S1/S2/S3, residual LMF, empat
 rubrik, metode, hasil dan81pertanyaan sidang. Program studi hanya konteks akademik;

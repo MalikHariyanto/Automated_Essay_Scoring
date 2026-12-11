@@ -1,5 +1,58 @@
 # Mulai di sini — konteks AI penelitian AES
 
+## Tambahan contoh konkret untuk49jawaban teknis · 11 Desember 2026
+
+Pengguna menambahkan bahwa istilah[N,D],MLP,forward/loss/backward/optimizer
+dan kalimat“memetakanfiturkekeluaran”sulit dibayangkan.49dari81jawaban teknis
+kini diperkaya scripts/study_question_examples.py:jawabansingkat,analogi angka,
+tabelshape/alur,contohkode berkomentar danjejaksource. Contoh juga masuk Q&A
+perbab,sehingga kedua tempat tidak memakai tingkatpenjelasan berbeda.
+
+MLP dijelaskan sebagai1024angka→256hidden/GELU→1skor perhead;[N,D]sebagai
+tabeljawaban×fitur,contoh2×3 danhubunganaktual[8,1024]→[8,256]→[8,1],akhir[8,4].
+Training diperlihatkan dengan ilustrasi1neuron Linear+SGD:pred1,target2,loss1,
+gradw[-0,4;-1,6],updateLR0,1→pred1,336,loss0,440896. Ini bukan AdamWatauMLP
+lengkapAES. Normalisasi4trait,aktivasi,parameter,encoder,LMF,attention,CVdan
+metrik juga dibericontoh. Seluruhkodecontoh ditandaiilustrasi/skema,berbeda dari
+35cuplikan sourceasli pada panelteori. Tidak mengklaim skorilustrasi hasilsiswa.
+
+QA tambahan mengeksekusi contohPythonmurni(tensor,hitungparameter,updateSGD,
+normalisasi)danmencocokkan output; membukaQ&A MLP/training/tensorpadadesktop
+danmobiletanpaoverflow. QA panelteori danregresi14bab/timer/catatan/pustaka/
+ZIP tetaplulus. Tampilanutama/CSS tetap,kelasarticle lama dipakaiuntuk format
+kodeQ&A. Paketini sekaligus memuat perbaikan42panelteori dari entryberikutnya.
+
+---
+
+## Rincian teori diperbaiki menjadi topik utuh dan bukti terlacak · 11 Desember 2026
+
+Pengguna menunjukkan accordion rincian teori terpecah perparagraf: heading
+kosong,judulkalimat terpotong,duplikasi danuraian tanpa bukti. Penyebabnya
+build_aes_study_site.py melakukan split setiap blankline. Parser tersebut
+diganti study_theory_units.py: tepat3topik utuh perbab,42panel teori total.
+
+Setiap panel menyatukan definisi,mekanisme/rumus,contoh atauangka,source dan
+batas interpretasi.35panel memuat cuplikanPython asli pada pin7287f040,
+dengan namafungsi,ordinalcell danbaris; cuplikan dibuktikan identikAST/source,
+bukan pseudocode. Tujuhpanel lain memakai penelusuran rumusan/hasil/rujukan
+yang relevan; tidak dipaksakan kode yang tidak mendukung klaim. Contohhitung
+ditandai ilustrasi; tidak mengulangQ&A dalam panelteori.
+
+TabelmacroTEST danQWKtrait dibentuk dari snapshotagregat auditKode2,
+docs/snapshots/lmf_learning_evidence.json, dengan checksum sumber,metrik,
+distribusi,confusion,count ketepatan danepochrefit; tidak ada jawaban/identitas
+siswa. scripts/export_learning_evidence.py hanya mengekspor fieldagregat dari
+auditprivat lama, bukan menjalankantraining/TEST baru. ZIP kini4anggota:
+index.html,Buka-Dulu.txt,Bukti_Agregat_LMF.json,Bukti_Metrik_Uji_LMF.csv dalam
+folderruang-belajar-aes. Linkberkasagregat tersedia di rincian terkait.
+
+14bab/42konsep/81pertanyaan tetap; CSS/layout/timer/catatan tetap. QA membuka
+ketigaaccordion setiapbab,memeriksa35cuplikan source,isi bukanheadingkosong,
+angkaCSVvsJSON,confusion/support/diagonal,offline,desktop/mobile,catatan,tema,
+timer danZIPCRC. Tidak mengubah source model,DOCX,Canva atauaplikasi.
+
+---
+
 ## Koreksi fokus: materi tentang skripsi AES, bukan bidang prodi · 11 Desember 2026
 
 Pengguna mengoreksi penafsiran sebelumnya: **Sistem Informasi hanya konteks

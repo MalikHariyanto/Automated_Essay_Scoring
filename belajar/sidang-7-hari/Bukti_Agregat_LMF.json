@@ -1,0 +1,572 @@
+{
+  "kind": "aggregate_from_prior_workbook_audit",
+  "code_sha256": "fa7f6245b26e59627a7bd6f0bbf1add77fd4c47fd231709d256f0e4968a88b98",
+  "source_workbook_sha256": {
+    "0": "71ba59da1ffef0807d7a7c066d997c9ede07f9f898a1a7bc95d2ddae49df9e50",
+    "1": "afc4a482e21dc240e5e46e2d387be922b686fa2fb054328ea2e19b9b58238f5f",
+    "2": "04fe66649266a73e64b65331a9ac1ef91258aaa836e71eaf295f3783b2e9e95d",
+    "3": "50dff2b4e6cef9f1d74994178b8de08e13bf3e964f3925e25cf096c65d541baa",
+    "4": "39d45395b41697dd2ddb183f509bbd3e2b3c1e373c861181b607a06a17a49eee",
+    "5": "dad090f681fec6703a12f02d33cc3e02ce8ddf4c9afdb6a1a23f94d2d289d972",
+    "6": "1d68faa3422605474add33d7f0c9ba48aedf5975ebe4c0e198ed4c2f3617a65b",
+    "7": "0dd7f36837afe9a3a3d72b1b40164173c2eb0efac2f5f15a23246ab703a86cf8",
+    "8": "4fc13fdfaf54e4d6c5b5340cdc5260fcf43056d670207a22244f90a1720f9f40",
+    "9": "5d498c2023f275f74735dff36f99bbfb3b6162beba53fecaede7370076e59552"
+  },
+  "sources": [
+    "Ringkasan_Penelitian.xlsx",
+    "04_Prediksi_dan_Evaluasi.xlsx",
+    "05_Riwayat_Pelatihan.xlsx"
+  ],
+  "scenarios": {
+    "S1": {
+      "n": 560,
+      "macro": {
+        "RMSE (poin)": 0.3191976078563786,
+        "RMSE Normalisasi": 0.1269920443175201,
+        "Pearson": 0.5332832531328666,
+        "QWK": 0.440312466090054,
+        "Gwet AC2": 0.9707626077585019
+      },
+      "traits": [
+        {
+          "trait": "isi",
+          "RMSE (poin)": 0.521708153770707,
+          "RMSE Normalisasi": 0.13042703844267675,
+          "Pearson": 0.6089305817894621,
+          "QWK": 0.554629719342441,
+          "Gwet AC2": 0.9545214226896134,
+          "teacher_counts": [
+            2,
+            1,
+            32,
+            214,
+            311
+          ],
+          "prediction_counts": [
+            0,
+            2,
+            29,
+            268,
+            261
+          ],
+          "confusion": [
+            [
+              0,
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              16,
+              15,
+              1
+            ],
+            [
+              0,
+              0,
+              8,
+              154,
+              52
+            ],
+            [
+              0,
+              0,
+              4,
+              99,
+              208
+            ]
+          ],
+          "exact_count": 378
+        },
+        {
+          "trait": "organisasi",
+          "RMSE (poin)": 0.24678051337784834,
+          "RMSE Normalisasi": 0.12339025668892417,
+          "Pearson": 0.3810757764958107,
+          "QWK": 0.23196808179041206,
+          "Gwet AC2": 0.978368204069306,
+          "teacher_counts": [
+            2,
+            29,
+            529
+          ],
+          "prediction_counts": [
+            0,
+            23,
+            537
+          ],
+          "confusion": [
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              4,
+              25
+            ],
+            [
+              0,
+              17,
+              512
+            ]
+          ],
+          "exact_count": 516
+        },
+        {
+          "trait": "kebahasaan",
+          "RMSE (poin)": 0.2637134067772234,
+          "RMSE Normalisasi": 0.1318567033886117,
+          "Pearson": 0.427925818639736,
+          "QWK": 0.3164062499999999,
+          "Gwet AC2": 0.9746194733903308,
+          "teacher_counts": [
+            2,
+            36,
+            522
+          ],
+          "prediction_counts": [
+            0,
+            34,
+            526
+          ],
+          "confusion": [
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              10,
+              26
+            ],
+            [
+              0,
+              22,
+              500
+            ]
+          ],
+          "exact_count": 510
+        },
+        {
+          "trait": "mekanik",
+          "RMSE (poin)": 0.24458835749973556,
+          "RMSE Normalisasi": 0.12229417874986778,
+          "Pearson": 0.7152008356064579,
+          "QWK": 0.658245813227363,
+          "Gwet AC2": 0.9755413308847578,
+          "teacher_counts": [
+            2,
+            70,
+            488
+          ],
+          "prediction_counts": [
+            0,
+            65,
+            495
+          ],
+          "confusion": [
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              46,
+              24
+            ],
+            [
+              0,
+              17,
+              471
+            ]
+          ],
+          "exact_count": 517
+        }
+      ],
+      "all_four_correct": 330,
+      "exact_cells": 1921,
+      "refit_epochs": 5
+    },
+    "S2": {
+      "n": 560,
+      "macro": {
+        "RMSE (poin)": 0.3241048230337259,
+        "RMSE Normalisasi": 0.12942199241326627,
+        "Pearson": 0.49974518248607563,
+        "QWK": 0.35235570595630283,
+        "Gwet AC2": 0.969096383853808
+      },
+      "traits": [
+        {
+          "trait": "isi",
+          "RMSE (poin)": 0.522086705657547,
+          "RMSE Normalisasi": 0.13052167641438675,
+          "Pearson": 0.5940235841978423,
+          "QWK": 0.5040025643404837,
+          "Gwet AC2": 0.9526476163248954,
+          "teacher_counts": [
+            2,
+            1,
+            32,
+            214,
+            311
+          ],
+          "prediction_counts": [
+            1,
+            1,
+            16,
+            260,
+            282
+          ],
+          "confusion": [
+            [
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              9,
+              21,
+              2
+            ],
+            [
+              0,
+              0,
+              2,
+              145,
+              67
+            ],
+            [
+              0,
+              0,
+              4,
+              94,
+              213
+            ]
+          ],
+          "exact_count": 368
+        },
+        {
+          "trait": "organisasi",
+          "RMSE (poin)": 0.23593856565881358,
+          "RMSE Normalisasi": 0.11796928282940679,
+          "Pearson": 0.39951177810422694,
+          "QWK": 0.26573426573426584,
+          "Gwet AC2": 0.9810963755935513,
+          "teacher_counts": [
+            2,
+            29,
+            529
+          ],
+          "prediction_counts": [
+            1,
+            14,
+            545
+          ],
+          "confusion": [
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              2,
+              27
+            ],
+            [
+              0,
+              11,
+              518
+            ]
+          ],
+          "exact_count": 521
+        },
+        {
+          "trait": "kebahasaan",
+          "RMSE (poin)": 0.25297384877387297,
+          "RMSE Normalisasi": 0.12648692438693648,
+          "Pearson": 0.4258835720063727,
+          "QWK": 0.28037383177570085,
+          "Gwet AC2": 0.9782136617317309,
+          "teacher_counts": [
+            2,
+            36,
+            522
+          ],
+          "prediction_counts": [
+            0,
+            20,
+            540
+          ],
+          "confusion": [
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              6,
+              30
+            ],
+            [
+              0,
+              12,
+              510
+            ]
+          ],
+          "exact_count": 516
+        },
+        {
+          "trait": "mekanik",
+          "RMSE (poin)": 0.28542017204467013,
+          "RMSE Normalisasi": 0.14271008602233506,
+          "Pearson": 0.5795617956358605,
+          "QWK": 0.3593121619747608,
+          "Gwet AC2": 0.9644278817650547,
+          "teacher_counts": [
+            2,
+            70,
+            488
+          ],
+          "prediction_counts": [
+            0,
+            34,
+            526
+          ],
+          "confusion": [
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              19,
+              51
+            ],
+            [
+              0,
+              13,
+              475
+            ]
+          ],
+          "exact_count": 494
+        }
+      ],
+      "all_four_correct": 313,
+      "exact_cells": 1899,
+      "refit_epochs": 10
+    },
+    "S3": {
+      "n": 560,
+      "macro": {
+        "RMSE (poin)": 0.3199125383891592,
+        "RMSE Normalisasi": 0.12724101233776786,
+        "Pearson": 0.5249002814331564,
+        "QWK": 0.4411568799309471,
+        "Gwet AC2": 0.9706854349100623
+      },
+      "traits": [
+        {
+          "trait": "isi",
+          "RMSE (poin)": 0.5234441097089877,
+          "RMSE Normalisasi": 0.13086102742724692,
+          "Pearson": 0.5918787120909255,
+          "QWK": 0.5197528857096407,
+          "Gwet AC2": 0.9519411547585518,
+          "teacher_counts": [
+            2,
+            1,
+            32,
+            214,
+            311
+          ],
+          "prediction_counts": [
+            0,
+            2,
+            27,
+            240,
+            291
+          ],
+          "confusion": [
+            [
+              0,
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              14,
+              16,
+              2
+            ],
+            [
+              0,
+              0,
+              8,
+              135,
+              71
+            ],
+            [
+              0,
+              0,
+              4,
+              89,
+              218
+            ]
+          ],
+          "exact_count": 367
+        },
+        {
+          "trait": "organisasi",
+          "RMSE (poin)": 0.24528547841026438,
+          "RMSE Normalisasi": 0.12264273920513219,
+          "Pearson": 0.3876055741424322,
+          "QWK": 0.26080550098231825,
+          "Gwet AC2": 0.978822167772757,
+          "teacher_counts": [
+            2,
+            29,
+            529
+          ],
+          "prediction_counts": [
+            0,
+            24,
+            536
+          ],
+          "confusion": [
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              5,
+              24
+            ],
+            [
+              0,
+              17,
+              512
+            ]
+          ],
+          "exact_count": 517
+        },
+        {
+          "trait": "kebahasaan",
+          "RMSE (poin)": 0.26408743528415846,
+          "RMSE Normalisasi": 0.13204371764207923,
+          "Pearson": 0.41238154027250207,
+          "QWK": 0.3340080971659919,
+          "Gwet AC2": 0.976268918594817,
+          "teacher_counts": [
+            2,
+            36,
+            522
+          ],
+          "prediction_counts": [
+            0,
+            31,
+            529
+          ],
+          "confusion": [
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              10,
+              26
+            ],
+            [
+              0,
+              19,
+              503
+            ]
+          ],
+          "exact_count": 513
+        },
+        {
+          "trait": "mekanik",
+          "RMSE (poin)": 0.24683313015322622,
+          "RMSE Normalisasi": 0.12341656507661311,
+          "Pearson": 0.7077352992267656,
+          "QWK": 0.6500610358658374,
+          "Gwet AC2": 0.9757094985141234,
+          "teacher_counts": [
+            2,
+            70,
+            488
+          ],
+          "prediction_counts": [
+            0,
+            61,
+            499
+          ],
+          "confusion": [
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              44,
+              26
+            ],
+            [
+              0,
+              15,
+              473
+            ]
+          ],
+          "exact_count": 517
+        }
+      ],
+      "all_four_correct": 324,
+      "exact_cells": 1914,
+      "refit_epochs": 4
+    }
+  }
+}

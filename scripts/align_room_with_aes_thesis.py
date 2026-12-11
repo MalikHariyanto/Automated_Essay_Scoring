@@ -72,9 +72,12 @@ def align():
     app=T/'app.js';s=app.read_text().replace('Bab database, metode dan pertanyaan sidang','Rubrik AES, metode dan pertanyaan sidang').replace('Cari “database”, “hasil”, “novelty”…','Cari “rubrik”, “LMF”, “QWK”…')
     s=s.replace('Kenali penelitianmu dari alasan memilih masalah sampai cara kerja model. Satu topik kecil, satu pemahaman yang bisa dijelaskan.','Pahami skripsi AES-mu: tiga skenario model, empat skor rubrik, cara training, hasil dan pola kesalahan. Satu topik kecil, satu pemahaman yang bisa dijelaskan.')
     app.write_text(s)
+    app.write_text(app.read_text().replace('class="qa-answer"','class="qa-answer article"'))
     p=T/'lessons.js';s=p.read_text();a=s.index(' if(id===3)return ');b=s.index('\n if(id===6)',a)
     s=s[:a]+''' if(id===3)return `<div class="database-map" role="img" aria-label="Empat dimensi skor satu jawaban esai"><h3>Satu jawaban, empat aspek</h3><div class="entity-row"><div class="entity"><b>ISI</b><span>0–4 · substansi jawaban</span></div><div class="entity"><b>ORGANISASI</b><span>0–2 · susunan gagasan</span></div></div><div class="entity-row"><div class="entity"><b>KEBAHASAAN</b><span>0–2 · penggunaan bahasa</span></div><div class="entity"><b>MEKANIK</b><span>0–2 · ejaan dan tanda baca</span></div></div><p>Empat skor dinilai terpisah. Total0–10 adalah penjumlahan informasi, bukan head kelima.</p></div>`;'''+s[b:]
     s=s.replace("id===3?'Relasi yang bisa ditelusuri.'","id===3?'Dari rubrik ke empat target.'")
+    s=s.replace('Rincian teori & bukti.','Teori, perhitungan & sumber.').replace('Materi lengkap tetap tersedia. Buka satu topik saat kamu ingin mendalami definisi, rumus, atau batasnya.','Buka satu topik utuh: definisi → mekanisme atau rumus → contoh → cuplikan kode atau angka → sumber dan batas bukti. Contoh ilustrasi ditandai terpisah dari hasil penelitian.')
+    s=s.replace('<p>${esc(q.answer)}</p><p><strong>Bukti yang dibuka:', '<p>${esc(q.answer)}</p>${q.explanation||\'\'}<p><strong>Bukti yang dibuka:')
     p.write_text(s)
     print('Aligned original Ruang Belajar with AES thesis:',len(qs),'questions,14chapters; no database chapter.')
 if __name__=='__main__':align()
