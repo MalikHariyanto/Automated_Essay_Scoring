@@ -1,3 +1,36 @@
+## Koreksi fokus Ruang Belajar: skripsi AES, SI hanya prodi · 11 Desember 2026
+
+Pengguna mengoreksi materi yang terlalu diarahkan pada Sistem Informasi.
+**Topik skripsi adalah Automated Essay Scoring multi-trait; SI hanya konteks
+program studi.** Acuan terbaru unggahan SKRIPSI MALIK HARIYANTO.docx, SHA256
+40e0f7f552006feb43d3856c2183246260aa37bf63d23b0d419f851bbf7ce1f8.
+Naskah dibaca untuk masalah/dua pertanyaan1.2.3,metode3.2–3.8,hasil4.2 dan
+simpulan5.1; tidak diedit atau dipublikasikan ulang.
+
+Pembaruan sudah pada codex/study-visual-lessons commit
+e2a4527fba32f28727bffbd57b752aaa4efab6d0.
+[Paket yang benar](https://github.com/MalikHariyanto/Automated_Essay_Scoring/raw/e2a4527fba32f28727bffbd57b752aaa4efab6d0/belajar/Paket-Belajar-Sidang-HTML.zip).
+Ekstrak lalu buka ruang-belajar-aes/index.html.
+
+14bab/42konsep difokuskan pada AES. Bab1 mengikuti rumusan/hipotesis skripsi;
+bab3 mengganti database/PK/FK dengan rubrik,holistikvs multi-trait dan label;
+bab10 menjawab pola hasil S1/S2/S3; bab11–12 sidang/presentasiAES.81pertanyaan
+dan pertanyaan perbab mengikuti tugasmodel,metode,hasil/galat,referensi danbatas.
+Pertanyaan prodi/databaseumum dihapus/diganti. Roadmap,ilustrasi,pencarian,
+README danrincianteori disesuaikan. Pemeriksaanpayload materi tidak menemukan
+Sistem Informasi/FokusSI/database/PK/FK sebagai topik.
+
+Data,arsitekturLMF danhasil tetap; hipotesis belum didukung konsisten pada
+seluruhukuran. PolaQWKtraittertinggi: Isi/MekanikS1,OrganisasiS2,KebahasaanS3,
+sesuai4.2.3. Tidak ada eksperimenvarianS3Concat. CSS/layout asli byte-identik,
+timer/catatan/modebaca tetap. QA14bab/81pertanyaan,duaRumusan,rubrik,labNRMSE,
+offline,tema,timer,catatan,desktop/mobile danZIPCRC lulus. ZIPremote dibaca
+kembali byte-identik79058byte. Source model/aplikasi/Canva/DOCX tidak diubah.
+Catatan historis fokus dataSI sudah dikoreksi; jangan mengembalikannya sebagai
+tema utama belajar. Untuk audit berikutnya gunakan DOCX terbaru pengguna.
+
+---
+
 ## Streamlit: satu siswa sepuluh soal dan skor guru–model · 11 Desember 2026
 
 Permintaan pengguna diterapkan pada repo Aplikasi-AES/main, commit

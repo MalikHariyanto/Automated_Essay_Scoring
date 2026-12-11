@@ -1,8 +1,8 @@
 **[Revisi skripsi Motto dengan grafik hasil aktual](https://github.com/MalikHariyanto/Automated_Essay_Scoring/raw/refs/heads/codex/aes-learning/downloads/skripsi/Paket_Skripsi_Fokus_Data_Motto_Grafik_LMF.zip)** · [Colab grafik satu cell tanpa training](https://colab.research.google.com/github/MalikHariyanto/Automated_Essay_Scoring/blob/codex/aes-learning/skripsi_final/notebook/Grafik_AES_Instan_Tanpa_Training.ipynb) · [Nama gambar dan sumber](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/aes-learning/skripsi_final/GRAFIK_FOKUS_DATA.md).
 
-[Belajar LMF final: kode Spider dan sidang data Sistem Informasi](https://github.com/MalikHariyanto/Automated_Essay_Scoring/raw/refs/heads/codex/aes-learning/downloads/Paket_Belajar_AES_LMF_Final.zip) · 2 HTML offline, 180 sticky note dan 43 pertanyaan sidang. Ekstrak ZIP sebelum membuka HTML.
+[Buku kode Spider LMF](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/f7cbeb5b01f6d224ecee5ff9a570aaf237098747/docs/Belajar_Kode_AES_Residual_LMF.html) · penjelasan source dan sticky note. Untuk materi belajar gunakan Ruang Belajar AES terbaru di bawah.
 
-[Ruang Belajar AES asli — pembaruan LMF dan sidang data SI](https://github.com/MalikHariyanto/Automated_Essay_Scoring/raw/9b77096bb032df05d5a943b0381b81ffc2adafb1/belajar/Paket-Belajar-Sidang-HTML.zip).14bab/78pertanyaan terintegrasi; tampilan, timer dan catatan tetap. Ini target HTML belajar yang diklarifikasi pengguna.
+[Ruang Belajar Skripsi AES terbaru — model, rubrik, metode dan hasil](https://github.com/MalikHariyanto/Automated_Essay_Scoring/raw/e2a4527fba32f28727bffbd57b752aaa4efab6d0/belajar/Paket-Belajar-Sidang-HTML.zip).14bab/81pertanyaan mengikuti SKRIPSI MALIK HARIYANTO.docx terbaru; fokus AES multi-trait. Program studi hanya konteks. Tampilan, timer dan catatan tetap.
 
 Pembaruan aplikasi: [isi Dashboard versi06 diterapkan](https://github.com/MalikHariyanto/Aplikasi-AES/commit/4800cc23e36f7046781f836b3350d5d5433c9a1a); bar kiri dan halaman lain tetap.
 
