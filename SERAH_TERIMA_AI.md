@@ -1,3 +1,32 @@
+## Streamlit: satu siswa sepuluh soal dan skor guru–model · 11 Desember 2026
+
+Permintaan pengguna diterapkan pada repo Aplikasi-AES/main, commit
+34bb9f6fd310e898a45cf73014c0baec89cf658f. Soal1–10 dan kunci tersedia dalam
+data/soal_kunci.json. Input manual memilih nomorsoal,soal/kunci terisi otomatis.
+Upload cukup satuXLSX berisi10jawaban satuID anonim dan empat skor guru.
+Bank_ID mengikat input ke teks soal/kunci yang tepat; sumber memiliki variasi
+penulisan soal. Model tetap menggunakan refitS3LMF, predict(soal,kunci,jawaban);
+skor guru hanya pembanding, tanpa trainingulang/perubahanmodel/tokenizer.
+
+File demo dari satu siswa TEST dengan10jawaban lengkap disiapkan privat di
+/workspace/hasil_demo_satu_siswa/Jawaban_Satu_Siswa.xlsx. Identitas diubah menjadi
+SISWA_UJI_001; tanpa nama/sekolah/prediksi lama. Jangan publish jawaban dan skor
+individual tersebut kegit. Sourcepublik memuat banksoal/kunci,templatekosong,
+converterprivat,parser,UI dan tests. Template tersedia dalamaplikasi dan
+examples/Template_Satu_Siswa_10_Soal.xlsx. Demo testhistoris bukan bukti evaluasi
+independen baru.
+
+Hasil: guru/model masing-masing empat rubrik dan totalsoal10; pemilih nomorsoal
+menjaga panel ringkas. Total siswa100 hanya muncul bila10prediksi berhasil.
+Ekspor menambah Guru dan Model serta Total Siswa. Layoutdua panel/sidebar/tema/
+donut tetap; ui_theme.css,ui_results.py,dashboard.css,inference.py,model.py tidak
+diubah.26teslulus:validasiinput,pairinglabeltidakmasukpredict,partialfailure,
+total,Excel,UI dan teslama. Browserdesktop1440/mobile390 tanpaoverflow/error;
+screenshotfixture terpisah di/tmp,bukan hasilmodel. Belum menguji checkpoint
+privat/parity/deployment pada tugasini. Detailterkini ada di MDrepoaplikasi.
+
+---
+
 ## Koreksi: Ruang Belajar AES asli diperbarui ke LMF · 10 Desember 2026
 
 Pengguna menjelaskan HTML belajar yang dimaksud adalah **Ruang Belajar · Skripsi
