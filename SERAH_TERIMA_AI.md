@@ -1,3 +1,89 @@
+## Rencana belajar menyeluruh fundamental–Kode 2–sidang · 12 Desember 2026
+
+Pengguna meminta PLAN belajar runtut dan mendalam, dari penelitian/data science
+sampai deep learning, AES, seluruh alur kode Colab dan Streamlit, evaluasi,
+paper, serta jawaban fundamental/filosofis sidang. Ini permintaan rencana;
+belum meminta pembuatan HTML, dokumen belajar baru, atau perubahan model.
+Hanya MD serah terima diperbarui otomatis. Materi berikutnya harus memakai
+Ruang Belajar AES yang sudah ada jika implementasi diminta, tanpa mengganti
+identitas antarmuka. Status rencana ini bukan klaim seluruh materi selesai.
+
+Acuan tetap notebook final Kode 2 Residual LMF pinned 7287f040fe2fcad48f3d1e5b0e9b757a6822c89d,
+bukan campuran eksperimen E48–E62. Notebook memiliki 14 section bernomor,
+14 code cell (29 cell total). App Aplikasi-AES tetap S3 saja; rencana tiga
+model di aplikasi sudah dibatalkan. MD app 11 Desember juga dibaca.
+
+Urutan kompetensi yang direncanakan:
+1. Logika penelitian: masalah penilaian manual/konsistensi, research gap,
+   rumusan masalah, hipotesis, solusi, bukti, kontribusi, batas klaim.
+2. Data science/statistika: unit jawaban versus siswa/sekolah, distribusi,
+   ketimpangan, populasi/sampel, generalisasi dan ketidakpastian.
+3. Istilah: variabel, label/target, fitur mentah/representasi, metadata,
+   parameter/hyperparameter, prediksi/residual, hubungan konstruk dan rubrik.
+4. Python/NumPy/pandas/PyTorch: tipe/struktur data, fungsi/class, tensor,
+   dimensi/broadcasting, autograd, state_dict dan pembacaan stack trace.
+5. ML/DL regresi: forward, MSE, gradient/backward, AdamW, batch/epoch,
+   regularisasi, scheduler, early stopping, EMA, frozen/fine-tuning.
+6. NLP/transformer: tokenizer, subword, token ID, mask, embedding, encoder,
+   attention, hidden states, ScalarMix, pooling dan windowing dua encoder.
+7. Arsitektur final S1/S2/S3: bentuk tensor, prompt/inter-trait attention,
+   empat MLP dengan output linear dan residual LMF rank 4; total dijumlahkan.
+8. Data/split/CV/refit: 2690 jawaban, group siswa+duplikat, seed42, 2130 DEV
+   dan 560 TEST, kebocoran data, checkpoint dan penggunaan TEST historis.
+9. Evaluasi: normalisasi per rentang 0–4/0–2, RMSE/NRMSE/MSE, Pearson,
+   QWK/AC2, confusion matrix, exact per trait/per jawaban, macro dan pooled,
+   baseline mayoritas, prediksi kontinu versus kategorisasi. Tidak menciptakan
+   toleransi benar 0,7 poin sebagai standar paper yang belum terbukti.
+10. Pembacaan notebook section01–14 dan jejak satu jawaban/satu batch,
+    log TRAIN/VALIDATION/OOF/refit/TEST, seluruh output dan pemulihan Drive.
+11. Jejak app: app/student_ui/student_batch ke inference/model lalu
+    ui_results, perbandingan guru, ekspor, session state/cache, checkpoint,
+    tokenizer dan konsistensi inferensi notebook; smoke test bobot masih
+    perlu bukti, bukan otomatis terbukti dari uji fixture UI.
+12. Telaah paper: masalah/metode/data/protokol/trait/metrik/tabel/ablation/
+    keterbatasan/relevansi kode. Bedakan fondasi transformer/LMF, paper AES,
+    konteks hasil, indeks/venue yang terverifikasi, dan asumsi yang belum dicek.
+13. Sintesis hasil dan sidang: S3 bukan terbaik keseluruhan, hipotesis belum
+    didukung konsisten, kontribusi penelitian dan batas operasional, mock
+    defense dan jawaban mengapa penelitian layak dinilai lulus.
+
+Setiap unit belajar wajib mengaitkan definisi dengan penelitian pengguna:
+konsep -> penerapan aktual -> contoh angka/tensor -> kode section/fungsi
+-> output/log -> alasan pilihan -> batas/alternatif -> latihan menjelaskan
+kembali dan pertanyaan penguji. Jangan cukup memberi definisi umum.
+Kuasai mekanisme sebelum menghafal jawaban; status rencana dan hasil
+implementasi harus dipisahkan. Lacak cakupan fungsi, input/output, tensor,
+parameter yang berubah dan tahap training/inference; jangan menjalankan
+ulang semua training hanya untuk belajar.
+
+Fakta penting untuk pembelajaran: soal/kunci/jawaban adalah input; skor guru
+empat trait adalah target dan hanya pembanding saat inference; rubrik final
+reference_only (kategori/rentang/laporan), deskriptor tidak masuk encoder.
+Sekolah/ID adalah metadata split, bukan fitur. Semua skor0 tetap dipertahankan,
+tetapi dua contoh nol pada split final berada di TEST. Model tidak otomatis
+terbukti belajar kategori0 dari training. Masalah subjektivitas penilaian
+tidak otomatis teratasi karena model belajar meniru label guru.
+
+QWK pengguna diasumsikan di bawah 0,5 (bukan di bawah5). Pembelajaran paper
+harus memberi konteks, bukan mencari pembenaran berdasarkan kesamaan angka.
+Fulltext Wang & Yu 2025 (2025.findings-emnlp.142) Tabel2 diperiksa ulang:
+SICTS Organisasi0,548/Language0,587; AVG0,597, bukan maksimum paper0,5.
+BERT pembanding tabel itu AVG0,478, bukan hasil terbaik model usulan.
+Cross-prompt ASAP bahasa Inggris berbeda dari data pengguna; jangan klaim
+hasil setara atau lulus standar universal berdasarkan angka itu. Doi2024
+holistic terbaik0,779 bukan QWK trait Kebahasaan. DPRES2026 Org/Lang0,705
+bukan bukti maksimum0,5. Belum ada paper maksimumQWK0,5 yang terverifikasi
+sepadan untuk dijadikan klaim pembanding pada pembaruan ini.
+
+Hasil TEST final: S1 macroQWK0,440312 versus S3 0,441157 (delta0,00084441),
+S1 lebih baik RMSE/Pearson/AC2. S3 diprototipekan sebagai model usulan dan
+objek analisis RM2, bukan bukti model terbaik operasional. Jangan mengubah
+kriteria keberhasilan setelah melihat TEST. Tidak ada klaim signifikansi,
+kesetaraan model atau jaminan kelulusan. S3 QWK trait Isi0,519753,
+Organisasi0,260806,Kebahasaan0,334008,Mekanik0,650061 perlu dijelaskan
+bersama distribusi dan baseline. Catatan satu seed, TEST historis berulang,
+label guru tanpa reliabilitas dua penilai dan generalisasi eksternal tetap ada.
+
 ## Menu Jawaban fundamental untuk alasan implementasi S3 · 12 Desember 2026
 
 Pengguna meminta halaman khusus dalam Ruang Belajar AES untuk jawaban dasar
