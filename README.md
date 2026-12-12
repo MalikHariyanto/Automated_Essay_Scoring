@@ -1,6 +1,6 @@
 # Automated Essay Scoring
 
-[Ruang Belajar Skripsi AES — model LMF, rubrik, hasil dan sidang](belajar/Paket-Belajar-Sidang-HTML.zip): ekstrak lalu buka `ruang-belajar-aes/index.html`. Materi mengikuti naskah terbaru pengguna:14bab dan81pertanyaan tentang penelitian AES. Tampilan, timer dan catatan tetap.
+[Ruang Belajar Skripsi AES — model LMF, rubrik, hasil dan sidang](belajar/Paket-Belajar-Sidang-HTML.zip): ekstrak lalu buka `ruang-belajar-aes/index.html`. Menu Jawaban fundamental memuat alasan implementasi S3, tujuh jawaban lanjutan, bukti hasil, dan anotasi. Materi mengikuti naskah terbaru pengguna:14bab dan81pertanyaan tentang penelitian AES. Tampilan, timer dan catatan tetap.
 
 ## Baca dahulu: status lintas chat
 

@@ -4,6 +4,7 @@ import hashlib, html, json, re, zipfile, csv, io
 import markdown
 from study_theory_units import theory_units
 from study_question_examples import enrich
+from study_fundamentals import build_fundamentals
 
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE=ROOT/'belajar/sidang-7-hari'
@@ -57,8 +58,9 @@ def build():
              'afterweek':render(schedule[schedule.index('## 11–13 Desember'):]),
              'literature':json.loads((TEMPLATE/'literature.json').read_text()),
              'files':{name:hashlib.sha256(text.encode()).hexdigest() for name,text in texts.items()}}
+    payload['fundamentals']=build_fundamentals(ROOT,render)
     data=json.dumps(payload,ensure_ascii=False).replace('<','\\u003c').replace('\u2028','\\u2028').replace('\u2029','\\u2029')
-    output=(TEMPLATE/'index.html').read_text().replace('__CSS__',(TEMPLATE/'style.css').read_text()).replace('__JS__',(TEMPLATE/'literature.js').read_text()+'\n'+(TEMPLATE/'lessons.js').read_text()+'\n'+(TEMPLATE/'app.js').read_text()).replace('__DATA__',data)
+    output=(TEMPLATE/'index.html').read_text().replace('__CSS__',(TEMPLATE/'style.css').read_text()+'\n'+(TEMPLATE/'fundamentals.css').read_text()).replace('__JS__',(TEMPLATE/'literature.js').read_text()+'\n'+(TEMPLATE/'lessons.js').read_text()+'\n'+(TEMPLATE/'fundamentals.js').read_text()+'\n'+(TEMPLATE/'app.js').read_text()).replace('__DATA__',data)
     (SOURCE/'index.html').write_text(output)
     evidence=(ROOT/'docs/snapshots/lmf_learning_evidence.json').read_bytes()
     aggregate=json.loads(evidence)
@@ -69,7 +71,7 @@ def build():
     metric_csv=buffer.getvalue().encode('utf-8-sig')
     (SOURCE/'Bukti_Agregat_LMF.json').write_bytes(evidence)
     (SOURCE/'Bukti_Metrik_Uji_LMF.csv').write_bytes(metric_csv)
-    readme='Ruang Belajar AES — offline\n\nEkstrak SEMUA isi ZIP, lalu buka index.html. Setiap bab mempunyai tiga topik rincian teori utuh dengan mekanisme, contoh, cuplikan kode/cell/baris dan sumber. Contoh ilustrasi dibedakan dari hasil.\nBukti_Agregat_LMF.json berisi metrik/distribusi/confusion agregat dari audit run final. Bukti_Metrik_Uji_LMF.csv dapat dibuka di Excel. Tidak memuat jawaban atau identitas siswa.\nMateri dan data agregat bekerja offline. Tautan paper/notebook memerlukan internet. Catatan tersimpan di perangkat; gunakan Ekspor catatan untuk backup.\nAcuan naskah: SKRIPSI MALIK HARIYANTO.docx terbaru. Atribusi MD pertanyaan sidang dijelaskan pada Sumber.\n'
+    readme='Ruang Belajar AES — offline\n\nEkstrak SEMUA isi ZIP, lalu buka index.html. Menu Jawaban fundamental menyediakan alasan implementasi S3, jawaban lanjutan, bukti angka, dan anotasi. Setiap bab mempunyai tiga topik rincian teori utuh dengan mekanisme, contoh, cuplikan kode/cell/baris dan sumber. Contoh ilustrasi dibedakan dari hasil.\nBukti_Agregat_LMF.json berisi metrik/distribusi/confusion agregat dari audit run final. Bukti_Metrik_Uji_LMF.csv dapat dibuka di Excel. Tidak memuat jawaban atau identitas siswa.\nMateri dan data agregat bekerja offline. Tautan paper/notebook memerlukan internet. Catatan tersimpan di perangkat; gunakan Ekspor catatan untuk backup.\nAcuan naskah: SKRIPSI MALIK HARIYANTO.docx terbaru. Atribusi MD pertanyaan sidang dijelaskan pada Sumber.\n'
     (SOURCE/'Buka-Dulu.txt').write_text(readme)
     z=ROOT/'belajar/Paket-Belajar-Sidang-HTML.zip'
     with zipfile.ZipFile(z,'w',compression=zipfile.ZIP_DEFLATED) as arc:

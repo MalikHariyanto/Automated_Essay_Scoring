@@ -1,6 +1,6 @@
 Ruang Belajar AES — offline
 
-Ekstrak SEMUA isi ZIP, lalu buka index.html. Setiap bab mempunyai tiga topik rincian teori utuh dengan mekanisme, contoh, cuplikan kode/cell/baris dan sumber. Contoh ilustrasi dibedakan dari hasil.
+Ekstrak SEMUA isi ZIP, lalu buka index.html. Menu Jawaban fundamental menyediakan alasan implementasi S3, jawaban lanjutan, bukti angka, dan anotasi. Setiap bab mempunyai tiga topik rincian teori utuh dengan mekanisme, contoh, cuplikan kode/cell/baris dan sumber. Contoh ilustrasi dibedakan dari hasil.
 Bukti_Agregat_LMF.json berisi metrik/distribusi/confusion agregat dari audit run final. Bukti_Metrik_Uji_LMF.csv dapat dibuka di Excel. Tidak memuat jawaban atau identitas siswa.
 Materi dan data agregat bekerja offline. Tautan paper/notebook memerlukan internet. Catatan tersimpan di perangkat; gunakan Ekspor catatan untuk backup.
 Acuan naskah: SKRIPSI MALIK HARIYANTO.docx terbaru. Atribusi MD pertanyaan sidang dijelaskan pada Sumber.
