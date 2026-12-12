@@ -1,3 +1,33 @@
+## Menu Jawaban fundamental untuk alasan implementasi S3 · 12 Desember 2026
+
+Pengguna meminta halaman khusus dalam Ruang Belajar AES untuk jawaban dasar
+sidang, terutama alasan hanya S3 yang ditampilkan di aplikasi. Menu sidebar
+Jawaban fundamental ditambahkan dengan tiga tab: Jawaban sidang, Bukti
+penelitian, dan Catatan penjelas. Jawaban utama tersedia dalam versi singkat
+serta lengkap, disertai tujuh pertanyaan lanjutan, anotasi, dan jejak bukti.
+
+Dasar jawaban mengikuti dua rumusan masalah pada naskah terbaru. S1/S2 tetap
+pembanding eksperimen; S3 model usulan dan objek analisis kesalahan. Angka
+hasil uji 560 jawaban dibentuk dari snapshot audit agregat yang sudah ada.
+S1 unggul RMSE/Pearson/AC2, S3 unggul tipis QWK dengan delta 0,00084441.
+Tidak mengklaim S3 unggul keseluruhan atau signifikan. Jika naskah lama
+menjanjikan implementasi model terbaik, perubahan keputusan harus dijelaskan
+secara terbuka. Halaman ini merupakan penjelasan metodologis berdasarkan
+naskah dan hasil, bukan kutipan paper atau bukti verifikasi aplikasi.
+
+Source baru scripts/study_fundamentals.py serta templates/aes_study/
+fundamentals.js dan fundamentals.css. Builder memasukkan halaman ke HTML
+mandiri dan ZIP empat anggota yang sama. CSS/index template lama tetap,
+14 bab/81 pertanyaan/timer/catatan tetap. Catatan halaman baru masuk backup
+serta pencarian global. Pemeriksaan mencakup tab/keyboard, tujuh jawaban
+terbuka, angka dari audit, catatan setelah reload, offline, layar 1440/390,
+regresi seluruh bab, dan integritas ZIP. Tidak mengubah model, aplikasi,
+DOCX atau menjalankan training. File agregat tidak memuat identitas siswa.
+
+[Download Paket Belajar Sidang terbaru](https://github.com/MalikHariyanto/Automated_Essay_Scoring/raw/c0c15842860a9f1f9590fa6071f1875efe080738/belajar/Paket-Belajar-Sidang-HTML.zip).
+
+---
+
 ## Rencana Streamlit tiga model dibatalkan; S3 tetap prototipe dan mekanisme split42 diverifikasi · 12 Desember 2026
 
 **Instruksi terbaru pengguna:** batalkan rencana menambah pilihan/modelutamaS1/S2/S3, backgroundinferensiketigamodel dantabelGuru|S1|S2|S3. Streamlit tetap **S3 Residual LMF Kode2** sebagai prototipemodelusulan sesuai tujuanmengevaluasipenggabunganRoBERTa/BGE. Alasanpenyajian bukanbahwaS3unggulsemuametrik: S1unggulRMSE/Pearson/AC2, S3unggultipisQWK. Perbandinganguru–S3yangsudahada tetaprelevan; tidakmengubaharsitektur/bobot/tokenizer/prediksi. Rencana3modelbelumdiimplementasikanpada chatini; tidakadaperubahankodeaplikasi untukdibatalkan. Pengguna sebelumnya mengunggahfolderS1/S2keHF; pembatalanrencana **bukanizinmenghapus/memindahkanartefakHF**. Janganmengeksekusirencana3modeldarihistoris percakapan setelahentryini.
