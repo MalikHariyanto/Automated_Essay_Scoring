@@ -1,3 +1,20 @@
+## Word belajar lengkap dipublikasikan di GitHub · 13 Desember 2026
+
+Pengguna meminta “up git, send link downloadnya”. Buku Word72halaman dan
+ZIP17Wordperbab dipublikasikan pada branch codex/aes-learning di belajar/word.
+Isi identik dengan berkas yang telah diperiksa pada tugas sebelumnya;
+tidak mengubah materi,model,skripsi,HTML,hasil atau kode eksperimen.
+Paket perbab hanya berisi17DOCX; tidak berisi data siswa atau bobot model.
+
+[Unduh Word lengkap](https://raw.githubusercontent.com/MalikHariyanto/Automated_Essay_Scoring/codex/aes-learning/belajar/word/Ruang_Belajar_AES_Lengkap.docx)
+
+[Unduh ZIP Word per bab](https://raw.githubusercontent.com/MalikHariyanto/Automated_Essay_Scoring/codex/aes-learning/belajar/word/Ruang_Belajar_AES_Word_per_Bab.zip)
+
+- belajar/word/Ruang_Belajar_AES_Lengkap.docx: 188185 byte; SHA256 2361af39cab2130081aee6d897153b8ac552fb83d87ab079d750b98d53b151d4
+- belajar/word/Ruang_Belajar_AES_Word_per_Bab.zip: 776377 byte; SHA256 92ac33e70c2d51d0aff785844686b28a7e7da02ef430750ad993631f1e79d705
+
+Publikasi hanya dua berkas materi dan pembaruan MDini; riwayat sebelumnya dipertahankan.
+
 ## Paket Word belajar lengkap Kode 2 dan sidang · 13 Desember 2026
 
 Pengguna meminta seluruh rencana belajar diwujudkan sampai lengkap sebagai
