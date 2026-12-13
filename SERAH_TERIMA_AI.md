@@ -1,3 +1,63 @@
+## Paket Word belajar lengkap Kode 2 dan sidang · 13 Desember 2026
+
+Pengguna meminta seluruh rencana belajar diwujudkan sampai lengkap sebagai
+mini-file/materi yang terhubung ke skripsi, Colab dan Streamlit. Pengguna
+kemudian menegaskan format WORD dengan tampilan diperbagus, jangan HTML lagi.
+Untuk permintaan materi ini, format terbaru tersebut mengesampingkan rencana
+HTML/mini-chat sebelumnya. Tidak membuat/mengubah HTML aplikasi atau buku lama.
+
+Hasil selesai: Ruang_Belajar_AES_Lengkap.docx, 72 halaman pada render QC,
+17 bab/lampiran, sekitar21ribu kata termasuk atlas/glosarium,26potongan kode
+asli beranotasi, indeks124definisi fungsi/kelas tingkatatas. Juga dibuat ZIP
+17DOCX perbab agar dapat dipelajari perbagian. Cover, heading/navigasi,
+daftar isi internal dengan nomorhalaman, tabel, callout, diagram S3,
+kode monospace dan footer halaman ditata. Artefak lokal:
+/workspace/aes-belajar-lengkap/output/Ruang_Belajar_AES_Lengkap.docx
+/workspace/aes-belajar-lengkap/output/Ruang_Belajar_AES_Word_per_Bab.zip
+
+Materi berurutan: penelitian dan validitas; data/statistika/unitobservasi;
+fitur-label-variabel-rubrik; Python/tensor; training/gradient/AdamW/EMA;
+NLP/tokenizer/window/encoder; arsitekturS1S2S3 danResidualLMF; groupsplit/CV/
+OOF/refit; normalisasi/MSE/RMSE/Pearson/QWK/AC2/macro-pooled;14sectionColab;
+alurStreamlit termasuk penggunaantemplate1siswa10soal; telaahpaper;
+jawaban sidang/fundamental dan mengapa layakdinilai lulus; jejak1jawaban
+ilustratif; glosarium;atlas; sumber dan batasbukti.
+
+Source notebook dibaca pada7287f040fe2fcad48f3d1e5b0e9b757a6822c89d;
+aplikasi mainterverifikasi34bb9f6fd310e898a45cf73014c0baec89cf658f.
+Agregat hasil memakai snapshot auditc0c1584, bukan trainingbaru. Source,
+model,checkpoint,skripsi danhasilpenelitian tidakdiubah. Skorguru target,
+rubrikreference_only,empatoutputlinear,totaljumlahan tetapdijelaskan.
+AplikasiS3saja sesuai keputusanterbaru, bukanrencana3modelyangdibatalkan.
+
+Ketidaksesuaian keterangan source ditemukan dan dijelaskan: tabeldisplay
+lama section06 masih punya kolomRubrik denganuraianencoder, sementara
+rubric_vectors=None,configrubric_in_encoder=False danforwardfinal tidak
+mengencodedeskriptorrubrik. Buku mengikuti jaluraktual, tidak mengklaim
+keteranganlama sebagai fitur. Belum memperbaiki source notebook karena
+tugas saat ini pembuatan materiWord, bukan perubahan kode penelitian.
+
+Evaluasi diajarkan dengan ilustrasi yang jelas terpisah: guru[0,1,1,2]
+danprediksi[0,1,2,2] menghasilkanRMSE0,5poin,QWK0,8,AC20,8181818,
+akurasi75%. Contoh1jawaban target[3,2,1,2] danoutputnormalisasi
+[0,70;0,85;0,70;0,90] loss0,01875, kategori tetaptepatsemua.
+Toleransi0,7 tidak diklaimstandarAES tanpa bukti. PaperWangYu2025
+Org0,548/Lang0,587/AVG0,597tabel2 dijelaskankonteksnya; tidak mengklaim
+maksimumpaper0,5 atau hasilpenggunasepadan. S3QWKunggultipis0,00084441,
+S1unggul3metrik; tidak mengklaimsignifikansi, objektivitasotomatis,
+kesiapanmenggantiguru, uji2penilai,paritycheckpointprivatatau jaminanlulus.
+
+Pemeriksaan:18DOCX valid,ZIP17anggotautuh,17tautaninternal cocokbookmark,
+26snippetsumberdisalintepat,124definisiterindeks;QWKdari12confusionmatrix
+S1/S2/S3 danmeanmetrikcocoksnapshot;contohmatematikdicek. Masterdanbab
+Evaluasidirender viaLibreOffice;master72halaman/babEvaluasi5halaman,
+tidakadahal kosongataublokteksmelewatibatas;cover/daftarisi/babdipantau
+visual. Ini pemeriksaanmateri/format, bukan training/testmodelbaru.
+Berkas diberikan melalui tautanlokalchat;belumdiunggahkeGitHubsebagai
+artefakbuku pada tugasini. Hanya MDserahterimayangdiperbaruiotomatis.
+
+SHA256Word: 2361af39cab2130081aee6d897153b8ac552fb83d87ab079d750b98d53b151d4
+
 ## Rencana belajar menyeluruh fundamental–Kode 2–sidang · 12 Desember 2026
 
 Pengguna meminta PLAN belajar runtut dan mendalam, dari penelitian/data science
