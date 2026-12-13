@@ -1,3 +1,29 @@
+## Pembelajaran chat dimulai dari fundamental penelitian · 13 Desember 2026
+
+Pengguna menetapkan urutan7bidangbelajar dan meminta penjelasan nomor1 dulu:
+masalah,variabel,hipotesis,desaineksperimen,dataset,validitas,kebocorandata.
+Penjelasan harus mudahdimengerti, langsung terkait skripsiterbaru/Colab/
+Streamlit, menyertakan fungsi/section untuk crosscheck dan contohjawaban
+pertanyaandosen. Pada permintaanini materi dijelaskan dichat;tidak membuat
+Word/HTMLbaru atau mengubah model/kode/hasil.
+
+Acuan tetap Kode2final7287f04 danaplikasi34bb9f6;MDterbaru dibaca kembali.
+Rujukread_joint_data,make_joint_split,configure_scenario,joint_loss,
+selection_score,sertastudent_batch.score_student. Ajarkan dua tingkat
+variabel: jenispendekatanS1/S2/S3 sebagai faktoreksperimen danmetriksebagai
+hasilpengukuran; pada tugasmodel tiga teksX danempat skorguruY. Jangan
+menyamakan tiga input dengan tiga variabelbebas/eksperimen.
+
+Tekankan masalahmanual/konsistensi berbeda dari solusiS1S2S3;hipotesis
+fusion belumdidukungkonsisten, bukanmengklaimujistatistikH0 dilakukan.
+Asalsamplinglapangan tidakbisa dibuktikandariunduhanGitHub;seed42mengatur
+splitkelompok, bukanmembentuk264kelompok atau membuktikan randomsampling.
+269siswa/2690jawaban,264connectedgroups;DEV2130/211kelompok/213siswa;
+TEST560/53kelompok/56siswa. Jawaban terkait tidakdihapus saatgrouping.
+Validitasmeliputi kesesuaianlabel/rubrik,risikoleakage,batas4sekolah,
+satuseed danTESThistorisberulang. QAUI/checksum bukanvalidasiperforma.
+Model mempelajarisor guru,bukanbukti otomatisobjektivitaspenilaian.
+
 ## Word belajar lengkap dipublikasikan di GitHub · 13 Desember 2026
 
 Pengguna meminta “up git, send link downloadnya”. Buku Word72halaman dan
