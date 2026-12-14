@@ -33,7 +33,7 @@ utama belum memenuhi susunan tersebut.
 
 | Berkas | Isi |
 | --- | --- |
-| Hasil_Encoding.xlsx | Sembilan sheet untuk teks, tokenisasi, preview vektor, fitur per trait, prediksi, ScalarMix dan verifikasi |
+| Hasil_Encoding.xlsx | Sheet utama empat kolom Teks dan Embedding, ditambah sembilan sheet pendukung |
 | Gambar/ | Sembilan gambar encoding/fusion, masing-masing PNG 300 dpi dan SVG |
 | Vektor_Lengkap/ | Tiga puluh NPZ, satu per skenario dan soal; seluruh komponen tersedia |
 | Metadata.json | Versi kode, checksum input/checkpoint, perangkat, revisi encoder dan alpha |
@@ -45,6 +45,25 @@ diurutkan berdasarkan ID siswa. Pemilihan tidak melihat skor atau hasil model.
 Aturan ini sesuai script demo satu siswa pada aplikasi. Output mengganti ID
 siswa pada tabel dengan label demo, tetapi masih memuat teks jawaban asli.
 Simpan hasil secara privat. Notebook publik tidak berisi output siswa.
+
+## Sheet utama empat kolom
+
+| Soal, Kunci, dan Jawaban Siswa | Embedding S1 | Embedding S2 | Embedding S3 |
+| --- | --- | --- | --- |
+| Soal 1, trait Isi, beserta soal+kunci+jawaban | Seluruh 768 komponen | Seluruh 1024 komponen | Seluruh 1024 komponen |
+| Soal 1, trait Organisasi, teks yang sama | Vektor Organisasi S1 | Vektor Organisasi S2 | Vektor Organisasi S3 |
+| Soal 1, trait Kebahasaan, teks yang sama | Vektor Kebahasaan S1 | Vektor Kebahasaan S2 | Vektor Kebahasaan S3 |
+| Soal 1, trait Mekanik, teks yang sama | Vektor Mekanik S1 | Vektor Mekanik S2 | Vektor Mekanik S3 |
+
+Pola berulang untuk soal 2–10 sehingga sheet utama berisi 40 baris data.
+Empat baris diperlukan karena setiap trait mempunyai representasi tersendiri.
+Seluruh komponen berada di satu sel per skenario/trait. Presisi teks sembilan
+digit signifikan diperiksa dapat mengembalikan nilai float32 yang identik
+dengan vektor NPZ. Tidak memotong vektor menjadi preview pada sheet utama.
+
+Vektor utama merupakan fitur masukan head setelah pooling/pengolahan terkait:
+S1 `roberta_norm`, S2 `bge_norm`, S3 `S3_fusion_features`. Untuk lookup token
+dan hidden token kontekstual, lihat Token Vektor serta NPZ.
 
 Gambar memakai soal pertama untuk penjelasan utama. Sembilan jawaban lainnya
 tersedia dalam Excel/NPZ. Heatmap token menampilkan maksimum 20 token valid pada

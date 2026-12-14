@@ -109,7 +109,19 @@ def test_full_private_package_with_fixture(setup_models,monkeypatch,tmp_path):
         meta=json.loads(z.read('Metadata.json'))
         assert meta['training_performed'] is False and meta['number_of_answers']==10
     book=load_workbook(archive.parent/'Hasil_Encoding.xlsx',read_only=True,data_only=False)
-    assert len(book.sheetnames)==9 and sum(1 for _ in book['Prediksi'].values)==121
+    assert len(book.sheetnames)==10 and sum(1 for _ in book['Prediksi'].values)==121
+    assert book.sheetnames[0]=='Teks dan Embedding'
+    main=list(book['Teks dan Embedding'].values)
+    assert len(main)==41 and len(main[0])==4
+    for question in range(1,11):
+        for trait in range(4):
+            row=main[1+(question-1)*4+trait]
+            assert all(label in row[0] for label in ['SOAL','KUNCI JAWABAN','JAWABAN SISWA'])
+            for column,scenario in enumerate(core.SCENARIOS,1):
+                stage={'S1':'roberta_norm','S2':'bge_norm','S3':'S3_fusion_features'}[scenario]
+                parsed=np.asarray(json.loads(row[column].split('\n',1)[1]),dtype=np.float32)
+                with np.load(archive.parent/'Vektor_Lengkap'/f'{scenario}_Soal_{question:02d}.npz',allow_pickle=False) as npz:
+                    assert np.array_equal(parsed,npz[stage][0,trait])
     # Every string, including user text, is a literal Excel value.
     assert all(c.data_type!='f' for sh in book for row in sh for c in row)
     book.close()

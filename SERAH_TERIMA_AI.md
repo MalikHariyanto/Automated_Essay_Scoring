@@ -1,3 +1,21 @@
+## Sheet utama encoding diubah menjadi empat kolom · 14 Desember 2026
+
+Pengguna meminta soal, jawaban siswa dan kunci digabung dalam satu kolom,
+lalu tiga kolom berikutnya berisi embedding S1/S2/S3. Sheet pertama kini
+Teks dan Embedding dengan tepat empat kolom. Setiap jawaban mempunyai empat
+baris sesuai Isi/Organisasi/Kebahasaan/Mekanik; identitas trait tercantum pada
+kolom teks serta vektor, sehingga tidak menambah kolom kelima. Total40baris
+untuk10jawaban. Tiga sel embedding berisi vektor fitur head lengkap:
+S1 roberta_norm768, S2 bge_norm1024, S3 S3_fusion_features1024.
+
+Vektor float32 diserialisasi dengan sembilan digit signifikan dan diperiksa
+roundtrip identik, serta batas32767karakter per sel. Nilai tidak dipotong
+menjadi preview pada sheet utama. Sembilan sheet pendukung tetap ada untuk
+tokenisasi/tahaplain/prediksi/verifikasi, sehingga total10sheet. NPZ/gambar
+dan arsitektur tidak berubah. Pengujian ekspor memeriksa seluruh120vektor
+sel terhadap NPZ lengkap secara exact float32. Notebook/sourcepin/ZIP
+di-regenerate agar pengguna menerima struktur terbaru melalui unduhan.
+
 ## Paket ZIP notebook encoding untuk unduhan browser · 14 Desember 2026
 
 Pengguna melaporkan raw .ipynb terbuka sebagai teks. Notebook yang sama
