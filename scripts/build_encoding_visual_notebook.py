@@ -152,8 +152,12 @@ def build():
     add('markdown','''
         ## Cara membaca hasil
 
-        - **Hasil_Encoding.xlsx** memuat sembilan sheet dengan teks, tokenisasi, preview vektor,
-          fitur empat trait, prediksi dan verifikasi. Preview 32 komponen ditandai secara jelas.
+        - **Hasil_Encoding.xlsx** dimulai dengan sheet **Teks dan Embedding**, empat kolom:
+          Soal+Kunci+Jawaban Siswa, Embedding S1, Embedding S2, Embedding S3.
+          Setiap jawaban mempunyai empat baris sesuai trait, sehingga ada 40 baris data.
+          Tiga kolom vektor memuat seluruh 768/1024 komponen fitur head per trait.
+          Teks sembilan digit signifikan diperiksa dapat mengembalikan nilai float32 yang identik.
+          Sembilan sheet pendukung tetap berisi tokenisasi, preview tahap lain, prediksi dan verifikasi.
         - **Vektor_Lengkap/** memuat 30 NPZ, satu per skenario dan soal. Seluruh komponen
           lookup token, hidden token terakhir, fitur per trait dan tahap fusion tersedia.
           Buka dengan numpy.load(..., allow_pickle=False). Shapes disimpan bersama array.
