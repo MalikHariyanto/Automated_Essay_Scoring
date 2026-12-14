@@ -1,3 +1,12 @@
+## Paket ZIP notebook encoding untuk unduhan browser · 14 Desember 2026
+
+Pengguna melaporkan raw .ipynb terbuka sebagai teks. Notebook yang sama
+dikemas dalam downloads/embedding/Paket_Notebook_Encoding_S1_S2_S3.zip,
+bersama Baca_Dulu.txt. Ekstrak lalu unggah .ipynb ke Colab. Builder notebook
+kini juga membuat ZIP. Isi notebook identik, source/checksum dan model tidak
+berubah. ZIP tidak memuat data siswa, bobot atau hasil encoding. Integritas
+ZIP dan kesamaan byte notebook diperiksa sebelum publikasi.
+
 ## Visualisasi encoding otomatis dari GitHub · 14 Desember 2026
 
 Pengguna menyetujui pembuatan notebook ekspor embedding dengan kode/input

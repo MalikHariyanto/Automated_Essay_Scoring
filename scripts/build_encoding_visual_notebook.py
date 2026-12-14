@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import subprocess
 import textwrap
+import zipfile
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -174,7 +175,25 @@ def build():
                                       'language_info':{'name':'python'},'colab':{'provenance':[]}},'nbformat':4,'nbformat_minor':5}
     path=ROOT/'skripsi_final/notebook/Visualisasi_Encoding_S1_S2_S3_Otomatis_GitHub.ipynb'
     path.write_text(json.dumps(notebook,ensure_ascii=False,indent=1)+'\n')
+    archive=ROOT/'downloads/embedding/Paket_Notebook_Encoding_S1_S2_S3.zip'
+    archive.parent.mkdir(parents=True,exist_ok=True)
+    guide=('PANDUAN SINGKAT\n\n'
+           '1. Ekstrak ZIP ini.\n'
+           '2. Buka colab.research.google.com, pilih File > Upload notebook.\n'
+           '3. Pilih Visualisasi_Encoding_S1_S2_S3_Otomatis_GitHub.ipynb.\n'
+           '4. Pilih Runtime > Change runtime type > T4 GPU jika tersedia.\n'
+           '5. Jalankan Runtime > Run all dan izinkan akses Drive.\n\n'
+           'Kode, dataset, dan rubrik otomatis diambil dari GitHub. '
+           'Checkpoint final S1/S2/S3 tetap diperlukan di Drive. '
+           'Program hanya mengambil encoding tanpa training ulang.\n'
+           'Hasil encoding siswa asli baru dibuat setelah notebook dijalankan.\n')
+    with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
+        z.write(path,path.name)
+        z.writestr('Baca_Dulu.txt',guide)
+    with zipfile.ZipFile(archive) as z:
+        assert z.testzip() is None and z.read(path.name)==path.read_bytes()
     print(path)
+    print(archive)
     return path
 
 if __name__=='__main__':build()

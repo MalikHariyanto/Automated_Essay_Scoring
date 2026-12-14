@@ -1,3 +1,5 @@
+[Download ZIP notebook encoding S1/S2/S3](downloads/embedding/Paket_Notebook_Encoding_S1_S2_S3.zip). Ekstrak, lalu unggah notebook ke Colab.
+
 [Contoh encoding S1/S2/S3 — buka Colab](https://colab.research.google.com/github/MalikHariyanto/Automated_Essay_Scoring/blob/codex/aes-learning/skripsi_final/notebook/Visualisasi_Encoding_S1_S2_S3_Otomatis_GitHub.ipynb). Kode, dataset dan rubrik otomatis dari GitHub; gunakan checkpoint final lama di Drive. Ekspor Excel, heatmap dan vektor lengkap dalam satu ZIP, tanpa training. [Cara menjalankan](skripsi_final/PANDUAN_ENCODING_GITHUB.md).
 
 [Ruang Belajar AES — Jawaban fundamental dan bukti alasan implementasi S3](https://github.com/MalikHariyanto/Automated_Essay_Scoring/raw/c0c15842860a9f1f9590fa6071f1875efe080738/belajar/Paket-Belajar-Sidang-HTML.zip). Menu khusus menyediakan jawaban sidang, tujuh pertanyaan lanjutan, hasil uji 560 jawaban, dan anotasi. Ekstrak ZIP lalu buka ruang-belajar-aes/index.html.
