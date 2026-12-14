@@ -1,0 +1,266 @@
+{
+  "missing": [],
+  "files": [
+    {
+      "scenario": "S1",
+      "question": 1,
+      "name": "S1_Soal_01.npz",
+      "arrays": 10,
+      "values": 349625,
+      "sha256": "85ffdf08d545e983c065af79294299e934eef3b405f37ba44191ae707abc5e5c"
+    },
+    {
+      "scenario": "S1",
+      "question": 2,
+      "name": "S1_Soal_02.npz",
+      "arrays": 10,
+      "values": 289643,
+      "sha256": "795911f7099aa66f6649b208614b96a7781e2f4426cd08e1a0a9ba16c02ef0ff"
+    },
+    {
+      "scenario": "S1",
+      "question": 3,
+      "name": "S1_Soal_03.npz",
+      "arrays": 10,
+      "values": 357315,
+      "sha256": "13b905f542964c231b398b051ad3950a4fdbfe4521877dc67c79a81282b72cf0"
+    },
+    {
+      "scenario": "S1",
+      "question": 4,
+      "name": "S1_Soal_04.npz",
+      "arrays": 10,
+      "values": 281953,
+      "sha256": "83f1698ddfcdd83d0a441639c99cd45718290d4412576ca142411a2dd0dd487a"
+    },
+    {
+      "scenario": "S1",
+      "question": 5,
+      "name": "S1_Soal_05.npz",
+      "arrays": 10,
+      "values": 392689,
+      "sha256": "eecfda468e352f160a2aee3362c3c4c86fabc46297d6e8b27c41ae99146bf3b8"
+    },
+    {
+      "scenario": "S1",
+      "question": 6,
+      "name": "S1_Soal_06.npz",
+      "arrays": 10,
+      "values": 260421,
+      "sha256": "7901eac8fc66435126a00e305fe4e0e05ab32d129dd149de3c5faf94d16e8d00"
+    },
+    {
+      "scenario": "S1",
+      "question": 7,
+      "name": "S1_Soal_07.npz",
+      "arrays": 10,
+      "values": 297333,
+      "sha256": "572d3b451478c616c68de2355f10770796b962d6ede9e476eca5c8d3441b3cb3"
+    },
+    {
+      "scenario": "S1",
+      "question": 8,
+      "name": "S1_Soal_08.npz",
+      "arrays": 10,
+      "values": 266573,
+      "sha256": "fe76d8e50507a27ecf4f282f1838a66ef1b0eee500f5fd1f188ffc8174d9ed75"
+    },
+    {
+      "scenario": "S1",
+      "question": 9,
+      "name": "S1_Soal_09.npz",
+      "arrays": 10,
+      "values": 298871,
+      "sha256": "6b45f321dec11f8a07f5107fba4abdabc1896fadb2a9c44728587eaabbfc53dc"
+    },
+    {
+      "scenario": "S1",
+      "question": 10,
+      "name": "S1_Soal_10.npz",
+      "arrays": 10,
+      "values": 331169,
+      "sha256": "2ee2d26ce3a2f5a778e0be53c0dabf6525121395611309b9e9567c71132e70ab"
+    },
+    {
+      "scenario": "S2",
+      "question": 1,
+      "name": "S2_Soal_01.npz",
+      "arrays": 10,
+      "values": 510437,
+      "sha256": "18de36f78ff75f298fa4ad8c9eb4e70513d71f29d6d5b98efcdc1e786414742d"
+    },
+    {
+      "scenario": "S2",
+      "question": 2,
+      "name": "S2_Soal_02.npz",
+      "arrays": 10,
+      "values": 430487,
+      "sha256": "606a2c5c8b746b0506cd5de832274435737f8273fed74f4ec2899f1c314305c6"
+    },
+    {
+      "scenario": "S2",
+      "question": 3,
+      "name": "S2_Soal_03.npz",
+      "arrays": 10,
+      "values": 514537,
+      "sha256": "8e47ec54ba05b6311e82912e805feb155cd1e246d92619ed39a792080da993b0"
+    },
+    {
+      "scenario": "S2",
+      "question": 4,
+      "name": "S2_Soal_04.npz",
+      "arrays": 10,
+      "values": 422287,
+      "sha256": "abba4ea0870a4557f4979f9299ed57d45a00067c234dd1b760a0a2b1b90ab528"
+    },
+    {
+      "scenario": "S2",
+      "question": 5,
+      "name": "S2_Soal_05.npz",
+      "arrays": 10,
+      "values": 586287,
+      "sha256": "7f54b471c887947b04d3d1ae66865c9b64cf61626145c5d11b3bb339a79dc5e0"
+    },
+    {
+      "scenario": "S2",
+      "question": 6,
+      "name": "S2_Soal_06.npz",
+      "arrays": 10,
+      "values": 360787,
+      "sha256": "65d9c7ac3b40d58d7e93c78ccd84890f1d946f9bd33da39959af13e91cd06949"
+    },
+    {
+      "scenario": "S2",
+      "question": 7,
+      "name": "S2_Soal_07.npz",
+      "arrays": 10,
+      "values": 428437,
+      "sha256": "b8447baba5ebf3f7e4838f111a163d29ffedf9e63e812611e9d5def7b734e699"
+    },
+    {
+      "scenario": "S2",
+      "question": 8,
+      "name": "S2_Soal_08.npz",
+      "arrays": 10,
+      "values": 368987,
+      "sha256": "b34c371afa8172028867504972a9212a6fb098f048e082cb7a075e542811f051"
+    },
+    {
+      "scenario": "S2",
+      "question": 9,
+      "name": "S2_Soal_09.npz",
+      "arrays": 10,
+      "values": 418187,
+      "sha256": "cdd1c5117db45b0b16672b9aba6aaed9c97055880bc90fdcf5476b4199f80529"
+    },
+    {
+      "scenario": "S2",
+      "question": 10,
+      "name": "S2_Soal_10.npz",
+      "arrays": 10,
+      "values": 473537,
+      "sha256": "5ec097912d7b4a5b745e35ba7ee367d04c0b3626c1f129d85fc347783bb079f1"
+    },
+    {
+      "scenario": "S3",
+      "question": 1,
+      "name": "S3_Soal_01.npz",
+      "arrays": 23,
+      "values": 872350,
+      "sha256": "8108861669bb5fa9ec4db69d63e9fdc899feb0c9426225917d89317d859e55c9"
+    },
+    {
+      "scenario": "S3",
+      "question": 2,
+      "name": "S3_Soal_02.npz",
+      "arrays": 23,
+      "values": 732418,
+      "sha256": "aff35136cb93afa24c6d5c62962cf3bed4773ef209b816c141280273aab87a0f"
+    },
+    {
+      "scenario": "S3",
+      "question": 3,
+      "name": "S3_Soal_03.npz",
+      "arrays": 23,
+      "values": 884140,
+      "sha256": "39f1b741df6561c31336634ca4e6dc13879fc811a82b5c6d6d60a6699d533f93"
+    },
+    {
+      "scenario": "S3",
+      "question": 4,
+      "name": "S3_Soal_04.npz",
+      "arrays": 23,
+      "values": 716528,
+      "sha256": "1c675901685d118fbad3f529504787bfb91f8e08f5a9d5d3732c955f3877a231"
+    },
+    {
+      "scenario": "S3",
+      "question": 5,
+      "name": "S3_Soal_05.npz",
+      "arrays": 23,
+      "values": 991264,
+      "sha256": "6fa27de528c6ed8d94ea6eb8a9997b57a58d76551826da8b036ac557c609805b"
+    },
+    {
+      "scenario": "S3",
+      "question": 6,
+      "name": "S3_Soal_06.npz",
+      "arrays": 23,
+      "values": 633496,
+      "sha256": "f920ba19fd1b04c2a0870bcfc0409281e224a0ab31e14e04325778325a4183d7"
+    },
+    {
+      "scenario": "S3",
+      "question": 7,
+      "name": "S3_Soal_07.npz",
+      "arrays": 23,
+      "values": 738058,
+      "sha256": "96fb08ccb0a293ca773266ff3a3dd3ad9a969b4e3ab2ec0313aa40fb3a200a11"
+    },
+    {
+      "scenario": "S3",
+      "question": 8,
+      "name": "S3_Soal_08.npz",
+      "arrays": 23,
+      "values": 647848,
+      "sha256": "21c86bb524c04b44e8a6dd504b42ed5c4e03eb03765e2b86166a7e6a58741224"
+    },
+    {
+      "scenario": "S3",
+      "question": 9,
+      "name": "S3_Soal_09.npz",
+      "arrays": 23,
+      "values": 729346,
+      "sha256": "009e91c18f30d00324d1694acfeae2b60c075ba09e524e66053260418ba60a76"
+    },
+    {
+      "scenario": "S3",
+      "question": 10,
+      "name": "S3_Soal_10.npz",
+      "arrays": 23,
+      "values": 816994,
+      "sha256": "4592f1cd389fd2cdf2265b09994ce9b699b395f29d9036a7cf8b054cdd80017a"
+    }
+  ],
+  "workbooks": [
+    {
+      "name": "S1_Embedding_Soal_01-10.xlsx",
+      "size_bytes": 41090181,
+      "verified_numeric_values": 3125592,
+      "question_sheets": 10
+    },
+    {
+      "name": "S2_Embedding_Soal_01-10.xlsx",
+      "size_bytes": 46730452,
+      "verified_numeric_values": 4513970,
+      "question_sheets": 10
+    },
+    {
+      "name": "S3_Embedding_Soal_01-10.xlsx",
+      "size_bytes": 89611175,
+      "verified_numeric_values": 7762442,
+      "question_sheets": 10
+    }
+  ],
+  "numeric_values": 15402004
+}

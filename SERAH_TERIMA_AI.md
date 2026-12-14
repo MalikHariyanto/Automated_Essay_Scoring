@@ -1,3 +1,23 @@
+## Excel seluruh array dari30 NPZ dipublikasikan atas permintaan pengguna · 14 Desember2026
+
+Pengguna mengunggah S1/S2/S3 Soal01–10, meminta konversi Excel, kemudian secara
+eksplisit meminta hasil Excel diunggah ke GitHub. Publikasi khusus workbook numerik
+ini dilakukan berdasarkan instruksi terbaru tersebut. Tidak mengunggah teks siswa,
+bobot model, notebook run privat, atau arsip lainnya.
+
+Folder `skripsi_final/hasil/embedding_excel_30_npz` berisi tiga workbook, README dan Laporan_Konversi.json.
+S1 memuat3.125.592nilai, S2 4.513.970nilai, S3 7.762.442nilai, total15.402.004.
+Semua30file terbaca, tidak missing. Setiap workbook memiliki Panduan, Inventaris,
+dan10sheet soal; elemen numerik ditulis satu per sel, bukan dipotong/dirata-ratakan.
+Seluruh angka dibaca ulang dengan openpyxl dan exact-equality pada dtype sumber
+lulus; ZIP CRC lulus. Dimensi array dan SHA file sumber tercatat dalam inventaris.
+File merupakan fitur/tensor ekspor, bukan560jawaban uji atau laporan metrik baru.
+Tidak menjalankan training, forward model, atau TEST.
+
+S1 sekitar41.1MB/S2 46.7MB/S3 89.6MB, semuanya di bawah100MiB.
+ZIP gabungan sekitar177MB disimpan lokal, tidak dimasukkan ke Git.
+Ini publikasi artefak konversi, tidak mengganti source/hasil riset chat lain.
+
 ## Sheet utama encoding diubah menjadi empat kolom · 14 Desember 2026
 
 Pengguna meminta soal, jawaban siswa dan kunci digabung dalam satu kolom,
