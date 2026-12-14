@@ -1,3 +1,32 @@
+## Bukti kode berdampingan untuk 25 komponen arsitektur · 14 Desember 2026
+
+Pengguna meminta setiap penjelasan arsitektur mempunyai bukti kode yang
+dapat dilihat berdampingan, misalnya lokasi penyusunan tiga teks. Unggahan
+terbaru diunduh dari sediment file_000000001690821099aa068cd8e3c9c9.
+SHA81b6ec86eb2f7c102fc0992176f188598b1fba2e198eac7d1c6a74692643e0bd
+identik unggahan sebelumnya; seluruh source cell cocok dengan pin7287f040.
+
+Dibuat docs/Bukti_Arsitektur_Kode2.html beserta ZIP unduhan di
+downloads/embedding/Paket_Bukti_Arsitektur_Kode2.zip. Navigasi25komponen,
+penjelasan di kiri, cuplikan source asli di kanan. Bukti mencantumkan bagian,
+nomor cell keseluruhan(1-based), nomor cell kode, dan baris dalam cell.
+Baris penting ditandai hijau; tombol menampilkan cell lengkap. Pencarian
+dan layout mobile tersedia, tanpa CDN atau eksekusi source. HTML hanya
+menyimpan source14cellkode, tidak menyimpan output/teks/identitas siswa.
+
+Contoh tiga teks berada pada bagian04, cell9, pair_content_windows:
+baris30–34 menetapkan sections, baris40–48 membentuk pieces/combined dan
+memanggil tokenizer. Bukti ScalarMix/head/fusion/pooling/attention lainnya
+disalin exact dari source. Catatan total dibatasi dengan jelas karena
+predict_answer notebook hanya menghasilkan empat trait; total aplikasi
+bukan head tambahan yang dibuktikan dari notebook ini.
+
+Builder scripts/build_architecture_evidence.py dan template
+templates/aes_architecture_evidence.html. Pemeriksaan exact seluruh cell/
+cuplikan/penanda,25topik,search,toggle cell lengkap,offline,desktop1440 dan
+mobile390,JSerror serta ZIP lulus. Tidak mengubah notebook/model/hasil.
+MD dan ekspor numerik dari chat lain dipertahankan saat fast-forward.
+
 ## Excel seluruh array dari30 NPZ dipublikasikan atas permintaan pengguna · 14 Desember2026
 
 Pengguna mengunggah S1/S2/S3 Soal01–10, meminta konversi Excel, kemudian secara

@@ -1,3 +1,5 @@
+[Bukti kode untuk 25 komponen arsitektur AES](docs/Bukti_Arsitektur_Kode2.html) · [Download HTML dalam ZIP](downloads/embedding/Paket_Bukti_Arsitektur_Kode2.zip). Penjelasan dan source notebook ditampilkan berdampingan, dengan nomor cell, baris penting, dan pilihan cell lengkap. Bekerja offline.
+
 [Download ZIP notebook encoding S1/S2/S3](downloads/embedding/Paket_Notebook_Encoding_S1_S2_S3.zip). Ekstrak, lalu unggah notebook ke Colab.
 
 [Contoh encoding S1/S2/S3 — buka Colab](https://colab.research.google.com/github/MalikHariyanto/Automated_Essay_Scoring/blob/codex/aes-learning/skripsi_final/notebook/Visualisasi_Encoding_S1_S2_S3_Otomatis_GitHub.ipynb). Kode, dataset dan rubrik otomatis dari GitHub; gunakan checkpoint final lama di Drive. Ekspor Excel, heatmap dan vektor lengkap dalam satu ZIP, tanpa training. [Cara menjalankan](skripsi_final/PANDUAN_ENCODING_GITHUB.md).
