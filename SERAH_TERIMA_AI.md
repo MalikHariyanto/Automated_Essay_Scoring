@@ -1,3 +1,28 @@
+## Notebook eksekusi pengguna dikonfirmasi; fokus belajar S3 · 14 Desember 2026
+
+Pengguna mengunggah AES_Kode_2_Residual_LMF_Empat_Head_Linear.ipynb sebagai
+acuanlangsungpembelajaran. SHA256berkas81b6ec86eb2f7c102fc0992176f188598b1fba2e198eac7d1c6a74692643e0bd.
+Semua sourcecell dibandingkan dengan acuanpinned7287f04 dan identik;29cell
+(15markdown,14code). Berkasunggahan mempunyai outputeksekusi tersimpan;
+tidakada outputerror yangtersimpan. Ini pemeriksaanberkas/source/output,
+bukaneksekusiulangatau bukti bebasbug. Janganpublikasikannotebookexecuted
+atau outputcontohteks siswa tanpaizin khusus;hanya metadata/agregatdicatat.
+
+OutputTESTtersimpan cocok dengan auditlama: S1RMSE0,319198/Pearson0,533283/
+QWK0,440312/AC20,970763;S2 0,324105/0,499745/0,352356/0,969096;
+S3 0,319913/0,524900/0,441157/0,970685. Sebagianfitdimuatdaricache,
+sebagianS3ditampilkanlogtraining;tidakmenyebutsemuanya trainingbaru.
+Prediksibaru section14masihkosong/opsional. ZIPhasil yangtercatat5905,9MB.
+
+Koreksifokuspembelajaran yangditekankan pengguna: pusatpenelitian adalah
+modelusulanS3 danpengujianmanfaatfusion dibandingmasing-masingencoder,
+sertaanalisisperdimensi. Tugasmodel adalahprediksi4skor. S1/S2 pembanding,
+StreamlitprototipeS3. Jangan memusatkanpenelitian hanya pada “prediksi lewat
+3skenario”. Kontekstualversussemantik bukanpembagianmutlak: keduanya punya
+representasikontekstualbermuatansemantik;komplementaritasadalahdugaanuji,
+bukanfaktabahwafusionpastiimprove. User meminta poin1fundamental dijelaskan
+ulangdenganfokusini; materi dijelaskan dichat,tanpamengubahkode/hasil/Word.
+
 ## Pembelajaran chat dimulai dari fundamental penelitian · 13 Desember 2026
 
 Pengguna menetapkan urutan7bidangbelajar dan meminta penjelasan nomor1 dulu:
