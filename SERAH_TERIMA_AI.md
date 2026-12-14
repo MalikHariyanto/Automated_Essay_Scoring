@@ -1,3 +1,47 @@
+## Visualisasi encoding otomatis dari GitHub · 14 Desember 2026
+
+Pengguna menyetujui pembuatan notebook ekspor embedding dengan kode/input
+otomatis dari GitHub. Notebook baru Visualisasi_Encoding_S1_S2_S3_Otomatis_GitHub
+mengunduh dua modul source dari commit tetap dan memeriksa SHA-256. Dataset
+dan Rubrik_AES.xlsx diunduh dari pin input c52626e6 dengan checksum asli.
+Checkpoint EMA S1/S2/S3 diambil dari folder run Drive yang sudah selesai.
+Opsi HF tersedia untuk layout reports/refit lengkap, bukan repo aplikasi
+yang hanya menyimpan tiga file di root. Tidak ada training/CV/refit baru.
+
+Helper ekstraksi lama tetap dipakai tanpa perubahan fungsi arsitektur asli.
+Modul baru scripts/visualisasi_encoding_kode2.py memuat checkpoint sekali per
+skenario untuk sepuluh jawaban. Siswa dipilih memakai aturan demo aplikasi:
+anggota TEST historis pertama yang lengkap sepuluh soal dalam urutan ID,
+tanpa melihat skor. Ini sengaja berbeda dari notebook ekstraksi lama yang
+memilih satu contoh development. Diberi label inspeksi TEST historis,
+bukan evaluasi independen baru. Hanya tiga skenario asli, bukan resep baru.
+
+Output satu Contoh_Encoding_AES.zip memuat Excel sembilan sheet, sembilan
+gambar masing-masing PNG300dpi/SVG, 30NPZ lengkap per skenario/soal, metadata,
+manifest dan panduan. Gambar utama memakai soal pertama, data sepuluh soal
+tersedia di Excel/NPZ. Preview token maksimum20/window dan32komponen;
+vektor lengkap tetap di NPZ. S3 menyimpan concat dasar, residual yang benar
+ditambahkan, dan fitur akhir. Alpha dibaca dari checkpoint, tanpa klaim
+persentase kontribusi kausal. Bobot tidak dimasukkan ke ZIP hasil.
+
+Parity head tanpa hook diuji setiap jawaban. Engine asli tanpa hook diuji
+pada jawaban pertama setiap skenario. Versi parameter/buffer tetap. Cache
+TEST lama hanya dibandingkan bila kontrak/checksum lengkap tersedia.
+Pengujian tiga kasus CPU dengan tokenizer/encoder sintetis lulus, termasuk
+multiwindow, LMF nonnol, label tidak masuk prediksi, ZIP/NPZ/Excel, dan cache
+rusak ditolak. Ini bukan forward checkpoint penelitian privat.
+Unduhan input nyata serta split asli berhasil diverifikasi. Sepuluh jawaban
+dan skor guru terpilih cocok dengan Jawaban_Siswa_01.xlsx yang sebelumnya
+dikirim kepada pengguna. Tidak mencetak identitas atau jawaban ke log.
+
+Panduan: skripsi_final/PANDUAN_ENCODING_GITHUB.md. Hanya source kosong dan
+notebook tanpa output dipublikasikan. Hasil ekspor memuat teks asli sehingga
+tetap privat. Kode model, notebook training, Streamlit dan skripsi tidak
+diubah. Rebuild melalui scripts/build_encoding_visual_notebook.py setelah
+modul source sudah dicommit, agar pin dan checksumnya sesuai.
+
+---
+
 ## Ekstraksi contoh embedding S1/S2/S3 tanpa training ulang · 14 Desember 2026
 
 Pengguna meminta contohembedding pembandingS1/S2/S3 yang semestinya ada
