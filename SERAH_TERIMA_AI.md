@@ -1,3 +1,53 @@
+## Ekstraksi contoh embedding S1/S2/S3 tanpa training ulang · 14 Desember 2026
+
+Pengguna meminta contohembedding pembandingS1/S2/S3 yang semestinya ada
+padaExcel dan menanyakan dapatkah dibuat tanparunulang. Dibuat notebook
+terpisah Ekstraksi_Embedding_S1_S2_S3_Tanpa_Training.ipynb (10sectionnative)
+danmodulPythonpendukung. Tidak mengubah notebook/model/hasil lama.
+Sourcehelper23definisi disalin ASTidentik dariKode2pinned7287f04;
+CODE_SHA256checkpoint tetapfa7f6245b26e59627a7bd6f0bbf1add77fd4c47fd231709d256f0e4968a88b98.
+
+Tanparetrainingdimungkinkan jika checkpointrefitEMA S1/S2/S3 masihada.
+Vektor yangtidakdisimpan harus dihitungdenganforwardbaru;tidakdapat
+direkonstruksidariExcelprediksi. Tidakadaoptimizer/backward/CV/refitbaru.
+Notebook mencarifolderhasilDrive runasli,prefolderS1_30ce4dedcf6a6847,
+S2_22d1d3662db1a7e4,S3_1830ddecedd61e4a;pilihmanualfolderhanyajikadipindah.
+Perangkatmengikuti configauto,tidakada langkahpilihCPU/GPUmanual.
+Checkpoint,config,revision,codehash,splitdanchecksumdiperiksa;berhenti
+bila modelhilang/tidakcocok. DatasettersediadariDriveatauGitHubpinned,
+checksumasli,2690barisdanrowIDdivalidasi.
+
+Satucontohdevelopmentdipilihurutindeks(EXAMPLE_OFFSET0),tanpapemilihan
+berdasarlabel. Statusinspeksi in-samplecheckpointrefit,bukanOOF/TESTbaru.
+Forwardhookread-only merekamword/tokenembeddinglookup,hiddenlayerterakhir,
+CLS/contextpoolpertrait,normalisasi/proyeksi,concatdasar/fusionS3,
+hidden256sebelum/sesudahintertrait,danprediksi. Bandingkanprediksidengan
+train_model_final.npzlamajikacontract/checksumada,dengantoleransinumerik
+1e-4atol/1e-5rtol;divergencediberistatus,bukanmengklaimcocok.
+Parameter/bufferversionsdiperiksatidakberubah. Skorgurutetappembanding,
+bukaninputforward. Dimensiberbeda tidakdipadzero untukseolahsetara;
+komponensamabernomortidakterjaminsearti,normabesarbukanlebihbaik.
+Tidakmenambahcosinesimilarity ataumetrikglobalbaru.
+
+Output1ZIPtanpabobot: Contoh_Embedding_S1_S2_S3.xlsx (11sheet),
+Embedding_S1_S2_S3_Lengkap.npz,Metadata_Embedding.json,Manifest_Embedding.json.
+Excel: CaraBaca,ContohTeks,Perbandingan,Prediksi,Tokenisasi,TokenVektor,
+VektorRingkas,VektorLengkap,BobotScalarMix,Verifikasi,Metadata.
+Semua komponenvectorpertraitmasukExcel;preview16komponen,12tokenperwindow
+berlabelterbatas. ArraytokenlengkapmasukNPZ,tidakmengklaiPreviewlengkap.
+Outputmemuatcontohteksasli yangdipilih danharusprivat;hanyasourcekosong
+notebook/modulyangdipublikasikan,tidakmenyertakanhasilfixturesiswafiktif.
+
+Verifikasiteknis: fixturePyTorch2.6.0CPU,encoder/tokenizersintetis,
+semuajalurS1/S2/S3multiwindow,forwardtanpahookvshookcocok,labeldiubah
+prediksitetap,parametersversionstetap;checkpointtamp/configmismatchditolak;
+Excel11sheet12prediksi59392komponenvector,teksliteraltanpaformula,
+NPZroundtripdanZIP4anggota diverifikasi. Nbformatvalid/semuacellparse/
+outputkosong,ASTmenolakcallsbackward/optimizerstep/training.
+Ini buktihelperteknis,bukan forwardcheckpointpenelitianasli: bobotprivat
+belumtersediadilokal. Hasilaktualdibuatketikapenggunamenjalankannotebook
+baru denganhasilDrive. Tidakperlumenjalankanulang notebooktraininglama.
+
 ## Notebook eksekusi pengguna dikonfirmasi; fokus belajar S3 · 14 Desember 2026
 
 Pengguna mengunggah AES_Kode_2_Residual_LMF_Empat_Head_Linear.ipynb sebagai
