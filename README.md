@@ -1,3 +1,5 @@
+[**Notebook revisi — S1/S2 baseline256 dan S3 Residual LMF**](https://colab.research.google.com/github/MalikHariyanto/Automated_Essay_Scoring/blob/codex/aes-learning/skripsi_final/notebook/AES_Revisi_Baseline256_S3_Residual_LMF.ipynb) · [Download kode dalam ZIP](downloads/embedding/Paket_Notebook_Revisi_Baseline256_S3_LMF.zip) · [Panduan](skripsi_final/PANDUAN_REVISI_BASELINE256.md). Native per bagian, proyeksi/head learnable, EMA hanya S3, checkpoint per fold di Drive, Excel/encoding/grafik dan confusion matrix gabungan dalam satu ZIP hasil. Uji teknis CPU lulus; training pretrained GPU belum dijalankan.
+
 [Bukti kode untuk 25 komponen arsitektur AES](docs/Bukti_Arsitektur_Kode2.html) · [Download HTML dalam ZIP](downloads/embedding/Paket_Bukti_Arsitektur_Kode2.zip). Penjelasan dan source notebook ditampilkan berdampingan, dengan nomor cell, baris penting, dan pilihan cell lengkap. Bekerja offline.
 
 [Download ZIP notebook encoding S1/S2/S3](downloads/embedding/Paket_Notebook_Encoding_S1_S2_S3.zip). Ekstrak, lalu unggah notebook ke Colab.

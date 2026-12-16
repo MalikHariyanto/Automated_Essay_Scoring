@@ -1,3 +1,69 @@
+## Revisi yang disetujui pengguna — baseline256 dan S3 lengkap
+
+Pengguna meminta implementasi setelah diskusi revisi dosen. S1/S2 menjadi
+baseline sederhana: last-layer CLS per window, mean antarwindow, proyeksi
+Linear768→256 atau1024→256 (BGE L2), empat MLP256→256→1/GELU/dropout0,30.
+Tidak ada ScalarMix, prompt/intertrait attention, prompt residual atau EMA
+pada baseline. Proyeksi dan keempat head learnable; BGE tetap frozen dan
+RoBERTa S1 ikut dilatih. S3 tetap mempunyai ScalarMix/prompt attention,
+fusion1024=concat768+256+alpha×LMF, hidden256, intertrait, dan EMA.
+Alpha memang sejak induk hanya S3. Nilai256 pada LayerNorm bukan pengubah
+dimensi; proyeksi Linear yang mengubah BGE1024→256. Ini sudah diklarifikasi.
+
+Notebook baru skripsi_final/notebook/AES_Revisi_Baseline256_S3_Residual_LMF.ipynb
+berisi17bagian utama plus06B khusus baseline,18cellkode native. Dataset/rubrik
+tetap otomatis GitHub pin c52626e6, kategori0sah,2690jawaban,seed42,splitSHA
+3de74b74c7fecbedf4a551ff7fb92559b16bd7b976b9b2ea7d406a24ba3f828d,
+2130development/560TEST dan5CV. LR RoBERTa5e-6/modul1e-4,WD0,03(alpha0),
+max25/patience5/effectivebatch8/micro1. Loss/metrik/seleksi empat trait sama.
+Best epoch validasi memakai online S1/S2 atau EMA S3; refitceilmedianCV.
+Tidak ada HPO/seed sweep atau penyesuaian berdasarkan TEST otomatis.
+
+Source dibangun scripts/build_revisi_baseline256_notebook.py dari pin7287f04
+dan scripts/revisi_baseline256_components.py. Mirror review native ada di
+scripts/revisi_baseline256_native.py. AST ScalarMix, LayerTokenPooling,
+CommonAttentionModel, ResidualLowRankFusion, WeightEMA, tokenisasi, data/split,
+loss dan metrik tetap identik induk. Engine hanya menambah cabang baseline;
+loader/checkpoint kini mencatat serta memeriksa jenis online/EMA dan config.
+Fingerprint source revisi c3d0a96135047445272e428b5f68c5bc44b525ef4211552370aa3dfea92c83a5.
+Folder Drive baru AES_Empat_Trait_Linear/AES_Revisi_Baseline256_S3_Residual_LMF,
+hasil lama tidak ditimpa. Fold selesai direuse dengan kontrak/hash sama;
+fit terputus diulang. Tidak ada resume optimizer tengah epoch.
+
+Output satu Hasil_AES_Revisi.zip, tanpa ZIP bertumpuk: S1/S2/S3 beserta
+checkpointfold/refit,04Prediksi/05Riwayat, Ringkasan_Penelitian.xlsx, Grafik,
+Encoding, input dan manifest. Grafik training/validasi tiapfold+bestepoch,
+refit tanpa validasi, TEST metrik/guru-prediksi/selisih/distribusi. Confusion
+matrix diminta satu gambar3×4panel (jumlah dan persentase baris), bukan12file.
+SemuaPNG300dpi/SVG. Tidak ada TEST per epoch untuk early stopping.
+
+Encoding otomatis setelah training:10jawaban siswa TEST historis lengkap
+pertama menurut urutan ID. Sheet utama tepat4kolom soal+kunci+jawaban,
+embeddingS1/S2/S3;40baris untuk4trait. Vektor lengkap256/256/1024, serialisasi
+9digit signifikan dengan roundtrip exact float32. Baseline berbagi satu
+vektor masukan sehingga4barisnya berulang dengan sengaja.30NPZ menyimpan
+seluruh array token/pooling/head/fusion; grafik token/fitur/fusion/diagramS3
+disertakan. Skor guru tidak masuk forward. Output siswa tetap privat.
+
+Tiga uji tests/test_revisi_baseline256.py lulus pada CPU dengan encoder/
+tokenizer sintetis. Mencakupgradien proyeksi+4head,BGEfrozen,labelindependen,
+5CV setiap skenario,refit,reload,cachehit dan mismatch ditolak,jenis bobot,
+Excel,grafik,30NPZ,120vektorsel vsNPZ,12panelcount,ZIPmanifestchecksum tanpa
+nestedZIP. Satu warningpytestplugin anyio(deprecation), bukan error kode.
+Cellsetup/data/split native juga dijalankan dengan inputGitHub asli dan
+hash/kategori/split/jumlah cocok. NBformat/sintaks/18cell/outputkosong,
+fingerprint dan tepat1panggilandownload diverifikasi. Training pretrained
+GPU belum dijalankan; tidak mengklaim S3 unggul atau hasil riset baru.
+
+Panduan skripsi_final/PANDUAN_REVISI_BASELINE256.md. ZIP kode publik
+downloads/embedding/Paket_Notebook_Revisi_Baseline256_S3_LMF.zip hanya notebook
+kosong dan Baca_Dulu.txt. Jangan publikasikan hasil fixture atau data siswa.
+Checkpoint revisi memiliki identitas baru; Streamlit lama tidak otomatis
+kompatibel. Sinkronisasi loader/parity aplikasi perlu dilakukan bila nanti
+pengguna memilih memakai hasil revisi. Aplikasi/DOCX/HTML lama tidak diubah.
+Perbandingan ini sistem utuh, bukan isolasi dimensi/fusion. TEST historis
+pernah diamati sehingga revisi pascahasil awal bersifat eksploratif.
+
 ## Bukti kode berdampingan untuk 25 komponen arsitektur · 14 Desember 2026
 
 Pengguna meminta setiap penjelasan arsitektur mempunyai bukti kode yang
