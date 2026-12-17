@@ -1,3 +1,5 @@
+[Hasil aktual revisi Baseline256 dan S3: laporan analisis](../../skripsi_final/hasil/analisis_revisi_baseline256/Laporan_Analisis.md). S3 unggul macro empat metrik; keterbatasan kategori minoritas dan perbandingan sistem lengkap dijelaskan dalam laporan.
+
 [Revisi baseline256 dan S3 lengkap](../../skripsi_final/PANDUAN_REVISI_BASELINE256.md). S1/S2 tanpa ScalarMix/attention/EMA, proyeksi learnable256 dan empat head. S3 mempertahankan fusion1024 dan EMA. Sistem lengkap dibandingkan pada split yang sama, tanpa klaim isolasi pengaruh dimensi atau jaminan S3 unggul. Hasil GPU baru belum tersedia.
 
 [Contoh encoding S1/S2/S3 untuk penjelasan skripsi](../../skripsi_final/PANDUAN_ENCODING_GITHUB.md). Notebook mengambil kode/input dari GitHub dan memakai checkpoint lama di Drive. Menyediakan tokenisasi, angka embedding, fitur per trait, serta diagram Residual LMF. Contoh TEST historis hanya untuk inspeksi representasi.

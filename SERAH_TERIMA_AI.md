@@ -1,3 +1,18 @@
+## Hasil aktual revisi Baseline256 — audit unggahan pengguna
+
+[Laporan hasil](skripsi_final/hasil/analisis_revisi_baseline256/Laporan_Analisis.md) dan
+[ZIP laporan serta Excel agregat](downloads/hasil/Paket_Analisis_Hasil_AES_Revisi.zip)
+dipublikasikan atas permintaan pengguna. Tidak memuat teks atau ID siswa.
+Hitung ulang 36 kombinasi skenario/tahap/trait cocok dengan berkas evaluasi.
+TEST macro RMSE/Pearson/QWK/AC2: S1 0,336721/0,447106/0,357858/0,968740;
+S2 0,345963/0,390200/0,159867/0,968004; S3 0,319890/0,524998/0,439638/0,970523.
+S3 unggul deskriptif macro, bukan semua trait; belum uji signifikansi/ablasi.
+QWK Organisasi S2 nol: seluruh 560 TEST dan 2130 OOF berkategori2.
+Dua jawaban label0 semuanya TEST, tidak ada contoh0 development.
+TEST historis pernah dipakai sebelumnya; jangan menyebut test baru belum dilihat.
+Audit berbasis laporan, bukan inferensi ulang checkpoint. Status menunggu hasil
+GPU pada catatan sebelumnya bersifat historis dan digantikan hasil ini.
+
 ## Revisi yang disetujui pengguna — baseline256 dan S3 lengkap
 
 Pengguna meminta implementasi setelah diskusi revisi dosen. S1/S2 menjadi
