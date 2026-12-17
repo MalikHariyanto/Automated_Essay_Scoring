@@ -1,3 +1,18 @@
+## Logbook diperluas menjadi16minggu sesuai permintaan pengguna
+
+[ZIP logbook01–16](downloads/logbook/Logbook_01-16_Malik_Hariyanto.zip) menambahkan
+4DOCX dari template minggu12. File01–12 byte-identik dengan ZIP tanpa catatan
+pertemuan sebelumnya. Table properties/grid, section, seluruh sel paraf dan
+blok tanda tangan baru diverifikasi identik template. Tidak ada catatan pertemuan.
+Minggu13audit data/hasil,14pembahasan,15dokumentasi,16review/persiapan penyerahan.
+20hari memiliki dokumentasi dari unggahan LAPORAN AKHIR RISET: screenshot/grafik
+asli serta cuplikan teks/tabel/pseudocode yang dirender ulang tanpa mengubah isi.
+Tanggal aktual kosong; paragraf fokus menandai rencana tindak lanjut dan bahwa
+cuplikan laporan bukan bukti pelaksanaan/pertemuan pada tanggal tertentu.
+Tidak mengklaim kegiatan, konsultasi, penyerahan, evaluasi independen atau
+pengesahan baru sudah terjadi. Tanda tangan mengikuti template atas instruksi
+pengguna, bukan bukti persetujuan baru. Model dan laporan sumber tidak diubah.
+
 ## Logbook 1–12: catatan pertemuan dihapus dan ZIP dipublikasikan
 
 Pengguna mengunggah ZIP terbaru logbook, meminta hanya menghapus bagian setelah
