@@ -1,3 +1,19 @@
+## Mulai dari rangkuman seluruh alur chat linear/LMF terbaru
+
+Pengguna meminta serah terima dari seluruh alur percakapan, bukan hanya hasil
+terakhir. Baca [serah terima alur chat linear dan Residual LMF](docs/skripsi/SERAH_TERIMA_ALUR_CHAT_LINEAR_LMF.md)
+untuk keputusan yang berlaku, perubahan keputusan lama, arsitektur/protokol,
+checkpoint/output, audit hasil terbaru, konteks aplikasi/HF, skripsi/sitasi,
+materi belajar, serta pekerjaan yang belum selesai. Riwayat di bawah tetap utuh.
+
+Prioritas saat ini: notebook revisi Baseline256 dengan S3 lengkap dan hasil aktual
+unggahan pengguna. Catatan lama “hasil GPU belum tersedia” merujuk tahap sebelum
+unggahan; asisten tidak menjalankan training pretrained atau inferensi checkpoint.
+Narasi Kode2 lama “S1 unggul tiga metrik, S3 QWK tipis” tidak berlaku untuk hasil
+revisi terbaru. Aplikasi, DOCX dan HTML lama belum otomatis tersinkron hasil ini.
+Publikasi analisis lengkap telah diverifikasi pada pin41d407419df57f09cc1f0ce689f91c152ab5dc75.
+Tidak ada perubahan source model, data, split, hasil, atau aplikasi pada update MD ini.
+
 ## Hasil aktual revisi Baseline256 — audit unggahan pengguna
 
 [Laporan hasil](skripsi_final/hasil/analisis_revisi_baseline256/Laporan_Analisis.md) dan

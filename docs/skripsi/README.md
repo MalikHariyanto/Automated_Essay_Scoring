@@ -1,3 +1,5 @@
+[Mulai di sini: serah terima seluruh alur chat linear dan Residual LMF](SERAH_TERIMA_ALUR_CHAT_LINEAR_LMF.md). Memuat keputusan terbaru dan riwayat perubahan, hasil aktual revisi, artefak, serta batas verifikasi dan tugas tertunda. Ringkasan ini mendahului status historis di bawah.
+
 [Hasil aktual revisi Baseline256 dan S3: laporan analisis](../../skripsi_final/hasil/analisis_revisi_baseline256/Laporan_Analisis.md). S3 unggul macro empat metrik; keterbatasan kategori minoritas dan perbandingan sistem lengkap dijelaskan dalam laporan.
 
 [Revisi baseline256 dan S3 lengkap](../../skripsi_final/PANDUAN_REVISI_BASELINE256.md). S1/S2 tanpa ScalarMix/attention/EMA, proyeksi learnable256 dan empat head. S3 mempertahankan fusion1024 dan EMA. Sistem lengkap dibandingkan pada split yang sama, tanpa klaim isolasi pengaruh dimensi atau jaminan S3 unggul. Hasil GPU baru belum tersedia.
