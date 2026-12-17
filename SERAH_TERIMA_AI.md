@@ -1,3 +1,17 @@
+## Logbook 1–12: catatan pertemuan dihapus dan ZIP dipublikasikan
+
+Pengguna mengunggah ZIP terbaru logbook, meminta hanya menghapus bagian setelah
+blok tanda tangan Malik Hariyanto (CATATAN PERTEMUAN / BIMBINGAN), mempertahankan
+struktur lainnya, lalu secara eksplisit meminta ZIP hasil diunggah ke GitHub.
+Hasil [unduh ZIP](downloads/logbook/Logbook_01-12_Tanpa_Catatan_Pertemuan.zip)
+memuat12DOCX dengan nama file dan folder asli. Hanya rentang XML sesudah tabel
+signature sampai sebelum sectPr dihapus. Isi sebelum signature dan properti
+section diverifikasi identik; seluruh bagian DOCX lainnya termasuk gambar,
+style dan relasi byte-identik. Tidak merekonstruksi tabel atau memakai PDF
+rekonstruksi terdahulu. Catatan pertemuan tidak tersisa dan CRC ZIP lulus.
+Publikasi file hasil ini diotorisasi khusus oleh permintaan terakhir pengguna;
+ZIP asli dan file privat lain tidak ditambahkan. Tidak mengubah model/skripsi AES.
+
 ## Mulai dari rangkuman seluruh alur chat linear/LMF terbaru
 
 Pengguna meminta serah terima dari seluruh alur percakapan, bukan hanya hasil
