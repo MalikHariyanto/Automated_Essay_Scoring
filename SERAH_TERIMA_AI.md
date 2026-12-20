@@ -1,3 +1,13 @@
+## Foto daftar hadir menjadi PDF A4
+
+Pengguna meminta empat foto dari ZIP WhatsApp digabung menjadi PDF A4 dan
+secara eksplisit dipublikasikan di GitHub. File downloads/dokumentasi/Daftar_Hadir_FGD_dan_Workshop_A4.pdf
+berisi4halaman sesuai urutan chat: FGD awal/lanjutan lalu workshop awal/lanjutan.
+Foto JPEG ditanam utuh, proporsi dipertahankan, tidak direkonstruksi/diedit.
+Ukuran A4 setiap halaman dan kesamaan byte JPEG hasil ekstraksi PDF diverifikasi.
+Pengguna kemudian bertanya rencana output notebook revisi yang dipilih untuk BabIV;
+itu konsultasi perencanaan, belum instruksi mengubah notebook atau naskah.
+
 ## Logbook diperluas menjadi16minggu sesuai permintaan pengguna
 
 [ZIP logbook01–16](downloads/logbook/Logbook_01-16_Malik_Hariyanto.zip) menambahkan
